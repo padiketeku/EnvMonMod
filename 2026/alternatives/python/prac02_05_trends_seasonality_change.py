@@ -1,6 +1,7 @@
 # %% [markdown]
 # # Prac 02 and Prac 05 (Python): Sen's slope + Mann–Kendall, harmonic regression (Prac 02); LandTrendr (Prac 05)
-# Optional Python version of `prac04a`–`prac04c`. Python extra: pymannkendall for single-pixel checks
+# Optional Python version of `prac02a_trend_sens_mk.js`, `prac02b_harmonic_regression.js` and the LandTrendr part of
+# `prac05b_landtrendr_ccdc.js` (the Prac 05a transition matrix and CCDC are Code Editor only). Python extra: pymannkendall for single-pixel checks
 # (`pip install pymannkendall`).
 
 # %%
@@ -9,7 +10,7 @@ import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
 NT = nt.nt_boundary()
 
-# %% 4.2 Annual NDVI, Sen's slope and Mann–Kendall (server side, whole NT)
+# %% Prac 02a: Annual NDVI, Sen's slope and Mann–Kendall (server side, whole NT)
 modis = ee.ImageCollection("MODIS/061/MOD13A3").select("NDVI")
 years = list(range(2001, 2025)); n = len(years)
 annual = ee.ImageCollection([modis.filter(ee.Filter.calendarRange(y, y, "year")).mean().multiply(0.0001)
@@ -37,7 +38,7 @@ import pymannkendall as mk
 df = nt.series_to_df(annual, ee.Geometry.Point([131.19, -13.83]), 1000)
 print(mk.original_test(df["NDVI"].values))
 
-# %% 4.3 Harmonic regression (first order) on Landsat NDVI — Darwin hinterland
+# %% Prac 02b: Harmonic regression (first order) on Landsat NDVI — Darwin hinterland
 aoi = ee.Geometry.Rectangle([130.70, -13.00, 131.40, -12.40])
 def add_vars(img):
     t = img.date().difference(ee.Date("2014-01-01"), "year")
@@ -56,7 +57,7 @@ m.addLayer(phase.unitScale(-math.pi, math.pi).addBands(amp.multiply(2.5)).addBan
            {}, "Seasonality HSV")
 m
 
-# %% 4.4 LandTrendr: year of greatest disturbance (Douglas–Daly)
+# %% Prac 05b: LandTrendr: year of greatest disturbance (Douglas–Daly)
 aoi3 = ee.Geometry.Rectangle([131.10, -14.00, 131.40, -13.75])
 def prep57(i):
     return nt.mask_scale_landsat(i).select(["SR_B4", "SR_B7"], ["nir", "swir2"])
@@ -68,8 +69,10 @@ ls = (ee.ImageCollection("LANDSAT/LT05/C02/T1_L2").map(prep57)
 ann = []
 for y in range(1988, 2025):
     c = ls.filter(ee.Filter.calendarRange(y, y, "year")).filter(ee.Filter.calendarRange(5, 9, "month"))
-    nbr = c.median().normalizedDifference(["nir", "swir2"])
-    ann.append(nbr.multiply(-1).rename("NBR_inv").set("system:time_start", ee.Date.fromYMD(y, 8, 1).millis()).set("n", c.size()))
+    nbr_inv = c.median().normalizedDifference(["nir", "swir2"]).multiply(-1).rename("NBR_inv")
+    # Years with no images (2012: Landsat 5 ended 2011, Landsat 8 starts 2013) get a placeholder, then are dropped by "n"
+    img = ee.Image(ee.Algorithms.If(c.size().gt(0), nbr_inv, ee.Image.constant(0).rename("NBR_inv")))
+    ann.append(img.set("system:time_start", ee.Date.fromYMD(y, 8, 1).millis()).set("n", c.size()))
 ann = ee.ImageCollection(ann).filter(ee.Filter.gt("n", 0))
 lt = ee.Algorithms.TemporalSegmentation.LandTrendr(timeSeries=ann, maxSegments=6, spikeThreshold=0.9,
     vertexCountOvershoot=3, preventOneYearRecovery=True, recoveryThreshold=0.25, pvalThreshold=0.05,

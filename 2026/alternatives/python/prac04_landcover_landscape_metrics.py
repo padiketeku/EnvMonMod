@@ -1,6 +1,6 @@
 # %% [markdown]
 # # Prac 04 (Python): land cover classification (RF, CART, SVM) and landscape metrics
-# Optional Python version of `prac03a` and `prac03b`. Python lets you finish the accuracy statistics
+# Optional Python version of `prac04a_landcover_classification.js` and `prac04b_landscape_metrics.js`. Python lets you finish the accuracy statistics
 # locally with scikit-learn (`pip install scikit-learn`).
 
 # %%
@@ -44,14 +44,16 @@ svm = ee.Classifier.libsvm(kernelType="RBF", gamma=0.05, cost=10).train(sz.filte
 for name, clf, ts in [("RF", rf, test), ("CART", cart, test), ("SVM", svm, sz.filter(ee.Filter.gte("r", 0.7)))]:
     df = nt.fc_to_df(ts.classify(clf).select(["class", "classification"]))
     print(f"\n=== {name} ===")
-    print(classification_report(df["class"], df["classification"], target_names=names, zero_division=0))
+    # labels= keeps the report valid when a class has no test points in this area
+    print(classification_report(df["class"], df["classification"], labels=list(range(len(names))),
+                                target_names=names, zero_division=0))
 print(pd.Series(ee.Dictionary(rf.explain().get("importance")).getInfo()).sort_values(ascending=False).head(10))
 
 m = geemap.Map(center=[-12.75, 130.9], zoom=10)
 m.addLayer(X.classify(rf), {"min": 0, "max": 6, "palette": ["#006400", "#ffbb22", "#f096ff", "#fa0000", "#b4b4b4", "#0064c8", "#00cf75"]}, "RF")
 m
 
-# %% 3.2 Landscape metrics: woodland habitat, Douglas–Daly, 2017 vs 2024
+# %% Prac 04b: Landscape metrics: woodland habitat, Douglas–Daly, 2017 vs 2024
 aoi2 = ee.Geometry.Rectangle([131.05, -14.05, 131.45, -13.65])
 proj = ee.Projection("EPSG:32752").atScale(30)
 def habitat(year):

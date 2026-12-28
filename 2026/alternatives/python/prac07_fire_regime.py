@@ -1,6 +1,7 @@
 # %% [markdown]
 # # Prac 07 (Python): dNBR burn severity and fire regime (EDS vs LDS)
-# Optional Python version of `prac06a` and `prac06b`.
+# Optional Python version of `prac07a_dnbr_burn_severity.js` and `prac07b_fire_frequency.js` (MCD64A1 part;
+# the FireCCI51 comparison, 2001–2020 only, is Code Editor only).
 
 # %%
 import ee, geemap, pandas as pd, matplotlib.pyplot as plt
@@ -8,7 +9,7 @@ import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
 NT = nt.nt_boundary()
 
-# %% 6.1 dNBR severity (eastern Kakadu / western Arnhem Land, 2023)
+# %% Prac 07a: dNBR severity (eastern Kakadu / western Arnhem Land, 2023)
 aoi = ee.Geometry.Rectangle([132.70, -13.00, 133.60, -12.30])
 nbr = lambda c: c.median().normalizedDifference(["B8A", "B12"]).rename("NBR")
 pre = nbr(nt.s2_sr(aoi, "2023-05-01", "2023-06-15")).clip(aoi)
@@ -25,7 +26,7 @@ m = geemap.Map(center=[-12.65, 133.15], zoom=9)
 m.addLayer(sev, {"min": 1, "max": 7, "palette": ["#7a8737", "#acbe4d", "#0ae042", "#fff70b", "#ffaf38", "#ff641b", "#a41fd6"]}, "Severity")
 m
 
-# %% 6.2 Fire regime from MCD64A1 (2001–2024): EDS vs LDS burned area
+# %% Prac 07b: Fire regime from MCD64A1 (2001–2024): EDS vs LDS burned area
 mcd = ee.ImageCollection("MODIS/061/MCD64A1").select("BurnDate")
 arnhem = ee.Geometry.Rectangle([133.0, -13.3, 134.3, -12.0])
 km2 = ee.Image.pixelArea().divide(1e6)

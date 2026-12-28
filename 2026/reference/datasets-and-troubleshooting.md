@@ -7,9 +7,9 @@
 | Family | Theme | GEE ID | Resolution / period | Pracs |
 | --- | --- | --- | --- | --- |
 | Optical | Landsat 5/7/8/9 SR and ST | `LANDSAT/LT05`, `LE07`, `LC08`, `LC09/C02/T1_L2` | 30 m; 1984–present | 01–06, 08 |
-| Optical | Sentinel-2 SR + Cloud Score+ | `COPERNICUS/S2_SR_HARMONIZED`, `GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED` | 10–20 m; 2017–present | 01, 04, 06–08, 10, 11, 13 |
-| Optical | MODIS VI, LST, ET, tree cover, burned area | `MODIS/061/MOD13Q1`, `MOD13A3`, `MOD11A2`, `MOD16A2`, `MOD44B`, `MCD64A1` | 250 m – 1 km | 01–03, 07, 12 |
-| Optical | ESA FireCCI51 burned area | `ESA/CCI/FireCCI/5_1` | 250 m; 2001–2020 | 07 (AT4 Part 3) |
+| Optical | Sentinel-2 SR + Cloud Score+ | `COPERNICUS/S2_SR_HARMONIZED`, `GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED` | 10–20 m; 2017–present (the catalogue warns that 2017–2018 surface reflectance is not yet global; a staff test found 6–37 scenes per pixel over the Daly catchment in May–Sep 2018; always print scene counts) | 01, 04, 06–08, 10, 11, 13 |
+| Optical | MODIS VI, LST, ET, tree cover, burned area | `MODIS/061/MOD13Q1`, `MOD13A3`, `MOD11A2`, `MOD16A2GF` (gap-filled ET, 2000–2025; the non-gap-filled `MOD16A2` in Earth Engine starts only in 2021), `MOD44B`, `MCD64A1` | 250 m – 1 km | 01–03, 07, 12 |
+| Optical | ESA FireCCI51 burned area | `ESA/CCI/FireCCI/5_1` | 250 m; 2001 – Dec 2020 (fire windows therefore end by 2020) | 07 (AT4 Part 3) |
 | SAR | Sentinel-1 GRD (C-band), linear σ⁰ | `COPERNICUS/S1_GRD_FLOAT` | 10 m; 2014–present | 08–11 |
 | SAR | ALOS PALSAR-2 yearly mosaic (L-band) | `JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH` | 25 m; 2015–present | 11 |
 | Lidar | GEDI L2A, L4A (monthly), L4B (gridded) | `LARSE/GEDI/GEDI02_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_B_002` | 25 m footprints; 1 km; 2019– | 11 |
@@ -27,7 +27,7 @@
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `Computation timed out` / `User memory limit exceeded` | Too many pixels in `reduceRegion` or a chart | Coarser `scale`, `tileScale: 4`, smaller area, or `Export` |
+| `Computation timed out` / `User memory limit exceeded` | Too many pixels in `reduceRegion` or a chart | Coarser `scale`, `tileScale: 4`, smaller area (`USE_MY_TILE = true`), or `Export` (Prac 09: run the `Prac09_table_..._to_asset` export once, then set `TABLE_SOURCE = 'asset'`) |
 | Blank or black layer | Data not scaled or wrong visualisation range | Apply scale factors; check with the Inspector; set `min` / `max` |
 | Collection `size` is 0 | Wrong dates, bounds or property | `print(collection.size())` after each filter |
 | Chart has no time axis | `system:time_start` lost in `map()` | `.copyProperties(img, ['system:time_start'])` |
@@ -35,6 +35,13 @@
 | SAR noisy or inconsistent | Speckle; mixed orbits | Boxcar or focal median; filter to one pass or relative orbit |
 | GEDI layer mostly empty | Sparse footprints; strict filter | Zoom in; widen dates; check `sensitivity` |
 | `Asset not found` | Wrong path or not shared | Copy the path from the Assets tab; share with markers only |
+| ⚠ `STUDENT_NUMBER is still the example (123456)` | You have not edited the `MY ALLOCATION` block | Change `STUDENT_NUMBER` to your own number (the same as in `prac00`) and Run again |
+| Results are for the teaching area, not your tile | `USE_MY_TILE` is still `false` | Set `var USE_MY_TILE = true;` and Run; check the `Running on` line |
+| `Collection query aborted after accumulating over 5000 elements` | A chart or `print` given more than 5,000 features or images | Print `.size()` instead, chart a smaller area or shorter period, or export the table |
+| Shapefile upload fails or only one river appears | Earth Engine takes one shapefile per upload | Unzip on your computer; upload each shapefile separately with its `.shp`, `.shx`, `.dbf`, `.prj` (and `.cpg`) files |
+| CSV upload gives points in the wrong place or none | Coordinate columns not recognised | In the upload's **Advanced options**, set the X column to the longitude column and the Y column to the latitude column |
+| Script runs but shows nothing (Prac 11, Prac 12) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
+| Export task fails or runs for hours | Large area or fine scale | Use your tile, a coarser `scale`, or export to an asset first and load it |
 
 ## Core texts
 

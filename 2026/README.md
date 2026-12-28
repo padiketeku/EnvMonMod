@@ -64,7 +64,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | [12](pracs/prac12-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (AT4 elective) | `prac12` |
 | [13](pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (AT4 elective) | `prac13` |
 
-Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) first (Prac 01, Session 4) to get your personal Daly tile, years and AT4 parameters.
+Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) first (Prac 01, Activity 1.0, at the start of Session 1) to get your personal Daly tile, years and AT4 parameters.
 
 - **Summative assessments** (AT1–AT4, ENV306 and ENV506 versions, AI-resilient design): [assessments/README.md](assessments/README.md)
 - **Reading list:** [reference/reading-list.md](reference/reading-list.md)
@@ -88,6 +88,8 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 2. Open the shared course repository in the Code Editor (**Scripts → Reader**), or create a new script and paste in any file from [`scripts/`](scripts). Each prac page also ends with a **Full scripts** section holding a copy of every script for that prac.
 3. **Save as** your own copy in your **Owner** repository before editing. The Code Editor version history is assessment evidence.
 4. Create a Google Drive folder called `GEE_NT`. All exports go there.
+5. **Set your student number in every script.** Every script from `prac01a` onwards starts with a `MY ALLOCATION` block. Change only `STUDENT_NUMBER` (it must be the same number you used in `prac00`); the block then works out your tile, years and AT4 settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.
+6. **Teaching example or your tile.** Most scripts have a `RUN ON` switch, `var USE_MY_TILE = false;`. Leave it `false` to follow the class example; set it to `true` (and click **Run**) for your own tile, years or site. The Console line `Running on` always says which one you are looking at.
 
 ## Licence and data
 

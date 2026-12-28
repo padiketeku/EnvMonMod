@@ -13,14 +13,17 @@ nt.init("YOUR-CLOUD-PROJECT")
 aoi = ee.Geometry.Rectangle([130.80, -12.75, 131.30, -12.35])
 emb = ee.ImageCollection("GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL")
 E = lambda y: emb.filterDate(f"{y}-01-01", f"{y+1}-01-01").filterBounds(aoi).mosaic().clip(aoi)
-e24, e18 = E(2024), E(2018)
+# Teaching example: 2018 vs 2024. For your allocation MY_ALPHA_PAIR ([2018, 2024], [2019, 2024], [2018, 2023] or
+# [2019, 2023]) set YEAR_A, YEAR_B to your pair. AlphaEarth covers 2017–2024 only.
+YEAR_A, YEAR_B = 2018, 2024   # <-- edit for your MY_ALPHA_PAIR
+eB, eA = E(YEAR_B), E(YEAR_A)
 A = [f"A{i:02d}" for i in range(64)]
 
 # %% Sample embeddings + S2 bands + WorldCover labels, then learning curves locally
 wc = ee.ImageCollection("ESA/WorldCover/v200").first().clip(aoi)
 labels = wc.remap([10, 20, 30, 40, 50, 60, 80, 90, 95], [0, 1, 1, 2, 3, 4, 5, 1, 0]).rename("class")
-s2 = nt.s2_sr(aoi, "2024-05-01", "2024-09-30").median().select(["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"])
-pool = nt.fc_to_df(e24.addBands(s2).addBands(labels).stratifiedSample(
+s2 = nt.s2_sr(aoi, f"{YEAR_B}-05-01", f"{YEAR_B}-09-30").median().select(["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"])
+pool = nt.fc_to_df(eB.addBands(s2).addBands(labels).stratifiedSample(
     numPoints=400, classBand="class", region=aoi, scale=10, seed=7, tileScale=4)).dropna()
 test = pool.sample(frac=0.4, random_state=9); trainpool = pool.drop(test.index)
 S2B = ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"]
@@ -33,16 +36,16 @@ for n in [5, 10, 25, 50, 100]:
 curve = pd.DataFrame(rows).set_index("labels_per_class"); print(curve)
 curve.plot(logx=True, marker="o", title="Accuracy vs labels per class"); plt.show()
 
-# %% Clustering in GEE and change detection (dot product 2018 vs 2024)
-clusters = e24.cluster(ee.Clusterer.wekaKMeans(8).train(e24.sample(region=aoi, scale=10, numPixels=5000, seed=1)))
-change = e18.multiply(e24).reduce("sum").rename("cosine_2018_2024")
+# %% Clustering in GEE and change detection (dot product YEAR_A vs YEAR_B)
+clusters = eB.cluster(ee.Clusterer.wekaKMeans(8).train(eB.sample(region=aoi, scale=10, numPixels=5000, seed=1)))
+change = eA.multiply(eB).reduce("sum").rename(f"cosine_{YEAR_A}_{YEAR_B}")
 m = geemap.Map(center=[-12.5, 131.0], zoom=11)
-m.addLayer(e24, {"bands": ["A01", "A16", "A09"], "min": -0.3, "max": 0.3}, "Embedding 2024")
+m.addLayer(eB, {"bands": ["A01", "A16", "A09"], "min": -0.3, "max": 0.3}, f"Embedding {YEAR_B}")
 m.addLayer(clusters.randomVisualizer(), {}, "k-means (8)")
-m.addLayer(change, {"min": 0.3, "max": 1, "palette": ["red", "orange", "white"]}, "Similarity 2018 vs 2024")
+m.addLayer(change, {"min": 0.3, "max": 1, "palette": ["red", "orange", "white"]}, f"Similarity {YEAR_A} vs {YEAR_B}")
 m
 
 # %% Similarity search from a reference point
-ref = e24.reduceRegion(ee.Reducer.mean(), ee.Geometry.Point([131.05, -12.55]).buffer(30), 10)
-sim = e24.multiply(ee.Image.constant(ref.values(A)).rename(A)).reduce("sum")
-m.addLayer(sim.gt(0.9).selfMask(), {"palette": "magenta"}, "Similarity > 0.9")
+ref = eB.reduceRegion(ee.Reducer.mean(), ee.Geometry.Point([131.05, -12.55]).buffer(30), 10)
+sim = eB.multiply(ee.Image.constant(ref.values(A)).rename(A)).reduce("sum")
+m.addLayer(sim.gt(0.9).selfMask(), {"palette": ["FF00FF"]}, "Similarity > 0.9")

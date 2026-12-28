@@ -25,8 +25,11 @@ SHP = {"Adelaide": f"{D}/Adelaide_river_shapefile/flooded_Adelaide_river.shp",
        "Glyde": f"{D}/Glyde_river_shapefile/flooded_Glyde_river.shp"}
 SHP["Tomkinson"], SHP["Cadell"] = SHP["Liverpool"], SHP["Blyth"]     # tributaries share the floodplain zone
 # The convex hull is computed locally (fast) and sent to Earth Engine as one polygon per river
-ZONES = {r: ee.Geometry(gpd.read_file(f).to_crs(4326).geometry.union_all().convex_hull.__geo_interface__)
-         for r, f in SHP.items()}
+def zone(path):
+    g = gpd.read_file(path).to_crs(4326).geometry
+    merged = g.union_all() if hasattr(g, "union_all") else g.unary_union    # union_all needs geopandas >= 1.0
+    return ee.Geometry(merged.convex_hull.__geo_interface__)
+ZONES = {r: zone(f) for r, f in SHP.items()}
 
 s1 = (ee.ImageCollection("COPERNICUS/S1_GRD_FLOAT").filter(ee.Filter.eq("instrumentMode", "IW"))
       .filter(ee.Filter.eq("orbitProperties_pass", "DESCENDING")).filter(ee.Filter.eq("resolution_meters", 10)).select("VH"))   # linear sigma0 (S1_GRD_FLOAT); dB only for display
@@ -45,11 +48,15 @@ def area_ha(mask, region, scale):
     return ee.Image.pixelArea().divide(1e4).updateMask(mask).reduceRegion(
         ee.Reducer.sum(), region, scale, maxPixels=1e11, tileScale=8).getNumber("area")
 
-# %% Part A: Adelaide River, August 2017 
+# %% Part A: Adelaide River, as in prac09_crocodile_biomass.js: dry-season baseline Sep–Oct (Y-1, median)
+#    vs wet season Feb–Mar (Y, darkest = minimum). Y = 2019 is a survey year.
+PART_A_YEAR = 2019
 aoiA = ZONES["Adelaide"]
-fA = flood_map(s1.filterBounds(aoiA).filterDate("2017-07-01", "2017-08-01").mosaic().clip(aoiA),
-               s1.filterBounds(aoiA).filterDate("2017-08-01", "2017-09-01").mosaic().clip(aoiA))
-print("Aug 2017 flooded (ha):", round(area_ha(fA, aoiA, 10).getInfo()))
+baseA = s1.filterBounds(aoiA).filterDate(f"{PART_A_YEAR-1}-09-01", f"{PART_A_YEAR-1}-11-01")
+wetA = s1.filterBounds(aoiA).filterDate(f"{PART_A_YEAR}-02-01", f"{PART_A_YEAR}-04-01")
+print("Part A Sentinel-1 scenes (baseline, wet season) - both must be above 0:", baseA.size().getInfo(), wetA.size().getInfo())
+fA = flood_map(baseA.median().clip(aoiA), wetA.min().clip(aoiA))
+print(f"Feb-Mar {PART_A_YEAR} flooded (ha):", round(area_ha(fA, aoiA, 10).getInfo()))
 
 # %% Part B: floodplain metrics for each river-year
 jrc = ee.ImageCollection("JRC/GSW1_4/YearlyHistory")

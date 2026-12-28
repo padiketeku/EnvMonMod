@@ -4,6 +4,13 @@
 
 **When:** Tue 3 Nov 2026, Sessions 2–3 · **Scripts:** [`prac02a_trend_sens_mk.js`](../scripts/prac02a_trend_sens_mk.js), [`prac02b_harmonic_regression.js`](../scripts/prac02b_harmonic_regression.js) · **ULOs:** 1, 2, 3, 4
 
+> **Before you start.**
+>
+> 1. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
+> 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history is assessment evidence).
+> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
+> 4. Both scripts have a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). Leave it `false` for the class example; set it to `true` for your own tile (AT3 work).
+
 **Also available in:** Python [`prac02_05_trends_seasonality_change.py`](../alternatives/python/prac02_05_trends_seasonality_change.py) · R [`prac02_05_trends_seasonality_change.R`](../alternatives/r/prac02_05_trends_seasonality_change.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
 **Purpose.** Find where NT vegetation is greening or browning, test whether the trends are significant, and describe seasonality. Adapted from the Earth Engine community tutorial *Monitoring forest vegetation condition* (pskoulgi).
@@ -48,39 +55,40 @@ S counts increases minus decreases across all pairs of years, Z tests whether th
 
 ## 2. Practical activities
 
+Keep a **results log** open while you work. Every "Record" step says what to copy into it.
+
 **Activity 2.1 – Trends (`prac02a`, Session 2).**
 
-1. Build annual mean NDVI (MOD13A3) for the NT for 2001–2024.
-2. Compute Sen's slope, the Mann–Kendall S statistic, Z, p-value and Kendall's tau.
-3. Map significant slopes (p < 0.05), and calculate the area that is greening and browning.
-4. Chart a probe pixel in the Douglas–Daly, then move the probe into **your Daly tile**.
-5. **AT3:** clip the trend and significance maps to your tile, and calculate the area greening and browning.
+1. Open `prac02a`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and click **Run** (the NT-wide calculation can take a minute or two). **Check:** the Console prints `Running on` followed by `teaching example: whole Northern Territory`.
+2. The script builds annual mean NDVI (MOD13A3) for 2001–2024 and computes Sen's slope, the Mann–Kendall S statistic, Z, p-value and Kendall's tau in every 1 km pixel. Turn on `"Sen's slope (NDVI/yr), all pixels"` and `'Mann–Kendall p-value'`, then compare them with `"Sen's slope where p < 0.05"` (on by default; the name shows the value of `ALPHA`).
+3. Console: record `Size of AREA (km²)`, `Area with significant greening (km²)` and `Area with significant browning (km²)`. **Check:** greening + browning is less than `Size of AREA (km²)`.
+4. Console: chart `Annual NDVI at probe` (a Douglas–Daly pixel) and `Probe: Sen slope / tau / p`. Record slope, tau and p. **Check:** p lies between 0 and 1 and tau between −1 and 1. Click any other pixel on the map to get a `Clicked pixel: Sen slope / tau / p` line and a chart for it.
+5. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. Everything is now clipped to your tile: the map layers, the two area totals, the probe (now the centre of your tile) and the export. Record `AT3 focus year (MY_AT3_YEAR)`, `Size of AREA (km²)`, `Area with significant greening (km²)`, `Area with significant browning (km²)` and the probe's slope, tau and p. Read the value for your focus year on the chart `Annual NDVI, mean of my tile`. Click two or three pixels inside `'AREA outline'` to compare trends within the tile. In the Tasks tab click **RUN** next to `Prac02a_NDVI_trend_mytile`. **Check:** `Size of AREA (km²)` is close to 400 (a 20 km × 20 km tile), and greening + browning is not more than that.
 
-> **Reading link (notes 1.3, Skidmore et al. 2021).** In steps 3–5 of Activity 2.1 you map where NDVI is greening or browning. Use discussion question 3 in the notes: is greening in your tile evidence of better biodiversity condition, or could it be woody thickening, invasive grasses or a run of wet years (Prac 03)?
+> **Reading link (notes 1.3, Skidmore et al. 2021).** In steps 2–5 of Activity 2.1 you map where NDVI is greening or browning. Use discussion question 3 in the notes: is greening in your tile evidence of better biodiversity condition, or could it be woody thickening, invasive grasses or a run of wet years (Prac 03)?
 
 **Activity 2.2 – Seasonality (`prac02b`, Session 3).**
 
-1. Fit a first-order harmonic model to Landsat 8/9 NDVI (2014–2024) around the Darwin hinterland.
-2. Map amplitude, phase (day of peak greenness) and the HSV seasonality composite.
-3. Plot observed vs fitted values at savanna, floodplain and rural probes, then refit with `HARMONICS = 2` and compare RMSE.
-4. **AT3:** fit the model in your tile, and compare amplitude and peak timing for at least two land covers.
+1. Open `prac02b`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and `HARMONICS = 1`, and click **Run**. The script fits a first-order harmonic model to Landsat 8/9 NDVI (2014–2024) around the Darwin hinterland. **Check:** the Console prints `Running on` followed by `teaching example: Darwin hinterland`.
+2. Map: turn on `'Seasonality (hue = peak timing, sat = amplitude, value = constant term)'`, `'Amplitude'`, `'Day of year of peak NDVI'`, `'Linear trend term (NDVI/yr)'` and `'Regression RMSE (NDVI units)'`. The constant term is the level of the fitted trend line on 1 January 2014 (t = 0), not the mean NDVI of the period.
+3. Console: the three charts `Howard Springs savanna: observed vs harmonic fit`, `Adelaide River floodplain: observed vs harmonic fit` and `Mixed rural blocks: observed vs harmonic fit`. Record which site has the largest seasonal swing. Record the number printed after `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 1`.
+   Then set `HARMONICS = 2` and click **Run** again. Record the number after `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 2` and compare it with the HARMONICS = 1 value; look at where `'Regression RMSE (NDVI units)'` changed. **Check:** RMSE values are 0 or more; `'Day of year of peak NDVI'` values lie between 0 and 366 (the script wraps them into one year).
+4. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` (and `HARMONICS` back to the value you will report) and click **Run**. The model is fitted inside `'AREA outline'` and the Console shows `My tile centre: observed vs harmonic fit`. To compare land covers, switch the basemap to **Satellite**, pick two different land covers inside the outline (for example woodland and a cleared paddock or floodplain), and click once on each. Each click prints a chart `Clicked <lon>, <lat>: observed vs harmonic fit` and a line `Clicked <lon>, <lat>: amplitude / peak_doy / rmse`. Record the land cover, lon/lat, amplitude and peak_doy for each, and the tile's mean RMSE. In the Tasks tab click **RUN** next to `Prac02b_harmonic_coefs_mytile`. **Check:** each clicked point lies inside `'AREA outline'` (outside it the chart is empty).
 
 > **Reading link (notes 1.3, Skidmore et al. 2021).** Amplitude and day of peak greenness (Activity 2.2) are phenology metrics, part of the ecosystem function class. Differences between land covers in step 4 are the kind of functional signal satellites capture well.
 
-**Key code** (an excerpt from [`prac02a_trend_sens_mk.js`](../scripts/prac02a_trend_sens_mk.js); run the full script for the complete workflow):
+**Key code** (copied from section 3a of [`prac02a_trend_sens_mk.js`](../scripts/prac02a_trend_sens_mk.js); run the full script for the complete workflow):
 
 ```javascript
-// Sen's slope of annual mean NDVI, 2001–2024 (MODIS MOD13A3)
-var modis = ee.ImageCollection('MODIS/061/MOD13A3').select('NDVI');
-var annual = ee.ImageCollection.fromImages(ee.List.sequence(2001, 2024).map(function(y) {
-  var img = modis.filter(ee.Filter.calendarRange(y, y, 'year')).mean().multiply(0.0001);
-  return ee.Image.constant(y).float().rename('year').addBands(img.rename('NDVI'));
-}));
-var sens = annual.reduce(ee.Reducer.sensSlope());   // bands: slope (NDVI per year), offset
-Map.addLayer(sens.select('slope'), {min: -0.006, max: 0.006, palette: ['#8c510a', '#f5f5f5', '#01665e']}, "Sen's slope");
+var sens = annual.map(function(img) {
+  // sensSlope needs two bands per image: first the x value (year), then the y value (NDVI).
+  return ee.Image.constant(img.get('year')).float().rename('year').addBands(img);
+}).reduce(ee.Reducer.sensSlope()).clip(AREA);   // bands: slope (NDVI/yr), offset
 ```
 
 ## 3. Challenge questions (knowledge check)
+
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4 Part 3.
 
 **Core**
 
@@ -91,7 +99,7 @@ Map.addLayer(sens.select('slope'), {min: -0.006, max: 0.006, palette: ['#8c510a'
 
 **Extension (ENV506)**
 
-> **ENV506 cohort only: ready-made challenge scripts.** The ENV506 challenges below come as complete code at the end of the script `prac02a`, inside blocks headed `ENV506 COHORT ONLY`. To run one, delete its `/* ENV506-… START` line and its `ENV506-… END */` line, then click Run. Change only the lines marked `EDIT` (your tile and focus year). ENV306 students: leave these blocks commented out; they do not affect the rest of the script. Your marks come from interpreting the charts, tables and maps, not from the code.
+> **ENV506 cohort only: ready-made challenge scripts.** The ENV506 challenges below come as complete code at the end of the script `prac02a`, inside blocks headed `ENV506 COHORT ONLY`. To run one, delete its `/* ENV506-… START` line and its `ENV506-… END */` line, then click Run. The blocks use the same area as the main script: set `USE_MY_TILE = true` at the top and they run on your tile; lines marked `EDIT` are optional settings. ENV306 students: leave these blocks commented out; they do not affect the rest of the script. Your marks come from interpreting the charts, tables and maps, not from the code.
 
 1. With about 1.4 million pixels, about 5 % will be "significant" by chance. Run **ENV506 challenge A** in `prac02a` (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.
 2. Run **ENV506 challenge B** in `prac02a` (RESTREND: the trend in NDVI residuals after removing rainfall) and compare it with the NDVI trend map. Where does a trend disappear, and where does it remain?
@@ -120,7 +128,7 @@ Map.addLayer(sens.select('slope'), {min: -0.006, max: 0.006, palette: ['#8c510a'
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac02a_trend_sens_mk.js</strong> (257 lines)</summary>
+<summary><strong>prac02a_trend_sens_mk.js</strong> (329 lines)</summary>
 
 ```javascript
 /**** Prac 02a — Non-parametric trend analysis: Sen's slope and Mann–Kendall (Northern Territory)
@@ -135,14 +143,17 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Optional edits: START and END years (section 1), ALPHA (significance level), and the probe point (section 4), or click the map to chart any pixel.
+ *   (2) Set USE_MY_TILE (RUN ON block): false = the whole NT (class example), true = your own tile (AT3).
+ *       Optional edits: START and END years (section 1) and ALPHA (significance level, section 3b). Click the map to
+ *       chart any pixel.
  *   (3) Click Run. The NT-wide calculations can take a minute or two.
  *   (4) Read the Console (right panel), turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map: Sen's slope for all pixels (off), Mann–Kendall p-value (off), and Sen's slope only where p < 0.05.
- *   Console: area (km²) of significant greening and browning; annual NDVI chart at the probe with a trend line;
- *   Sen slope, Kendall's tau and p at the probe.
+ *   Map: AREA outline, Sen's slope for all pixels (off), Mann–Kendall p-value (off), and Sen's slope only where
+ *   p < ALPHA (layer name shows the value, e.g. "Sen's slope where p < 0.05").
+ *   Console: size of AREA, area (km²) of significant greening and browning; annual NDVI chart at the probe with a
+ *   trend line; Sen slope, Kendall's tau and p at the probe; with USE_MY_TILE = true also annual NDVI for the tile mean.
  *
  * DATA:
  *   MODIS/061/MOD13A3 — MODIS Terra monthly vegetation indices, 1 km; 2001–2024 used (NDVI band).
@@ -161,10 +172,69 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// The teaching example is the whole NT. With true, every map layer, area total, probe and the export use MY_TILE.
+// The trend years (START–END below) include every AT3 focus year (MY_AT3_YEAR is between 2005 and 2024).
+
 // ---------- 1 Study area ----------
-// The whole NT, and the range of years to analyse.
+// The study area (AREA), and the range of years to analyse.
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));
-Map.centerObject(nt, 5);
+var TEACHING_AREA = nt.geometry();   // teaching example: the whole Northern Territory
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: whole Northern Territory');
+print('AT3 focus year (MY_AT3_YEAR)', MY_AT3_YEAR);
+// Size of AREA, for checking: greening + browning (section 4) can never be more than this.
+print('Size of AREA (km²)', AREA.area(1000).divide(1e6));
+Map.centerObject(AREA, USE_MY_TILE ? 11 : 5);
+Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'black', fillColor: '00000000', width: 2}),
+  {}, 'AREA outline');
 var START = 2001, END = 2024;   // first and last year of the trend (both included)
 
 // ---------- 2 Data: annual mean NDVI ----------
@@ -186,7 +256,7 @@ var n = END - START + 1;   // number of years (24). This is plain JavaScript, wo
 var sens = annual.map(function(img) {
   // sensSlope needs two bands per image: first the x value (year), then the y value (NDVI).
   return ee.Image.constant(img.get('year')).float().rename('year').addBands(img);
-}).reduce(ee.Reducer.sensSlope()).clip(nt);   // bands: slope (NDVI/yr), offset
+}).reduce(ee.Reducer.sensSlope()).clip(AREA);   // bands: slope (NDVI/yr), offset
 
 // ---------- 3b Mann–Kendall S ----------
 // Mann–Kendall compares every year with every later year and adds up +1 (later is higher) or −1 (later is lower).
@@ -212,10 +282,10 @@ var Z = ee.Image(0).where(S.gt(0), S.subtract(1).divide(varS.sqrt()))
                    .where(S.lt(0), S.add(1).divide(varS.sqrt())).rename('Z');
 // Two-sided p-value: p = 2 * (1 − Φ(|Z|)),  Φ(z) = 0.5 * (1 + erf(z/√2))
 // which simplifies to p = 1 − erf(|Z|/√2). Small p = trend unlikely to be chance.
-var p = ee.Image(1).subtract(Z.abs().divide(Math.SQRT2).erf()).rename('p').clip(nt);
+var p = ee.Image(1).subtract(Z.abs().divide(Math.SQRT2).erf()).rename('p').clip(AREA);
 // Kendall's tau = S / (n(n−1)/2)
 // tau runs from −1 (always decreasing) to +1 (always increasing).
-var tau = S.divide(n * (n - 1) / 2).rename('tau').clip(nt);
+var tau = S.divide(n * (n - 1) / 2).rename('tau').clip(AREA);
 
 var ALPHA = 0.05;   // significance level: a conventional starting value — test others (e.g. 0.01)
 var sigSlope = sens.select('slope').updateMask(p.lt(ALPHA));   // hide pixels whose trend is not significant
@@ -226,13 +296,14 @@ var area = ee.Image.pixelArea().divide(1e6);   // pixelArea() gives m² per pixe
 var sigInc = area.updateMask(p.lt(ALPHA).and(sens.select('slope').gt(0)));
 var sigDec = area.updateMask(p.lt(ALPHA).and(sens.select('slope').lt(0)));
 // Positional arguments: reducer, geometry, scale (1000 m = MODIS pixel), crs, crsTransform, bestEffort, maxPixels.
-print('Area with significant greening (km²)', sigInc.reduceRegion(ee.Reducer.sum(), nt.geometry(), 1000, null, null, false, 1e11));
-print('Area with significant browning (km²)', sigDec.reduceRegion(ee.Reducer.sum(), nt.geometry(), 1000, null, null, false, 1e11));
+// Both totals are summed over AREA (the NT, or your tile when USE_MY_TILE = true).
+print('Area with significant greening (km²)', sigInc.reduceRegion(ee.Reducer.sum(), AREA, 1000, null, null, false, 1e11));
+print('Area with significant browning (km²)', sigDec.reduceRegion(ee.Reducer.sum(), AREA, 1000, null, null, false, 1e11));
 
 // Inspect one pixel: series + Sen line
-// To look at a different place, change the coordinates [lon, lat] below and click Run again,
-// or simply click on the map: the click handler below charts the pixel you click.
-var probe = ee.Geometry.Point([131.19, -13.83]);   // Douglas–Daly
+// The probe is a Douglas–Daly pixel in the teaching example and the centre of your tile when USE_MY_TILE = true.
+// To look at any other place, simply click on the map: the click handler below charts the pixel you click.
+var probe = USE_MY_TILE ? MY_TILE.centroid(1) : ee.Geometry.Point([131.19, -13.83]);   // tile centre, or Douglas–Daly
 // The red line on the chart is the chart's own least-squares trend line, drawn for reference — it is not Sen's slope.
 print(ui.Chart.image.series(annual, probe, ee.Reducer.mean(), 1000, 'year')   // 'year' = x-axis property
   .setOptions({title: 'Annual NDVI at probe', trendlines: {0: {color: 'red'}}, pointSize: 4}));
@@ -247,19 +318,26 @@ Map.onClick(function(coords) {
                  trendlines: {0: {color: 'red'}}, pointSize: 4}));
   print('Clicked pixel: Sen slope / tau / p', sens.select('slope').addBands(tau).addBands(p).reduceRegion(ee.Reducer.first(), pt, 1000));
 });
+// Your tile only: annual NDVI averaged over the whole tile, so you can read the value for your focus year (MY_AT3_YEAR).
+if (USE_MY_TILE) {
+  print(ui.Chart.image.series(annual, AREA, ee.Reducer.mean(), 1000, 'year')
+    .setOptions({title: 'Annual NDVI, mean of my tile', trendlines: {0: {color: 'red'}}, pointSize: 4}));
+}
 
 // ---------- 5 Visualise ----------
 // Brown = browning (negative slope), white = no change, teal-green = greening (positive slope).
 var slopeVis = {min: -0.006, max: 0.006, palette: ['#8c510a', '#d8b365', '#f6e8c3', '#f5f5f5', '#c7eae5', '#5ab4ac', '#01665e']};
 Map.addLayer(sens.select('slope'), slopeVis, "Sen's slope (NDVI/yr), all pixels", false);
 Map.addLayer(p, {min: 0, max: 0.1, palette: ['black', 'white']}, 'Mann–Kendall p-value', false);   // dark = small p
-Map.addLayer(sigSlope, slopeVis, "Sen's slope where p < 0.05");
+Map.addLayer(sigSlope, slopeVis, "Sen's slope where p < " + ALPHA);   // the name shows the ALPHA used (e.g. p < 0.05)
 
 // ---------- 6 Export ----------
 // Save slope, tau, p and Z as one 4-band GeoTIFF in Google Drive. Start it in the Tasks tab.
-// crs EPSG:3577 = GDA94 / Australian Albers (equal-area); bounds() = the NT's bounding rectangle.
-Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z]).float(), description: 'Prac02a_NDVI_trend_NT',
-  folder: 'GEE_NT', region: nt.geometry().bounds(), scale: 1000, crs: 'EPSG:3577', maxPixels: 1e11});
+// crs EPSG:3577 = GDA94 / Australian Albers (equal-area); bounds() = the rectangle around AREA.
+// Z is clipped to AREA here so all four bands cover the same area.
+Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)]).float(),
+  description: 'Prac02a_NDVI_trend_' + (USE_MY_TILE ? 'mytile' : 'example'),
+  folder: 'GEE_NT', region: AREA.bounds(), scale: 1000, crs: 'EPSG:3577', maxPixels: 1e11});
 
 // Q: Where is the NT greening or browning? Propose landscape processes (rainfall trend, woody thickening, clearing, fire).
 // Q: Why use Sen's slope and Mann–Kendall rather than OLS regression for NDVI?
@@ -273,21 +351,22 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z]).float(),
 // ##  ENV306 students: you do not need this block. Leave it commented out; it does not affect the rest of the script.
 // #####################################################################################################################
 // HOW TO RUN (ENV506): delete the line  /* ENV506-A START  and the line  ENV506-A END */  below, then click Run.
-//   Nothing else needs editing to run it. Lines marked EDIT are the settings to change for YOUR tile and focus year.
-// USES: p (Mann–Kendall p-values), sens, ALPHA, area, slopeVis and nt from the main script above.
+//   Nothing else needs editing to run it. It works on AREA from the RUN ON block: set USE_MY_TILE = true at the top
+//   and it runs on your tile automatically. The EDIT line (BH_STEPS) is optional.
+// USES: p (Mann–Kendall p-values), sens, ALPHA, area, slopeVis and AREA from the main script above.
 // FOR AT3 (ENV506): map greening and browning that stays significant after the FDR correction, and report both areas (raw p < 0.05 and FDR).
 // READING THE OUTPUT:
 //   - "BH cut-off p-value" is the new significance threshold. It is always ≤ ALPHA; the more pixels tested, the
 //     smaller it usually gets. A cut-off of 0 means no pixel survives the correction.
 //   - Compare "pixels significant at raw p < ALPHA" with "after BH": the difference is roughly the number of
 //     trends you would otherwise report that could be chance.
-//   - Map layer "ENV506-A: Sen's slope, significant after BH" — compare it with "Sen's slope where p < 0.05".
+//   - Map layer "ENV506-A: Sen's slope, significant after BH" — compare it with "Sen's slope where p < ALPHA" (e.g. p < 0.05).
 /* ENV506-A START
 // Benjamini–Hochberg (1995): rank the m p-values; the cut-off is the largest p(i) with p(i) ≤ (i / m) × ALPHA.
 // Sorting a million pixels is slow, so we use a fine histogram of p between 0 and ALPHA instead:
 // for each bin end t, k(t) = number of pixels with p < t, and t passes if t ≤ (k(t) / m) × ALPHA.
-var BH_REGION = nt.geometry();   // EDIT (AT3): your tile polygon from prac00, to apply the correction within your tile
-var BH_STEPS = 2000;             // histogram bins between 0 and ALPHA (finer = more exact cut-off)
+var BH_REGION = AREA;            // the NT, or your tile when USE_MY_TILE = true (the correction is applied within it)
+var BH_STEPS = 2000;             // EDIT (optional): histogram bins between 0 and ALPHA (finer = more exact cut-off)
 var bhM = ee.Number(p.reduceRegion({reducer: ee.Reducer.count(), geometry: BH_REGION, scale: 1000,
   maxPixels: 1e11}).get('p'));   // m = number of pixels tested
 var bhHist = ee.Array(p.reduceRegion({reducer: ee.Reducer.fixedHistogram(0, ALPHA, BH_STEPS),
@@ -314,8 +393,9 @@ ENV506-A END */
 // ##  ENV306 students: you do not need this block. Leave it commented out; it does not affect the rest of the script.
 // #####################################################################################################################
 // HOW TO RUN (ENV506): delete the line  /* ENV506-B START  and the line  ENV506-B END */  below, then click Run.
-//   Nothing else needs editing to run it. Lines marked EDIT are the settings to change for YOUR tile and focus year.
-// USES: annual (annual NDVI), START, END, n, ALPHA, area, slopeVis, sens, probe and nt from the main script; CHIRPS rainfall.
+//   Nothing else needs editing to run it. It works on AREA from the RUN ON block: set USE_MY_TILE = true at the top
+//   and it runs on your tile automatically. The EDIT line (RAIN_START_MONTH) is optional.
+// USES: annual (annual NDVI), START, END, n, ALPHA, area, slopeVis, sens, probe and AREA from the main script; CHIRPS rainfall.
 // FOR AT3 (ENV506): compare the NDVI trend map with the RESTREND map for your tile: where NDVI trends disappear, rainfall explains them;
 //   where RESTREND stays negative, something other than rainfall (clearing, fire, grazing) is reducing vegetation.
 // READING THE OUTPUT:
@@ -327,7 +407,7 @@ ENV506-A END */
 /* ENV506-B START
 // RESTREND (Evans & Geerken, 2004; Wessels et al., 2007): fit NDVI = offset + scale × rainfall in every pixel over all
 // years, take the residuals (NDVI − predicted), and test the residuals for a trend with Sen's slope and Mann–Kendall.
-var RAIN_START_MONTH = 10;   // EDIT: rainfall window = 12 months starting 1 Oct of the previous year (the wet season
+var RAIN_START_MONTH = 10;   // EDIT (optional): rainfall window = 12 months starting 1 Oct of the previous year (the wet season
                              //       that feeds this year's growth). Justify your window in AT3.
 var chirpsR = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD').select('precipitation');
 var rsPairs = annual.map(function(img) {
@@ -346,7 +426,7 @@ var rsResid = rsPairs.map(function(img) {
 // Sen's slope of the residuals (NDVI per year)
 var rsSens = rsResid.map(function(img) {
   return ee.Image.constant(img.get('year')).float().rename('year').addBands(img);
-}).reduce(ee.Reducer.sensSlope()).select('slope').clip(nt);
+}).reduce(ee.Reducer.sensSlope()).select('slope').clip(AREA);
 // Mann–Kendall p-value of the residuals (same method as section 3b)
 function mkP(col) {
   var later = ee.Filter.lessThan({leftField: 'system:time_start', rightField: 'system:time_start'});
@@ -360,13 +440,13 @@ function mkP(col) {
   var z = ee.Image(0).where(s.gt(0), s.subtract(1).divide(v.sqrt())).where(s.lt(0), s.add(1).divide(v.sqrt()));
   return ee.Image(1).subtract(z.abs().divide(Math.SQRT2).erf()).rename('p');
 }
-var rsP = mkP(rsResid).clip(nt);
+var rsP = mkP(rsResid).clip(AREA);
 // Use RESTREND only where NDVI responds positively and significantly to rainfall
 var rsValid = rsCor.select('correlation').gt(0).and(rsCor.select('p-value').lt(ALPHA));
 var rsSig = rsP.lt(ALPHA).and(rsValid);
-Map.addLayer(rsCor.select('correlation').clip(nt), {min: -0.2, max: 0.9, palette: ['#f7f7f7', '#9ecae1', '#08519c']}, 'ENV506-B: NDVI–rainfall correlation (r)', false);
+Map.addLayer(rsCor.select('correlation').clip(AREA), {min: -0.2, max: 0.9, palette: ['#f7f7f7', '#9ecae1', '#08519c']}, 'ENV506-B: NDVI–rainfall correlation (r)', false);
 Map.addLayer(rsSens.updateMask(rsSig), slopeVis, 'ENV506-B: RESTREND slope (p < ALPHA)');
-var rsRegion = nt.geometry();   // EDIT (AT3): your tile polygon from prac00
+var rsRegion = AREA;   // the NT, or your tile when USE_MY_TILE = true
 print('ENV506-B: area where RESTREND is valid (km²)', area.updateMask(rsValid).reduceRegion({reducer: ee.Reducer.sum(), geometry: rsRegion, scale: 1000, maxPixels: 1e11}).get('area'));
 print('ENV506-B: significant positive residual trend (km²)', area.updateMask(rsSig.and(rsSens.gt(0))).reduceRegion({reducer: ee.Reducer.sum(), geometry: rsRegion, scale: 1000, maxPixels: 1e11}).get('area'));
 print('ENV506-B: significant negative residual trend (km²)', area.updateMask(rsSig.and(rsSens.lt(0))).reduceRegion({reducer: ee.Reducer.sum(), geometry: rsRegion, scale: 1000, maxPixels: 1e11}).get('area'));
@@ -385,7 +465,7 @@ ENV506-B END */
 </details>
 
 <details>
-<summary><strong>prac02b_harmonic_regression.js</strong> (140 lines)</summary>
+<summary><strong>prac02b_harmonic_regression.js</strong> (223 lines)</summary>
 
 ```javascript
 /**** Prac 02b — Harmonic regression of seasonality (Northern Territory)
@@ -400,13 +480,16 @@ ENV506-B END */
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Edit the line marked HARMONICS (section 1): 1 = one peak per year, 2 = allows a second peak.
+ *   (2) Set USE_MY_TILE (RUN ON block): false = Darwin hinterland (class example), true = your own tile (AT3).
+ *       Edit the line marked HARMONICS (section 1): 1 = one peak per year, 2 = allows a second peak.
+ *       Click the map to chart observed vs fitted NDVI for any pixel inside the area.
  *   (3) Click Run.
  *   (4) Read the charts in the Console (right panel), turn layers on/off in the Map's Layers list, and start the
  *       export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Charts: observed vs fitted NDVI at three probe sites.
+ *   Charts: observed vs fitted NDVI at the probe sites (three in the example; your tile centre with USE_MY_TILE = true),
+ *   and one more chart for every map click. Console: mean regression RMSE over AREA.
  *   Map: seasonality colour composite (hue = peak timing, saturation = amplitude, brightness = constant term),
  *   amplitude, day of year of peak NDVI, linear trend term, and regression RMSE.
  *
@@ -428,15 +511,74 @@ ENV506-B END */
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// With true, the model is fitted in MY_TILE, the probe chart is drawn at the centre of your tile, and you add
+// more probes by clicking the map (one chart per click: click two different land covers inside your tile).
+
 // ---------- 1 Study area ----------
-// Area of interest, three probe points for charts, and the number of harmonics (waves per year) to fit.
-var aoi = ee.Geometry.Rectangle([130.70, -13.00, 131.40, -12.40]);   // Darwin hinterland: savanna, floodplain, cropping
-var probes = ee.FeatureCollection([
+// Area of interest, probe points for charts, and the number of harmonics (waves per year) to fit.
+var TEACHING_AREA = ee.Geometry.Rectangle([130.70, -13.00, 131.40, -12.40]);   // Darwin hinterland: savanna, floodplain, cropping
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+var aoi = AREA;   // the rest of the script uses aoi
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Darwin hinterland');
+var TEACHING_PROBES = ee.FeatureCollection([
   ee.Feature(ee.Geometry.Point([131.1501, -12.4952]), {name: 'Howard Springs savanna'}),   // [lon, lat]
   ee.Feature(ee.Geometry.Point([131.30, -12.60]), {name: 'Adelaide River floodplain'}),
   ee.Feature(ee.Geometry.Point([131.04, -12.73]), {name: 'Mixed rural blocks'})
 ]);
-Map.centerObject(aoi, 10);
+var probes = USE_MY_TILE ? ee.FeatureCollection([ee.Feature(MY_TILE.centroid(1), {name: 'My tile centre'})])
+                         : TEACHING_PROBES;
+Map.centerObject(aoi, USE_MY_TILE ? 12 : 10);
+Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'black', fillColor: '00000000', width: 2}),
+  {}, 'AREA outline');
+Map.addLayer(probes, {color: 'red'}, 'Probes');
 var HARMONICS = 1;   // try 2 for a bimodal season
 // EDIT HARMONICS: 1 = one cycle per year (annual wave); 2 = also a half-year wave, so the fitted curve can have two peaks.
 
@@ -488,12 +630,17 @@ var phase = coefs.select('sin1').atan2(coefs.select('cos1')).rename('phase');   
 // phase ÷ 2π = fraction of a year; × 365.25 = days; + 365.25 then mod 365.25 makes negative values wrap into 0–365.
 var peakDoy = phase.divide(2 * Math.PI).multiply(365.25).add(365.25).mod(365.25).rename('peak_doy');
 
+// Mean RMSE over AREA: one number to compare fits (e.g. HARMONICS = 1 vs 2). Lower = closer fit.
+// Computed at 90 m (not 30 m) so it finishes in the Console; use the same setting when you compare runs.
+print('Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = ' + HARMONICS,
+  rmse.reduceRegion({reducer: ee.Reducer.mean(), geometry: aoi, scale: 90, maxPixels: 1e10, tileScale: 4}).get('rmse'));
+
 // Predicted NDVI for every image: multiply each predictor band by its coefficient and add them up.
 var fitted = withVars.map(function(img) {
   return img.select('NDVI').addBands(img.select(independents).multiply(coefs).reduce('sum').rename('fitted'));
 });
-// evaluate() fetches the three probe features to the browser, so we can loop over them and print one chart each.
-probes.toList(3).evaluate(function(list) {
+// evaluate() fetches the probe features to the browser, so we can loop over them and print one chart each.
+probes.toList(10).evaluate(function(list) {
   list.forEach(function(f) {   // f is now a plain JavaScript object (GeoJSON), not an ee object
     var g = ee.Feature(f).geometry();   // turn it back into an ee geometry for the chart
     print(ui.Chart.image.series(fitted, g, ee.Reducer.mean(), 30)   // scale 30 m = Landsat pixel
@@ -502,16 +649,31 @@ probes.toList(3).evaluate(function(list) {
                    series: {0: {lineWidth: 0}, 1: {pointSize: 0, lineWidth: 2}}}));   // observed = dots, fitted = line
   });
 });
+// Click the map: Map.onClick runs this function with the clicked longitude and latitude and prints an
+// observed-vs-fit chart for that pixel, plus its amplitude, peak day of year and RMSE. Use it to add probes on
+// different land covers (inside AREA: outside it the fitted values are empty).
+Map.onClick(function(coords) {
+  var pt = ee.Geometry.Point([coords.lon, coords.lat]);
+  var label = coords.lon.toFixed(4) + ', ' + coords.lat.toFixed(4);
+  print(ui.Chart.image.series(fitted, pt, ee.Reducer.mean(), 30)
+    .setSeriesNames(['NDVI', 'fitted'])
+    .setOptions({title: 'Clicked ' + label + ': observed vs harmonic fit', lineWidth: 1, pointSize: 2,
+                 series: {0: {lineWidth: 0}, 1: {pointSize: 0, lineWidth: 2}}}));
+  print('Clicked ' + label + ': amplitude / peak_doy / rmse',
+    amplitude.addBands(peakDoy).addBands(rmse).reduceRegion(ee.Reducer.first(), pt, 30));
+});
 
 // ---------- 5 Visualise ----------
 // Map the seasonality results. Most layers start switched off — turn them on in the Layers list.
-// Phase–amplitude–mean as HSV → RGB: hue = timing of peak, saturation = amplitude, value = mean greenness
+// Phase–amplitude–constant as HSV → RGB: hue = timing of peak, saturation = amplitude, value = constant term
 // unitScale maps phase −π…π to 0–1 (hue); amplitude × 2.5 stretches typical amplitudes towards 0–1 (saturation);
-// the constant term (intercept, close to mean NDVI) gives brightness (value).
+// the constant term gives brightness (value). Because the model also has a trend term t (t = 0 on 1 Jan 2014),
+// the constant is the level of the trend line at the start of 2014, not the mean NDVI of the whole period
+// (the two are equal only where the trend term is 0).
 var hsv = phase.unitScale(-Math.PI, Math.PI)
   .addBands(amplitude.multiply(2.5))
   .addBands(coefs.select('constant')).hsvToRgb();
-Map.addLayer(hsv, {}, 'Seasonality (hue = peak timing, sat = amplitude, value = mean)');
+Map.addLayer(hsv, {}, 'Seasonality (hue = peak timing, sat = amplitude, value = constant term)');
 Map.addLayer(amplitude, {min: 0, max: 0.3, palette: ['white', 'darkgreen']}, 'Amplitude', false);
 Map.addLayer(peakDoy, {min: 1, max: 365, palette: ['#2c7bb6', '#abd9e9', '#ffffbf', '#fdae61', '#d7191c']}, 'Day of year of peak NDVI', false);
 Map.addLayer(coefs.select('t'), {min: -0.02, max: 0.02, palette: ['brown', 'white', 'green']}, 'Linear trend term (NDVI/yr)', false);
@@ -519,9 +681,10 @@ Map.addLayer(rmse, {min: 0, max: 0.15, palette: ['white', 'red']}, 'Regression R
 
 // ---------- 6 Export ----------
 // Save the coefficients, amplitude, phase and peak day as one GeoTIFF in Google Drive. Start it in the Tasks tab.
-// crs EPSG:32752 = WGS 84 / UTM zone 52S; scale 30 m = Landsat pixel size.
-Export.image.toDrive({image: coefs.addBands([amplitude, phase, peakDoy]).float(), description: 'Prac02b_harmonic_coefs',
-  folder: 'GEE_NT', region: aoi, scale: 30, crs: 'EPSG:32752', maxPixels: 1e10});
+// crs EPSG:3577 = GDA94 / Australian Albers (valid for the whole NT); scale 30 m = Landsat pixel size.
+Export.image.toDrive({image: coefs.addBands([amplitude, phase, peakDoy]).float(),
+  description: 'Prac02b_harmonic_coefs_' + (USE_MY_TILE ? 'mytile' : 'example'),
+  folder: 'GEE_NT', region: aoi, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
 
 // Q: Which land covers have the largest amplitude? When does each peak?
 // Q: The wet season brings cloud; how does uneven sampling affect the fit?

@@ -24,7 +24,7 @@
 | 12:30–1:30 | Lunch | |
 | 1:30–3:00 | [Prac 02](../pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md): seasonality (harmonic regression) | Activity 2.2, including step 4 for your tile (AT3). |
 | 3:00–3:30 | Tea break | |
-| 3:30–4:30 | [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md): rainfall anomalies and drought indices | Activities 3.1–3.2, using your AT3 focus year. |
+| 3:30–4:30 | [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md): rainfall anomalies and drought indices | Activities 3.1–3.2, steps 1–3 (teaching example). The your-tile steps (3.1 step 4, 3.2 step 4) are assessment work that can be finished after class. |
 
 **Assessment today:** No deadline today. Start your AT3 magazine article analysis now: it is due Fri 13 Nov.
 

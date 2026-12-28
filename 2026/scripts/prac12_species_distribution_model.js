@@ -1,36 +1,43 @@
 /**** Prac 12 — Habitat suitability / species distribution model: Gouldian finch (Erythrura gouldiae), NT
- * Presence data: Atlas of Living Australia (ala.org.au) → download occurrences (CSV), keep
- *   decimalLatitude, decimalLongitude, eventDate; filter to records since 2000 with coordinate uncertainty < 1 km.
- *   Upload to GEE: Assets → New → CSV → set X/Y columns → asset path below.
+ * Presence data: Atlas of Living Australia (ala.org.au) → download occurrences (CSV), keep records since 2000 with
+ *   coordinate uncertainty < 1 km. Upload to GEE: Assets → NEW → CSV file → in Advanced options set the X column to
+ *   decimalLongitude and the Y column to decimalLatitude → copy the asset ID into FINCH_ASSET (SETTINGS section).
+ *   The prac page (Activity 12.1) gives the ALA download steps one by one.
  * Models: Random Forest (probability) and Maxent (ee.Classifier.amnhMaxent) with background points.
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks: where in the NT is habitat suitable for the endangered Gouldian finch?
- *   Links ALA presence records to climate, vegetation, fire and water layers, compares them with random background
- *   points, and fits two models (Random Forest and Maxent). It maps suitability (0–1) and tests the models with
- *   a random split and with spatial-block cross-validation.
+ *   Asks: where in the NT is habitat suitable for the endangered Gouldian finch (or your assigned species)?
+ *   Links ALA presence records to climate, vegetation, fire and water layers, compares them with background points
+ *   drawn from the modelling region (the records' bounding box + 150 km, clipped to the NT), and fits two models
+ *   (Random Forest and Maxent). It maps suitability (0–1), tests the models with a random split and with
+ *   spatial-block cross-validation, and summarises suitability in AREA (the Daly catchment, or your tile).
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository.
- *   (2) Prepare and upload the presence data, then EDIT OCC_ASSET (section 2):
- *       a. Download Gouldian finch occurrences from ALA as CSV and filter them as described above.
- *       b. Code Editor → Assets tab → NEW → "CSV file (.csv)". In the upload dialog set the X column to
- *          decimalLongitude and the Y column to decimalLatitude, so each row becomes a point.
- *       c. Wait for the upload to finish in the Tasks tab, click the asset and copy its ID
- *          (e.g. projects/my-project/assets/gouldian_finch_ALA). Paste it between the quotes of OCC_ASSET.
- *   (3) Click Run. The cross-validation in 4c trains five extra models, so allow a few minutes.
- *   (4) Read the Console (record counts, AUC values, ROC curves, block CV table, variable importance),
- *       turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
+ *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
+ *   (2) Upload the presence data (prac page, Activity 12.1), then EDIT FINCH_ASSET in the SETTINGS section:
+ *       Code Editor → Assets tab → click the uploaded asset → copy its ID (it looks like
+ *       projects/YOUR_PROJECT/assets/gouldian_finch_ALA) and paste it between the quotes.
+ *   (3) Click Run. The script stops at the mute marker below section 2 (a line holding only "/*"), so the first
+ *       Run shows only the record counts and the modelling region. Check the counts, then delete that "/*" line
+ *       and click Run again for the models. The cross-validation in 4c trains five extra models: allow a few minutes.
+ *   (4) Read the Console, turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
+ *   Other settings (SETTINGS section): USE_MY_TILE (area for the suitability summary), USE_MY_SPECIES and
+ *   MY_SPECIES_ASSET (your assigned species, AT4 elective a), and the poster settings BACKGROUND,
+ *   TARGET_GROUP_ASSET, DROP_PREDICTORS and MAXENT_FEATURES.
  *
  * WHAT YOU WILL SEE:
- *   Map: Suitability — Random Forest; Suitability — Maxent (off); thinned presences (red);
- *   presences with their fold number (4c, off; click with the Inspector to see 'fold').
- *   Console: raw and thinned presence counts; test AUC and ROC curve for RF and Maxent; spatial-block AUC per fold
- *   and its mean; RF variable importance bar chart.
+ *   First Run (mute marker in place): Console: species modelled, records in the asset, records inside the NT, and
+ *   a status line; Map: the records and the modelling region.
+ *   After deleting the mute marker: Map: Suitability — Random Forest; Suitability — Maxent (off); thinned presences
+ *   (red); presences with their fold number (4c, off; click with the Inspector to see 'fold'); AREA outline.
+ *   Console: presences with predictor values and thinned presence counts; background count; test AUC and ROC curve
+ *   for RF and Maxent; spatial-block AUC per fold and its mean; RF variable importance bar chart; mean suitability
+ *   and share above 0.5 in AREA.
  *
  * DATA:
- *   - Your uploaded asset: Gouldian finch presences from the Atlas of Living Australia (points, since 2000).
+ *   - Your uploaded asset: presences of the species from the Atlas of Living Australia (points, since 2000).
  *   - FAO/GAUL/2015/level1 — state boundaries (NT outline).
+ *   - WWF/HydroATLAS/v1/Basins/level05 — Daly catchment outline (from the MY ALLOCATION block).
  *   - WORLDCLIM/V1/BIO — WorldClim bioclimatic variables, ~1 km, 1960–1990 climate averages.
  *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.
  *   - MODIS/061/MOD13A3 — MODIS monthly NDVI, 1 km, 2015–2024.
@@ -51,40 +58,128 @@
  * Q = core (ENV306 and ENV506). EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// AREA is only used for the suitability summary in section 5b (mean suitability and share above 0.5).
+// Teaching example: the whole Daly River catchment (MY_DALY, from the MY ALLOCATION block).
+var TEACHING_AREA = MY_DALY;
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Daly River catchment');
+
+// ---------- SETTINGS: species, presence asset and poster options ----------
+// Species. false = Gouldian finch (the teaching example). true = your assigned species (AT4 elective a):
+// upload its ALA records the same way and paste the asset ID into MY_SPECIES_ASSET.
+var USE_MY_SPECIES = false;   // <-- EDIT: true for your assigned species
+var FINCH_ASSET = 'projects/YOUR_PROJECT/assets/gouldian_finch_ALA';    // <-- EDIT: your Gouldian finch asset ID
+var MY_SPECIES_ASSET = 'projects/YOUR_PROJECT/assets/my_species_ALA';   // <-- EDIT: your assigned species' asset ID
+var SPECIES_NAME = USE_MY_SPECIES ? MY_SPECIES : 'Gouldian finch (Erythrura gouldiae)';
+var OCC_ASSET = USE_MY_SPECIES ? MY_SPECIES_ASSET : FINCH_ASSET;
+print('Species modelled', SPECIES_NAME);
+print('Your assigned species (AT4 elective a)', MY_SPECIES);
+if (OCC_ASSET.indexOf('YOUR_PROJECT') >= 0) {
+  print('⚠ The presence asset ID is still the placeholder. Paste your own asset ID into ' +
+        (USE_MY_SPECIES ? 'MY_SPECIES_ASSET' : 'FINCH_ASSET') + ' (SETTINGS section), or the next lines will show an error.');
+}
+// Poster settings (groups P1–P4; see the prac page). Leave them as they are for the class run.
+// BACKGROUND: 'random' = random 1 km pixels in the modelling region (default);
+//             'targetGroup' = records of related species from ALA (TARGET_GROUP_ASSET), which share the sampling
+//             bias of the presences (poster P2).
+var BACKGROUND = 'random';   // <-- EDIT (P2): 'random' or 'targetGroup'
+var TARGET_GROUP_ASSET = 'projects/YOUR_PROJECT/assets/target_group_ALA';   // <-- EDIT (P2): target-group asset ID
+// DROP_PREDICTORS: names of predictor bands to leave out, e.g. ['fire_freq', 'late_fire_freq'] for "no fire" (P3).
+var DROP_PREDICTORS = [];   // <-- EDIT (P3)
+// MAXENT_FEATURES: which Maxent feature types may be used (P4).
+//   'auto' = Maxent chooses from the number of training samples (autoFeature: true, the default);
+//   'linear' = linear only; 'linearQuadratic' = linear + quadratic; 'linearHinge' = linear + hinge;
+//   'all' = linear, quadratic, product, threshold and hinge.
+var MAXENT_FEATURES = 'auto';   // <-- EDIT (P4)
+print('Poster settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES', BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES);
+
 // ---------- 1 Study area ----------
-// The NT boundary imported. SCALE (metres) is the pixel size for every predictor and sample.
+// The NT boundary. SCALE (metres) is the pixel size for every predictor and sample.
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory')).geometry();
 Map.centerObject(nt, 5);
 var SCALE = 1000;   // 1 km: matches the coarsest predictors (WorldClim, MODIS NDVI) and the ALA location accuracy (< 1 km)
 
 // ---------- 2 Data: occurrences ----------
-// PRESENCE points = places where the finch was recorded. Only records inside the NT are kept.
-// EDIT OCC_ASSET: paste your own asset ID (see HOW TO USE IT step 2).
-var OCC_ASSET = 'projects/YOUR_NAME/assets/gouldian_finch_ALA';   // <-- change
-// Filter species observations to only those in the NT
-var occ = ee.FeatureCollection(OCC_ASSET)
-  .filter(ee.Filter.notNull(['lon', 'lat']))
-  .map(function(f) {
-    return ee.Feature(ee.Geometry.Point([f.getNumber('lon'), f.getNumber('lat')]),
-                      f.toDictionary());
-  });
-print('Raw presence records', occ.size());
+// PRESENCE points = places where the species was recorded. Each uploaded row is a point because you set the
+// X (longitude) and Y (latitude) columns when uploading; the script uses those point geometries (not column names).
+var occAll = ee.FeatureCollection(OCC_ASSET);
+print('2: Records in your uploaded asset', occAll.size());
+// Keep only records inside the NT. Records without a location (no geometry) are dropped here too.
+var occ = occAll.filterBounds(nt);
+print('2: Records inside the NT', occ.size());
+print('2: Status', ee.Algorithms.If(occ.size().eq(0),
+  'NO RECORDS INSIDE THE NT. Most likely the upload did not turn the rows into points: delete the asset and upload the ' +
+  'CSV again with Advanced options X column = decimalLongitude and Y column = decimalLatitude (prac page, Activity 12.1). ' +
+  'Also check that the CSV holds records from the NT.',
+  'OK: records loaded as points. Check the red dots on the map, then delete the /* line below section 2 and Run again.'));
+Map.addLayer(occ, {color: 'red'}, '2: Records inside the NT');
 
-// We want to focus on a buffered region of where the species has been observed.
-// Make a boundinng box (bbox) polygon around all species obervation points and buffer by 150 km
+// The modelling region: the bounding box of all records, buffered by 150 km, clipped to the NT.
+// Background points and the suitability maps cover this region only (not the whole NT).
 var bbox = occ.geometry().bounds(100).buffer(150000);
-// Take the intersect of the NT and bbox (i.e. overlap areas)
+// Take the intersection of the NT and bbox (i.e. the overlap)
 var region = bbox.intersection(nt, ee.ErrorMargin(1));
-Map.addLayer(region, {}, 'roi');
+Map.addLayer(ee.FeatureCollection(region).style({color: 'blue', fillColor: '00000000', width: 2}), {},
+  '2: Modelling region (records bbox + 150 km, within the NT)');
 
 
 //--------------------------------------------------
-// Replace file path for OCC_ASSET (line 64) with your asset file path then delete this line to continue.
+// STOP HERE on the first Run: set FINCH_ASSET (SETTINGS section), click Run, and check '2: Records inside the NT'
+// and '2: Status'. When the status says OK, delete the line below that holds only "/*" and click Run again.
 /*
 //--------------------------------------------------
 
 // ---------- 2b Predictors ----------
-// Environmental layers that may limit where the finch can live: climate, terrain, greenness, tree cover, fire and water.
+// Environmental layers that may limit where the species can live: climate, terrain, greenness, tree cover, fire and water.
 // Each becomes one band of the predictor stack below.
 var bio = ee.Image('WORLDCLIM/V1/BIO');
 var dem = ee.Image('NASA/NASADEM_HGT/001').select('elevation');
@@ -118,7 +213,7 @@ var distWater = water.fastDistanceTransform(500, 'pixels').sqrt().multiply(ee.Im
 // WorldClim stores temperature as °C × 10, so ÷ 10 gives °C. bio12 = annual rainfall (mm); bio15 = rainfall
 // seasonality (coefficient of variation, %).
 // EPSG:3577 = GDA94 / Australian Albers, an equal-area projection in metres — every 1 km pixel has the same area.
-var predictors = ee.Image.cat([
+var predictorsAll = ee.Image.cat([
   bio.select('bio01').divide(10).rename('temp_mean'),
   bio.select('bio05').divide(10).rename('temp_max_warm'),
   bio.select('bio12').rename('rain_annual'),
@@ -130,14 +225,19 @@ var predictors = ee.Image.cat([
   fires.rename('fire_freq'), lateFires.rename('late_fire_freq'),
   distWater.rename('dist_water_m')
 ]).clip(region).reproject({crs: 'EPSG:3577', scale: SCALE});
-var bands = predictors.bandNames();   // server-side list of the 12 predictor names
+// DROP_PREDICTORS (SETTINGS) removes the listed bands; with [] all 12 predictors are kept.
+var predictors = predictorsAll.select(predictorsAll.bandNames().removeAll(DROP_PREDICTORS));
+var bands = predictors.bandNames();   // server-side list of the predictor names used
+print('2b: Predictors used (12 unless DROP_PREDICTORS removes some)', bands);
 
-// Q: Justify each predictor ecologically for a granivorous savanna finch that nests in tree hollows and drinks daily.
+// Q: Justify each predictor ecologically for a granivorous savanna finch that nests in tree hollows and drinks daily
+//    (or for your assigned species).
 
 // ---------- 3 Presence & background ----------
-// PRESENCE (pa = 1): where the finch WAS recorded. BACKGROUND (pa = 0): random points across the NT that describe
-// the environments available. Background points are NOT absences — the finch may live there unrecorded. So the model
-// learns how presence sites differ from the NT in general, and its output is relative suitability, not true probability.
+// PRESENCE (pa = 1): where the species WAS recorded. BACKGROUND (pa = 0): points in the modelling region (records'
+// bounding box + 150 km, clipped to the NT) that describe the environments available. Background points are NOT
+// absences — the species may live there unrecorded. So the model learns how presence sites differ from the modelling
+// region in general, and its output is relative suitability, not true probability.
 // Thin presences to one per predictor pixel (reduces sampling bias / pseudo-replication)
 // Why thin: ALA records cluster near roads, towns and popular birding sites, and many records repeat the same spot.
 // Without thinning, those places dominate the model and test points sit on top of training points.
@@ -145,18 +245,33 @@ var bands = predictors.bandNames();   // server-side list of the 12 predictor na
 // predictor are dropped. geometries: true keeps the point locations (needed for thinning and block CV).
 var presence = predictors.sampleRegions({collection: occ.map(function(f) { return f.set('pa', 1); }),
   properties: ['pa'], scale: SCALE, geometries: true, tileScale: 4});
-// Give each point a grid-cell ID from its Albers x and y (metres ÷ 1000, rounded down), e.g. "123_-1456".
+print('3: Presences with all predictor values (before thinning)', presence.size());
+// addCell(): give each point a grid-cell ID from its Albers x and y (metres ÷ 1000, rounded down), e.g. "123_-1456".
 // transform('EPSG:3577', 1): convert the point to Albers metres (1 m allowed error).
-presence = presence.map(function(f) {
+function addCell(f) {
   var c = f.geometry().transform('EPSG:3577', 1).coordinates();
   return f.set('cell', ee.Number(c.get(0)).divide(SCALE).floor().int().format('%d')
     .cat('_').cat(ee.Number(c.get(1)).divide(SCALE).floor().int().format('%d')));
-}).distinct('cell');   // keep one presence per 1 km cell
-print('Thinned presences', presence.size());
+}
+presence = presence.map(addCell).distinct('cell');   // keep one presence per 1 km cell
+print('3: Thinned presences (one per 1 km cell)', presence.size());
 
-// Background: up to 10,000 random 1 km pixels across the NT (seed 11 = repeatable), keep 5,000, tag pa = 0.
-var background = predictors.sample({region: region, scale: SCALE, numPixels: 10000, seed: 11, geometries: true, tileScale: 4})
-  .limit(5000).map(function(f) { return f.set('pa', 0); });
+// Background, chosen by BACKGROUND (SETTINGS):
+//  'random': up to 10,000 random 1 km pixels in the modelling region (seed 11 = repeatable), keep 5,000, tag pa = 0.
+//  'targetGroup': the records in TARGET_GROUP_ASSET inside the modelling region, thinned to one per 1 km cell like
+//                 the presences, at most 5,000 (a random 5,000 if there are more), tag pa = 0.
+var background;
+if (BACKGROUND === 'targetGroup') {
+  background = predictors.sampleRegions({
+      collection: ee.FeatureCollection(TARGET_GROUP_ASSET).filterBounds(region).map(function(f) { return f.set('pa', 0); }),
+      properties: ['pa'], scale: SCALE, geometries: true, tileScale: 4})
+    .map(addCell).distinct('cell').randomColumn('bgr', 11).limit(5000, 'bgr');
+} else {
+  if (BACKGROUND !== 'random') { print('⚠ BACKGROUND must be \'random\' or \'targetGroup\'. Using random.'); }
+  background = predictors.sample({region: region, scale: SCALE, numPixels: 10000, seed: 11, geometries: true, tileScale: 4})
+    .limit(5000).map(function(f) { return f.set('pa', 0); });
+}
+print('3: Background points (' + (BACKGROUND === 'targetGroup' ? 'target group' : 'random') + ')', background.size());
 
 // Merge presences and background, add a random number 0–1 (seed 5), and split 70 % train / 30 % test.
 var data = presence.merge(background).randomColumn('rand', 5);
@@ -168,8 +283,23 @@ var test = data.filter(ee.Filter.gte('rand', 0.7));
 // RF: 500 trees; minLeafPopulation: 5 limits overfitting; PROBABILITY mode outputs the share of trees voting presence (0–1).
 var rf = ee.Classifier.smileRandomForest({numberOfTrees: 500, minLeafPopulation: 5, seed: 1})
   .setOutputMode('PROBABILITY').train(train, 'pa', bands);
-// Maxent: designed for presence-background data. autoFeature lets it choose response shapes (linear, quadratic, etc.).
-var maxent = ee.Classifier.amnhMaxent({autoFeature: true, seed: 1})
+// Maxent: designed for presence-background data. MAXENT_FEATURES (SETTINGS) chooses the response shapes it may use.
+// With autoFeature: true Maxent chooses them itself from the number of training samples, and the five
+// feature switches (linear, quadratic, product, threshold, hinge) are ignored.
+var MAXENT_OPTIONS = {
+  auto:            {autoFeature: true},
+  linear:          {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: false},
+  linearQuadratic: {autoFeature: false, linear: true, quadratic: true,  product: false, threshold: false, hinge: false},
+  linearHinge:     {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: true},
+  all:             {autoFeature: false, linear: true, quadratic: true,  product: true,  threshold: true,  hinge: true}
+};
+var mxParams = MAXENT_OPTIONS[MAXENT_FEATURES];
+if (!mxParams) {
+  print('⚠ MAXENT_FEATURES must be auto, linear, linearQuadratic, linearHinge or all. Using auto.');
+  mxParams = MAXENT_OPTIONS.auto;
+}
+mxParams.seed = 1;
+var maxent = ee.Classifier.amnhMaxent(mxParams)
   .train(train, 'pa', bands);   // outputs a 'probability' band (cloglog by default)
 
 // classify() applies each model to every pixel of the predictor stack → suitability maps (0–1).
@@ -260,17 +390,37 @@ Map.addLayer(suitMX, vis, 'Suitability — Maxent', false);
 Map.addLayer(suitRF, vis, 'Suitability — Random Forest');
 Map.addLayer(presence, {color: 'red'}, 'Presences (thinned)');
 
+// ---------- 5b Suitability in AREA: the Daly catchment (teaching example) or your tile ----------
+// Mean suitability (0–1) and the share of AREA's 1 km pixels with suitability > 0.5, for both models.
+// gt(0.5) gives 1 where suitability > 0.5 and 0 elsewhere, so the mean of that 0/1 image is the share (0–1).
+// Only pixels with a suitability value count: if part of AREA lies outside the modelling region it is left out.
+Map.addLayer(ee.FeatureCollection(AREA).style({color: 'black', fillColor: '00000000', width: 2}), {}, '5b: AREA outline');
+var suitBoth = suitRF.addBands(suitMX);   // bands suitability_RF, suitability_Maxent
+function meanInArea(img) {
+  return img.reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, scale: SCALE, crs: 'EPSG:3577',
+    maxPixels: 1e10, tileScale: 4});
+}
+print('5b: Mean suitability in AREA (0–1)', meanInArea(suitBoth));
+print('5b: Share of AREA with suitability > 0.5 (0–1; × 100 = %)', meanInArea(suitBoth.gt(0.5)));
+// Self-check: number of 1 km pixels used. A 20 km tile is 400 km², so about 400 pixels if it lies fully inside the
+// modelling region; fewer means part of AREA has no suitability value (outside the region or a masked predictor).
+print('5b: Number of 1 km pixels with a suitability value in AREA', suitRF.reduceRegion({reducer: ee.Reducer.count(),
+  geometry: AREA, scale: SCALE, crs: 'EPSG:3577', maxPixels: 1e10, tileScale: 4}).get('suitability_RF'));
+
 // ---------- 6 Export ----------
 // Save both suitability maps as one 2-band GeoTIFF to Google Drive (start it in the Tasks tab).
-// region.bounds() = the NT's bounding rectangle (simpler than the coastline); scale: 1 km; crs: Australian Albers.
-Export.image.toDrive({image: suitRF.addBands(suitMX).float(), description: 'Prac12_GouldianFinch_suitability',
+// region.bounds() = the bounding rectangle of the modelling region; scale: 1 km; crs: Australian Albers (equal-area).
+// The task name says which species (finch or myspecies) and which run (example or mytile).
+Export.image.toDrive({image: suitBoth.float(),
+  description: 'Prac12_suitability_' + (USE_MY_SPECIES ? 'myspecies' : 'finch') + '_' + (USE_MY_TILE ? 'mytile' : 'example'),
   folder: 'GEE_NT', region: region.bounds(), scale: SCALE, crs: 'EPSG:3577', maxPixels: 1e11});
 
-// Q: Which predictors matter most? Does this fit what is known about Gouldian finch ecology (fire, seeding grasses, water, hollows)?
+// Q: Which predictors matter most? Does this fit what is known about Gouldian finch ecology (fire, seeding grasses, water, hollows)
+//    (or the ecology of your assigned species)?
 // Q: Where do RF and Maxent disagree? Why might presence-background models over-predict near roads and towns?
 // Q: How could land managers use the map (fire management, grazing, clearing approvals)? What must they be told about its limits?
 // Q: How much lower is the spatial-block AUC than the random-split AUC? What does the gap tell you about spatial autocorrelation?
 // EXT: Vary BLOCK (25, 50, 100 km), relate it to the range of a variogram of the residuals, and add Maxent to the block CV.
-// EXT: Correct sampling bias with a target-group background (other ALA bird records) and compare maps.
+// EXT: Correct sampling bias with a target-group background (BACKGROUND = 'targetGroup'; other ALA bird records) and compare maps.
 // EXT: Project the model under a +1.5 °C temperature shift (edit temp layers) and discuss assumptions of SDM transferability.
 /* */

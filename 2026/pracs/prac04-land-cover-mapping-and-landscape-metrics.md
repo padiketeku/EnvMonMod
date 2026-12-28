@@ -8,6 +8,12 @@
 
 **Purpose.** Classify land cover with RF, CART and SVM, assess accuracy, and quantify landscape pattern with metrics, first for a teaching area and then for your own Daly tile.
 
+> **Before you start.**
+>
+> 1. Open the scripts in the Code Editor: paste them from the [Full scripts](#full-scripts) section at the end of this page, or from [`scripts/`](../scripts/).
+> 2. **Save as** a copy in your Owner repository (one copy per script).
+> 3. In each script, set `STUDENT_NUMBER` at the top of the MY ALLOCATION block: the same number you used in `prac00`.
+
 > **Read first (about 20 min).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
 > - **1.1 Foody (2023)**, *Remote sensing in landscape ecology* (grain, extent and scale)
@@ -58,41 +64,102 @@ Supervised classification assigns every pixel to a class, using training samples
 
 ## 2. Practical activities
 
-**Activity 4.1 – Classification (`prac04a`), Darwin–Litchfield.**
+**Activity 4.1 – Classification (`prac04a`), Darwin–Litchfield and then your tile.**
 
-1. Build predictors: Sentinel-2 dry and late-wet composites, NDVI, MNDWI, NDBI, elevation and slope.
-2. Sample 300 points per class (7 classes, including mangrove) from WorldCover, a teaching shortcut, then split 70/30.
-3. Train RF, CART and SVM; for SVM, standardise the inputs first. Compare confusion matrices, F1 and RF importance.
-4. **Required:** digitise at least 30 polygons of your own with the geometry tools (section 2b), retrain RF and compare.
+The script has two settings in its RUN ON block, just below MY ALLOCATION: `USE_MY_TILE` (false = the Darwin–Litchfield teaching example, true = your own 20 km Daly tile) and `USE_MY_POLYGONS` (false = training labels sampled from WorldCover, true = your own drawn polygons). Nothing else needs editing. The predictors are always from 2021, the year of the WorldCover labels.
 
-> **Reading link (notes 1.2, Ma et al. 2023).** Ma et al. calculated their metrics from a global forest map. Your metrics in Activity 4.2 will inherit every error in your map, so the accuracy from step 3 (and the effect of your own polygons in step 4) sets how far you can trust them.
+The 7 classes (the same in Prac 04a, Prac 04b's own-map option and Prac 05a):
 
-**Activity 4.2 – Landscape metrics (`prac04b`), Douglas–Daly.**
+| Class number | Class name | WorldCover codes merged into it | Layer name for your own polygons (step 9) |
+| --- | --- | --- | --- |
+| 0 | Tree cover | 10 | `tree` |
+| 1 | Shrub/grass | 20, 30, 90 | `shrubgrass` |
+| 2 | Cropland | 40 | `cropland` |
+| 3 | Built-up | 50 | `built` |
+| 4 | Bare | 60 | `bare` |
+| 5 | Water | 80 | `water` |
+| 6 | Mangrove | 95 | `mangrove` |
 
-1. Define woodland habitat (Dynamic World trees + shrub). Compute PLAND, NP, MPS, LPI, ED, core area, isolation and Shannon H for 2017 and 2024.
-2. Map habitat lost, edge, core and isolation, and chart the patch-size distribution.
-3. Re-run at 10, 30 and 90 m grain and tabulate how each metric responds.
-4. Repeat the 2017 vs 2024 comparison for **your tile**.
+*In class (teaching example):*
 
-> **Reading link (notes 1.1 and 1.2, Foody 2023 and Ma et al. 2023).** ED, NP and MPS in step 1 are the same three metrics (edge density, patch density, mean patch area) that Ma et al. combined into their Forest Fragmentation Index. Step 3 is Foody's point about grain: watch which metrics change most between 10, 30 and 90 m. Step 4 is Ma et al.'s two-date comparison at the scale of your tile; decide whether your woodland became more or less fragmented, and whether a different metric would give a different answer (see Zou et al., 2025, in Further reading).
+1. In `prac04a`, keep `USE_MY_TILE = false` and `USE_MY_POLYGONS = false`. Click **Run** (the first run can take a minute or two).
+   **Check:** the Console line `Running on` shows `teaching example: Darwin–Litchfield`, and `Predictor bands` lists 26 bands (9 reflectance bands and 3 indices for each of the two seasons, plus elevation and slope).
+2. Read `Training / testing points` and `Points per class (class number: count)`, and record them in your results log.
+   **Check:** no class has more than 300 points (the sample takes up to 300 per class), and the training and testing counts add up to the sum of the per-class counts.
+3. For each classifier (`RF`, `CART`, `SVM`) record the Console lines `… overall accuracy`, `… kappa`, `… producer's accuracy (1 - omission)` and `… user's accuracy (1 - commission)`, and note which pair of classes is confused most in `… confusion matrix (rows = reference, cols = predicted)`.
+   **Check:** each matrix is 7 × 7 (rows and columns 0–6), and the cells of the RF matrix add up to the testing count from step 2.
+4. Open the chart **Random Forest variable importance** in the Console and record the five most important predictors. Note whether any wet-season (`_wet`) band is among them.
+5. In the Map's Layers list, compare `Reference: WorldCover (remapped)` with `Random Forest`, `CART` and `SVM` (the legend shows class number and name). Use `S2 dry season 2021` or the Satellite basemap to judge which map looks right where they disagree.
+6. Read the table **Mapped area by class (ha), RF** and the line `Total mapped area (ha), RF`, and record them.
+   **Check:** `Total mapped area (ha), RF` is close to `Study area (ha)`; it is smaller where a predictor has no data (for example where no clear Sentinel-2 image was available), because those pixels are not classified.
+7. Optional: in the **Tasks** tab start `Prac04a_RF_landcover_2021_example` (GeoTIFF to the GEE_NT folder in Google Drive).
 
-**Key code** (an excerpt from [`prac04a_landcover_classification.js`](../scripts/prac04a_landcover_classification.js); run the full script for the complete workflow):
+*Your tile (assessment work: can be finished after class):*
+
+8. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–6 and record the results for your tile.
+   **Check:** `Running on` shows your tile ID (`DALY-…`, the same as in `prac00`) and `Study area (ha)` is about 40,000 (a 20 km tile is 400 km²). A class that does not occur in your tile (for example Mangrove inland) has no points in `Points per class`; its row in the confusion matrix is then all zeros.
+9. **Required: your own training polygons** (at least 30 in total). With `USE_MY_TILE = true` and the 'Study area outline' on the Map:
+    1. Hover over **Geometry Imports** at the top left of the Map and click **+ new layer**.
+    2. Click the **gear icon** next to the new layer. Set the name to exactly one of the layer names in the class table above (for example `tree`), set **Import as** to **FeatureCollection**, click **+ Property** and add the property `class` with that class's number (for example `0`). Click **OK**.
+    3. With that layer selected, click the **Draw a shape** (polygon) tool and click around an area that is clearly that class, **inside the 'Study area outline'**; click the first point again to close the polygon. Each polygon is one training polygon. Keep each polygon inside one class (small polygons of about 1 ha, roughly 100 Sentinel-2 pixels, are enough).
+    4. Repeat 1–3 for each class you can find in your tile, with several polygons per class. Use `S2 dry season 2021` and the Satellite basemap to decide the class.
+    5. Set `USE_MY_POLYGONS = true` and click **Run**. You do not comment anything out: the script finds the layers by name and skips class names you have not drawn. The script also sets `class` from the layer name, so a mistyped `class` value cannot break it.
+
+    **Check:** `Training labels from` shows `your drawn polygons (split 70/30 by polygon)`, and `Your polygons per class (class number: count)` matches the number of polygons you drew in each layer. If the Console instead says `⚠ USE_MY_POLYGONS is true but no layer named …`, a layer name is misspelt (names are case-sensitive).
+10. Compare the two training sources and record both in your results log: `RF overall accuracy` (trained and tested on your polygons) against `RF-WorldCover (your polygon test points) overall accuracy` (the WorldCover-trained RF tested on the same test points). `RF-WorldCover (WorldCover test points) overall accuracy` repeats the accuracy you had with `USE_MY_POLYGONS = false`.
+    **Check:** the testing count in `Training / testing points` counts 10 m pixels inside your test polygons (not polygons), so it changes when you add or resize polygons. The split is by polygon, so a class needs several polygons to appear in both training and testing.
+11. In the **Tasks** tab start `Prac04a_RF_landcover_2021_mytile` (GeoTIFF to Drive) and `Prac04a_RF_landcover_asset_mytile` (an Earth Engine asset named `prac04_landcover_mytile`). The asset is an optional input to Prac 04b (step 6 of Activity 4.2). These two tasks map whichever training source was active when you clicked Run.
+    **Check:** when the asset task has finished, `prac04_landcover_mytile` appears in the **Assets** tab.
+
+Nothing from Prac 04 needs to be saved for Prac 05a: Prac 05a builds its own training points from WorldCover 2021 in the same way as step 1 (same 7 classes).
+
+> **Reading link (notes 1.2, Ma et al. 2023).** Ma et al. calculated their metrics from a global forest map. Your metrics in Activity 4.2 will inherit every error in your map, so the accuracy from step 3 (and the effect of your own polygons in steps 9–10) sets how far you can trust them.
+
+**Activity 4.2 – Landscape metrics (`prac04b`), Douglas–Daly and then your tile.**
+
+The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly box of about 43 × 44 km, true = your tile) and `LC_SOURCE` (`'dynamicworld'` = Dynamic World dry-season maps for `YEAR_BEFORE` = 2017 and `YEAR_AFTER` = 2024; `'my_prac04_map'` = your Prac 04a map). Habitat is Dynamic World trees + shrub.
+
+*In class (teaching example):*
+
+1. In `prac04b`, keep `USE_MY_TILE = false` and `LC_SOURCE = 'dynamicworld'`. Click **Run** (patch vectors can take a minute).
+   **Check:** `Running on` shows `teaching example: Douglas–Daly box` and `Land-cover source` shows `Dynamic World 2017 and 2024`.
+2. Expand `Landscape metrics 2017` and `Landscape metrics 2024` in the Console and record `PLAND_pct`, `NP_patches`, `MPS_ha`, `LPI_pct`, `ED_m_per_ha`, `CORE_pct_of_habitat`, `mean_isolation_m` and `mean_Shannon_H` for both years.
+   **Check:** `MPS_ha` × `NP_patches` ≈ `PLAND_pct` ÷ 100 × `Study area (ha)` (both equal the habitat area); `LPI_pct` is not larger than `PLAND_pct`; `mean_Shannon_H` lies between 0 and ln 7 ≈ 1.95.
+3. Turn on `Habitat 2024`, `Habitat lost 2017→2024`, `Core habitat 2024 (> 100 m from edge)`, `Habitat edge 2024`, `Distance to nearest habitat (m)`, `Shannon diversity 2017 (300 m window)` and `Shannon diversity 2024 (300 m window)`. Open the chart **Patch size distribution 2024 (ha)**. Describe in your results log where habitat was lost and whether the lost areas were edges or whole patches.
+4. Grain: set `SCALE = 10`, Run and record the metrics; then `SCALE = 90`, Run and record again. Tabulate how each metric responds to 10, 30 and 90 m. Set `SCALE = 30` again afterwards.
+5. Optional: in the **Tasks** tab start `Prac04b_landscape_metrics_DW_example` (CSV) and `Prac04b_patches_DW_example` (shapefile).
+
+*Your tile (assessment work: can be finished after class):*
+
+6. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–3 for your tile, and start `Prac04b_landscape_metrics_DW_mytile` and `Prac04b_patches_DW_mytile` in the Tasks tab.
+   **Check:** `Running on` shows your tile ID and `Study area (ha)` is about 40,000.
+7. Optional, for AT4 Part 1 metrics from your own classification: after the Prac 04a asset task has finished (step 11 of Activity 4.1), open the **Assets** tab, click `prac04_landcover_mytile`, copy its ID and paste it between the quotes of `MY_LC_ASSET`. Set `LC_SOURCE = 'my_prac04_map'` (keep `USE_MY_TILE = true`) and click **Run**. Habitat is then Tree cover (class 0) only, because Prac 04a merges shrub with grass; the map is from 2021, so there is one set of metrics, `Landscape metrics 2021 my Prac 04a map`, and no 'habitat lost' layer.
+   **Check:** `Land-cover source` shows `my Prac 04a map:` followed by your asset ID. If the Console shows an error that the asset was not found or cannot be accessed, the Prac 04a task has not finished, or the ID in `MY_LC_ASSET` is not exactly the one shown in the Assets tab (keep the quotes).
+
+> **Reading link (notes 1.1 and 1.2, Foody 2023 and Ma et al. 2023).** ED, NP and MPS in step 2 are the same three metrics (edge density, patch density, mean patch area) that Ma et al. combined into their Forest Fragmentation Index. Step 4 is Foody's point about grain: watch which metrics change most between 10, 30 and 90 m. Step 6 is Ma et al.'s two-date comparison at the scale of your tile; decide whether your woodland became more or less fragmented, and whether a different metric would give a different answer (see Zou et al., 2025, in section 5 below and in the Further reading of the [article review notes](../reference/article-review-notes.md)).
+
+**Key code** (excerpts copied from [`prac04a_landcover_classification.js`](../scripts/prac04a_landcover_classification.js); run the full script for the complete workflow):
 
 ```javascript
-// Train a Random Forest on 70 % of the samples and assess it on the other 30 %
-// (predictors, samples and bands are built earlier in the script)
-var samples = samples.randomColumn('rand', 1);
+var wcSamples = predictors.addBands(labels).stratifiedSample({
+  numPoints: 300, classBand: 'class', region: AREA, scale: 10, seed: 42, geometries: true,
+  tileScale: 4
+}).randomColumn('rand', 7);   // adds a uniform random number 0–1 to each point (seed 7), used for the 70/30 split
+```
+
+```javascript
 var train = samples.filter(ee.Filter.lt('rand', 0.7));
 var test = samples.filter(ee.Filter.gte('rand', 0.7));
-var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})
+```
+
+```javascript
+var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})   // 200 trees: a starting value; test others
   .train({features: train, classProperty: 'class', inputProperties: bands});
-var cm = test.classify(rf).errorMatrix('class', 'classification');
-print('Overall accuracy', cm.accuracy(), 'Kappa', cm.kappa());
-print("Producer's accuracy", cm.producersAccuracy(), "User's accuracy", cm.consumersAccuracy());
-Map.addLayer(predictors.classify(rf), {min: 0, max: 6, palette: palette}, 'Land cover (RF)');
 ```
 
 ## 3. Challenge questions (knowledge check)
+
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 Part 1 and AT1.
 
 **Core**
 
@@ -111,8 +178,8 @@ Map.addLayer(predictors.classify(rf), {min: 0, max: 6, palette: palette}, 'Land 
 
 ## 4. Link to summative assessment
 
-- **AT4 Part 1:** classify **your Daly tile** with your own training and validation points; report the error matrix, producer's and user's accuracy, area per class and at least two landscape metrics (ENV506: area-adjusted accuracy with 95 % confidence intervals).
-- **AT1:** keep your training points; they are reused in Prac 05a.
+- **AT4 Part 1:** classify **your Daly tile** with your own training and validation points (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`); report the error matrix, producer's and user's accuracy, area per class and at least two landscape metrics (Activity 4.2 steps 6–7) (ENV506: area-adjusted accuracy with 95 % confidence intervals).
+- **AT1:** Prac 05a classifies your tile with the same 7 classes and the same kind of WorldCover training points as Activity 4.1, and reports the same accuracy measures. Nothing needs to be saved from Prac 04 for it.
 
 ## 5. Reading
 
@@ -125,37 +192,42 @@ Map.addLayer(predictors.classify(rf), {min: 0, max: 6, palette: palette}, 'Land 
 - Hesselbarth, M. H. K., et al. (2019). landscapemetrics: An open-source R tool to calculate landscape metrics. *Ecography, 42*, 1648–1657. https://doi.org/10.1111/ecog.04617 (concepts and metric definitions)
 - Ma, J., Li, J., Wu, W., & Liu, J. (2023). Global forest fragmentation change from 2000 to 2020. *Nature Communications, 14*, 3752. https://doi.org/10.1038/s41467-023-39221-x (article review notes)
 - Foody, G. M. (2023). Remote sensing in landscape ecology. *Landscape Ecology, 38*(11), 2711–2716. https://doi.org/10.1007/s10980-023-01753-4 (article review notes)
+- Zou, Y., et al. (2025). Fragmentation increased in over half of global forests from 2000 to 2020. *Science*. https://doi.org/10.1126/science.adr6450 (read with Ma et al., 2023: same period, different metrics, opposite headline; listed in the Further reading of the article review notes)
 
 ## Full scripts
 
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac04a_landcover_classification.js</strong> (226 lines)</summary>
+<summary><strong>prac04a_landcover_classification.js</strong> (337 lines)</summary>
 
 ```javascript
-/**** Prac 04a — Land cover classification: Random Forest, CART and SVM (Darwin–Litchfield, NT)
+/**** Prac 04a — Land cover classification: Random Forest, CART and SVM (Darwin–Litchfield, NT, or your Daly tile)
  * Predictors: Sentinel-2 dry + late-wet season composites, indices, terrain.
  * Reference labels: by default sampled from ESA WorldCover 2021 (a TEACHING SHORTCUT).
- * Better practice: digitise your own training polygons (see section 2b) or use field data.
+ * Better practice: digitise your own training polygons (section 2b, setting USE_MY_POLYGONS) or use field data.
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks: how well can three machine-learning classifiers map land cover between Darwin and Litchfield, and which
- *   inputs matter most? It builds Sentinel-2 composites for the 2021 dry and late-wet seasons plus terrain, samples
- *   7-class labels, trains Random Forest (RF), CART and SVM, compares their accuracy on held-out points, and maps
- *   the classes and their areas.
+ *   Asks: how well can three machine-learning classifiers map land cover, and which inputs matter most? It builds
+ *   Sentinel-2 composites for the 2021 dry and late-wet seasons plus terrain, samples 7-class labels, trains
+ *   Random Forest (RF), CART and SVM, compares their accuracy on held-out points, and maps the classes and their areas.
+ *   Teaching example: Darwin–Litchfield. With USE_MY_TILE = true the whole workflow runs on your own 20 km Daly tile.
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines are required. Optional: replace the WorldCover labels with your own digitised polygons (section 2b).
+ *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
+ *   (2) Settings (RUN ON block, below MY ALLOCATION): USE_MY_TILE (false = teaching example, true = your tile) and
+ *       USE_MY_POLYGONS (false = WorldCover sample, true = your own drawn polygons, section 2b). No asset paths to edit.
  *   (3) Click Run (the first run can take a minute or two).
  *   (4) Read accuracy tables and the importance chart in the Console (right panel), turn layers on/off in the Map's
- *       Layers list, and start the export in the Tasks tab.
+ *       Layers list, and start the exports in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map layers: S2 dry-season true colour; Reference (remapped WorldCover); CART; SVM; Random Forest; plus a legend.
- *   Console: predictor band names; training/testing counts; for each classifier the confusion matrix, overall accuracy,
- *   kappa, producer's and user's accuracy and F1; an RF variable importance chart; RF area per class (ha).
+ *   Map layers: Study area outline; S2 dry-season true colour; Reference (remapped WorldCover); CART; SVM;
+ *   Random Forest; plus a legend.
+ *   Console: the area the script runs on; predictor band names; training/testing counts and points per class; for each
+ *   classifier the confusion matrix, overall accuracy, kappa, producer's and user's accuracy and F1 (with
+ *   USE_MY_POLYGONS = true also the WorldCover-trained RF for comparison); an RF variable importance chart;
+ *   RF area per class (ha) with the study-area size for a self-check.
  *
  * DATA:
  *   COPERNICUS/S2_SR_HARMONIZED — Sentinel-2 surface reflectance, 10–20 m, Mar–Apr and May–Sep 2021.
@@ -165,7 +237,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 Part 1; training points reused for AT1.
+ *   Assessment: Prac 04; AT4 Part 1 (run with USE_MY_TILE = true). Prac 05a builds its own training points in the
+ *   same way, so nothing from this script needs to be saved for AT1.
  *
  * KEY GEE IDEAS:
  *   - Supervised classification: sample predictors at labelled points, train(), then classify() the image.
@@ -176,10 +249,67 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+var TEACHING_AREA = ee.Geometry.Rectangle([130.60, -13.10, 131.20, -12.40]);   // Darwin to Litchfield NP, about 65 × 78 km
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Darwin–Litchfield');
+var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';   // added to export names
+// Year: the predictors are always from 2021, the year of the WorldCover labels, for the example and for your tile.
+// Training labels: false = sampled from WorldCover (section 2a). true = your own polygons drawn on the Map (section 2b).
+var USE_MY_POLYGONS = false;   // <-- EDIT: true once you have drawn your polygons (steps on the prac page)
+
 // ---------- 1 Study area ----------
-// A rectangle from Darwin south to Litchfield National Park (about 65 × 78 km).
-var aoi = ee.Geometry.Rectangle([130.60, -13.10, 131.20, -12.40]);   // [west, south, east, north]
-Map.centerObject(aoi, 10);
+// AREA is either the Darwin–Litchfield rectangle or your 20 km tile (a 20 km tile is 400 km² = 40,000 ha).
+// Its outline is drawn on top of the other layers in section 5 ('Study area outline').
+Map.centerObject(AREA, USE_MY_TILE ? 12 : 10);
+print('Study area (ha)', AREA.area(10).divide(1e4).round());
 
 // ---------- 2 Data: predictors ----------
 // Predictors are the layers the classifier learns from: reflectance in two seasons, three indices per season, and terrain.
@@ -187,7 +317,7 @@ Map.centerObject(aoi, 10);
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
 function s2Composite(start, end) {
   return ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
-    .filterBounds(aoi).filterDate(start, end)   // only scenes over the study area in the date window
+    .filterBounds(AREA).filterDate(start, end)   // only scenes over the study area in the date window
     .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band to each Sentinel-2 image
     .map(function(img) {
       // cs_cdf runs 0 (cloudy) to 1 (clear). Keep pixels ≥ 0.6 — a starting value; test others.
@@ -209,16 +339,16 @@ function addIndices(img, suffix) {
 var dem = ee.Image('NASA/NASADEM_HGT/001').select('elevation');   // metres above sea level
 var slope = ee.Terrain.slope(dem);   // degrees
 var predictors = addIndices(dry, '_dry').addBands(addIndices(wet, '_wet'))
-  .addBands(dem).addBands(slope).clip(aoi);   // 26 bands in total
+  .addBands(dem).addBands(slope).clip(AREA);   // 26 bands in total
 var bands = predictors.bandNames();
 print('Predictor bands', bands);
 
-Map.addLayer(dry, {bands: ['B4', 'B3', 'B2'], min: 0, max: 0.25}, 'S2 dry season 2021');   // true colour (red, green, blue)
+Map.addLayer(dry.clip(AREA), {bands: ['B4', 'B3', 'B2'], min: 0, max: 0.25}, 'S2 dry season 2021');   // true colour (red, green, blue)
 
 // ---------- 2a Reference labels from ESA WorldCover (teaching shortcut) ----------
 // Training needs labelled pixels. Here labels are borrowed from an existing global map, which is quick but means
 // we measure agreement with WorldCover, not true accuracy (see the EXT question).
-var wc = ee.ImageCollection('ESA/WorldCover/v200').first().clip(aoi);   // v200 = the 2021 map (one image)
+var wc = ee.ImageCollection('ESA/WorldCover/v200').first().clip(AREA);   // v200 = the 2021 map (one image)
 // Merge to 7 classes: 0 tree, 1 shrub/grass, 2 cropland, 3 built, 4 bare, 5 water, 6 mangrove (+ wetland herb -> 1)
 // WorldCover codes: 10 tree, 20 shrub, 30 grass, 40 crop, 50 built, 60 bare, 80 water, 90 herbaceous wetland, 95 mangrove.
 // Codes not listed (e.g. 70 snow, 100 moss) become masked by remap().
@@ -226,48 +356,66 @@ var fromCodes = [10, 20, 30, 40, 50, 60, 80, 90, 95];
 var toCodes   = [0,  1,  1,  2,  3,  4,  5,  1,  6];   // each position pairs with fromCodes above
 var labels = wc.remap(fromCodes, toCodes).rename('class');
 var classNames = ['Tree cover', 'Shrub/grass', 'Cropland', 'Built-up', 'Bare', 'Water', 'Mangrove'];   // index = class number
+var CLASS_IDS = [0, 1, 2, 3, 4, 5, 6];   // fixes the row/column order of every error matrix (always 7 × 7)
 var palette = ['#006400', '#ffbb22', '#f096ff', '#fa0000', '#b4b4b4', '#0064c8', '#00cf75'];
 
 // Stratified sampling takes up to 300 points PER class, so rare classes (built-up, mangrove) are not swamped by trees.
+// A class that does not occur in the study area simply gets no points.
 // scale 10 = Sentinel-2 pixel size; seed makes the sample repeatable; tileScale 4 splits the work to avoid memory errors.
-var samples = predictors.addBands(labels).stratifiedSample({
-  numPoints: 300, classBand: 'class', region: aoi, scale: 10, seed: 42, geometries: true,
+var wcSamples = predictors.addBands(labels).stratifiedSample({
+  numPoints: 300, classBand: 'class', region: AREA, scale: 10, seed: 42, geometries: true,
   tileScale: 4
-});
-// ---------- 2b Alternative: your own digitised polygons ----------
-// Better practice: label polygons yourself from imagery or field visits. These lines are commented out; to use them,
-// remove the leading // and comment out the stratifiedSample block above. Add geometries: true to sampleRegions so the
-// SVM step (section 3) can re-sample the same points.
-// Draw FeatureCollections named tree, grass, ... with property 'class' (0–6) using the geometry tools, then:
-// var training = tree.merge(grass).merge(crop) ... ;
-// var samples = predictors.sampleRegions({collection: training, properties: ['class'], scale: 10, geometries: true});
+}).randomColumn('rand', 7);   // adds a uniform random number 0–1 to each point (seed 7), used for the 70/30 split
 
-// Random 70/30 split: 70 % of points train the models, 30 % are held back to test them.
-samples = samples.randomColumn('rand', 7);   // adds a uniform random number 0–1 to each point (seed 7)
+// ---------- 2b Alternative: your own digitised polygons (USE_MY_POLYGONS = true) ----------
+// Better practice: label polygons yourself from imagery or field visits. Draw them with the Map's geometry tools
+// (step-by-step instructions are on the prac page) INSIDE the 'Study area outline': one geometry layer per class,
+// imported as a FeatureCollection and named EXACTLY as listed here (you only need the classes present in your area):
+//   tree = Tree cover (0)    shrubgrass = Shrub/grass (1)    cropland = Cropland (2)    built = Built-up (3)
+//   bare = Bare (4)          water = Water (5)               mangrove = Mangrove (6)
+// The script sets each polygon's 'class' from its layer name, so a missing or mistyped 'class' property cannot break it.
+// typeof checks whether a layer with that name exists, so layers you have not drawn are skipped without an error.
+var myLayers = [];   // pairs of [drawn layer, class number]
+if (USE_MY_POLYGONS) {
+  if (typeof tree !== 'undefined') myLayers.push([tree, 0]);
+  if (typeof shrubgrass !== 'undefined') myLayers.push([shrubgrass, 1]);
+  if (typeof cropland !== 'undefined') myLayers.push([cropland, 2]);
+  if (typeof built !== 'undefined') myLayers.push([built, 3]);
+  if (typeof bare !== 'undefined') myLayers.push([bare, 4]);
+  if (typeof water !== 'undefined') myLayers.push([water, 5]);
+  if (typeof mangrove !== 'undefined') myLayers.push([mangrove, 6]);
+  if (myLayers.length === 0) {
+    print('⚠ USE_MY_POLYGONS is true but no layer named tree, shrubgrass, cropland, built, bare, water or mangrove ' +
+          'was found. Using the WorldCover sample instead.');
+  }
+}
+var USING_MY_POLYGONS = myLayers.length > 0;   // true only if at least one drawn layer was found
+
+var samples;
+if (USING_MY_POLYGONS) {
+  // Join all drawn layers into one collection, labelling every polygon with the class number of its layer.
+  var myPolygons = ee.FeatureCollection([]);
+  myLayers.forEach(function(pair) {   // client-side loop over the layers found above
+    myPolygons = myPolygons.merge(ee.FeatureCollection(pair[0]).map(function(f) { return f.set('class', pair[1]); }));
+  });
+  // The random number is given to each POLYGON, so all pixels of one polygon end up either in training or in testing.
+  // (Neighbouring pixels of one polygon are nearly identical; splitting them would make the test far too easy.)
+  myPolygons = myPolygons.filterBounds(AREA).randomColumn('rand', 7);
+  print('Your polygons per class (class number: count)', myPolygons.aggregate_histogram('class'));
+  // Every 10 m pixel inside each polygon becomes a point carrying that polygon's 'class' and 'rand'.
+  samples = predictors.sampleRegions({collection: myPolygons, properties: ['class', 'rand'], scale: 10,
+    geometries: true, tileScale: 4});
+} else {
+  samples = wcSamples;
+}
+
+// 70/30 split: 70 % of points train the models, 30 % are held back to test them.
 var train = samples.filter(ee.Filter.lt('rand', 0.7));
 var test = samples.filter(ee.Filter.gte('rand', 0.7));
+print('Training labels from', USING_MY_POLYGONS ? 'your drawn polygons (split 70/30 by polygon)'
+                                                : 'WorldCover 2021 sample (split 70/30 by point)');
 print('Training / testing points', train.size(), test.size());
-
-// ---------- 2c Prepare training data for your tile ----------
-// Later pracs use WorldCover training data over your tile boundary from prac00.
-// Below prepares labeled landcover class points for your tile site as per steps above in 2a.
-
-// Import your tile boundary from prac 00 to prep data for future pracs.
-// you can call it in by the asset file path or import from assets tab on left of screen. 
-var TILE = ee.FeatureCollection('projects/YOUR_NAME/assets/my_tile').geometry();
-
-// Filter WorldCover to your tile
-var tile_wc = ee.ImageCollection('ESA/WorldCover/v200').first().clip(TILE);
-// Remap class names
-var tile_labels = tile_wc.remap(fromCodes, toCodes).rename('class');
-// Get a stratified sample of each class. Note here we sample only class labels from WorldCover.
-// Relevant predictors will be added in future pracs. 
-var tile_samples = tile_labels.stratifiedSample({
-  numPoints: 300, classBand: 'class', region: TILE, scale: 10, seed: 42, geometries: true,
-  tileScale: 4
-});
-print(tile_samples, 'tile samples')
-Export.table.toAsset({collection: tile_samples, description: 'prac04_training', assetId: 'prac04_training'});
+print('Points per class (class number: count)', samples.aggregate_histogram('class'));
 
 // ---------- 3 Classifiers ----------
 // Three classifiers learn the link between predictor values and class labels from the training points.
@@ -277,18 +425,18 @@ var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})   // 200
 var cart = ee.Classifier.smileCart({minLeafPopulation: 5})   // a leaf needs ≥ 5 points: limits over-fitting
   .train({features: train, classProperty: 'class', inputProperties: bands});
 
-// SVM is sensitive to scale: standardise predictors with means and SDs from the training data.
+// SVM is sensitive to scale: standardise predictors to z-scores (value − mean) / SD.
 // (In this code the means and SDs are computed over the whole study area at 100 m, not from the training points.)
 // Standardising puts every band on the same footing (z-score), so elevation in metres does not outweigh reflectance.
 // 100 m is coarse but quick
-var meanDict = predictors.reduceRegion({reducer: ee.Reducer.mean(), geometry: aoi, scale: 100, maxPixels: 1e10});
-var sdDict = predictors.reduceRegion({reducer: ee.Reducer.stdDev(), geometry: aoi, scale: 100, maxPixels: 1e10});
+var meanDict = predictors.reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, scale: 100, maxPixels: 1e10});
+var sdDict = predictors.reduceRegion({reducer: ee.Reducer.stdDev(), geometry: AREA, scale: 100, maxPixels: 1e10});
 var means = ee.Image.constant(bands.map(function(b) { return meanDict.get(b); })).rename(bands);   // dictionary → constant image
 var sds = ee.Image.constant(bands.map(function(b) { return sdDict.get(b); })).rename(bands);
 var predictorsZ = predictors.subtract(means).divide(sds);   // z = (value − mean) / SD for every band
 // Re-sample the standardised image at the same points, keeping each point's class and its 'rand' value,
 // so the SVM uses the same 70/30 split as RF and CART.
-var samplesZ = predictorsZ.addBands(labels).sampleRegions({
+var samplesZ = predictorsZ.sampleRegions({
   collection: samples.select(['class', 'rand']), properties: ['class', 'rand'], scale: 10, tileScale: 4});
 var trainZ = samplesZ.filter(ee.Filter.lt('rand', 0.7));
 var testZ = samplesZ.filter(ee.Filter.gte('rand', 0.7));
@@ -299,8 +447,9 @@ var svm = ee.Classifier.libsvm({kernelType: 'RBF', gamma: 0.05, cost: 10})
 // ---------- 4 Accuracy assessment ----------
 // Each classifier predicts the class of the held-out test points; the error (confusion) matrix compares predicted
 // with reference labels. The function prints the standard accuracy measures to the Console.
+// CLASS_IDS fixes the order, so every matrix is 7 × 7 (rows and columns 0–6) even if a class has no test points.
 function assess(classifier, testSet, name) {
-  var cm = testSet.classify(classifier).errorMatrix('class', 'classification');   // reference column, predicted column
+  var cm = testSet.classify(classifier).errorMatrix('class', 'classification', CLASS_IDS);   // reference, predicted
   print(name + ' confusion matrix (rows = reference, cols = predicted)', cm);
   print(name + ' overall accuracy', cm.accuracy());   // proportion of test points correct (0–1)
   print(name + ' kappa', cm.kappa());   // agreement beyond what chance would give
@@ -313,6 +462,16 @@ function assess(classifier, testSet, name) {
 var cmRF = assess(rf, test, 'RF');
 var cmCART = assess(cart, test, 'CART');
 var cmSVM = assess(svm, testZ, 'SVM');   // the SVM is tested on the standardised test points
+
+// Comparison (only with your own polygons): the same RF trained on the WorldCover sample, tested two ways.
+// "WorldCover test points" = the accuracy you got with USE_MY_POLYGONS = false.
+// "your polygon test points" = the same test points as 'RF' above, so these two can be compared directly.
+if (USING_MY_POLYGONS) {
+  var rfWC = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})
+    .train({features: wcSamples.filter(ee.Filter.lt('rand', 0.7)), classProperty: 'class', inputProperties: bands});
+  assess(rfWC, wcSamples.filter(ee.Filter.gte('rand', 0.7)), 'RF-WorldCover (WorldCover test points)');
+  assess(rfWC, test, 'RF-WorldCover (your polygon test points)');
+}
 
 // Variable importance: how much each predictor helped the RF trees split the classes. Turned into a table for charting.
 var importance = ee.Dictionary(rf.explain().get('importance'));
@@ -330,13 +489,14 @@ Map.addLayer(labels, vis, 'Reference: WorldCover (remapped)', false);
 Map.addLayer(predictors.classify(cart), vis, 'CART', false);
 Map.addLayer(predictorsZ.classify(svm), vis, 'SVM', false);   // SVM must classify the standardised image
 Map.addLayer(classRF, vis, 'Random Forest');
+Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // outline only (width 2 px)
 
 // Legend
 // A small panel in the bottom-left of the Map: one coloured box and class name per row.
 var legend = ui.Panel({style: {position: 'bottom-left', padding: '6px'}});
 classNames.forEach(function(n, i) {   // client-side loop over the JavaScript list
   legend.add(ui.Panel([ui.Label('', {backgroundColor: palette[i], padding: '8px', margin: '2px'}),
-                       ui.Label(n, {margin: '4px'})], ui.Panel.Layout.Flow('horizontal')));
+                       ui.Label(i + ' ' + n, {margin: '4px'})], ui.Panel.Layout.Flow('horizontal')));
 });
 Map.add(legend);
 
@@ -344,14 +504,33 @@ Map.add(legend);
 // pixelArea() gives m² per pixel; ÷ 1e4 = hectares. The grouped reducer sums band 0 (area) for each value of band 1 (class).
 var areaByClass = ee.Image.pixelArea().divide(1e4).addBands(classRF).reduceRegion({
   reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'class'}),
-  geometry: aoi, scale: 10, maxPixels: 1e11, tileScale: 4});   // maxPixels raised: the area holds ~50 million 10 m pixels
-print('Mapped area by class (ha), RF', areaByClass);   // a list of {class, sum} groups
+  geometry: AREA, scale: 10, maxPixels: 1e11, tileScale: 4});   // maxPixels raised: the example holds ~50 million 10 m pixels
+// Turn the list of {class, sum} groups into a table with class names.
+var areaTable = ee.FeatureCollection(ee.List(areaByClass.get('groups')).map(function(d) {
+  d = ee.Dictionary(d);
+  var c = ee.Number(d.get('class')).int();
+  return ee.Feature(null, {'class': c, class_name: ee.List(classNames).get(c), area_ha: ee.Number(d.get('sum')).round()});
+}));
+print(ui.Chart.feature.byFeature(areaTable, 'class_name', ['area_ha']).setChartType('Table')
+  .setOptions({title: 'Mapped area by class (ha), RF'}));
+// Self-check: this total should be close to 'Study area (ha)' printed in section 1; it is smaller where a
+// predictor has no data (e.g. no clear Sentinel-2 image), because those pixels are not classified.
+print('Total mapped area (ha), RF', areaTable.aggregate_sum('area_ha'));
 
 // ---------- 6 Export ----------
-// Saves the RF map as a GeoTIFF to the GEE_NT folder in Google Drive. Start it in the Tasks tab.
-// toByte() stores classes 0–6 compactly; EPSG:32752 = WGS 84 / UTM zone 52S (metres), the UTM zone covering Darwin.
-Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcover_2021', folder: 'GEE_NT',
-  region: aoi, scale: 10, crs: 'EPSG:32752', maxPixels: 1e11});
+// Start these in the Tasks tab.
+// (a) The RF map as a GeoTIFF in the GEE_NT folder of your Google Drive.
+// toByte() stores classes 0–6 compactly; EPSG:3577 = Australian Albers, an equal-area projection valid for the whole NT.
+Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcover_2021_' + RUN_TAG, folder: 'GEE_NT',
+  region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
+// (b) Your tile only (USE_MY_TILE = true): the RF map as an Earth Engine asset named prac04_landcover_mytile.
+// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for AT4 Part 1 landscape metrics.
+// pyramidingPolicy 'mode' keeps class numbers intact when the map is viewed zoomed out.
+if (USE_MY_TILE) {
+  Export.image.toAsset({image: classRF.toByte(), description: 'Prac04a_RF_landcover_asset_mytile',
+    assetId: 'prac04_landcover_mytile', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11,
+    pyramidingPolicy: {'.default': 'mode'}});
+}
 
 // Q: Which classifier has the highest overall accuracy? Which classes are confused most, and why (spectrally)?
 // Q: Which predictors does RF rank highest? Does the wet-season composite help?
@@ -365,39 +544,44 @@ Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcove
 </details>
 
 <details>
-<summary><strong>prac04b_landscape_metrics.js</strong> (170 lines)</summary>
+<summary><strong>prac04b_landscape_metrics.js</strong> (279 lines)</summary>
 
 ```javascript
-/**** Prac 04b — Spatial pattern analysis: landscape metrics for woodland habitat (Douglas–Daly, NT)
+/**** Prac 04b — Spatial pattern analysis: landscape metrics for woodland habitat (Douglas–Daly, NT, or your Daly tile)
  * LO1 + LO4. Patch–corridor–matrix, fragmentation, edge, core area, isolation, heterogeneity.
- * Data: Google Dynamic World (10 m, 2015–present) dry-season modal land cover, 2017 vs 2024.
- * (Swap in your own Prac 04a classification by replacing lcBefore / lcAfter.)
+ * Data: Google Dynamic World (10 m, 2015–present) dry-season modal land cover, YEAR_BEFORE (2017) vs YEAR_AFTER (2024).
+ * Or (LC_SOURCE = 'my_prac04_map'): your own Prac 04a Random Forest map of your tile (2021, one year only).
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks: has woodland habitat in the Douglas–Daly (an NT agricultural frontier) been lost or broken into smaller,
- *   more isolated pieces between 2017 and 2024? It maps habitat (trees + shrub) from Dynamic World, turns it into
- *   patches, and calculates classic landscape metrics (PLAND, NP, MPS, LPI, ED, core area, isolation) for both years,
- *   plus a moving-window Shannon diversity map for 2024.
+ *   Asks: has woodland habitat been lost or broken into smaller, more isolated pieces between 2017 and 2024?
+ *   Teaching example: the Douglas–Daly (an NT agricultural frontier). With USE_MY_TILE = true: your own 20 km tile.
+ *   It maps habitat (Dynamic World trees + shrub) and turns it into patches, then calculates classic landscape
+ *   metrics (PLAND, NP, MPS, LPI, ED, core area, isolation) and the mean moving-window Shannon diversity (H) for
+ *   each year, plus Shannon diversity maps.
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository.
- *   (2) Optional EDIT: SCALE (analysis grain) and EDGE_DEPTH in section 1; RADIUS for the Shannon window.
+ *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
+ *   (2) Settings (RUN ON block): USE_MY_TILE (false = teaching example, true = your tile) and LC_SOURCE
+ *       ('dynamicworld' = default; 'my_prac04_map' = your Prac 04a asset, set MY_LC_ASSET to its ID).
+ *       Optional EDIT: SCALE (analysis grain) and EDGE_DEPTH in section 1; RADIUS for the Shannon window (section 3).
  *   (3) Click Run (patch vectors can take a minute).
  *   (4) Read the metrics and patch-size chart in the Console (right panel), turn layers on/off in the Map's Layers
  *       list, and start the two exports in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map layers: land cover 2017 and 2024; habitat 2024; core habitat; habitat edge; distance to nearest habitat;
- *   Shannon diversity; habitat lost 2017→2024 (red).
- *   Console: a dictionary of landscape metrics for each year, and a histogram of 2024 patch sizes (ha, log scale).
+ *   Map layers: land cover for each year; habitat; core habitat; habitat edge; distance to nearest habitat;
+ *   Shannon diversity for each year; habitat lost 2017→2024 (red, Dynamic World only); study area outline.
+ *   Console: a dictionary of landscape metrics for each year (including mean_Shannon_H), and a histogram of
+ *   patch sizes for the later map (ha, log scale).
  *
  * DATA:
  *   GOOGLE/DYNAMICWORLD/V1 — Dynamic World near-real-time land cover from Sentinel-2, 10 m, 2015–present;
  *     the most common ('mode') label over May–Sep 2017 and May–Sep 2024 is used. Analysed at SCALE (default 30 m).
+ *   Optional: your asset prac04_landcover_mytile, exported by Prac 04a (section 6) with USE_MY_TILE = true.
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 Part 1; training points reused for AT1.
+ *   Assessment: Prac 04; AT4 Part 1 (landscape metrics of your tile: run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - Projections and scale: reproject() fixes the analysis grain, so metrics change when SCALE changes.
@@ -408,36 +592,139 @@ Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcove
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+var TEACHING_AREA = ee.Geometry.Rectangle([131.05, -14.05, 131.45, -13.65]);   // Douglas–Daly box, about 43 × 44 km
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Douglas–Daly box');
+var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';   // added to export names
+// Years compared with Dynamic World (the same for the teaching example and your tile).
+var YEAR_BEFORE = 2017, YEAR_AFTER = 2024;
+// Land-cover source:
+//   'dynamicworld'  = Dynamic World dry-season maps for YEAR_BEFORE and YEAR_AFTER (default).
+//   'my_prac04_map' = your own Prac 04a Random Forest map of your tile (2021, one map, so no before/after).
+//                     Export it first: Prac 04a with USE_MY_TILE = true, Tasks tab → Prac04a_RF_landcover_asset_mytile.
+var LC_SOURCE = 'dynamicworld';   // <-- EDIT: 'dynamicworld' or 'my_prac04_map'
+// Only used when LC_SOURCE = 'my_prac04_map': the full ID of that asset (Assets tab → click the asset → copy its ID).
+var MY_LC_ASSET = 'projects/YOUR_PROJECT/assets/prac04_landcover_mytile';   // <-- EDIT only for 'my_prac04_map'
+var USE_DW = (LC_SOURCE !== 'my_prac04_map');   // anything other than 'my_prac04_map' means Dynamic World
+print('Land-cover source', USE_DW ? 'Dynamic World ' + YEAR_BEFORE + ' and ' + YEAR_AFTER : 'my Prac 04a map: ' + MY_LC_ASSET);
+if (!USE_DW && !USE_MY_TILE) {
+  print('⚠ LC_SOURCE = my_prac04_map covers only your tile: set USE_MY_TILE = true as well.');
+}
+
 // ---------- 1 Study area & parameters ----------
-// A ~44 × 44 km box in the Douglas–Daly region, and the two settings that control the metrics.
-var aoi = ee.Geometry.Rectangle([131.05, -14.05, 131.45, -13.65]);   // [west, south, east, north]
+// AREA (above) and the two settings that control the metrics.
 // EDIT (optional): analysis grain and edge depth.
 var SCALE = 30;              // analysis grain (m). Re-run at 10, 30, 90 — metrics are scale-dependent.
 var EDGE_DEPTH = 100;        // m; edge-effect distance used for core area
-Map.centerObject(aoi, 11);
+Map.centerObject(AREA, USE_MY_TILE ? 12 : 11);
+// Size of the study area, for self-checks (a 20 km tile is 400 km² = 40,000 ha).
+print('Study area (ha)', AREA.area(10).divide(1e4).round());
 
 // ---------- 2 Data ----------
 // Dynamic World gives a land-cover label for every clear Sentinel-2 image. The dry-season mode (most frequent label
 // May–Sep) gives one stable map per year and avoids wet-season cloud and flooding.
 function dryMode(year) {
-  return ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(aoi)
-    .filterDate(year + '-05-01', year + '-09-30').select('label').mode().clip(aoi);   // mode = most common class per pixel
+  return ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA)
+    .filterDate(year + '-05-01', year + '-09-30').select('label').mode().clip(AREA);   // mode = most common class per pixel
 }
 // DW classes: 0 water 1 trees 2 grass 3 flooded veg 4 crops 5 shrub 6 built 7 bare 8 snow
-var lcBefore = dryMode(2017), lcAfter = dryMode(2024);
 // official DW colours, classes 0–8
 var dwPal = ['#419bdf', '#397d49', '#88b053', '#7a87c6', '#e49635', '#dfc35a', '#c4281b', '#a59b8f', '#b39fe1'];
-Map.addLayer(lcBefore, {min: 0, max: 8, palette: dwPal}, 'Land cover 2017 (DW dry-season mode)', false);
-Map.addLayer(lcAfter, {min: 0, max: 8, palette: dwPal}, 'Land cover 2024 (DW dry-season mode)');
+// Prac 04a classes: 0 Tree cover 1 Shrub/grass 2 Cropland 3 Built-up 4 Bare 5 Water 6 Mangrove (same colours as Prac 04a)
+var p04Pal = ['#006400', '#ffbb22', '#f096ff', '#fa0000', '#b4b4b4', '#0064c8', '#00cf75'];
+var lcBefore, lcAfter, labelBefore, labelAfter, HAB_CLASSES, SHANNON_CLASSES;
+if (USE_DW) {
+  lcBefore = dryMode(YEAR_BEFORE);
+  lcAfter = dryMode(YEAR_AFTER);
+  labelBefore = String(YEAR_BEFORE);
+  labelAfter = String(YEAR_AFTER);
+  HAB_CLASSES = [1, 5];                       // habitat = trees (1) + shrub (5)
+  SHANNON_CLASSES = [0, 1, 2, 4, 5, 6, 7];    // DW classes used for Shannon H (flooded veg 3 and snow 8 left out)
+  Map.addLayer(lcBefore, {min: 0, max: 8, palette: dwPal}, 'Land cover ' + labelBefore + ' (DW dry-season mode)', false);
+  Map.addLayer(lcAfter, {min: 0, max: 8, palette: dwPal}, 'Land cover ' + labelAfter + ' (DW dry-season mode)');
+} else {
+  lcAfter = ee.Image(MY_LC_ASSET).select(0).clip(AREA);   // band 0 = the class number 0–6
+  labelAfter = '2021 my Prac 04a map';
+  HAB_CLASSES = [0];                          // habitat = Tree cover (0); Prac 04a merges shrub with grass, so it is left out
+  SHANNON_CLASSES = [0, 1, 2, 3, 4, 5, 6];    // all 7 Prac 04a classes
+  Map.addLayer(lcAfter, {min: 0, max: 6, palette: p04Pal}, 'Land cover 2021 (my Prac 04a map)');
+}
 
-// Habitat = trees (class 1) + shrub (5); everything else = matrix
 // Returns a 1/0 image: 1 = habitat, 0 = matrix (the non-habitat surroundings in the patch–corridor–matrix model).
-function habitat(lc) { return lc.eq(1).or(lc.eq(5)).rename('habitat'); }
+function habitat(lc) {
+  var hab = lc.eq(HAB_CLASSES[0]);
+  for (var i = 1; i < HAB_CLASSES.length; i++) { hab = hab.or(lc.eq(HAB_CLASSES[i])); }   // client-side loop
+  return hab.rename('habitat');
+}
 
-// ---------- 3 Metrics ----------
+// ---------- 3 Landscape heterogeneity: moving-window Shannon diversity ----------
+// For each pixel, the share of each class within a RADIUS circle, then H = −Σ p·ln(p).
+// H = 0 where one class fills the window; higher H = a more mixed landscape (maximum ln 7 ≈ 1.95 for 7 classes).
+// EDIT (optional): window radius.
+var RADIUS = 300;   // m
+function shannon(lc) {
+  var H = ee.Image(0);
+  SHANNON_CLASSES.forEach(function(c) {   // client-side loop: adds one term per class to H
+    var p = lc.eq(c).reduceNeighborhood({reducer: ee.Reducer.mean(),   // mean of a 1/0 image = proportion of class c
+      kernel: ee.Kernel.circle({radius: RADIUS, units: 'meters'})});
+    H = H.subtract(p.multiply(p.max(1e-6).log()));   // max(1e-6) avoids log(0); where p = 0 the term is still 0
+  });
+  return H.rename('shannon');
+}
+
+// ---------- 4 Metrics ----------
 // metrics() computes all landscape metrics for one land-cover map and returns them with the layers used to make them.
-// EPSG:32752 = WGS 84 / UTM zone 52S, a metric projection; atScale(SCALE) sets the pixel size in metres.
-var proj = ee.Projection('EPSG:32752').atScale(SCALE);
+// EPSG:3577 = Australian Albers, an equal-area projection in metres valid for the whole NT;
+// atScale(SCALE) sets the pixel size in metres.
+var proj = ee.Projection('EPSG:3577').atScale(SCALE);
 function metrics(lc, label) {
   var hab = habitat(lc).reproject(proj);   // force the analysis onto the SCALE grid (nearest-neighbour resampling)
   var pixA = ee.Image.pixelArea();   // area of each pixel in m²
@@ -445,13 +732,13 @@ function metrics(lc, label) {
   // Patches as vectors (8-neighbour rule)
   // selfMask() hides matrix (0) pixels so only habitat becomes polygons. eightConnected: true joins pixels that touch
   // diagonally into one patch. maxPixels and tileScale give GEE enough room for a large job.
-  var patches = hab.selfMask().reduceToVectors({geometry: aoi, crs: proj, geometryType: 'polygon',
+  var patches = hab.selfMask().reduceToVectors({geometry: AREA, crs: proj, geometryType: 'polygon',
     eightConnected: true, maxPixels: 1e10, tileScale: 4});
   // Add patch area (ha) and perimeter (m) to every patch. The 1 is the allowed error in metres for the calculation.
   patches = patches.map(function(f) {
     return f.set({area_ha: f.area(1).divide(1e4), perim_m: f.perimeter(1)});   // m² ÷ 1e4 = ha
   });
-  var totalHa = ee.Number(aoi.area(1)).divide(1e4);   // whole landscape (ha)
+  var totalHa = ee.Number(AREA.area(1)).divide(1e4);   // whole landscape (ha)
   var habHa = ee.Number(patches.aggregate_sum('area_ha'));   // total habitat (ha)
 
   // Edge = habitat pixels with a matrix neighbour; core = habitat further than EDGE_DEPTH from matrix
@@ -463,10 +750,14 @@ function metrics(lc, label) {
   var core = hab.and(dist.gt(EDGE_DEPTH));
   // Sum pixel areas inside core habitat. Positional arguments: reducer, geometry, scale, crs, crsTransform (null),
   // bestEffort (false), maxPixels (1e10). 'area' is the band name from pixelArea(); ÷ 1e4 = ha.
-  var coreHa = pixA.updateMask(core).reduceRegion(ee.Reducer.sum(), aoi, SCALE, proj, null, false, 1e10).getNumber('area').divide(1e4);
+  var coreHa = pixA.updateMask(core).reduceRegion(ee.Reducer.sum(), AREA, SCALE, proj, null, false, 1e10).getNumber('area').divide(1e4);
   // Isolation: distance from each matrix pixel to nearest habitat
   // Search radius 512 pixels (about 15 km at 30 m); masked to matrix pixels only.
   var isolation = hab.fastDistanceTransform(512).sqrt().multiply(SCALE).updateMask(hab.not());
+  // Shannon diversity map on the SCALE grid, and its mean over the study area.
+  var H = shannon(lc.reproject(proj));
+  var meanH = H.reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, crs: proj, scale: SCALE,
+    maxPixels: 1e10, tileScale: 4}).get('shannon');
 
   // The metrics. Units are in each key name: _pct = %, _ha = hectares, _m = metres.
   var stats = ee.Dictionary({
@@ -480,56 +771,53 @@ function metrics(lc, label) {
     ED_m_per_ha: ee.Number(patches.aggregate_sum('perim_m')).divide(totalHa),
     CORE_pct_of_habitat: coreHa.divide(habHa).multiply(100),   // share of habitat more than EDGE_DEPTH from the matrix
     // mean distance from matrix to habitat
-    mean_isolation_m: isolation.reduceRegion(ee.Reducer.mean(), aoi, SCALE, proj, null, false, 1e10).values().get(0)
+    mean_isolation_m: isolation.reduceRegion(ee.Reducer.mean(), AREA, SCALE, proj, null, false, 1e10).values().get(0),
+    mean_Shannon_H: meanH   // mean moving-window Shannon diversity (RADIUS window)
   });
   // a client-side object holding server-side results
-  return {stats: stats, patches: patches, edge: edge, core: core, isolation: isolation, hab: hab};
+  return {stats: stats, patches: patches, edge: edge, core: core, isolation: isolation, hab: hab, H: H};
 }
 
-var m1 = metrics(lcBefore, '2017');
-var m2 = metrics(lcAfter, '2024');
-print('Landscape metrics 2017', m1.stats);   // compare these two dictionaries key by key
-print('Landscape metrics 2024', m2.stats);
+// The same function for both years (Dynamic World) or for your single Prac 04a map.
+var mBefore = USE_DW ? metrics(lcBefore, labelBefore) : null;
+var mAfter = metrics(lcAfter, labelAfter);
+if (USE_DW) print('Landscape metrics ' + labelBefore, mBefore.stats);   // compare the two dictionaries key by key
+print('Landscape metrics ' + labelAfter, mAfter.stats);
 
 // Patch size distribution
-// Histogram of 2024 patch areas in up to 30 bins. The log vertical axis lets the few large patches show next to many tiny ones.
-print(ui.Chart.feature.histogram(m2.patches, 'area_ha', 30)
-  .setOptions({title: 'Patch size distribution 2024 (ha)', hAxis: {title: 'Patch area (ha)'}, vAxis: {scaleType: 'log'}}));
-
-// ---------- Landscape heterogeneity: moving-window Shannon diversity ----------
-// For each pixel, the share of each class within a RADIUS circle, then H = −Σ p·ln(p).
-// H = 0 where one class fills the window; higher H = a more mixed landscape (maximum ln 7 ≈ 1.95 for 7 classes).
-// EDIT (optional): window radius.
-var RADIUS = 300;   // m
-function shannon(lc) {
-  var classes = [0, 1, 2, 4, 5, 6, 7];   // DW classes used (flooded veg 3 and snow 8 left out)
-  var H = ee.Image(0);
-  classes.forEach(function(c) {   // client-side loop: adds one term per class to H
-    var p = lc.eq(c).reduceNeighborhood({reducer: ee.Reducer.mean(),   // mean of a 1/0 image = proportion of class c
-      kernel: ee.Kernel.circle({radius: RADIUS, units: 'meters'})});
-    H = H.subtract(p.multiply(p.max(1e-6).log()));   // max(1e-6) avoids log(0); where p = 0 the term is still 0
-  });
-  return H.rename('shannon');
-}
-var H2024 = shannon(lcAfter.reproject(proj));   // computed on the SCALE grid
+// Histogram of patch areas for the later map in up to 30 bins. The log vertical axis lets the few large patches
+// show next to many tiny ones.
+print(ui.Chart.feature.histogram(mAfter.patches, 'area_ha', 30)
+  .setOptions({title: 'Patch size distribution ' + labelAfter + ' (ha)', hAxis: {title: 'Patch area (ha)'}, vAxis: {scaleType: 'log'}}));
 
 // ---------- 5 Visualise ----------
-// Layers for 2024 (and habitat lost since 2017). Layers with 'false' start off — tick them in Layers.
+// Layers for the later map (and habitat lost since YEAR_BEFORE). Layers with 'false' start off — tick them in Layers.
 // selfMask() hides 0 pixels so only the feature of interest is coloured.
-Map.addLayer(m2.hab.selfMask(), {palette: '#1b7837'}, 'Habitat 2024');
-Map.addLayer(m2.core.selfMask(), {palette: '#00441b'}, 'Core habitat 2024 (> ' + EDGE_DEPTH + ' m from edge)', false);
-Map.addLayer(m2.edge.selfMask(), {palette: '#ff7f00'}, 'Habitat edge 2024', false);
-Map.addLayer(m2.isolation, {min: 0, max: 2000, palette: ['#ffffcc', '#fd8d3c', '#800026']}, 'Distance to nearest habitat (m)', false);
-Map.addLayer(H2024, {min: 0, max: 1.5, palette: ['#f7fcfd', '#8c96c6', '#4d004b']}, 'Shannon diversity (' + RADIUS + ' m window)', false);
-var lost = m1.hab.and(m2.hab.not()).selfMask();   // habitat in 2017 but not in 2024
-Map.addLayer(lost, {palette: 'red'}, 'Habitat lost 2017→2024');
+var shannonVis = {min: 0, max: 1.5, palette: ['#f7fcfd', '#8c96c6', '#4d004b']};
+if (USE_DW) {
+  Map.addLayer(mBefore.H, shannonVis, 'Shannon diversity ' + labelBefore + ' (' + RADIUS + ' m window)', false);
+}
+Map.addLayer(mAfter.H, shannonVis, 'Shannon diversity ' + labelAfter + ' (' + RADIUS + ' m window)', false);
+Map.addLayer(mAfter.hab.selfMask(), {palette: '#1b7837'}, 'Habitat ' + labelAfter);
+Map.addLayer(mAfter.core.selfMask(), {palette: '#00441b'}, 'Core habitat ' + labelAfter + ' (> ' + EDGE_DEPTH + ' m from edge)', false);
+Map.addLayer(mAfter.edge.selfMask(), {palette: '#ff7f00'}, 'Habitat edge ' + labelAfter, false);
+Map.addLayer(mAfter.isolation, {min: 0, max: 2000, palette: ['#ffffcc', '#fd8d3c', '#800026']}, 'Distance to nearest habitat (m)', false);
+if (USE_DW) {
+  var lost = mBefore.hab.and(mAfter.hab.not()).selfMask();   // habitat in YEAR_BEFORE but not in YEAR_AFTER
+  Map.addLayer(lost, {palette: 'red'}, 'Habitat lost ' + labelBefore + '→' + labelAfter);
+}
+Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // outline only (width 2 px)
 
 // ---------- 6 Export ----------
 // Two tasks to start in the Tasks tab, both to the GEE_NT folder in Google Drive:
-// a CSV (the default format) with one row of metrics per year, and a shapefile of the 2024 patches with area and perimeter.
-Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, m1.stats), ee.Feature(null, m2.stats)]),
-  description: 'Prac04b_landscape_metrics', folder: 'GEE_NT'});
-Export.table.toDrive({collection: m2.patches, description: 'Prac04b_patches_2024', folder: 'GEE_NT', fileFormat: 'SHP'});
+// a CSV (the default format) with one row of metrics per map, and a shapefile of the later map's patches
+// with area and perimeter.
+var SOURCE_TAG = USE_DW ? 'DW' : 'myPrac04map';
+var statRows = USE_DW ? [ee.Feature(null, mBefore.stats), ee.Feature(null, mAfter.stats)] : [ee.Feature(null, mAfter.stats)];
+Export.table.toDrive({collection: ee.FeatureCollection(statRows),
+  description: 'Prac04b_landscape_metrics_' + SOURCE_TAG + '_' + RUN_TAG, folder: 'GEE_NT'});
+Export.table.toDrive({collection: mAfter.patches, description: 'Prac04b_patches_' + SOURCE_TAG + '_' + RUN_TAG,
+  folder: 'GEE_NT', fileFormat: 'SHP'});
 
 // Q: How did PLAND, NP, MPS, LPI, ED and core area change from 2017 to 2024? Is this fragmentation, habitat loss, or both?
 // Q: Re-run with SCALE = 10 and 90. Which metrics are most scale-sensitive? Relate this to grain and extent.

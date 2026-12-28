@@ -2,7 +2,7 @@
 
 # Day 3 · Wednesday 4 November: Land cover and landscape pattern
 
-**Theme.** You classify land cover, test its accuracy, and turn the map into landscape metrics. Your own training points from today are needed again tomorrow.
+**Theme.** You classify land cover, test its accuracy, and turn the map into landscape metrics. Tomorrow's Prac 05a uses the same 7 classes and the same kind of WorldCover training points as today's Activity 4.1.
 
 **Today you will:**
 
@@ -30,7 +30,7 @@
 
 **End-of-day checklist:**
 
-- [ ] At least 30 of your own training polygons saved as an asset: Prac 05 needs them tomorrow.
+- [ ] At least 30 of your own training polygons drawn in `prac04a` for your tile (Activity 4.1 step 9); keep your saved script for AT4 Part 1. Prac 05a needs no asset.
 - [ ] Random Forest map of your tile with error matrix, producer's and user's accuracy and area per class (AT4 Part 1).
 - [ ] Landscape metrics for your tile for 2017 and 2024 (AT4 Part 1).
 - [ ] AT3 outline and figure plan.

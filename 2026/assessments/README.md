@@ -67,7 +67,7 @@ No take-home task can be made completely "AI-proof". This design follows TEQSA's
 
 **Role and audience:** the program manager has your transition matrix and calls you in for a briefing. Your answers form a briefing note: short, specific and honest about uncertainty.
 
-**Before (Prac 05, Thu 5 Nov, Session 1):** run [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js) for your tile and AT1 year pair, using your Prac 04 training points, and export your transition matrix.
+**Before (Prac 05, Thu 5 Nov, Session 1):** run [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js) for your tile and AT1 year pair, which builds its training points from WorldCover 2021 in the same way as Prac 04a (no assets needed), and export your transition matrix. (In your matrix: woodland = Tree cover, agriculture = Cropland, bare soil = Bare.)
 
 **In class (Thu 5 Nov, 3:30–4:30 pm, no generative AI, lockdown Learnline or paper):** answer the program manager's unseen questions about **your own** matrix, such as:
 

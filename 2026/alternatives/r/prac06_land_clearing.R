@@ -13,6 +13,8 @@ ggplot(loss_df, aes(factor(year), area, fill = factor(threshold))) + geom_col(po
   labs(x = NULL, y = "Loss (ha)", fill = "Canopy %") + theme_minimal() + theme(axis.text.x = element_text(angle = 90))
 
 # Part B: Sentinel-2 clearing rules (NDVI drop, BSI rise, persistence, woody baseline)
+# Teaching example (as in prac06_land_clearing.js): composites 2018–2025, clearing detected 2019–2024.
+# Your tile (AT4 clearing period MY_CLEARING_START = 2019, i.e. 2019–2023): use YEARS <- 2018:2024.
 YEARS <- 2018:2025
 dry <- function(y) {
   c <- s2_sr(aoi, paste0(y, "-06-01"), paste0(y, "-09-30"))$median()

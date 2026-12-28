@@ -1,4 +1,5 @@
 # Prac 02 and Prac 05 (R / rgee): Sen's slope + Mann–Kendall, harmonic regression (Prac 02); LandTrendr (Prac 05)
+# Optional R version of prac02a, prac02b and the LandTrendr part of prac05b (transition matrix and CCDC: Code Editor only).
 # R extra: check a single pixel with trend::mk.test and trend::sens.slope.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 NT <- nt_boundary()
@@ -55,7 +56,9 @@ ls <- ee$ImageCollection("LANDSAT/LT05/C02/T1_L2")$map(p57)$
   merge(ee$ImageCollection("LANDSAT/LC09/C02/T1_L2")$map(p89))$filterBounds(aoi3)
 ann <- ee$ImageCollection(lapply(1988:2024, function(y) {
   c <- ls$filter(ee$Filter$calendarRange(y, y, "year"))$filter(ee$Filter$calendarRange(5, 9, "month"))
-  c$median()$normalizedDifference(c("nir", "swir2"))$multiply(-1)$rename("NBR_inv")$
+  nbr_inv <- c$median()$normalizedDifference(c("nir", "swir2"))$multiply(-1)$rename("NBR_inv")
+  # Years with no images (2012: Landsat 5 ended 2011, Landsat 8 starts 2013) get a placeholder, then are dropped by "n"
+  ee$Image(ee$Algorithms$If(c$size()$gt(0), nbr_inv, ee$Image$constant(0)$rename("NBR_inv")))$
     set("system:time_start", ee$Date$fromYMD(y, 8, 1)$millis())$set("n", c$size())
 }))$filter(ee$Filter$gt("n", 0))
 lt <- ee$Algorithms$TemporalSegmentation$LandTrendr(timeSeries = ann, maxSegments = 6L, spikeThreshold = 0.9,

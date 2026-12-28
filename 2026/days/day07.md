@@ -22,7 +22,7 @@
 | 10:30–11:00 | Tea break | |
 | 11:00–12:30 | [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md): urban sprawl with Sentinel-1 | Activities 10.1–10.2. |
 | 12:30–1:30 | Lunch | |
-| 1:30–3:00 | [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md): lidar canopy structure (GEDI) and sensor fusion | Activities 11.1–11.2, including step 4 for your tile. |
+| 1:30–3:00 | [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md): lidar canopy structure (GEDI) and sensor fusion | Activities 11.1–11.2; Activity 11.3 (your tile, AT4 Part 4) can be finished after class. |
 | 3:00–3:30 | Tea break | |
 | 3:30–4:30 | [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md): wetlands and mangroves | Activity 8.3. |
 
@@ -31,7 +31,7 @@
 **End-of-day checklist:**
 
 - [ ] GEDI canopy height summary for your tile (AT4 Part 4).
-- [ ] Sentinel-1 wet-season change or inundation for your tile (AT4 Part 4).
+- [ ] Sentinel-1 wet-season change or inundation for your tile (AT4 Part 4; Prac 08, Activity 8.2 step 8).
 - [ ] Urban expansion map, if you are considering elective (d).
 
 **Get ready for tomorrow:**

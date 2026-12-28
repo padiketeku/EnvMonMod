@@ -21,6 +21,8 @@ loss_df.pivot(index="year", columns="threshold", values="area").plot.bar(figsize
 plt.show()
 
 # %% Part B: annual Sentinel-2 clearing detection
+# Teaching example (as in prac06_land_clearing.js): composites 2018–2025, clearing detected 2019–2024.
+# Your tile (AT4 clearing period MY_CLEARING_START = 2019, i.e. 2019–2023): use YEARS = list(range(2018, 2025)).
 YEARS = list(range(2018, 2026))
 def dry(y):
     c = nt.s2_sr(aoi, f"{y}-06-01", f"{y}-09-30").median()

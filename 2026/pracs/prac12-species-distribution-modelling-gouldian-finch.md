@@ -6,7 +6,9 @@
 
 **Also available in:** Python [`prac12_species_distribution_model.py`](../alternatives/python/prac12_species_distribution_model.py) · R [`prac12_species_distribution_model.R`](../alternatives/r/prac12_species_distribution_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Model habitat suitability with predictors from earlier pracs (climate from Prac 03, tree cover and canopy height from Pracs 04 and 11, fire from Prac 07, water from Prac 08), then test it with spatial cross-validation and model comparison.
+**Purpose.** Model habitat suitability with predictors from earlier pracs (climate from Prac 03, tree cover from Prac 04, fire from Prac 07, water from Prac 08), then test it with spatial cross-validation and model comparison.
+
+> **Before you start.** Open [`prac12_species_distribution_model.js`](../scripts/prac12_species_distribution_model.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record. You also need an Atlas of Living Australia (ALA) account and the downloaded records (Activity 12.1, steps 1–9); do the download before class if you can, because ALA emails the file and this can take a while.
 
 > **Read first (about 30 min).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
@@ -43,41 +45,99 @@
 
 ## 2. Practical activities
 
-**Activity 12.1 – Build and fit the model (Session 2).**
+**Activity 12.1 – Get the records and fit the model.**
 
-1. Download Gouldian finch records from [ala.org.au](https://www.ala.org.au) (2000 onwards, coordinate uncertainty under 1 km), and upload them via **Assets → NEW → CSV**. Edit `OCC_ASSET`.
-2. Build the 12-band predictor stack at 1 km (EPSG:3577), and justify each predictor ecologically.
-3. Thin presences to one per cell, draw 5,000 background points, and split 70/30.
-4. Fit RF and Maxent, then compare ROC curves, AUC, variable importance and the maps.
+*Download the records from the Atlas of Living Australia* (steps from the ALA help pages [How to download occurrence records](https://support.ala.org.au/support/solutions/articles/6000196714-how-to-download-occurrence-records) and [How to use facets to filter ALA data](https://support.ala.org.au/support/solutions/articles/6000249564-how-to-use-facets-to-filter-ala-data); the website layout can change slightly).
 
-> **Reading link (notes 3.1, 3.2 and 3.3, Stobo-Wilson et al. 2020, Randin et al. 2020 and Einoder et al. 2023).** In step 2 of Activity 12.1 you justify each predictor ecologically. Use Randin et al. to link each remotely sensed predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000 (step 1), so think about Randin et al.'s point on matching record dates to predictor dates.
+1. Go to [ala.org.au](https://www.ala.org.au) and log in (create a free account if you do not have one). ALA asks you to be logged in before you download.
+2. Search for the species by its scientific name (*Erythrura gouldiae* for the teaching example) and open its **occurrence records** (the list of records, not the species page).
+3. Narrow the records with the filters (facets) in **Narrow your search** on the left. If a filter category is missing, click **Customise filters**, tick it and click **Update**. Use **Choose more** to select several values at once.
+   - **State or Territory** (under Location): Northern Territory.
+   - **Year** or **Year (by decade)** (under Event): 2000 onwards.
+   - **Coordinate uncertainty (in metres)** (under Location): only values below 1,000 m.
+   - If you cannot set the year or uncertainty filter on the website, skip it here and do it in the spreadsheet (step 7).
+4. Click **Download** (top right), choose **Occurrence records**, and choose **CSV** as the file format. **Customised download** lets you choose the fields; otherwise the full Darwin Core file is fine.
+5. Select the **reason for the download** that fits (this is university coursework) and click **Next**.
+6. ALA prepares the file and emails you a link (or click **Download now** on the progress page; past downloads are under **My Downloads**). If the file arrives as a .zip, unzip it and open the CSV of records inside.
+7. Open the CSV in a spreadsheet. If you could not filter on the website, delete the rows with a year before 2000, and the rows with an empty or ≥ 1000 value in the coordinate-uncertainty column (`coordinateUncertaintyInMeters`).
+8. Keep only these columns and delete the rest: `decimalLongitude`, `decimalLatitude`, `eventDate` (or `year`), `coordinateUncertaintyInMeters` and `scientificName`. (If your file's headings differ slightly, keep the columns that hold the decimal longitude and latitude, the date, the uncertainty and the name.) Delete any row with an empty longitude or latitude.
+9. **Save as** CSV (comma-separated). Record in your results log how many rows (records) remain.
 
-**Activity 12.2 – Validation and model comparison (Session 3).**
+*Upload the records to Earth Engine* (steps from the Earth Engine guide [Importing table data](https://developers.google.com/earth-engine/guides/table_upload)).
 
-1. Replace the random split with 50 km spatial blocks, and record how much AUC drops.
-2. Report the mean suitability of your Daly tile, and the share of it above 0.5.
-3. **Group poster:** each group changes one element and reports its effect:
-   - **A:** spatial blocks vs random split.
-   - **B:** target-group background.
-   - **C:** predictor set without fire.
-   - **D:** Maxent feature types.
+10. In the Code Editor open the **Assets** tab, click **NEW** and choose **CSV file** under **Table Upload**. Click **SELECT** and choose your CSV.
+11. Give the asset a name, e.g. `gouldian_finch_ALA`.
+12. Open **Advanced options** and type the column names for the coordinates: x (longitude) column `decimalLongitude`, y (latitude) column `decimalLatitude`. This is essential: it turns every row into a point. (The upload looks for columns called `longitude` and `latitude` unless you set them here.)
+13. Click **OK** to start the upload and wait until the task finishes in the **Tasks** tab. Then refresh the **Assets** tab, click the new asset and copy its ID (it looks like `projects/YOUR_PROJECT/assets/gouldian_finch_ALA`).
 
-> **Reading link (notes 3.1 and 3.3, Stobo-Wilson et al. 2020 and Einoder et al. 2023).** Group C removes the fire predictors. Both papers suggest that fire pattern matters to savanna fauna, so predict the effect before you run it, then explain the result. If removing fire changes little, check whether another predictor (for example tree cover or NDVI) is carrying the same information, the correlated-predictor problem raised in the notes.
+*Run the script up to the mute marker.* The script has one mute marker: a line holding only `/*` just below section `2 Data: occurrences` (it follows a comment that starts `STOP HERE on the first Run`). Everything below it is switched off until you delete it. Do **not** delete the final line `/* */` at the very end.
 
-**Key code** (an excerpt from [`prac12_species_distribution_model.js`](../scripts/prac12_species_distribution_model.js); run the full script for the complete workflow):
+14. In the `SETTINGS: species, presence asset and poster options` section, paste your asset ID between the quotes of `FINCH_ASSET`. Leave `USE_MY_TILE = false`, `USE_MY_SPECIES = false` and the poster settings as they are. Click **Run**.
+15. Read the Console: `Species modelled` (Gouldian finch), `2: Records in your uploaded asset`, `2: Records inside the NT` and `2: Status`. Record the two counts. On the map, check `2: Records inside the NT` (red dots) and `2: Modelling region (records bbox + 150 km, within the NT)` (blue outline).
+    - Check: `2: Records in your uploaded asset` equals the number of rows you saved in step 9, and `2: Records inside the NT` is the same or smaller.
+    - If `2: Records inside the NT` is 0 (and `2: Status` says `NO RECORDS INSIDE THE NT`), the rows were not turned into points: delete the asset and upload again (steps 10–13), setting the x and y columns in **Advanced options**.
+    - If the Console shows an error that the asset cannot be found, the ID in `FINCH_ASSET` is wrong: copy it again from the Assets tab.
+16. When `2: Status` starts with `OK`, delete the `/*` line below section 2 and click **Run** again (allow a few minutes).
+
+*Read the model results.* The modelling region (blue outline) is the records' bounding box plus 150 km, clipped to the NT; background points and the suitability maps cover only this region, not the whole NT.
+
+17. Read `2b: Predictors used (12 unless DROP_PREDICTORS removes some)` and justify each predictor ecologically in your results log (12 bands at 1 km, EPSG:3577).
+18. Read `3: Presences with all predictor values (before thinning)`, `3: Thinned presences (one per 1 km cell)` and `3: Background points (random)`. Record them.
+    - Check: thinned ≤ before thinning ≤ `2: Records inside the NT`, and the background count is at most 5,000.
+19. Read `Random Forest test AUC` and `Maxent test AUC` (random 70/30 split) and the charts `Random Forest ROC curve` and `Maxent ROC curve`. Record both AUCs.
+    - Check: each AUC is between 0 and 1 (0.5 = no better than random).
+20. Read the chart `RF variable importance` and record the three most important predictors.
+21. Turn on `Suitability — Random Forest`, `Suitability — Maxent` and `Presences (thinned)`, and note where the two models disagree.
+
+**If few records remain.** A model built on very few thinned presences is unstable (the AUC values change a lot when anything changes). If `3: Thinned presences (one per 1 km cell)` is small, in this order: (1) check that you did not filter out more than intended (e.g. the State filter); (2) relax the coordinate uncertainty limit (for example keep records up to 2,000 m) and say so in your results log; (3) for your own species in AT4, ask staff before going further. Never invent or copy records you did not download.
+
+> **Reading link (notes 3.1, 3.2 and 3.3, Stobo-Wilson et al. 2020, Randin et al. 2020 and Einoder et al. 2023).** In step 17 of Activity 12.1 you justify each predictor ecologically. Use Randin et al. to link each remotely sensed predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000 (step 3), so think about Randin et al.'s point on matching record dates to predictor dates.
+
+**Activity 12.2 – Validation and model comparison.**
+
+1. **Compare** the random split with the 50 km spatial blocks (section `4c Spatial block cross-validation (50 km blocks, 5 folds)`, already in the script). Read `4c: Spatial-block CV (RF) per fold` and `4c: Mean spatial-block AUC (compare with the random-split AUC above)`, and record how much lower or higher it is than `Random Forest test AUC`. Turn on `4c: Presences (inspect fold property)` and click a few points with the Inspector to see their `fold`.
+   - Check: the `n_test_presences` values of the five folds add up to `3: Thinned presences (one per 1 km cell)` (every presence is in exactly one fold). A fold with very few presences gives an unstable AUC.
+2. **Suitability in an area.** Read `5b: Mean suitability in AREA (0–1)`, `5b: Share of AREA with suitability > 0.5 (0–1; × 100 = %)` and `5b: Number of 1 km pixels with a suitability value in AREA`, for both models (`suitability_RF`, `suitability_Maxent`). With `USE_MY_TILE = false` AREA is the whole Daly River catchment (`Running on` says `teaching example: Daly River catchment`; black outline `5b: AREA outline`). Record the values.
+   - Check: every mean and share is between 0 and 1.
+3. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. `Running on` should show your tile ID (the same as in prac00). Record the step 2 values for your tile.
+   - Check: `5b: Number of 1 km pixels with a suitability value in AREA` is about 400 (a 20 km tile is 400 km² = 400 pixels of 1 km²). Clearly fewer means part of your tile has no suitability value (outside the modelling region or a masked predictor): say so when you report the mean. If it is 0 (and the mean is empty), your tile lies outside the modelling region.
+4. Start the export `Prac12_suitability_finch_example` (or `…_mytile`) in the **Tasks** tab if you want the GeoTIFF.
+
+**Group poster.** Each poster group (P1–P4; these are not the AT4 check-in Groups A and B) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.
+
+- **P1 – Spatial blocks vs random split.** No setting to change for the first comparison: use Activity 12.2 step 1. Then change `BLOCK` in section `4c Spatial block cross-validation (50 km blocks, 5 folds)` to `25000` and to `100000` (metres), click **Run** each time and record `4c: Mean spatial-block AUC (compare with the random-split AUC above)` and the `n_test_presences` per fold.
+- **P2 – Target-group background.** Download from ALA (steps 1–9) the records of a group of related species recorded in the same region by similar surveys (for example other finches or other savanna birds; agree the list with your group and state it on the poster), and upload them as a second asset (steps 10–13). Paste its ID into `TARGET_GROUP_ASSET` and set `BACKGROUND = 'targetGroup'`. Click **Run**.
+  - Check: the Console line now reads `3: Background points (target group)` and its count is above 0 and at most 5,000. If it is 0, the target-group asset has no points inside the modelling region (re-check the upload).
+- **P3 – Predictor set without fire.** Set `DROP_PREDICTORS = ['fire_freq', 'late_fire_freq']`. Click **Run**.
+  - Check: `2b: Predictors used (12 unless DROP_PREDICTORS removes some)` lists 10 names without `fire_freq` and `late_fire_freq`, and the `RF variable importance` chart has no fire bars.
+- **P4 – Maxent feature types.** Set `MAXENT_FEATURES` to `'linear'`, then `'linearQuadratic'`, `'linearHinge'` and `'all'` (the class run uses `'auto'`, where Maxent chooses the features itself). Click **Run** each time and record `Maxent test AUC`, and compare the `Suitability — Maxent` maps (smooth or patchy?).
+  - Check: `Poster settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES` shows the value you set; the Random Forest numbers do not change between these runs (only Maxent uses this setting).
+
+> **Reading link (notes 3.1 and 3.3, Stobo-Wilson et al. 2020 and Einoder et al. 2023).** Group P3 removes the fire predictors. Both papers suggest that fire pattern matters to savanna fauna, so predict the effect before you run it, then explain the result. If removing fire changes little, check whether another predictor (for example tree cover or NDVI) is carrying the same information, the correlated-predictor problem raised in the notes.
+
+> **Using your assigned species (AT4 elective a).** Your species is printed in the Console as `Your assigned species (AT4 elective a)` (it is `MY_SPECIES` in the MY ALLOCATION block).
+>
+> 1. Download its records from ALA exactly as in Activity 12.1 steps 1–9, using its scientific name.
+> 2. Upload them as a separate asset (steps 10–13), named for the species, e.g. `northern_quoll_ALA`, and paste the ID into `MY_SPECIES_ASSET` (SETTINGS section).
+> 3. Set `USE_MY_SPECIES = true` (and `USE_MY_TILE = true` for your tile) and click **Run**. `Species modelled` must now show your species. The export name contains `myspecies`.
+> 4. Record-count check: record `2: Records in your uploaded asset`, `2: Records inside the NT` and `3: Thinned presences (one per 1 km cell)`, and follow "If few records remain" above if the thinned count is small.
+> 5. Sensitive species: ALA states that records of sensitive species are generalised (their locations are made less precise), and its filters include a **Sensitive** category (under Assertions). Several of the assigned species are threatened, so check the coordinate uncertainty column of your download, and do not use records whose uncertainty is larger than the 1 km pixel unless you say so in your report.
+
+**Key code** (copied from [`prac12_species_distribution_model.js`](../scripts/prac12_species_distribution_model.js), section `4 Models`; run the full script for the complete workflow):
 
 ```javascript
-// Presence–background models: Random Forest (probability) and Maxent
-// (train holds presences pa = 1 and background points pa = 0, sampled from predictors)
-var rf = ee.Classifier.smileRandomForest({numberOfTrees: 500, minLeafPopulation: 5, seed: 1})
-  .setOutputMode('PROBABILITY').train(train, 'pa', bands);
-var maxent = ee.Classifier.amnhMaxent({autoFeature: true, seed: 1}).train(train, 'pa', bands);
-var suitRF = predictors.classify(rf).rename('suitability_RF');
-var suitMX = predictors.classify(maxent).select('probability').rename('suitability_Maxent');
-Map.addLayer(suitRF, {min: 0, max: 1, palette: ['#f7fcf5', '#74c476', '#00441b']}, 'Suitability (RF)');
+var MAXENT_OPTIONS = {
+  auto:            {autoFeature: true},
+  linear:          {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: false},
+  linearQuadratic: {autoFeature: false, linear: true, quadratic: true,  product: false, threshold: false, hinge: false},
+  linearHinge:     {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: true},
+  all:             {autoFeature: false, linear: true, quadratic: true,  product: true,  threshold: true,  hinge: true}
+};
 ```
 
 ## 3. Challenge questions (knowledge check)
+
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 elective (a) and the AT4 viva.
 
 **Core**
 
@@ -89,7 +149,7 @@ Map.addLayer(suitRF, {min: 0, max: 1, palette: ['#f7fcf5', '#74c476', '#00441b']
 
 **Extension (ENV506)**
 
-1. Correct sampling bias with a target-group background (other ALA savanna bird records), and compare the maps.
+1. Correct sampling bias with a target-group background (other ALA savanna bird records; `BACKGROUND = 'targetGroup'`), and compare the maps.
 2. Add GEDI canopy height (Prac 11) as a proxy for hollow-bearing trees. Does it improve the model?
 3. Project the model under +1.5 °C, and critique SDM transferability.
 
@@ -114,42 +174,49 @@ Map.addLayer(suitRF, {min: 0, max: 1, palette: ['#f7fcf5', '#74c476', '#00441b']
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac12_species_distribution_model.js</strong> (257 lines)</summary>
+<summary><strong>prac12_species_distribution_model.js</strong> (426 lines)</summary>
 
 ```javascript
 /**** Prac 12 — Habitat suitability / species distribution model: Gouldian finch (Erythrura gouldiae), NT
- * Presence data: Atlas of Living Australia (ala.org.au) → download occurrences (CSV), keep
- *   decimalLatitude, decimalLongitude, eventDate; filter to records since 2000 with coordinate uncertainty < 1 km.
- *   Upload to GEE: Assets → New → CSV → set X/Y columns → asset path below.
+ * Presence data: Atlas of Living Australia (ala.org.au) → download occurrences (CSV), keep records since 2000 with
+ *   coordinate uncertainty < 1 km. Upload to GEE: Assets → NEW → CSV file → in Advanced options set the X column to
+ *   decimalLongitude and the Y column to decimalLatitude → copy the asset ID into FINCH_ASSET (SETTINGS section).
+ *   The prac page (Activity 12.1) gives the ALA download steps one by one.
  * Models: Random Forest (probability) and Maxent (ee.Classifier.amnhMaxent) with background points.
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks: where in the NT is habitat suitable for the endangered Gouldian finch?
- *   Links ALA presence records to climate, vegetation, fire and water layers, compares them with random background
- *   points, and fits two models (Random Forest and Maxent). It maps suitability (0–1) and tests the models with
- *   a random split and with spatial-block cross-validation.
+ *   Asks: where in the NT is habitat suitable for the endangered Gouldian finch (or your assigned species)?
+ *   Links ALA presence records to climate, vegetation, fire and water layers, compares them with background points
+ *   drawn from the modelling region (the records' bounding box + 150 km, clipped to the NT), and fits two models
+ *   (Random Forest and Maxent). It maps suitability (0–1), tests the models with a random split and with
+ *   spatial-block cross-validation, and summarises suitability in AREA (the Daly catchment, or your tile).
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository.
- *   (2) Prepare and upload the presence data, then EDIT OCC_ASSET (section 2):
- *       a. Download Gouldian finch occurrences from ALA as CSV and filter them as described above.
- *       b. Code Editor → Assets tab → NEW → "CSV file (.csv)". In the upload dialog set the X column to
- *          decimalLongitude and the Y column to decimalLatitude, so each row becomes a point.
- *       c. Wait for the upload to finish in the Tasks tab, click the asset and copy its ID
- *          (e.g. projects/my-project/assets/gouldian_finch_ALA). Paste it between the quotes of OCC_ASSET.
- *   (3) Click Run. The cross-validation in 4c trains five extra models, so allow a few minutes.
- *   (4) Read the Console (record counts, AUC values, ROC curves, block CV table, variable importance),
- *       turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
+ *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
+ *   (2) Upload the presence data (prac page, Activity 12.1), then EDIT FINCH_ASSET in the SETTINGS section:
+ *       Code Editor → Assets tab → click the uploaded asset → copy its ID (it looks like
+ *       projects/YOUR_PROJECT/assets/gouldian_finch_ALA) and paste it between the quotes.
+ *   (3) Click Run. The script stops at the mute marker below section 2 (a line holding only "/*"), so the first
+ *       Run shows only the record counts and the modelling region. Check the counts, then delete that "/*" line
+ *       and click Run again for the models. The cross-validation in 4c trains five extra models: allow a few minutes.
+ *   (4) Read the Console, turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
+ *   Other settings (SETTINGS section): USE_MY_TILE (area for the suitability summary), USE_MY_SPECIES and
+ *   MY_SPECIES_ASSET (your assigned species, AT4 elective a), and the poster settings BACKGROUND,
+ *   TARGET_GROUP_ASSET, DROP_PREDICTORS and MAXENT_FEATURES.
  *
  * WHAT YOU WILL SEE:
- *   Map: Suitability — Random Forest; Suitability — Maxent (off); thinned presences (red);
- *   presences with their fold number (4c, off; click with the Inspector to see 'fold').
- *   Console: raw and thinned presence counts; test AUC and ROC curve for RF and Maxent; spatial-block AUC per fold
- *   and its mean; RF variable importance bar chart.
+ *   First Run (mute marker in place): Console: species modelled, records in the asset, records inside the NT, and
+ *   a status line; Map: the records and the modelling region.
+ *   After deleting the mute marker: Map: Suitability — Random Forest; Suitability — Maxent (off); thinned presences
+ *   (red); presences with their fold number (4c, off; click with the Inspector to see 'fold'); AREA outline.
+ *   Console: presences with predictor values and thinned presence counts; background count; test AUC and ROC curve
+ *   for RF and Maxent; spatial-block AUC per fold and its mean; RF variable importance bar chart; mean suitability
+ *   and share above 0.5 in AREA.
  *
  * DATA:
- *   - Your uploaded asset: Gouldian finch presences from the Atlas of Living Australia (points, since 2000).
+ *   - Your uploaded asset: presences of the species from the Atlas of Living Australia (points, since 2000).
  *   - FAO/GAUL/2015/level1 — state boundaries (NT outline).
+ *   - WWF/HydroATLAS/v1/Basins/level05 — Daly catchment outline (from the MY ALLOCATION block).
  *   - WORLDCLIM/V1/BIO — WorldClim bioclimatic variables, ~1 km, 1960–1990 climate averages.
  *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.
  *   - MODIS/061/MOD13A3 — MODIS monthly NDVI, 1 km, 2015–2024.
@@ -170,22 +237,128 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Q = core (ENV306 and ENV506). EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// AREA is only used for the suitability summary in section 5b (mean suitability and share above 0.5).
+// Teaching example: the whole Daly River catchment (MY_DALY, from the MY ALLOCATION block).
+var TEACHING_AREA = MY_DALY;
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Daly River catchment');
+
+// ---------- SETTINGS: species, presence asset and poster options ----------
+// Species. false = Gouldian finch (the teaching example). true = your assigned species (AT4 elective a):
+// upload its ALA records the same way and paste the asset ID into MY_SPECIES_ASSET.
+var USE_MY_SPECIES = false;   // <-- EDIT: true for your assigned species
+var FINCH_ASSET = 'projects/YOUR_PROJECT/assets/gouldian_finch_ALA';    // <-- EDIT: your Gouldian finch asset ID
+var MY_SPECIES_ASSET = 'projects/YOUR_PROJECT/assets/my_species_ALA';   // <-- EDIT: your assigned species' asset ID
+var SPECIES_NAME = USE_MY_SPECIES ? MY_SPECIES : 'Gouldian finch (Erythrura gouldiae)';
+var OCC_ASSET = USE_MY_SPECIES ? MY_SPECIES_ASSET : FINCH_ASSET;
+print('Species modelled', SPECIES_NAME);
+print('Your assigned species (AT4 elective a)', MY_SPECIES);
+if (OCC_ASSET.indexOf('YOUR_PROJECT') >= 0) {
+  print('⚠ The presence asset ID is still the placeholder. Paste your own asset ID into ' +
+        (USE_MY_SPECIES ? 'MY_SPECIES_ASSET' : 'FINCH_ASSET') + ' (SETTINGS section), or the next lines will show an error.');
+}
+// Poster settings (groups P1–P4; see the prac page). Leave them as they are for the class run.
+// BACKGROUND: 'random' = random 1 km pixels in the modelling region (default);
+//             'targetGroup' = records of related species from ALA (TARGET_GROUP_ASSET), which share the sampling
+//             bias of the presences (poster P2).
+var BACKGROUND = 'random';   // <-- EDIT (P2): 'random' or 'targetGroup'
+var TARGET_GROUP_ASSET = 'projects/YOUR_PROJECT/assets/target_group_ALA';   // <-- EDIT (P2): target-group asset ID
+// DROP_PREDICTORS: names of predictor bands to leave out, e.g. ['fire_freq', 'late_fire_freq'] for "no fire" (P3).
+var DROP_PREDICTORS = [];   // <-- EDIT (P3)
+// MAXENT_FEATURES: which Maxent feature types may be used (P4).
+//   'auto' = Maxent chooses from the number of training samples (autoFeature: true, the default);
+//   'linear' = linear only; 'linearQuadratic' = linear + quadratic; 'linearHinge' = linear + hinge;
+//   'all' = linear, quadratic, product, threshold and hinge.
+var MAXENT_FEATURES = 'auto';   // <-- EDIT (P4)
+print('Poster settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES', BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES);
+
 // ---------- 1 Study area ----------
-// The NT boundary is the modelling region. SCALE (metres) is the pixel size for every predictor and sample.
-var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));
-var region = nt.geometry();
+// The NT boundary. SCALE (metres) is the pixel size for every predictor and sample.
+var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory')).geometry();
 Map.centerObject(nt, 5);
 var SCALE = 1000;   // 1 km: matches the coarsest predictors (WorldClim, MODIS NDVI) and the ALA location accuracy (< 1 km)
 
 // ---------- 2 Data: occurrences ----------
-// PRESENCE points = places where the finch was recorded. Only records inside the NT are kept.
-// EDIT OCC_ASSET: paste your own asset ID (see HOW TO USE IT step 2).
-var OCC_ASSET = 'projects/YOUR_PROJECT/assets/gouldian_finch_ALA';   // <-- change
-var occ = ee.FeatureCollection(OCC_ASSET).filterBounds(region);
-print('Raw presence records', occ.size());
+// PRESENCE points = places where the species was recorded. Each uploaded row is a point because you set the
+// X (longitude) and Y (latitude) columns when uploading; the script uses those point geometries (not column names).
+var occAll = ee.FeatureCollection(OCC_ASSET);
+print('2: Records in your uploaded asset', occAll.size());
+// Keep only records inside the NT. Records without a location (no geometry) are dropped here too.
+var occ = occAll.filterBounds(nt);
+print('2: Records inside the NT', occ.size());
+print('2: Status', ee.Algorithms.If(occ.size().eq(0),
+  'NO RECORDS INSIDE THE NT. Most likely the upload did not turn the rows into points: delete the asset and upload the ' +
+  'CSV again with Advanced options X column = decimalLongitude and Y column = decimalLatitude (prac page, Activity 12.1). ' +
+  'Also check that the CSV holds records from the NT.',
+  'OK: records loaded as points. Check the red dots on the map, then delete the /* line below section 2 and Run again.'));
+Map.addLayer(occ, {color: 'red'}, '2: Records inside the NT');
+
+// The modelling region: the bounding box of all records, buffered by 150 km, clipped to the NT.
+// Background points and the suitability maps cover this region only (not the whole NT).
+var bbox = occ.geometry().bounds(100).buffer(150000);
+// Take the intersection of the NT and bbox (i.e. the overlap)
+var region = bbox.intersection(nt, ee.ErrorMargin(1));
+Map.addLayer(ee.FeatureCollection(region).style({color: 'blue', fillColor: '00000000', width: 2}), {},
+  '2: Modelling region (records bbox + 150 km, within the NT)');
+
+
+//--------------------------------------------------
+// STOP HERE on the first Run: set FINCH_ASSET (SETTINGS section), click Run, and check '2: Records inside the NT'
+// and '2: Status'. When the status says OK, delete the line below that holds only "/*" and click Run again.
+/*
+//--------------------------------------------------
 
 // ---------- 2b Predictors ----------
-// Environmental layers that may limit where the finch can live: climate, terrain, greenness, tree cover, fire and water.
+// Environmental layers that may limit where the species can live: climate, terrain, greenness, tree cover, fire and water.
 // Each becomes one band of the predictor stack below.
 var bio = ee.Image('WORLDCLIM/V1/BIO');
 var dem = ee.Image('NASA/NASADEM_HGT/001').select('elevation');
@@ -219,7 +392,7 @@ var distWater = water.fastDistanceTransform(500, 'pixels').sqrt().multiply(ee.Im
 // WorldClim stores temperature as °C × 10, so ÷ 10 gives °C. bio12 = annual rainfall (mm); bio15 = rainfall
 // seasonality (coefficient of variation, %).
 // EPSG:3577 = GDA94 / Australian Albers, an equal-area projection in metres — every 1 km pixel has the same area.
-var predictors = ee.Image.cat([
+var predictorsAll = ee.Image.cat([
   bio.select('bio01').divide(10).rename('temp_mean'),
   bio.select('bio05').divide(10).rename('temp_max_warm'),
   bio.select('bio12').rename('rain_annual'),
@@ -231,14 +404,19 @@ var predictors = ee.Image.cat([
   fires.rename('fire_freq'), lateFires.rename('late_fire_freq'),
   distWater.rename('dist_water_m')
 ]).clip(region).reproject({crs: 'EPSG:3577', scale: SCALE});
-var bands = predictors.bandNames();   // server-side list of the 12 predictor names
+// DROP_PREDICTORS (SETTINGS) removes the listed bands; with [] all 12 predictors are kept.
+var predictors = predictorsAll.select(predictorsAll.bandNames().removeAll(DROP_PREDICTORS));
+var bands = predictors.bandNames();   // server-side list of the predictor names used
+print('2b: Predictors used (12 unless DROP_PREDICTORS removes some)', bands);
 
-// Q: Justify each predictor ecologically for a granivorous savanna finch that nests in tree hollows and drinks daily.
+// Q: Justify each predictor ecologically for a granivorous savanna finch that nests in tree hollows and drinks daily
+//    (or for your assigned species).
 
 // ---------- 3 Presence & background ----------
-// PRESENCE (pa = 1): where the finch WAS recorded. BACKGROUND (pa = 0): random points across the NT that describe
-// the environments available. Background points are NOT absences — the finch may live there unrecorded. So the model
-// learns how presence sites differ from the NT in general, and its output is relative suitability, not true probability.
+// PRESENCE (pa = 1): where the species WAS recorded. BACKGROUND (pa = 0): points in the modelling region (records'
+// bounding box + 150 km, clipped to the NT) that describe the environments available. Background points are NOT
+// absences — the species may live there unrecorded. So the model learns how presence sites differ from the modelling
+// region in general, and its output is relative suitability, not true probability.
 // Thin presences to one per predictor pixel (reduces sampling bias / pseudo-replication)
 // Why thin: ALA records cluster near roads, towns and popular birding sites, and many records repeat the same spot.
 // Without thinning, those places dominate the model and test points sit on top of training points.
@@ -246,18 +424,33 @@ var bands = predictors.bandNames();   // server-side list of the 12 predictor na
 // predictor are dropped. geometries: true keeps the point locations (needed for thinning and block CV).
 var presence = predictors.sampleRegions({collection: occ.map(function(f) { return f.set('pa', 1); }),
   properties: ['pa'], scale: SCALE, geometries: true, tileScale: 4});
-// Give each point a grid-cell ID from its Albers x and y (metres ÷ 1000, rounded down), e.g. "123_-1456".
+print('3: Presences with all predictor values (before thinning)', presence.size());
+// addCell(): give each point a grid-cell ID from its Albers x and y (metres ÷ 1000, rounded down), e.g. "123_-1456".
 // transform('EPSG:3577', 1): convert the point to Albers metres (1 m allowed error).
-presence = presence.map(function(f) {
+function addCell(f) {
   var c = f.geometry().transform('EPSG:3577', 1).coordinates();
   return f.set('cell', ee.Number(c.get(0)).divide(SCALE).floor().int().format('%d')
     .cat('_').cat(ee.Number(c.get(1)).divide(SCALE).floor().int().format('%d')));
-}).distinct('cell');   // keep one presence per 1 km cell
-print('Thinned presences', presence.size());
+}
+presence = presence.map(addCell).distinct('cell');   // keep one presence per 1 km cell
+print('3: Thinned presences (one per 1 km cell)', presence.size());
 
-// Background: up to 10,000 random 1 km pixels across the NT (seed 11 = repeatable), keep 5,000, tag pa = 0.
-var background = predictors.sample({region: region, scale: SCALE, numPixels: 10000, seed: 11, geometries: true, tileScale: 4})
-  .limit(5000).map(function(f) { return f.set('pa', 0); });
+// Background, chosen by BACKGROUND (SETTINGS):
+//  'random': up to 10,000 random 1 km pixels in the modelling region (seed 11 = repeatable), keep 5,000, tag pa = 0.
+//  'targetGroup': the records in TARGET_GROUP_ASSET inside the modelling region, thinned to one per 1 km cell like
+//                 the presences, at most 5,000 (a random 5,000 if there are more), tag pa = 0.
+var background;
+if (BACKGROUND === 'targetGroup') {
+  background = predictors.sampleRegions({
+      collection: ee.FeatureCollection(TARGET_GROUP_ASSET).filterBounds(region).map(function(f) { return f.set('pa', 0); }),
+      properties: ['pa'], scale: SCALE, geometries: true, tileScale: 4})
+    .map(addCell).distinct('cell').randomColumn('bgr', 11).limit(5000, 'bgr');
+} else {
+  if (BACKGROUND !== 'random') { print('⚠ BACKGROUND must be \'random\' or \'targetGroup\'. Using random.'); }
+  background = predictors.sample({region: region, scale: SCALE, numPixels: 10000, seed: 11, geometries: true, tileScale: 4})
+    .limit(5000).map(function(f) { return f.set('pa', 0); });
+}
+print('3: Background points (' + (BACKGROUND === 'targetGroup' ? 'target group' : 'random') + ')', background.size());
 
 // Merge presences and background, add a random number 0–1 (seed 5), and split 70 % train / 30 % test.
 var data = presence.merge(background).randomColumn('rand', 5);
@@ -269,8 +462,23 @@ var test = data.filter(ee.Filter.gte('rand', 0.7));
 // RF: 500 trees; minLeafPopulation: 5 limits overfitting; PROBABILITY mode outputs the share of trees voting presence (0–1).
 var rf = ee.Classifier.smileRandomForest({numberOfTrees: 500, minLeafPopulation: 5, seed: 1})
   .setOutputMode('PROBABILITY').train(train, 'pa', bands);
-// Maxent: designed for presence-background data. autoFeature lets it choose response shapes (linear, quadratic, etc.).
-var maxent = ee.Classifier.amnhMaxent({autoFeature: true, seed: 1})
+// Maxent: designed for presence-background data. MAXENT_FEATURES (SETTINGS) chooses the response shapes it may use.
+// With autoFeature: true Maxent chooses them itself from the number of training samples, and the five
+// feature switches (linear, quadratic, product, threshold, hinge) are ignored.
+var MAXENT_OPTIONS = {
+  auto:            {autoFeature: true},
+  linear:          {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: false},
+  linearQuadratic: {autoFeature: false, linear: true, quadratic: true,  product: false, threshold: false, hinge: false},
+  linearHinge:     {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: true},
+  all:             {autoFeature: false, linear: true, quadratic: true,  product: true,  threshold: true,  hinge: true}
+};
+var mxParams = MAXENT_OPTIONS[MAXENT_FEATURES];
+if (!mxParams) {
+  print('⚠ MAXENT_FEATURES must be auto, linear, linearQuadratic, linearHinge or all. Using auto.');
+  mxParams = MAXENT_OPTIONS.auto;
+}
+mxParams.seed = 1;
+var maxent = ee.Classifier.amnhMaxent(mxParams)
   .train(train, 'pa', bands);   // outputs a 'probability' band (cloglog by default)
 
 // classify() applies each model to every pixel of the predictor stack → suitability maps (0–1).
@@ -361,19 +569,40 @@ Map.addLayer(suitMX, vis, 'Suitability — Maxent', false);
 Map.addLayer(suitRF, vis, 'Suitability — Random Forest');
 Map.addLayer(presence, {color: 'red'}, 'Presences (thinned)');
 
+// ---------- 5b Suitability in AREA: the Daly catchment (teaching example) or your tile ----------
+// Mean suitability (0–1) and the share of AREA's 1 km pixels with suitability > 0.5, for both models.
+// gt(0.5) gives 1 where suitability > 0.5 and 0 elsewhere, so the mean of that 0/1 image is the share (0–1).
+// Only pixels with a suitability value count: if part of AREA lies outside the modelling region it is left out.
+Map.addLayer(ee.FeatureCollection(AREA).style({color: 'black', fillColor: '00000000', width: 2}), {}, '5b: AREA outline');
+var suitBoth = suitRF.addBands(suitMX);   // bands suitability_RF, suitability_Maxent
+function meanInArea(img) {
+  return img.reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, scale: SCALE, crs: 'EPSG:3577',
+    maxPixels: 1e10, tileScale: 4});
+}
+print('5b: Mean suitability in AREA (0–1)', meanInArea(suitBoth));
+print('5b: Share of AREA with suitability > 0.5 (0–1; × 100 = %)', meanInArea(suitBoth.gt(0.5)));
+// Self-check: number of 1 km pixels used. A 20 km tile is 400 km², so about 400 pixels if it lies fully inside the
+// modelling region; fewer means part of AREA has no suitability value (outside the region or a masked predictor).
+print('5b: Number of 1 km pixels with a suitability value in AREA', suitRF.reduceRegion({reducer: ee.Reducer.count(),
+  geometry: AREA, scale: SCALE, crs: 'EPSG:3577', maxPixels: 1e10, tileScale: 4}).get('suitability_RF'));
+
 // ---------- 6 Export ----------
 // Save both suitability maps as one 2-band GeoTIFF to Google Drive (start it in the Tasks tab).
-// region.bounds() = the NT's bounding rectangle (simpler than the coastline); scale: 1 km; crs: Australian Albers.
-Export.image.toDrive({image: suitRF.addBands(suitMX).float(), description: 'Prac12_GouldianFinch_suitability',
+// region.bounds() = the bounding rectangle of the modelling region; scale: 1 km; crs: Australian Albers (equal-area).
+// The task name says which species (finch or myspecies) and which run (example or mytile).
+Export.image.toDrive({image: suitBoth.float(),
+  description: 'Prac12_suitability_' + (USE_MY_SPECIES ? 'myspecies' : 'finch') + '_' + (USE_MY_TILE ? 'mytile' : 'example'),
   folder: 'GEE_NT', region: region.bounds(), scale: SCALE, crs: 'EPSG:3577', maxPixels: 1e11});
 
-// Q: Which predictors matter most? Does this fit what is known about Gouldian finch ecology (fire, seeding grasses, water, hollows)?
+// Q: Which predictors matter most? Does this fit what is known about Gouldian finch ecology (fire, seeding grasses, water, hollows)
+//    (or the ecology of your assigned species)?
 // Q: Where do RF and Maxent disagree? Why might presence-background models over-predict near roads and towns?
 // Q: How could land managers use the map (fire management, grazing, clearing approvals)? What must they be told about its limits?
 // Q: How much lower is the spatial-block AUC than the random-split AUC? What does the gap tell you about spatial autocorrelation?
 // EXT: Vary BLOCK (25, 50, 100 km), relate it to the range of a variogram of the residuals, and add Maxent to the block CV.
-// EXT: Correct sampling bias with a target-group background (other ALA bird records) and compare maps.
+// EXT: Correct sampling bias with a target-group background (BACKGROUND = 'targetGroup'; other ALA bird records) and compare maps.
 // EXT: Project the model under a +1.5 °C temperature shift (edit temp layers) and discuss assumptions of SDM transferability.
+/* */
 ```
 
 </details>

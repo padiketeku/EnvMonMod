@@ -20,9 +20,9 @@
 | --- | --- | --- |
 | 9:00–10:30 | Introduction to synthetic aperture radar and lidar | Sets up Prac 08–11 next week. |
 | 10:30–11:00 | Tea break | |
-| 11:00–12:30 | [Prac 06](../pracs/prac06-monitoring-land-clearing.md): monitoring land clearing | Part A, then Part B, including step 5 for your tile. |
+| 11:00–12:30 | [Prac 06](../pracs/prac06-monitoring-land-clearing.md): monitoring land clearing | Part A, then Part B, including step 7 for your tile (`USE_MY_TILE = true`). |
 | 12:30–1:30 | Lunch | |
-| 1:30–3:00 | [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md): fire regime | Activities 7.1, 7.1b and 7.2, including steps 4–5 for your tile. |
+| 1:30–3:00 | [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md): fire regime | Activities 7.1, 7.1b and 7.2, including Activity 7.1b step 5 and Activity 7.2 step 6 for your tile (`USE_MY_TILE = true`). |
 | 3:00–3:30 | Tea break | |
 | 3:30–4:30 | Student practice. ENV506: AT2 pitch (3 minutes plus 2 minutes of questions) | Finish AT2; catch up on Prac 06–07 for your tile. |
 

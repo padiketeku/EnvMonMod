@@ -12,7 +12,7 @@
 
 **Before class:**
 
-- Check that your Prac 04 training polygons are saved as an asset, and have your AT1 year pair from `prac00` ready.
+- Have your `STUDENT_NUMBER` ready: `prac05a` takes your tile and AT1 years from MY ALLOCATION automatically (no assets needed).
 
 **Today's sessions:**
 
@@ -30,7 +30,7 @@
 
 **End-of-day checklist:**
 
-- [ ] Transition matrix exported (hectares, five classes).
+- [ ] Transition matrix exported (hectares, 7 classes: Tree cover, Shrub/grass, Cropland, Built-up, Bare, Water, Mangrove).
 - [ ] AT1 completed in class.
 - [ ] LandTrendr or CCDC disturbance map for your tile (AT4 Part 2).
 - [ ] AT2 proposal nearly finished: due tomorrow, 11:59 pm.

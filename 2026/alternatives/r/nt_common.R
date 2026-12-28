@@ -1,6 +1,6 @@
 # Shared helpers for the ENV306/506 R versions (rgee). The GEE Code Editor is the main environment;
 # these R scripts are optional alternatives that mirror the scripts in `scripts/`.
-# Setup (once): install.packages(c("rgee","sf","dplyr","ggplot2","ranger","pROC")); rgee::ee_install()
+# Setup (once): install.packages(c("rgee","sf","dplyr","tidyr","ggplot2","ranger","pROC","trend","class")); rgee::ee_install()
 # Then in each script: source("nt_common.R"); nt_init("your-cloud-project")
 
 suppressPackageStartupMessages({ library(rgee); library(sf); library(dplyr); library(ggplot2) })
@@ -69,8 +69,12 @@ series_df <- function(collection, geometry, scale, reducer = ee$Reducer$mean(), 
   df
 }
 
+# FeatureCollection -> data.frame of properties. Fetched in pages of 5000 (getInfo() fails above 5000 features).
 fc_df <- function(fc) {
-  feats <- fc$getInfo()$features
+  fc <- ee$FeatureCollection(fc)
+  n <- fc$size()$getInfo()
+  feats <- do.call(c, lapply(seq(0, max(n - 1, 0), by = 5000), function(off)
+    ee$FeatureCollection(fc$toList(5000L, as.integer(off)))$getInfo()$features))
   bind_rows(lapply(feats, function(f) as.data.frame(lapply(f$properties, function(v) if (is.null(v)) NA else v))))
 }
 
@@ -79,4 +83,41 @@ grouped_area <- function(area_img, class_img, geometry, scale, name = "class") {
     reducer = ee$Reducer$sum()$group(groupField = 1L, groupName = name),
     geometry = geometry, scale = scale, maxPixels = 1e11, tileScale = 4L)$getInfo()
   bind_rows(lapply(res$groups, as.data.frame)) %>% rename(area = sum)
+}
+
+# ---------------------------------------------------------------------------------------------------------------
+# MY ALLOCATION: the same picks as tools/allocation_block.js and scripts/prac00_my_study_tile.js (keep identical).
+# Usage:  A <- my_allocation(123456); aoi <- A$tile; A$tile_id$getInfo(); A$at3_year
+# ---------------------------------------------------------------------------------------------------------------
+my_allocation <- function(student_number, cohort_salt = 2026) {
+  n <- as.numeric(student_number)
+  if (n == 123456) warning("student_number is still the example (123456); results are not for your tile.")
+  pick <- function(lst, k) lst[[((n * k + cohort_salt) %% length(lst)) + 1]]
+  gap <- pick(list(5, 6, 7, 8), 17)
+  at1_a <- pick(as.list(2014:(2024 - gap)), 37)
+  daly <- ee$FeatureCollection("WWF/HydroATLAS/v1/Basins/level05")$
+    filterBounds(ee$Geometry$Point(c(131.25, -14.07)))$geometry()
+  grid <- daly$coveringGrid(ee$Projection("EPSG:3577")$atScale(20000))$
+    map(ee_utils_pyfunc(function(cell) {
+      g <- cell$geometry()
+      cell$set("inside", g$intersection(daly, 100)$area(100)$divide(g$area(100)))
+    }))$filter(ee$Filter$gt("inside", 0.99))$sort("system:index")$
+    map(ee_utils_pyfunc(function(c) c$setGeometry(c$geometry()$transform("EPSG:4326", 10))))$sort("system:index")
+  idx <- ee$Number(n)$multiply(7919L)$add(cohort_salt)$mod(grid$size())
+  list(
+    at3_year = pick(as.list(2005:2024), 31),
+    at1_year_a = at1_a, at1_year_b = at1_a + gap,
+    clearing_start = pick(list(2019), 13),
+    fire_start = pick(list(2010, 2011), 11),
+    croc_river = pick(list("Adelaide", "Mary", "Daly", "Liverpool", "Blyth", "Glyde"), 19),
+    urban_site = pick(list("Palmerston", "Darwin northern suburbs", "Litchfield rural fringe", "Katherine",
+                           "Alice Springs", "Nhulunbuy"), 23),
+    urban_pair = pick(list(c(2016, 2024), c(2017, 2025), c(2018, 2025), c(2016, 2023)), 29),
+    species = pick(list("Gouldian finch (Erythrura gouldiae)", "Partridge pigeon (Geophaps smithii)",
+                        "Northern quoll (Dasyurus hallucatus)", "Black-footed tree-rat (Mesembriomys gouldii)",
+                        "Brush-tailed rabbit-rat (Conilurus penicillatus)", "Red goshawk (Erythrotriorchis radiatus)"), 43),
+    alpha_pair = pick(list(c(2018, 2024), c(2019, 2024), c(2018, 2023), c(2019, 2023)), 41),
+    tile = ee$Feature(grid$toList(grid$size())$get(idx))$geometry(),
+    tile_id = ee$String("DALY-")$cat(idx$int()$format("%03d"))
+  )
 }

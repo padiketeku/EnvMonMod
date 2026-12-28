@@ -1,4 +1,5 @@
 # Prac 07 (R / rgee): dNBR burn severity and fire regime (EDS vs LDS)
+# Optional R version of prac07a and the MCD64A1 part of prac07b (the FireCCI51 comparison, 2001–2020, is Code Editor only).
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 NT <- nt_boundary()
 

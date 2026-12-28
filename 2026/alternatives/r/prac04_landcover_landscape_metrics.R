@@ -1,4 +1,4 @@
-# Prac 04 (R / rgee): RF/CART/SVM classification and landscape metrics
+# Prac 04 (R / rgee): RF and CART classification and landscape metrics (SVM: see the Python version or prac04a)
 # R extra: confusion matrices with base R; landscapemetrics on a downloaded raster (optional).
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 
@@ -16,7 +16,7 @@ X <- comp("2021-05-01", "2021-09-30", "_dry")$addBands(comp("2021-03-01", "2021-
 bands <- X$bandNames()
 
 wc <- ee$ImageCollection("ESA/WorldCover/v200")$first()$clip(aoi)
-labels <- wc$remap(c(10, 20, 30, 40, 50, 60, 80, 90, 95), c(0, 1, 1, 2, 3, 4, 5, 1, 6))$rename("class")
+labels <- wc$remap(c(10L, 20L, 30L, 40L, 50L, 60L, 80L, 90L, 95L), c(0L, 1L, 1L, 2L, 3L, 4L, 5L, 1L, 6L))$rename("class")   # integers (L), as in the Python version: R numbers are otherwise sent as floats
 samples <- X$addBands(labels)$stratifiedSample(numPoints = 300L, classBand = "class", region = aoi, scale = 10,
                                                 seed = 42L, geometries = TRUE, tileScale = 4L)$randomColumn("r", 7L)
 train <- samples$filter(ee$Filter$lt("r", 0.7)); test <- samples$filter(ee$Filter$gte("r", 0.7))
@@ -35,7 +35,7 @@ Map$centerObject(aoi, 10)
 Map$addLayer(X$classify(rf), list(min = 0, max = 6, palette = c("#006400", "#ffbb22", "#f096ff", "#fa0000",
                                                                  "#b4b4b4", "#0064c8", "#00cf75")), "RF")
 
-# 3.2 Landscape metrics (Dynamic World woodland, Douglas–Daly) --------------------------
+# Prac 04b: Landscape metrics (Dynamic World woodland, Douglas–Daly) --------------------------
 aoi2 <- ee$Geometry$Rectangle(c(131.05, -14.05, 131.45, -13.65))
 proj <- ee$Projection("EPSG:32752")$atScale(30)
 habitat <- function(y) {

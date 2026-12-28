@@ -19,6 +19,9 @@
  *   filtered images and edges, tasseled cap and PCA composites.
  *   Console: scene counts, cloud cover, path/row, scene metadata and projection, geometric RMSE, mean offset,
  *   2nd/98th percentiles, eigenvalues, proportion of variance and eigenvectors.
+ *   Checks: 'Landsat 9 scenes in 2024' must be more than 0 and the clearest scene's CLOUD_COVER below 5; the offset
+ *   (offset_m) is in metres and cannot be negative; the six 'Proportion of variance' values add up to 1 and the first
+ *   (PC1) is the largest, because eigen() lists the eigenvalues from largest to smallest.
  *
  * DATA:
  *   LANDSAT/LC09/C02/T1_L2 — Landsat 9 Collection 2 Tier 1 surface reflectance, 30 m; 2024.
@@ -38,6 +41,50 @@
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
 var aoi = ee.Geometry.Rectangle([130.85, -12.75, 131.35, -12.35]);   // Darwin rural area to Adelaide River
 // Rectangle corners are [west lon, south lat, east lon, north lat] in degrees.
 Map.centerObject(aoi, 10);
@@ -135,16 +182,21 @@ var nir = img.select('nir');
 var lowPass = nir.convolve(ee.Kernel.square({radius: 2, units: 'pixels', normalize: true}));
 var highPass = nir.convolve(ee.Kernel.laplacian8({normalize: false}));   // Laplacian: near 0 in flat areas, large at edges
 var median = nir.focalMedian({radius: 2, units: 'pixels'});   // 5 × 5 median: smooths but keeps edges sharper than a mean
-// Sobel kernel = gradient in the x (east–west) direction only; abs() drops the sign so all edges are positive.
-//var sobel = nir.convolve(ee.Kernel.sobel()).abs();
+// Sobel edge filter: two 3 × 3 kernels written out in full with ee.Kernel.fixed(width, height, weights, x, y, normalize).
+// x = 1, y = 1 puts the centre of the kernel on the pixel being calculated.
+// sobelX measures the change from west to east (it finds north–south edges); sobelY the change from north to south.
+var sobelX = ee.Kernel.fixed(3, 3, [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], 1, 1, false);
+var sobelY = ee.Kernel.fixed(3, 3, [[-1, -2, -1], [0, 0, 0], [1, 2, 1]], 1, 1, false);
+// Edge strength = √(gx² + gy²) (hypot), so edges in every direction are positive and the sign does not matter.
+var sobel = nir.convolve(sobelX).hypot(nir.convolve(sobelY)).rename('sobel');
 // Canny edge detector: threshold = minimum gradient to count as an edge (a starting value — test others);
-// sigma = amount of Gaussian smoothing first (in pixels).
-//var canny = ee.Algorithms.CannyEdgeDetector({image: nir, threshold: 0.05, sigma: 1});
+// sigma = amount of Gaussian smoothing first (in pixels). Output: 1 on an edge, 0 elsewhere.
+var canny = ee.Algorithms.CannyEdgeDetector(nir, 0.05, 1);   // (image, threshold, sigma)
 Map.addLayer(lowPass, {min: 0, max: 0.4}, 'D: Low-pass 5×5 mean', false);
 Map.addLayer(highPass, {min: -0.05, max: 0.05}, 'D: High-pass Laplacian', false);
 Map.addLayer(median, {min: 0, max: 0.4}, 'D: Median 5×5', false);
-//Map.addLayer(sobel, {min: 0, max: 0.3}, 'D: Sobel edges (x-gradient)', false);
-//Map.addLayer(canny.selfMask(), {palette: 'red'}, 'D: Canny edges', false);   // selfMask hides non-edge (0) pixels
+Map.addLayer(sobel, {min: 0, max: 0.3}, 'D: Sobel edges', false);
+Map.addLayer(canny.selfMask(), {palette: ['red']}, 'D: Canny edges', false);   // selfMask hides non-edge (0) pixels
 
 // ===================== E. IMAGE TRANSFORMATION =====================
 // Transformations combine bands into new ones that highlight one property (water, burn, greenness) or
@@ -177,6 +229,7 @@ var centered = img.subtract(ee.Image.constant(meanDict.values(bandNames)));   //
 var arrays = centered.toArray();   // one 6-value array per pixel
 var covar = arrays.reduceRegion({reducer: ee.Reducer.centeredCovariance(), geometry: aoi, scale: 60, maxPixels: 1e9});   // 6 × 6
 // eigen() returns a 6 × 7 array: column 0 = eigenvalues, columns 1–6 = eigenvectors (one row per PC).
+// The rows are sorted by eigenvalue, largest first, so row 1 is PC1.
 var eigens = ee.Array(covar.get('array')).eigen();
 var eigenValues = eigens.slice(1, 0, 1);
 var eigenVectors = eigens.slice(1, 1);
