@@ -44,13 +44,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Optical</td>
 <td>Sentinel-2 SR + Cloud Score+</td>
 <td><code>COPERNICUS/S2_SR_HARMONIZED</code>, <code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code></td>
-<td>10–20 m; 2017–present</td>
+<td>10–20 m; 2017–present (the catalogue warns that 2017–2018 surface reflectance is not yet global; a staff test found 6–37 scenes per pixel over the Daly catchment in May–Sep 2018; always print scene counts)</td>
 <td>01, 04, 06–08, 10, 11, 13</td>
 </tr>
 <tr class="odd">
 <td>Optical</td>
 <td>MODIS VI, LST, ET, tree cover, burned area</td>
-<td><code>MODIS/061/MOD13Q1</code>, <code>MOD13A3</code>, <code>MOD11A2</code>, <code>MOD16A2</code>, <code>MOD44B</code>, <code>MCD64A1</code></td>
+<td><code>MODIS/061/MOD13Q1</code>, <code>MOD13A3</code>, <code>MOD11A2</code>, <code>MOD16A2GF</code> (gap-filled ET, 2000–2025; the non-gap-filled <code>MOD16A2</code> in Earth Engine starts only in 2021), <code>MOD44B</code>, <code>MCD64A1</code></td>
 <td>250 m – 1 km</td>
 <td>01–03, 07, 12</td>
 </tr>
@@ -58,7 +58,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Optical</td>
 <td>ESA FireCCI51 burned area</td>
 <td><code>ESA/CCI/FireCCI/5_1</code></td>
-<td>250 m; 2001–2020</td>
+<td>250 m; 2001 – Dec 2020 (fire windows therefore end by 2020)</td>
 <td>07 (AT4 Part 3)</td>
 </tr>
 <tr class="odd">
@@ -160,7 +160,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tr class="odd">
 <td><code>Computation timed out</code> / <code>User memory limit exceeded</code></td>
 <td>Too many pixels in <code>reduceRegion</code> or a chart</td>
-<td>Coarser <code>scale</code>, <code>tileScale: 4</code>, smaller area, or <code>Export</code></td>
+<td>Coarser <code>scale</code>, <code>tileScale: 4</code>, smaller area (<code>USE_MY_TILE = true</code>), or <code>Export</code> (Prac 09: run the <code>Prac09_table_..._to_asset</code> export once, then set <code>TABLE_SOURCE = 'asset'</code>)</td>
 </tr>
 <tr class="even">
 <td>Blank or black layer</td>
@@ -196,6 +196,41 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td><code>Asset not found</code></td>
 <td>Wrong path or not shared</td>
 <td>Copy the path from the Assets tab; share with markers only</td>
+</tr>
+<tr class="odd">
+<td>⚠ <code>STUDENT_NUMBER is still the example (123456)</code></td>
+<td>You have not edited the <code>MY ALLOCATION</code> block</td>
+<td>Change <code>STUDENT_NUMBER</code> to your own number (the same as in <code>prac00</code>) and Run again</td>
+</tr>
+<tr class="even">
+<td>Results are for the teaching area, not your tile</td>
+<td><code>USE_MY_TILE</code> is still <code>false</code></td>
+<td>Set <code>var USE_MY_TILE = true;</code> and Run; check the <code>Running on</code> line</td>
+</tr>
+<tr class="odd">
+<td><code>Collection query aborted after accumulating over 5000 elements</code></td>
+<td>A chart or <code>print</code> given more than 5,000 features or images</td>
+<td>Print <code>.size()</code> instead, chart a smaller area or shorter period, or export the table</td>
+</tr>
+<tr class="even">
+<td>Shapefile upload fails or only one river appears</td>
+<td>Earth Engine takes one shapefile per upload</td>
+<td>Unzip on your computer; upload each shapefile separately with its <code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code> (and <code>.cpg</code>) files</td>
+</tr>
+<tr class="odd">
+<td>CSV upload gives points in the wrong place or none</td>
+<td>Coordinate columns not recognised</td>
+<td>In the upload's <strong>Advanced options</strong>, set the X column to the longitude column and the Y column to the latitude column</td>
+</tr>
+<tr class="even">
+<td>Script runs but shows nothing (Prac 11, Prac 12)</td>
+<td>Sections are muted with <code>/*</code> … <code>*/</code> markers</td>
+<td>Follow the page's table: delete the marker pair for the section you want, then Run</td>
+</tr>
+<tr class="odd">
+<td>Export task fails or runs for hours</td>
+<td>Large area or fine scale</td>
+<td>Use your tile, a coarser <code>scale</code>, or export to an asset first and load it</td>
 </tr>
 </tbody>
 </table>

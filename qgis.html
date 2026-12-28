@@ -79,7 +79,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="even">
 <td>06 Land clearing</td>
-<td>Export the S2 clearing-year raster and patch shapefile</td>
+<td>Export the S2 clearing-year raster and patch shapefile (your tile: clearing period 2019–2023)</td>
 <td><em>Polygonize</em>, then use Field calculator <code>$area / 10000</code>; <em>Select by expression</em> <code>area_ha &gt;= 1</code>; overlay with cadastral or pastoral lease boundaries (NT Government open data) to summarise clearing per lease</td>
 <td>Polygonize, Field calculator, Overlay</td>
 </tr>
@@ -97,7 +97,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="odd">
 <td>09 Crocodile biomass</td>
-<td>Run the Prac 09 script; export the river × year table (CSV) and the Aug 2017 flood raster</td>
+<td>Run the Prac 09 script; export the river × year table (CSV) (task <code>Prac09_croc_floodplain_table_…</code>); the script does not export a flood raster, so for a flood map add <code>Export.image.toDrive({image: floodA.unmask(0).byte(), description: 'Prac09_partA_flood', folder: 'GEE_NT', region: AREA, scale: 10})</code> at the end of the script and run that task</td>
 <td>Unzip <code>flooded_areas_shapefiles.zip</code> (Learnline, restricted); <em>Convex hull</em> of each river's polygons to make the floodplain zones; <em>Add delimited text layer</em> for <code>croc-biomass-data.csv</code> and the exported table; <em>Join attributes by field value</em> (River, Year); DataPlotly scatter of Biomass_km vs floodplain area, coloured by river; Print Layout of the zones</td>
 <td>Convex hull, Join attributes, DataPlotly</td>
 </tr>
@@ -121,7 +121,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="odd">
 <td>13 AlphaEarth</td>
-<td>Export 2018 and 2024 embeddings (64 bands, small AOI)</td>
+<td>Export 2018 and 2024 embeddings, or your MY_ALPHA_PAIR years (64 bands, small AOI; AlphaEarth covers 2017–2024)</td>
 <td>SAGA <em>K-Means clustering for grids</em> or GRASS <code>i.cluster</code> + <code>i.maxlik</code>; compare clusters with WorldCover via <em>Raster layer zonal statistics</em></td>
 <td>SAGA, GRASS imagery</td>
 </tr>

@@ -95,7 +95,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="odd">
 <td>03</td>
-<td><code>prac03_climate_hydrology_drought.py</code></td>
+<td><code>prac03_climate_hydrology_drought.py</code> (rainfall, VCI/TCI/VHI, LST; MODIS ET is Code Editor only)</td>
 <td><code>prac03_climate_hydrology_drought.R</code></td>
 <td>Zonal statistics, Temporal Controller</td>
 </tr>
@@ -119,7 +119,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="odd">
 <td>07</td>
-<td><code>prac07_fire_regime.py</code></td>
+<td><code>prac07_fire_regime.py</code> (MCD64A1; the FireCCI51 comparison is Code Editor only)</td>
 <td><code>prac07_fire_regime.R</code></td>
 <td>Reclassify, zonal histogram</td>
 </tr>
@@ -164,6 +164,12 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="assessment-evidence-with-alternative-environments">Assessment evidence with alternative environments</h2>
 <p>You may complete AT2, AT3 and AT4 in Python, R or QGIS. Your evidence must remain <strong>re-runnable</strong>:</p>
 <ul>
+<li><strong>Your tile and years:</strong> the Python and R files run on the teaching examples. To use your own allocation, call the helper in <code>nt_common</code>, which reproduces the Code Editor's MY ALLOCATION block exactly (same lists, same multipliers, same 20 km grid):
+<ul>
+<li>Python: <code>A = nt.my_allocation(123456)</code> (your digits), then <code>aoi = A["tile"]</code>; <code>A["tile_id"].getInfo()</code> must equal the TILE_ID <code>prac00</code> printed. Years and settings are plain values: <code>A["at3_year"]</code>, <code>A["at1_year_a"]</code>, <code>A["at1_year_b"]</code>, <code>A["clearing_start"]</code>, <code>A["fire_start"]</code>, <code>A["croc_river"]</code>, <code>A["urban_site"]</code>, <code>A["urban_pair"]</code>, <code>A["species"]</code>, <code>A["alpha_pair"]</code>.</li>
+<li>R: <code>A &lt;- my_allocation(123456)</code>, then <code>aoi &lt;- A$tile</code>; <code>A$tile_id$getInfo()</code> must equal your TILE_ID. The same names as Python, with <code>$</code>.</li>
+<li>Then replace the script's area (<code>aoi</code>) and set the years where the script says <code>&lt;-- edit</code> or names your allocation. If the TILE_ID does not match <code>prac00</code>, use the Code Editor results (the Python year picks were tested against the Code Editor block for 400 student numbers; the R helper and the server-side tile have not been run).</li>
+</ul></li>
 <li><strong>Python/R:</strong> submit the notebook or script, with outputs, and its Git history or dated versions. Report the three <strong>check values</strong>. Markers re-run the code with their own Earth Engine credentials.</li>
 <li><strong>QGIS:</strong> submit the Earth Engine export script, the Processing History or graphical model, and the check values.</li>
 <li>The <strong>viva</strong> (AT4) and <strong>supervised AT1</strong> are the same for everyone.</li>
