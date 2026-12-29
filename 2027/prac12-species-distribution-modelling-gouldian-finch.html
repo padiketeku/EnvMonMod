@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prac 12: Species distribution modelling: Gouldian finch · ENV306/506</title><style>
+:root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
+nav.top{background:var(--accent);color:#fff;padding:10px 20px;font-size:14px}nav.top a{color:#fff;margin-right:14px;text-decoration:none;white-space:nowrap}
+nav.top a:hover{text-decoration:underline}nav.sub{background:#e8eef5;padding:6px 20px;font-size:13px}nav.sub a{color:#1f4e79}nav.sub span{color:#5b6672;margin-right:10px}
+h1{color:var(--accent);font-size:1.9em;line-height:1.25;margin:.6em 0 .4em}h2{color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:1.8em}
+h3{color:var(--accent);margin-top:1.4em}h4{margin-top:1.2em}a{color:#0b5cad;text-underline-offset:3px}a code{text-decoration:none;border-bottom:1px solid #9bb8d6}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:#dce6f1}tbody tr:nth-child(even){background:var(--soft)}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);padding:1px 4px;border-radius:3px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.45}pre code{background:none;padding:0}
+pre code span a{display:none}
+details{border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:6px 12px;background:#fafbfc}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.copy{float:right;font-size:12px;margin:0 0 6px 8px;padding:3px 10px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+math[display=block]{display:block;overflow-x:auto;margin:10px 0}
+.kw{color:#a626a4}.dv,.fl,.bn{color:#986801}.st,.ss,.ch{color:#50a14f}.co{color:#7a828a;font-style:italic}.fu{color:#4078f2}.op{color:#0184bc}.cf{color:#a626a4}.at{color:#c18401}.va{color:#e45649}.ot{color:#383a42}
+li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}/*task-list*/
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+@media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
+</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
+<div class="wrap">
+<h1 id="prac-12-species-distribution-modelling-gouldian-finch">Prac 12: Species distribution modelling: Gouldian finch</h1>
+<p><strong>When:</strong> <a href="week11.html">Week 11</a> lab (Wed 6 Oct; Activities 12.1–12.2, after article review 3 on species–landscape relationships in the same lab); the group poster is an optional group exercise (not scheduled in 2027) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac12_species_distribution_model.js"><code>prac12_species_distribution_model.js</code></a> · <strong>ULOs:</strong> 1, 3, 4</p>
+<p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac12_species_distribution_model.py"><code>prac12_species_distribution_model.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac12_species_distribution_model.R"><code>prac12_species_distribution_model.R</code></a> · QGIS <a href="qgis.html">recipe</a>. The Code Editor remains the main environment.</p>
+<p><strong>Purpose.</strong> Model habitat suitability with predictors from earlier pracs (climate from Prac 03, tree cover from Prac 04, fire from Prac 07, water from Prac 08), then test it with spatial cross-validation and model comparison.</p>
+<blockquote>
+<p><strong>Before you start.</strong> Open <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac12_species_distribution_model.js"><code>prac12_species_distribution_model.js</code></a> in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <code>scripts/</code>) into a new script, then <strong>Save as</strong> in your Owner repository. Set <code>STUDENT_NUMBER</code> at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record. You also need an Atlas of Living Australia (ALA) account and the downloaded records (Activity 12.1, steps 1–9); do the download before class if you can, because ALA emails the file and this can take a while.</p>
+</blockquote>
+<blockquote>
+<p><strong>Read first (about 30 min).</strong> Before you start, read these summary notes in the <em>Article review reading list and summary notes</em> (Learnline, and <a href="article-review-notes.html">reference/article-review-notes.md</a>):</p>
+<ul>
+<li><strong>3.1 Stobo-Wilson et al. (2020)</strong>, drivers of mammal richness in the Top End</li>
+<li><strong>3.2 Randin et al. (2020)</strong>, remote sensing in species distribution models</li>
+<li><strong>3.3 Einoder et al. (2023)</strong>, long-unburnt areas, fire size and mammal declines</li>
+</ul>
+<p><strong>Carry these ideas into the prac:</strong></p>
+<ul>
+<li>Species respond to habitat condition, fire pattern, grazing and predators, not only to climate (Stobo-Wilson et al.; Einoder et al.).</li>
+<li>Remote sensing predictors add land cover, habitat structure and disturbance to climate-only models, but each predictor should represent an ecological <strong>process</strong> (Randin et al.).</li>
+<li>Predictors are often correlated (fire and grazing both reduce ground cover), and record dates should match predictor dates.</li>
+</ul>
+</blockquote>
+<h2 id="1-concept-notes">1. Concept notes</h2>
+<p><strong>Species distribution models (SDMs)</strong> relate where a species occurs to environmental predictors, then predict <strong>relative habitat suitability</strong> across a landscape. They link landscape pattern to species and are used in threatened-species planning, reserve design and impact assessment.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>In this prac</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Response</td>
+<td>Presence records from the Atlas of Living Australia (ALA), with <strong>background</strong> points instead of true absences</td>
+</tr>
+<tr class="even">
+<td>Predictors</td>
+<td>Climate (WorldClim), terrain, NDVI (mean and dry season), MODIS tree cover, fire frequency, late-fire frequency, distance to permanent water</td>
+</tr>
+<tr class="odd">
+<td>Algorithms</td>
+<td>Random Forest (probability) and Maxent (<code>ee.Classifier.amnhMaxent</code>)</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>ROC curve and AUC on held-out data, random vs <strong>spatial-block</strong> cross-validation; variable importance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gouldian finch</strong> (<em>Erythrura gouldiae</em>) is a threatened granivore of tropical savanna. It depends on seeding grasses, hollow-bearing eucalypts for nesting, and daily access to surface water. Frequent late dry season fires and grazing reduce its food, so fire-regime predictors are ecologically relevant.</p>
+<p><strong>Pitfalls.</strong></p>
+<ul>
+<li><strong>Sampling bias:</strong> records cluster near roads and towns. Thin the records, and consider a target-group background.</li>
+<li><strong>Spatial autocorrelation:</strong> random cross-validation inflates AUC, so use spatial blocks (Roberts et al., 2017).</li>
+<li><strong>Presence-background output:</strong> the model gives <em>relative</em> suitability, not probability of occurrence.</li>
+<li><strong>Equilibrium:</strong> the model assumes the species occupies all suitable habitat.</li>
+<li><strong>Transferability:</strong> predictions to new times or places are risky.</li>
+</ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model</td>
+<td>Maxent (presence–background)</td>
+<td>Designed for presence-only records such as ALA data</td>
+<td>GLM/GAM with pseudo-absences</td>
+<td>Phillips et al. (2006); Elith et al. (2011)</td>
+</tr>
+<tr class="even">
+<td>Comparison model</td>
+<td>Random Forest on presences and background</td>
+<td>Strong performer in presence-only benchmarks</td>
+<td>Boosted regression trees</td>
+<td>Valavi et al. (2022)</td>
+</tr>
+<tr class="odd">
+<td>Sampling bias</td>
+<td>Spatial thinning and a defined background region (or target-group background)</td>
+<td>Clustered records near roads and towns otherwise dominate the model</td>
+<td>No correction</td>
+<td>Aiello-Lammens et al. (2015); Phillips et al. (2009)</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>AUC on test data and on spatial blocks</td>
+<td>Random splits overstate accuracy when records are clustered</td>
+<td>Random k-fold only</td>
+<td>Fielding &amp; Bell (1997); Roberts et al. (2017)</td>
+</tr>
+<tr class="odd">
+<td>Platform</td>
+<td>SDM in Earth Engine</td>
+<td>Predictors and model in one place, for the whole NT</td>
+<td>R (dismo, maxnet)</td>
+<td>Crego et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
+<h2 id="2-practical-activities">2. Practical activities</h2>
+<p><strong>Activity 12.1 – Get the records and fit the model.</strong></p>
+<p><em>Download the records from the Atlas of Living Australia</em> (steps from the ALA help pages <a href="https://support.ala.org.au/support/solutions/articles/6000196714-how-to-download-occurrence-records">How to download occurrence records</a> and <a href="https://support.ala.org.au/support/solutions/articles/6000249564-how-to-use-facets-to-filter-ala-data">How to use facets to filter ALA data</a>; the website layout can change slightly).</p>
+<ol type="1">
+<li>Go to <a href="https://www.ala.org.au">ala.org.au</a> and log in (create a free account if you do not have one). ALA asks you to be logged in before you download.</li>
+<li>Search for the species by its scientific name (<em>Erythrura gouldiae</em> for the teaching example) and open its <strong>occurrence records</strong> (the list of records, not the species page).</li>
+<li>Narrow the records with the filters (facets) in <strong>Narrow your search</strong> on the left. If a filter category is missing, click <strong>Customise filters</strong>, tick it and click <strong>Update</strong>. Use <strong>Choose more</strong> to select several values at once.
+<ul>
+<li><strong>State or Territory</strong> (under Location): Northern Territory.</li>
+<li><strong>Year</strong> or <strong>Year (by decade)</strong> (under Event): 2000 onwards.</li>
+<li><strong>Coordinate uncertainty (in metres)</strong> (under Location): only values below 1,000 m.</li>
+<li>If you cannot set the year or uncertainty filter on the website, skip it here and do it in the spreadsheet (step 7).</li>
+</ul></li>
+<li>Click <strong>Download</strong> (top right), choose <strong>Occurrence records</strong>, and choose <strong>CSV</strong> as the file format. <strong>Customised download</strong> lets you choose the fields; otherwise the full Darwin Core file is fine.</li>
+<li>Select the <strong>reason for the download</strong> that fits (this is university coursework) and click <strong>Next</strong>.</li>
+<li>ALA prepares the file and emails you a link (or click <strong>Download now</strong> on the progress page; past downloads are under <strong>My Downloads</strong>). If the file arrives as a .zip, unzip it and open the CSV of records inside.</li>
+<li>Open the CSV in a spreadsheet. If you could not filter on the website, delete the rows with a year before 2000, and the rows with an empty or ≥ 1000 value in the coordinate-uncertainty column (<code>coordinateUncertaintyInMeters</code>).</li>
+<li>Keep only these columns and delete the rest: <code>decimalLongitude</code>, <code>decimalLatitude</code>, <code>eventDate</code> (or <code>year</code>), <code>coordinateUncertaintyInMeters</code> and <code>scientificName</code>. (If your file's headings differ slightly, keep the columns that hold the decimal longitude and latitude, the date, the uncertainty and the name.) Delete any row with an empty longitude or latitude.</li>
+<li><strong>Save as</strong> CSV (comma-separated). Record in your results log how many rows (records) remain.</li>
+</ol>
+<p><em>Upload the records to Earth Engine</em> (steps from the Earth Engine guide <a href="https://developers.google.com/earth-engine/guides/table_upload">Importing table data</a>).</p>
+<ol start="10" type="1">
+<li>In the Code Editor open the <strong>Assets</strong> tab, click <strong>NEW</strong> and choose <strong>CSV file</strong> under <strong>Table Upload</strong>. Click <strong>SELECT</strong> and choose your CSV.</li>
+<li>Give the asset a name, e.g. <code>gouldian_finch_ALA</code>.</li>
+<li>Open <strong>Advanced options</strong> and type the column names for the coordinates: x (longitude) column <code>decimalLongitude</code>, y (latitude) column <code>decimalLatitude</code>. This is essential: it turns every row into a point. (The upload looks for columns called <code>longitude</code> and <code>latitude</code> unless you set them here.)</li>
+<li>Click <strong>OK</strong> to start the upload and wait until the task finishes in the <strong>Tasks</strong> tab. Then refresh the <strong>Assets</strong> tab, click the new asset and copy its ID (it looks like <code>projects/YOUR_PROJECT/assets/gouldian_finch_ALA</code>).</li>
+</ol>
+<p><em>Run the script up to the mute marker.</em> The script has one mute marker: a line holding only <code>/*</code> just below section <code>2 Data: occurrences</code> (it follows a comment that starts <code>STOP HERE on the first Run</code>). Everything below it is switched off until you delete it. Do <strong>not</strong> delete the final line <code>/* */</code> at the very end.</p>
+<ol start="14" type="1">
+<li>In the <code>SETTINGS: species, presence asset and poster options</code> section, paste your asset ID between the quotes of <code>FINCH_ASSET</code>. Leave <code>USE_MY_TILE = false</code>, <code>USE_MY_SPECIES = false</code> and the poster settings as they are. Click <strong>Run</strong>.</li>
+<li>Read the Console: <code>Species modelled</code> (Gouldian finch), <code>2: Records in your uploaded asset</code>, <code>2: Records inside the NT</code> and <code>2: Status</code>. Record the two counts. On the map, check <code>2: Records inside the NT</code> (red dots) and <code>2: Modelling region (records bbox + 150 km, within the NT)</code> (blue outline).
+<ul>
+<li>Check: <code>2: Records in your uploaded asset</code> equals the number of rows you saved in step 9, and <code>2: Records inside the NT</code> is the same or smaller.</li>
+<li>If <code>2: Records inside the NT</code> is 0 (and <code>2: Status</code> says <code>NO RECORDS INSIDE THE NT</code>), the rows were not turned into points: delete the asset and upload again (steps 10–13), setting the x and y columns in <strong>Advanced options</strong>.</li>
+<li>If the Console shows an error that the asset cannot be found, the ID in <code>FINCH_ASSET</code> is wrong: copy it again from the Assets tab.</li>
+</ul></li>
+<li>When <code>2: Status</code> starts with <code>OK</code>, delete the <code>/*</code> line below section 2 and click <strong>Run</strong> again (allow a few minutes).</li>
+</ol>
+<p><em>Read the model results.</em> The modelling region (blue outline) is the records' bounding box plus 150 km, clipped to the NT; background points and the suitability maps cover only this region, not the whole NT.</p>
+<ol start="17" type="1">
+<li>Read <code>2b: Predictors used (12 unless DROP_PREDICTORS removes some)</code> and justify each predictor ecologically in your results log (12 bands at 1 km, EPSG:3577).</li>
+<li>Read <code>3: Presences with all predictor values (before thinning)</code>, <code>3: Thinned presences (one per 1 km cell)</code> and <code>3: Background points (random)</code>. Record them.
+<ul>
+<li>Check: thinned ≤ before thinning ≤ <code>2: Records inside the NT</code>, and the background count is at most 5,000.</li>
+</ul></li>
+<li>Read <code>Random Forest test AUC</code> and <code>Maxent test AUC</code> (random 70/30 split) and the charts <code>Random Forest ROC curve</code> and <code>Maxent ROC curve</code>. Record both AUCs.
+<ul>
+<li>Check: each AUC is between 0 and 1 (0.5 = no better than random).</li>
+</ul></li>
+<li>Read the chart <code>RF variable importance</code> and record the three most important predictors.</li>
+<li>Turn on <code>Suitability — Random Forest</code>, <code>Suitability — Maxent</code> and <code>Presences (thinned)</code>, and note where the two models disagree.</li>
+</ol>
+<p><strong>If few records remain.</strong> A model built on very few thinned presences is unstable (the AUC values change a lot when anything changes). If <code>3: Thinned presences (one per 1 km cell)</code> is small, in this order: (1) check that you did not filter out more than intended (e.g. the State filter); (2) relax the coordinate uncertainty limit (for example keep records up to 2,000 m) and say so in your results log; (3) for your own species in AT4, ask staff before going further. Never invent or copy records you did not download.</p>
+<blockquote>
+<p><strong>Reading link (notes 3.1–3.3), for step 17.</strong> Use Randin et al. to link each predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000, but the NDVI and tree-cover predictors cover 2015–2024 and fire 2005–2024: note the date mismatch.</p>
+</blockquote>
+<p><strong>Activity 12.2 – Validation and model comparison.</strong></p>
+<ol type="1">
+<li><strong>Compare</strong> the random split with the 50 km spatial blocks (section <code>4c Spatial block cross-validation (50 km blocks, 5 folds)</code>, already in the script). Read <code>4c: Spatial-block CV (RF) per fold</code> and <code>4c: Mean spatial-block AUC (compare with the random-split AUC above)</code>, and record how much lower or higher it is than <code>Random Forest test AUC</code>. Turn on <code>4c: Presences (inspect fold property)</code> and click a few points with the Inspector to see their <code>fold</code>.
+<ul>
+<li>Check: the <code>n_test_presences</code> values of the five folds add up to <code>3: Thinned presences (one per 1 km cell)</code> (every presence is in exactly one fold). A fold with very few presences gives an unstable AUC.</li>
+</ul></li>
+<li><strong>Suitability in an area.</strong> Read <code>5b: Mean suitability in AREA (0–1)</code> and <code>5b: Share of AREA with suitability &gt; 0.5 (0–1; × 100 = %)</code> (each lists <code>suitability_RF</code> and <code>suitability_Maxent</code>), and <code>5b: Number of 1 km pixels with a suitability value in AREA</code>. With <code>USE_MY_TILE = false</code> AREA is the whole Daly River catchment (<code>Running on</code> says <code>teaching example: Daly River catchment</code>; black outline <code>5b: AREA outline</code>). Record the values.
+<ul>
+<li>Check: every mean and share is between 0 and 1.</li>
+</ul></li>
+<li><strong>Your tile</strong> (assessment work: can be finished after class). Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. <code>Running on</code> should show your tile ID (the same as in prac00). Record the step 2 values for your tile.
+<ul>
+<li>Check: <code>5b: Number of 1 km pixels with a suitability value in AREA</code> is about 400 (a 20 km tile is 400 km² = 400 pixels of 1 km²). Clearly fewer means part of your tile has no suitability value (outside the modelling region or a masked predictor): say so when you report the mean. If it is 0 (and the mean is empty), your tile lies outside the modelling region.</li>
+</ul></li>
+<li>Start the export <code>Prac12_suitability_finch_example</code> (or <code>…_mytile</code>) in the <strong>Tasks</strong> tab if you want the GeoTIFF.</li>
+</ol>
+<p><strong>Group poster (optional group exercise, not scheduled in 2027).</strong> Each poster group (P1–P4; these are not the AT4 check-in Groups A and B) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.</p>
+<ul>
+<li><strong>P1 – Spatial blocks vs random split.</strong> No setting to change for the first comparison: use Activity 12.2 step 1. Then change <code>BLOCK</code> in section <code>4c Spatial block cross-validation (50 km blocks, 5 folds)</code> to <code>25000</code> and to <code>100000</code> (metres), click <strong>Run</strong> each time and record <code>4c: Mean spatial-block AUC (compare with the random-split AUC above)</code> and the <code>n_test_presences</code> per fold.</li>
+<li><strong>P2 – Target-group background.</strong> Download from ALA (steps 1–9) the records of a group of related species recorded in the same region by similar surveys (for example other finches or other savanna birds; agree the list with your group and state it on the poster), and upload them as a second asset (steps 10–13). Paste its ID into <code>TARGET_GROUP_ASSET</code> and set <code>BACKGROUND = 'targetGroup'</code>. Click <strong>Run</strong>.
+<ul>
+<li>Check: the Console line now reads <code>3: Background points (target group)</code> and its count is above 0 and at most 5,000. If it is 0, the target-group asset has no points inside the modelling region (re-check the upload).</li>
+</ul></li>
+<li><strong>P3 – Predictor set without fire.</strong> Set <code>DROP_PREDICTORS = ['fire_freq', 'late_fire_freq']</code>. Click <strong>Run</strong>.
+<ul>
+<li>Check: <code>2b: Predictors used (12 unless DROP_PREDICTORS removes some)</code> lists 10 names without <code>fire_freq</code> and <code>late_fire_freq</code>, and the <code>RF variable importance</code> chart has no fire bars.</li>
+</ul></li>
+<li><strong>P4 – Maxent feature types.</strong> Set <code>MAXENT_FEATURES</code> to <code>'linear'</code>, then <code>'linearQuadratic'</code>, <code>'linearHinge'</code> and <code>'all'</code> (the class run uses <code>'auto'</code>, where Maxent chooses the features itself). Click <strong>Run</strong> each time and record <code>Maxent test AUC</code>, and compare the <code>Suitability — Maxent</code> maps (smooth or patchy?).
+<ul>
+<li>Check: <code>Poster settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES</code> shows the value you set; the Random Forest numbers do not change between these runs (only Maxent uses this setting).</li>
+</ul></li>
+</ul>
+<blockquote>
+<p><strong>Reading link (notes 3.1 and 3.3).</strong> Group P3 removes the fire predictors. Both papers suggest that fire pattern matters to savanna fauna, so predict the effect before you run it, then explain the result. If removing fire changes little, check whether another predictor (for example tree cover or NDVI) is carrying the same information, the correlated-predictor problem raised in the notes.</p>
+</blockquote>
+<blockquote>
+<p><strong>Using your assigned species (AT4 elective a).</strong> Your species is printed in the Console as <code>Your assigned species (AT4 elective a)</code> (it is <code>MY_SPECIES</code> in the MY ALLOCATION block).</p>
+<ol type="1">
+<li>Download its records from ALA exactly as in Activity 12.1 steps 1–9, using its scientific name.</li>
+<li>Upload them as a separate asset (steps 10–13), named for the species, e.g. <code>northern_quoll_ALA</code>, and paste the ID into <code>MY_SPECIES_ASSET</code> (SETTINGS section).</li>
+<li>Set <code>USE_MY_SPECIES = true</code> (and <code>USE_MY_TILE = true</code> for your tile) and click <strong>Run</strong>. <code>Species modelled</code> must now show your species. The export name contains <code>myspecies</code>.</li>
+<li>Record-count check: record <code>2: Records in your uploaded asset</code>, <code>2: Records inside the NT</code> and <code>3: Thinned presences (one per 1 km cell)</code>, and follow "If few records remain" above if the thinned count is small.</li>
+<li>Sensitive species: ALA states that records of sensitive species are generalised (their locations are made less precise), and its filters include a <strong>Sensitive</strong> category (under Assertions). Several assigned species are threatened: check the coordinate uncertainty column, and report it if you keep records less precise than the 1 km pixel.</li>
+</ol>
+</blockquote>
+<p><strong>Key code</strong> (copied from <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac12_species_distribution_model.js"><code>prac12_species_distribution_model.js</code></a>, section <code>4 Models</code>; run the full script for the complete workflow):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MAXENT_OPTIONS <span class="op">=</span> {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">auto</span><span class="op">:</span>            {<span class="dt">autoFeature</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">linear</span><span class="op">:</span>          {<span class="dt">autoFeature</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">linear</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">quadratic</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">product</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">threshold</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">hinge</span><span class="op">:</span> <span class="kw">false</span>}<span class="op">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">linearQuadratic</span><span class="op">:</span> {<span class="dt">autoFeature</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">linear</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">quadratic</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">product</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">threshold</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">hinge</span><span class="op">:</span> <span class="kw">false</span>}<span class="op">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">linearHinge</span><span class="op">:</span>     {<span class="dt">autoFeature</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">linear</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">quadratic</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">product</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">threshold</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">hinge</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">all</span><span class="op">:</span>             {<span class="dt">autoFeature</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">linear</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">quadratic</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">product</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">threshold</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">hinge</span><span class="op">:</span> <span class="kw">true</span>}</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<h2 id="3-challenge-questions-knowledge-check">3. Challenge questions (knowledge check)</h2>
+<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 elective (a) and the AT4 viva.</p>
+<p><strong>Core</strong></p>
+<ol type="1">
+<li>Why do SDMs use background points rather than absences with ALA data?</li>
+<li>Which predictors matter most? Does that fit Gouldian finch ecology (fire, seeding grasses, water, hollows)?</li>
+<li>Why does AUC drop with spatial blocks, and which estimate should a manager trust?</li>
+<li>Where do RF and Maxent disagree, and why might the models over-predict near towns?</li>
+<li>How could NT fire managers use the map, and what must they be told about its limits?</li>
+</ol>
+<p><strong>Extension (ENV506)</strong></p>
+<ol type="1">
+<li>Correct sampling bias with a target-group background (other ALA savanna bird records; <code>BACKGROUND = 'targetGroup'</code>), and compare the maps.</li>
+<li>Add GEDI canopy height (Prac 11) as a proxy for hollow-bearing trees. Does it improve the model?</li>
+<li>Project the model under +1.5 °C, and critique SDM transferability.</li>
+</ol>
+<h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
+<ul>
+<li><strong>AT4 elective (a), habitat suitability:</strong> model your assigned species in the Daly River Catchment with spatial-block cross-validation, and test the effect of the clearing you mapped in Part 2.</li>
+<li>If you do the optional group poster (not scheduled in 2027), its Q&amp;A is practice for the AT4 viva.</li>
+</ul>
+<h2 id="5-reading">5. Reading</h2>
+<ul>
+<li>Crego, R. D., Stabach, J. A., &amp; Connette, G. (2022). Implementation of species distribution models in Google Earth Engine. <em>Diversity and Distributions, 28</em>(5), 904–916. <a href="https://doi.org/10.1111/ddi.13491">https://doi.org/10.1111/ddi.13491</a></li>
+<li>Valavi, R., Guillera-Arroita, G., Lahoz-Monfort, J. J., &amp; Elith, J. (2022). Predictive performance of presence-only species distribution models: A benchmark study with reproducible code. <em>Ecological Monographs, 92</em>(1), e01486. <a href="https://doi.org/10.1002/ecm.1486">https://doi.org/10.1002/ecm.1486</a></li>
+<li>Elith, J., et al. (2011). A statistical explanation of MaxEnt for ecologists. <em>Diversity and Distributions, 17</em>, 43–57. <a href="https://doi.org/10.1111/j.1472-4642.2010.00725.x">https://doi.org/10.1111/j.1472-4642.2010.00725.x</a></li>
+<li>Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>, 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Phillips, S. J., Anderson, R. P., &amp; Schapire, R. E. (2006). Maximum entropy modeling of species geographic distributions. <em>Ecological Modelling, 190</em>, 231–259. <a href="https://doi.org/10.1016/j.ecolmodel.2005.03.026">https://doi.org/10.1016/j.ecolmodel.2005.03.026</a></li>
+<li>Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. <em>Biological Conservation, 247</em>, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a> (article review notes)</li>
+<li>Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. <em>Remote Sensing of Environment, 239</em>, 111626. <a href="https://doi.org/10.1016/j.rse.2019.111626">https://doi.org/10.1016/j.rse.2019.111626</a> (article review notes)</li>
+<li>Einoder, L. D., et al. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. <em>Journal of Applied Ecology</em>. <a href="https://doi.org/10.1111/1365-2664.14482">https://doi.org/10.1111/1365-2664.14482</a> (article review notes)</li>
+<li>Aiello-Lammens, M. E., Boria, R. A., Radosavljevic, A., Vilela, B., &amp; Anderson, R. P. (2015). spThin: An R package for spatial thinning of species occurrence records for use in ecological niche models. <em>Ecography, 38</em>(5), 541–545. <a href="https://doi.org/10.1111/ecog.01132">https://doi.org/10.1111/ecog.01132</a></li>
+<li>Phillips, S. J., Dudík, M., Elith, J., et al. (2009). Sample selection bias and presence-only distribution models: Implications for background and pseudo-absence data. <em>Ecological Applications, 19</em>(1), 181–197. <a href="https://doi.org/10.1890/07-2153.1">https://doi.org/10.1890/07-2153.1</a></li>
+<li>Fielding, A. H., &amp; Bell, J. F. (1997). A review of methods for the assessment of prediction errors in conservation presence/absence models. <em>Environmental Conservation, 24</em>(1), 38–49. <a href="https://doi.org/10.1017/S0376892997000088">https://doi.org/10.1017/S0376892997000088</a></li>
+</ul>
+<h2 id="full-scripts">Full scripts</h2>
+<p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
+<details>
+<summary><strong>prac12_species_distribution_model.js</strong> (426 lines)</summary>
+
+<div class="sourceCode" id="cb2"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Prac 12 — Habitat suitability / species distribution model: Gouldian finch (Erythrura gouldiae), NT</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Presence data: Atlas of Living Australia (ala.org.au) → download occurrences (CSV), keep records since 2000 with</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"> *   coordinate uncertainty &lt; 1 km. Upload to GEE: Assets → NEW → CSV file → in Advanced options set the X column to</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"> *   decimalLongitude and the Y column to decimalLatitude → copy the asset ID into FINCH_ASSET (SETTINGS section).</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"> *   The prac page (Activity 12.1) gives the ALA download steps one by one.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * Models: Random Forest (probability) and Maxent (ee.Classifier.amnhMaxent) with background points.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT THIS SCRIPT DOES:</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Asks: where in the NT is habitat suitable for the endangered Gouldian finch (or your assigned species)?</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Links ALA presence records to climate, vegetation, fire and water layers, compares them with background points</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"> *   drawn from the modelling region (the records&#39; bounding box + 150 km, clipped to the NT), and fits two models</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (Random Forest and Maxent). It maps suitability (0–1), tests the models with a random split and with</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"> *   spatial-block cross-validation, and summarises suitability in AREA (the Daly catchment, or your tile).</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"> * HOW TO USE IT:</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (2) Upload the presence data (prac page, Activity 12.1), then EDIT FINCH_ASSET in the SETTINGS section:</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"> *       Code Editor → Assets tab → click the uploaded asset → copy its ID (it looks like</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"> *       projects/YOUR_PROJECT/assets/gouldian_finch_ALA) and paste it between the quotes.</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (3) Click Run. The script stops at the mute marker below section 2 (a line holding only &quot;/*&quot;), so the first</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"> *       Run shows only the record counts and the modelling region. Check the counts, then delete that &quot;/*&quot; line</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"> *       and click Run again for the models. The cross-validation in 4c trains five extra models: allow a few minutes.</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (4) Read the Console, turn layers on/off in the Map&#39;s Layers list, and start the export in the Tasks tab.</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Other settings (SETTINGS section): USE_MY_TILE (area for the suitability summary), USE_MY_SPECIES and</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"> *   MY_SPECIES_ASSET (your assigned species, AT4 elective a), and the poster settings BACKGROUND,</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"> *   TARGET_GROUP_ASSET, DROP_PREDICTORS and MAXENT_FEATURES.</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT YOU WILL SEE:</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *   First Run (mute marker in place): Console: species modelled, records in the asset, records inside the NT, and</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *   a status line; Map: the records and the modelling region.</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   After deleting the mute marker: Map: Suitability — Random Forest; Suitability — Maxent (off); thinned presences</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (red); presences with their fold number (4c, off; click with the Inspector to see &#39;fold&#39;); AREA outline.</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Console: presences with predictor values and thinned presence counts; background count; test AUC and ROC curve</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   for RF and Maxent; spatial-block AUC per fold and its mean; RF variable importance bar chart; mean suitability</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *   and share above 0.5 in AREA.</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co"> * DATA:</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Your uploaded asset: presences of the species from the Atlas of Living Australia (points, since 2000).</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - FAO/GAUL/2015/level1 — state boundaries (NT outline).</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - WWF/HydroATLAS/v1/Basins/level05 — Daly catchment outline (from the MY ALLOCATION block).</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - WORLDCLIM/V1/BIO — WorldClim bioclimatic variables, ~1 km, 1960–1990 climate averages.</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - MODIS/061/MOD13A3 — MODIS monthly NDVI, 1 km, 2015–2024.</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - MODIS/061/MOD44B — MODIS yearly percent tree cover, 250 m, 2015–2024.</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - MODIS/061/MCD64A1 — MODIS monthly burned area (BurnDate), 500 m, 2005–2024.</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - JRC/GSW1_4/GlobalSurfaceWater (&#39;occurrence&#39;) — 30 m, 1984–2021.</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co"> *   All predictors are resampled to 1 km (SCALE) in EPSG:3577.</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac12-species-distribution-modelling-gouldian-finch.md</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 12 and AT4 elective (a).</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Building a multi-band predictor stack and fixing its projection and scale (reproject).</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - sampleRegions (values at points) vs sample (values at random pixels); distinct() to thin points.</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Classifiers in PROBABILITY mode (Random Forest, Maxent) and classify() for maps and tables.</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Server-side lists, arrays and map() to compute ROC curves and AUC.</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="co"> * Q = core (ENV306 and ENV506). EXT = ENV506 extension.</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="co"> ****/</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> COHORT_SALT <span class="op">=</span> <span class="dv">2027</span><span class="op">;</span>        <span class="co">// staff only: rotates allocations between cohorts. Do not change.</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (STUDENT_NUMBER <span class="op">===</span> <span class="dv">123456</span>) {</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">&#39;⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="co">// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">pickC</span>(list<span class="op">,</span> k) { <span class="cf">return</span> list[(STUDENT_NUMBER <span class="op">*</span> k <span class="op">+</span> COHORT_SALT) <span class="op">%</span> list<span class="op">.</span><span class="at">length</span>]<span class="op">;</span> }</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">rangeC</span>(a<span class="op">,</span> b) { <span class="kw">var</span> out <span class="op">=</span> []<span class="op">;</span> <span class="cf">for</span> (<span class="kw">var</span> y <span class="op">=</span> a<span class="op">;</span> y <span class="op">&lt;=</span> b<span class="op">;</span> y<span class="op">++</span>) out<span class="op">.</span><span class="fu">push</span>(y)<span class="op">;</span> <span class="cf">return</span> out<span class="op">;</span> }</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="co">// Your personal years and settings (plain numbers and text, usable anywhere in the script).</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT3_YEAR <span class="op">=</span> <span class="fu">pickC</span>(<span class="fu">rangeC</span>(<span class="dv">2005</span><span class="op">,</span> <span class="dv">2024</span>)<span class="op">,</span> <span class="dv">31</span>)<span class="op">;</span>                     <span class="co">// AT3 focus year (Pracs 02–03)</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT1_GAP <span class="op">=</span> <span class="fu">pickC</span>([<span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">8</span>]<span class="op">,</span> <span class="dv">17</span>)<span class="op">;</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT1_YEAR_A <span class="op">=</span> <span class="fu">pickC</span>(<span class="fu">rangeC</span>(<span class="dv">2014</span><span class="op">,</span> <span class="dv">2024</span> <span class="op">-</span> MY_AT1_GAP)<span class="op">,</span> <span class="dv">37</span>)<span class="op">;</span>      <span class="co">// AT1 years (Prac 05)</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT1_YEAR_B <span class="op">=</span> MY_AT1_YEAR_A <span class="op">+</span> MY_AT1_GAP<span class="op">;</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_CLEARING_START <span class="op">=</span> <span class="fu">pickC</span>([<span class="dv">2019</span><span class="op">,</span> <span class="dv">2020</span>]<span class="op">,</span> <span class="dv">13</span>)<span class="op">;</span>                     <span class="co">// AT4 Part 2 clearing period: START to START + 4</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_FIRE_START <span class="op">=</span> <span class="fu">pickC</span>([<span class="dv">2010</span><span class="op">,</span> <span class="dv">2011</span>]<span class="op">,</span> <span class="dv">11</span>)<span class="op">;</span>                         <span class="co">// AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_CROC_RIVER <span class="op">=</span> <span class="fu">pickC</span>([<span class="st">&#39;Adelaide&#39;</span><span class="op">,</span> <span class="st">&#39;Mary&#39;</span><span class="op">,</span> <span class="st">&#39;Daly&#39;</span><span class="op">,</span> <span class="st">&#39;Liverpool&#39;</span><span class="op">,</span> <span class="st">&#39;Blyth&#39;</span><span class="op">,</span> <span class="st">&#39;Glyde&#39;</span>]<span class="op">,</span> <span class="dv">19</span>)<span class="op">;</span>   <span class="co">// elective (c)</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_URBAN_SITE <span class="op">=</span> <span class="fu">pickC</span>([<span class="st">&#39;Palmerston&#39;</span><span class="op">,</span> <span class="st">&#39;Darwin northern suburbs&#39;</span><span class="op">,</span> <span class="st">&#39;Litchfield rural fringe&#39;</span><span class="op">,</span> <span class="st">&#39;Katherine&#39;</span><span class="op">,</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>                           <span class="st">&#39;Alice Springs&#39;</span><span class="op">,</span> <span class="st">&#39;Nhulunbuy&#39;</span>]<span class="op">,</span> <span class="dv">23</span>)<span class="op">;</span>                                  <span class="co">// elective (d)</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_URBAN_PAIR <span class="op">=</span> <span class="fu">pickC</span>([[<span class="dv">2016</span><span class="op">,</span> <span class="dv">2024</span>]<span class="op">,</span> [<span class="dv">2017</span><span class="op">,</span> <span class="dv">2025</span>]<span class="op">,</span> [<span class="dv">2018</span><span class="op">,</span> <span class="dv">2025</span>]<span class="op">,</span> [<span class="dv">2016</span><span class="op">,</span> <span class="dv">2023</span>]]<span class="op">,</span> <span class="dv">29</span>)<span class="op">;</span>        <span class="co">// elective (d)</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_SPECIES <span class="op">=</span> <span class="fu">pickC</span>([<span class="st">&#39;Gouldian finch (Erythrura gouldiae)&#39;</span><span class="op">,</span> <span class="st">&#39;Partridge pigeon (Geophaps smithii)&#39;</span><span class="op">,</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;Northern quoll (Dasyurus hallucatus)&#39;</span><span class="op">,</span> <span class="st">&#39;Black-footed tree-rat (Mesembriomys gouldii)&#39;</span><span class="op">,</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;Brush-tailed rabbit-rat (Conilurus penicillatus)&#39;</span><span class="op">,</span> <span class="st">&#39;Red goshawk (Erythrotriorchis radiatus)&#39;</span>]<span class="op">,</span> <span class="dv">43</span>)<span class="op">;</span>   <span class="co">// elective (a)</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_ALPHA_PAIR <span class="op">=</span> <span class="fu">pickC</span>([[<span class="dv">2018</span><span class="op">,</span> <span class="dv">2024</span>]<span class="op">,</span> [<span class="dv">2019</span><span class="op">,</span> <span class="dv">2024</span>]<span class="op">,</span> [<span class="dv">2018</span><span class="op">,</span> <span class="dv">2023</span>]<span class="op">,</span> [<span class="dv">2019</span><span class="op">,</span> <span class="dv">2023</span>]]<span class="op">,</span> <span class="dv">41</span>)<span class="op">;</span>        <span class="co">// elective (b)</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="co">// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google&#39;s servers).</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_DALY <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">&#39;WWF/HydroATLAS/v1/Basins/level05&#39;</span>)</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filterBounds</span>(ee<span class="op">.</span><span class="at">Geometry</span><span class="op">.</span><span class="fu">Point</span>([<span class="fl">131.25</span><span class="op">,</span> <span class="op">-</span><span class="fl">14.07</span>]))<span class="op">.</span><span class="fu">geometry</span>()<span class="op">;</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_GRID <span class="op">=</span> MY_DALY<span class="op">.</span><span class="fu">coveringGrid</span>(ee<span class="op">.</span><span class="fu">Projection</span>(<span class="st">&#39;EPSG:3577&#39;</span>)<span class="op">.</span><span class="fu">atScale</span>(<span class="dv">20000</span>))</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">map</span>(<span class="kw">function</span>(cell) {</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>    <span class="kw">var</span> inside <span class="op">=</span> cell<span class="op">.</span><span class="fu">geometry</span>()<span class="op">.</span><span class="fu">intersection</span>(MY_DALY<span class="op">,</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">area</span>(<span class="dv">100</span>)<span class="op">.</span><span class="fu">divide</span>(cell<span class="op">.</span><span class="fu">geometry</span>()<span class="op">.</span><span class="fu">area</span>(<span class="dv">100</span>))<span class="op">;</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cell<span class="op">.</span><span class="fu">set</span>(<span class="st">&#39;inside&#39;</span><span class="op">,</span> inside)<span class="op">;</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">gt</span>(<span class="st">&#39;inside&#39;</span><span class="op">,</span> <span class="fl">0.99</span>))<span class="op">.</span><span class="fu">sort</span>(<span class="st">&#39;system:index&#39;</span>)</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">map</span>(<span class="kw">function</span>(cell) { <span class="cf">return</span> cell<span class="op">.</span><span class="fu">setGeometry</span>(cell<span class="op">.</span><span class="fu">geometry</span>()<span class="op">.</span><span class="fu">transform</span>(<span class="st">&#39;EPSG:4326&#39;</span><span class="op">,</span> <span class="dv">10</span>))<span class="op">;</span> })</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">sort</span>(<span class="st">&#39;system:index&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_TILE_INDEX <span class="op">=</span> ee<span class="op">.</span><span class="fu">Number</span>(STUDENT_NUMBER)<span class="op">.</span><span class="fu">multiply</span>(<span class="dv">7919</span>)<span class="op">.</span><span class="fu">add</span>(COHORT_SALT)<span class="op">.</span><span class="fu">mod</span>(MY_GRID<span class="op">.</span><span class="fu">size</span>())<span class="op">;</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_TILE <span class="op">=</span> ee<span class="op">.</span><span class="fu">Feature</span>(MY_GRID<span class="op">.</span><span class="fu">toList</span>(MY_GRID<span class="op">.</span><span class="fu">size</span>())<span class="op">.</span><span class="fu">get</span>(MY_TILE_INDEX))<span class="op">.</span><span class="fu">geometry</span>()<span class="op">;</span>   <span class="co">// your 20 km tile</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_TILE_ID <span class="op">=</span> ee<span class="op">.</span><span class="fu">String</span>(<span class="st">&#39;DALY-&#39;</span>)<span class="op">.</span><span class="fu">cat</span>(MY_TILE_INDEX<span class="op">.</span><span class="fu">int</span>()<span class="op">.</span><span class="fu">format</span>(<span class="st">&#39;%03d&#39;</span>))<span class="op">;</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;MY ALLOCATION — student&#39;</span><span class="op">,</span> STUDENT_NUMBER<span class="op">,</span> <span class="st">&#39;tile&#39;</span><span class="op">,</span> MY_TILE_ID)<span class="op">;</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== </span><span class="re">END</span><span class="co"> MY ALLOCATION =====================</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- RUN ON: the teaching example, or MY TILE ----------</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="co">// false = the teaching example used in class. true = your own tile and years (assessment work).</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="co">// Nothing else needs editing to switch: every section below uses AREA and the years set here.</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> USE_MY_TILE <span class="op">=</span> <span class="kw">false</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT: true for your own tile</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="co">// AREA is only used for the suitability summary in section 5b (mean suitability and share above 0.5).</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="co">// Teaching example: the whole Daly River catchment (MY_DALY, from the MY ALLOCATION block).</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> TEACHING_AREA <span class="op">=</span> MY_DALY<span class="op">;</span></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> AREA <span class="op">=</span> USE_MY_TILE <span class="op">?</span> MY_TILE <span class="op">:</span> TEACHING_AREA<span class="op">;</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;Running on&#39;</span><span class="op">,</span> USE_MY_TILE <span class="op">?</span> MY_TILE_ID <span class="op">:</span> <span class="st">&#39;teaching example: Daly River catchment&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- SETTINGS: species, presence asset and poster options ----------</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="co">// Species. false = Gouldian finch (the teaching example). true = your assigned species (AT4 elective a):</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="co">// upload its ALA records the same way and paste the asset ID into MY_SPECIES_ASSET.</span></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> USE_MY_SPECIES <span class="op">=</span> <span class="kw">false</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT: true for your assigned species</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> FINCH_ASSET <span class="op">=</span> <span class="st">&#39;projects/YOUR_PROJECT/assets/gouldian_finch_ALA&#39;</span><span class="op">;</span>    <span class="co">// &lt;-- EDIT: your Gouldian finch asset ID</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_SPECIES_ASSET <span class="op">=</span> <span class="st">&#39;projects/YOUR_PROJECT/assets/my_species_ALA&#39;</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT: your assigned species&#39; asset ID</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> SPECIES_NAME <span class="op">=</span> USE_MY_SPECIES <span class="op">?</span> MY_SPECIES <span class="op">:</span> <span class="st">&#39;Gouldian finch (Erythrura gouldiae)&#39;</span><span class="op">;</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> OCC_ASSET <span class="op">=</span> USE_MY_SPECIES <span class="op">?</span> MY_SPECIES_ASSET <span class="op">:</span> FINCH_ASSET<span class="op">;</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;Species modelled&#39;</span><span class="op">,</span> SPECIES_NAME)<span class="op">;</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;Your assigned species (AT4 elective a)&#39;</span><span class="op">,</span> MY_SPECIES)<span class="op">;</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (OCC_ASSET<span class="op">.</span><span class="fu">indexOf</span>(<span class="st">&#39;YOUR_PROJECT&#39;</span>) <span class="op">&gt;=</span> <span class="dv">0</span>) {</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">&#39;⚠ The presence asset ID is still the placeholder. Paste your own asset ID into &#39;</span> <span class="op">+</span></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>        (USE_MY_SPECIES <span class="op">?</span> <span class="st">&#39;MY_SPECIES_ASSET&#39;</span> <span class="op">:</span> <span class="st">&#39;FINCH_ASSET&#39;</span>) <span class="op">+</span> <span class="st">&#39; (SETTINGS section), or the next lines will show an error.&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="co">// Poster settings (groups P1–P4; see the prac page). Leave them as they are for the class run.</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="co">// BACKGROUND: &#39;random&#39; = random 1 km pixels in the modelling region (default);</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a><span class="co">//             &#39;targetGroup&#39; = records of related species from ALA (TARGET_GROUP_ASSET), which share the sampling</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="co">//             bias of the presences (poster P2).</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> BACKGROUND <span class="op">=</span> <span class="st">&#39;random&#39;</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT (P2): &#39;random&#39; or &#39;targetGroup&#39;</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> TARGET_GROUP_ASSET <span class="op">=</span> <span class="st">&#39;projects/YOUR_PROJECT/assets/target_group_ALA&#39;</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT (P2): target-group asset ID</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="co">// DROP_PREDICTORS: names of predictor bands to leave out, e.g. [&#39;fire_freq&#39;, &#39;late_fire_freq&#39;] for &quot;no fire&quot; (P3).</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> DROP_PREDICTORS <span class="op">=</span> []<span class="op">;</span>   <span class="co">// &lt;-- EDIT (P3)</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="co">// MAXENT_FEATURES: which Maxent feature types may be used (P4).</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a><span class="co">//   &#39;auto&#39; = Maxent chooses from the number of training samples (autoFeature: true, the default);</span></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a><span class="co">//   &#39;linear&#39; = linear only; &#39;linearQuadratic&#39; = linear + quadratic; &#39;linearHinge&#39; = linear + hinge;</span></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a><span class="co">//   &#39;all&#39; = linear, quadratic, product, threshold and hinge.</span></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MAXENT_FEATURES <span class="op">=</span> <span class="st">&#39;auto&#39;</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT (P4)</span></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;Poster settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES&#39;</span><span class="op">,</span> BACKGROUND<span class="op">,</span> DROP_PREDICTORS<span class="op">,</span> MAXENT_FEATURES)<span class="op">;</span></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 1 Study area ----------</span></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="co">// The NT boundary. SCALE (metres) is the pixel size for every predictor and sample.</span></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> nt <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">&#39;FAO/GAUL/2015/level1&#39;</span>)<span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">eq</span>(<span class="st">&#39;ADM1_NAME&#39;</span><span class="op">,</span> <span class="st">&#39;Northern Territory&#39;</span>))<span class="op">.</span><span class="fu">geometry</span>()<span class="op">;</span></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">centerObject</span>(nt<span class="op">,</span> <span class="dv">5</span>)<span class="op">;</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> SCALE <span class="op">=</span> <span class="dv">1000</span><span class="op">;</span>   <span class="co">// 1 km: matches the coarsest predictors (WorldClim, MODIS NDVI) and the ALA location accuracy (&lt; 1 km)</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 2 Data: occurrences ----------</span></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a><span class="co">// PRESENCE points = places where the species was recorded. Each uploaded row is a point because you set the</span></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="co">// X (longitude) and Y (latitude) columns when uploading; the script uses those point geometries (not column names).</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> occAll <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(OCC_ASSET)<span class="op">;</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;2: Records in your uploaded asset&#39;</span><span class="op">,</span> occAll<span class="op">.</span><span class="fu">size</span>())<span class="op">;</span></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="co">// Keep only records inside the NT. Records without a location (no geometry) are dropped here too.</span></span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> occ <span class="op">=</span> occAll<span class="op">.</span><span class="fu">filterBounds</span>(nt)<span class="op">;</span></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;2: Records inside the NT&#39;</span><span class="op">,</span> occ<span class="op">.</span><span class="fu">size</span>())<span class="op">;</span></span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;2: Status&#39;</span><span class="op">,</span> ee<span class="op">.</span><span class="at">Algorithms</span><span class="op">.</span><span class="fu">If</span>(occ<span class="op">.</span><span class="fu">size</span>()<span class="op">.</span><span class="fu">eq</span>(<span class="dv">0</span>)<span class="op">,</span></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;NO RECORDS INSIDE THE NT. Most likely the upload did not turn the rows into points: delete the asset and upload the &#39;</span> <span class="op">+</span></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;CSV again with Advanced options X column = decimalLongitude and Y column = decimalLatitude (prac page, Activity 12.1). &#39;</span> <span class="op">+</span></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;Also check that the CSV holds records from the NT.&#39;</span><span class="op">,</span></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;OK: records loaded as points. Check the red dots on the map, then delete the /* line below section 2 and Run again.&#39;</span>))<span class="op">;</span></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(occ<span class="op">,</span> {<span class="dt">color</span><span class="op">:</span> <span class="st">&#39;red&#39;</span>}<span class="op">,</span> <span class="st">&#39;2: Records inside the NT&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="co">// The modelling region: the bounding box of all records, buffered by 150 km, clipped to the NT.</span></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="co">// Background points and the suitability maps cover this region only (not the whole NT).</span></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> bbox <span class="op">=</span> occ<span class="op">.</span><span class="fu">geometry</span>()<span class="op">.</span><span class="fu">bounds</span>(<span class="dv">100</span>)<span class="op">.</span><span class="fu">buffer</span>(<span class="dv">150000</span>)<span class="op">;</span></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="co">// Take the intersection of the NT and bbox (i.e. the overlap)</span></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> region <span class="op">=</span> bbox<span class="op">.</span><span class="fu">intersection</span>(nt<span class="op">,</span> ee<span class="op">.</span><span class="fu">ErrorMargin</span>(<span class="dv">1</span>))<span class="op">;</span></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(ee<span class="op">.</span><span class="fu">FeatureCollection</span>(region)<span class="op">.</span><span class="fu">style</span>({<span class="dt">color</span><span class="op">:</span> <span class="st">&#39;blue&#39;</span><span class="op">,</span> <span class="dt">fillColor</span><span class="op">:</span> <span class="st">&#39;00000000&#39;</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span> {}<span class="op">,</span></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;2: Modelling region (records bbox + 150 km, within the NT)&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="co">// STOP HERE on the first Run: set FINCH_ASSET (SETTINGS section), click Run, and check &#39;2: Records inside the NT&#39;</span></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="co">// and &#39;2: Status&#39;. When the status says OK, delete the line below that holds only &quot;/*&quot; and click Run again.</span></span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 2b Predictors ----------</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a><span class="co">// Environmental layers that may limit where the species can live: climate, terrain, greenness, tree cover, fire and water.</span></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a><span class="co">// Each becomes one band of the predictor stack below.</span></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="co">var bio = ee.Image(&#39;WORLDCLIM/V1/BIO&#39;);</span></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a><span class="co">var dem = ee.Image(&#39;NASA/NASADEM_HGT/001&#39;).select(&#39;elevation&#39;);</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a><span class="co">// MODIS NDVI is stored as integers; × 0.0001 is the scale factor that gives NDVI (unitless, −1 to 1).</span></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="co">var ndviMean = ee.ImageCollection(&#39;MODIS/061/MOD13A3&#39;).filterDate(&#39;2015-01-01&#39;, &#39;2025-01-01&#39;).select(&#39;NDVI&#39;).mean().multiply(0.0001);</span></span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a><span class="co">// Late dry-season (Aug–Oct) greenness: shows where vegetation stays green when food and water are scarce.</span></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="co">var ndviDry = ee.ImageCollection(&#39;MODIS/061/MOD13A3&#39;).filterDate(&#39;2015-01-01&#39;, &#39;2025-01-01&#39;)</span></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a><span class="co">  .filter(ee.Filter.calendarRange(8, 10, &#39;month&#39;)).select(&#39;NDVI&#39;).mean().multiply(0.0001);</span></span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a><span class="co">// Mean percent tree cover (0–100 %) over 2015–2024: hollow-bearing trees are needed for nesting.</span></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a><span class="co">var treeCover = ee.ImageCollection(&#39;MODIS/061/MOD44B&#39;).filterDate(&#39;2015-01-01&#39;, &#39;2024-12-31&#39;).select(&#39;Percent_Tree_Cover&#39;).mean();</span></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a><span class="co">// Fire frequency: for each year 2005–2024, BurnDate (day of year burnt; 0 = not burnt) &gt; 0 means burnt that year.</span></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a><span class="co">// unmask(0) treats missing as unburnt. sum() over the 20 yearly 1/0 images = number of years burnt.</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="co">var fires = ee.ImageCollection.fromImages(ee.List.sequence(2005, 2024).map(function(y) {</span></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="co">  return ee.ImageCollection(&#39;MODIS/061/MCD64A1&#39;).filter(ee.Filter.calendarRange(y, y, &#39;year&#39;))</span></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="co">    .select(&#39;BurnDate&#39;).max().gt(0).unmask(0);</span></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="co">})).sum();</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="co">// Late-season fires: latest burn day ≥ 213 (about 1 August) — hotter, more destructive fires. Counts years with one.</span></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a><span class="co">var lateFires = ee.ImageCollection.fromImages(ee.List.sequence(2005, 2024).map(function(y) {</span></span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="co">  return ee.ImageCollection(&#39;MODIS/061/MCD64A1&#39;).filter(ee.Filter.calendarRange(y, y, &#39;year&#39;))</span></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a><span class="co">    .select(&#39;BurnDate&#39;).max().gte(213).unmask(0);</span></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a><span class="co">})).sum();</span></span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a><span class="co">// Water: pixels with water in &gt; 50 % of JRC observations (a starting value — test others). Finches drink daily.</span></span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a><span class="co">var water = ee.Image(&#39;JRC/GSW1_4/GlobalSurfaceWater&#39;).select(&#39;occurrence&#39;).gt(50).unmask(0);</span></span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a><span class="co">// fastDistanceTransform gives SQUARED distance in pixels (searching up to 500 pixels). sqrt() → pixels;</span></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a><span class="co">// × pixel side length (sqrt of pixel area, m) → metres. reproject fixes the grid (EPSG:3577 at 250 m) so the</span></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="co">// result doesn&#39;t change with the map zoom level.</span></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a><span class="co">var distWater = water.fastDistanceTransform(500, &#39;pixels&#39;).sqrt().multiply(ee.Image.pixelArea().sqrt())</span></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a><span class="co">  .reproject({crs: &#39;EPSG:3577&#39;, scale: 250});</span></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="co">// Stack all predictors into one image and give each band a clear name.</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a><span class="co">// WorldClim stores temperature as °C × 10, so ÷ 10 gives °C. bio12 = annual rainfall (mm); bio15 = rainfall</span></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="co">// seasonality (coefficient of variation, %).</span></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a><span class="co">// EPSG:3577 = GDA94 / Australian Albers, an equal-area projection in metres — every 1 km pixel has the same area.</span></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="co">var predictorsAll = ee.Image.cat([</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="co">  bio.select(&#39;bio01&#39;).divide(10).rename(&#39;temp_mean&#39;),</span></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="co">  bio.select(&#39;bio05&#39;).divide(10).rename(&#39;temp_max_warm&#39;),</span></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a><span class="co">  bio.select(&#39;bio12&#39;).rename(&#39;rain_annual&#39;),</span></span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a><span class="co">  bio.select(&#39;bio15&#39;).rename(&#39;rain_seasonality&#39;),</span></span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a><span class="co">  dem.rename(&#39;elevation&#39;),</span></span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a><span class="co">  ee.Terrain.slope(dem).rename(&#39;slope&#39;),</span></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="co">  ndviMean.rename(&#39;ndvi_mean&#39;), ndviDry.rename(&#39;ndvi_dry&#39;),</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a><span class="co">  treeCover.rename(&#39;tree_cover&#39;),</span></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="co">  fires.rename(&#39;fire_freq&#39;), lateFires.rename(&#39;late_fire_freq&#39;),</span></span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a><span class="co">  distWater.rename(&#39;dist_water_m&#39;)</span></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a><span class="co">]).clip(region).reproject({crs: &#39;EPSG:3577&#39;, scale: SCALE});</span></span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a><span class="co">// DROP_PREDICTORS (SETTINGS) removes the listed bands; with [] all 12 predictors are kept.</span></span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="co">var predictors = predictorsAll.select(predictorsAll.bandNames().removeAll(DROP_PREDICTORS));</span></span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a><span class="co">var bands = predictors.bandNames();   // server-side list of the predictor names used</span></span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;2b: Predictors used (12 unless DROP_PREDICTORS removes some)&#39;, bands);</span></span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Justify each predictor ecologically for a granivorous savanna finch that nests in tree hollows and drinks daily</span></span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a><span class="co">//    (or for your assigned species).</span></span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 3 Presence &amp; background ----------</span></span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a><span class="co">// PRESENCE (pa = 1): where the species WAS recorded. BACKGROUND (pa = 0): points in the modelling region (records&#39;</span></span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a><span class="co">// bounding box + 150 km, clipped to the NT) that describe the environments available. Background points are NOT</span></span>
+<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a><span class="co">// absences — the species may live there unrecorded. So the model learns how presence sites differ from the modelling</span></span>
+<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a><span class="co">// region in general, and its output is relative suitability, not true probability.</span></span>
+<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a><span class="co">// Thin presences to one per predictor pixel (reduces sampling bias / pseudo-replication)</span></span>
+<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a><span class="co">// Why thin: ALA records cluster near roads, towns and popular birding sites, and many records repeat the same spot.</span></span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a><span class="co">// Without thinning, those places dominate the model and test points sit on top of training points.</span></span>
+<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a><span class="co">// sampleRegions: read the predictor values at every presence point and tag it pa = 1. Points with any masked</span></span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="co">// predictor are dropped. geometries: true keeps the point locations (needed for thinning and block CV).</span></span>
+<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a><span class="co">var presence = predictors.sampleRegions({collection: occ.map(function(f) { return f.set(&#39;pa&#39;, 1); }),</span></span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a><span class="co">  properties: [&#39;pa&#39;], scale: SCALE, geometries: true, tileScale: 4});</span></span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;3: Presences with all predictor values (before thinning)&#39;, presence.size());</span></span>
+<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a><span class="co">// addCell(): give each point a grid-cell ID from its Albers x and y (metres ÷ 1000, rounded down), e.g. &quot;123_-1456&quot;.</span></span>
+<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a><span class="co">// transform(&#39;EPSG:3577&#39;, 1): convert the point to Albers metres (1 m allowed error).</span></span>
+<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a><span class="co">function addCell(f) {</span></span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a><span class="co">  var c = f.geometry().transform(&#39;EPSG:3577&#39;, 1).coordinates();</span></span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a><span class="co">  return f.set(&#39;cell&#39;, ee.Number(c.get(0)).divide(SCALE).floor().int().format(&#39;%d&#39;)</span></span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a><span class="co">    .cat(&#39;_&#39;).cat(ee.Number(c.get(1)).divide(SCALE).floor().int().format(&#39;%d&#39;)));</span></span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a><span class="co">presence = presence.map(addCell).distinct(&#39;cell&#39;);   // keep one presence per 1 km cell</span></span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;3: Thinned presences (one per 1 km cell)&#39;, presence.size());</span></span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a><span class="co">// Background, chosen by BACKGROUND (SETTINGS):</span></span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a><span class="co">//  &#39;random&#39;: up to 10,000 random 1 km pixels in the modelling region (seed 11 = repeatable), keep 5,000, tag pa = 0.</span></span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a><span class="co">//  &#39;targetGroup&#39;: the records in TARGET_GROUP_ASSET inside the modelling region, thinned to one per 1 km cell like</span></span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a><span class="co">//                 the presences, at most 5,000 (a random 5,000 if there are more), tag pa = 0.</span></span>
+<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a><span class="co">var background;</span></span>
+<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a><span class="co">if (BACKGROUND === &#39;targetGroup&#39;) {</span></span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a><span class="co">  background = predictors.sampleRegions({</span></span>
+<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="co">      collection: ee.FeatureCollection(TARGET_GROUP_ASSET).filterBounds(region).map(function(f) { return f.set(&#39;pa&#39;, 0); }),</span></span>
+<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a><span class="co">      properties: [&#39;pa&#39;], scale: SCALE, geometries: true, tileScale: 4})</span></span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a><span class="co">    .map(addCell).distinct(&#39;cell&#39;).randomColumn(&#39;bgr&#39;, 11).limit(5000, &#39;bgr&#39;);</span></span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="co">} else {</span></span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a><span class="co">  if (BACKGROUND !== &#39;random&#39;) { print(&#39;⚠ BACKGROUND must be \&#39;random\&#39; or \&#39;targetGroup\&#39;. Using random.&#39;); }</span></span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a><span class="co">  background = predictors.sample({region: region, scale: SCALE, numPixels: 10000, seed: 11, geometries: true, tileScale: 4})</span></span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a><span class="co">    .limit(5000).map(function(f) { return f.set(&#39;pa&#39;, 0); });</span></span>
+<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span>
+<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;3: Background points (&#39; + (BACKGROUND === &#39;targetGroup&#39; ? &#39;target group&#39; : &#39;random&#39;) + &#39;)&#39;, background.size());</span></span>
+<span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a><span class="co">// Merge presences and background, add a random number 0–1 (seed 5), and split 70 % train / 30 % test.</span></span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a><span class="co">var data = presence.merge(background).randomColumn(&#39;rand&#39;, 5);</span></span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a><span class="co">var train = data.filter(ee.Filter.lt(&#39;rand&#39;, 0.7));</span></span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="co">var test = data.filter(ee.Filter.gte(&#39;rand&#39;, 0.7));</span></span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 4 Models ----------</span></span>
+<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a><span class="co">// Two common SDM methods trained on the same data: Random Forest (many decision trees) and Maxent.</span></span>
+<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="co">// RF: 500 trees; minLeafPopulation: 5 limits overfitting; PROBABILITY mode outputs the share of trees voting presence (0–1).</span></span>
+<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a><span class="co">var rf = ee.Classifier.smileRandomForest({numberOfTrees: 500, minLeafPopulation: 5, seed: 1})</span></span>
+<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a><span class="co">  .setOutputMode(&#39;PROBABILITY&#39;).train(train, &#39;pa&#39;, bands);</span></span>
+<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a><span class="co">// Maxent: designed for presence-background data. MAXENT_FEATURES (SETTINGS) chooses the response shapes it may use.</span></span>
+<span id="cb2-287"><a href="#cb2-287" aria-hidden="true" tabindex="-1"></a><span class="co">// With autoFeature: true Maxent chooses them itself from the number of training samples, and the five</span></span>
+<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a><span class="co">// feature switches (linear, quadratic, product, threshold, hinge) are ignored.</span></span>
+<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a><span class="co">var MAXENT_OPTIONS = {</span></span>
+<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a><span class="co">  auto:            {autoFeature: true},</span></span>
+<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a><span class="co">  linear:          {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: false},</span></span>
+<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a><span class="co">  linearQuadratic: {autoFeature: false, linear: true, quadratic: true,  product: false, threshold: false, hinge: false},</span></span>
+<span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a><span class="co">  linearHinge:     {autoFeature: false, linear: true, quadratic: false, product: false, threshold: false, hinge: true},</span></span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a><span class="co">  all:             {autoFeature: false, linear: true, quadratic: true,  product: true,  threshold: true,  hinge: true}</span></span>
+<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a><span class="co">};</span></span>
+<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a><span class="co">var mxParams = MAXENT_OPTIONS[MAXENT_FEATURES];</span></span>
+<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a><span class="co">if (!mxParams) {</span></span>
+<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a><span class="co">  print(&#39;⚠ MAXENT_FEATURES must be auto, linear, linearQuadratic, linearHinge or all. Using auto.&#39;);</span></span>
+<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a><span class="co">  mxParams = MAXENT_OPTIONS.auto;</span></span>
+<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span>
+<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a><span class="co">mxParams.seed = 1;</span></span>
+<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a><span class="co">var maxent = ee.Classifier.amnhMaxent(mxParams)</span></span>
+<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a><span class="co">  .train(train, &#39;pa&#39;, bands);   // outputs a &#39;probability&#39; band (cloglog by default)</span></span>
+<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a><span class="co">// classify() applies each model to every pixel of the predictor stack → suitability maps (0–1).</span></span>
+<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a><span class="co">var suitRF = predictors.classify(rf).rename(&#39;suitability_RF&#39;);</span></span>
+<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a><span class="co">var suitMX = predictors.classify(maxent).select(&#39;probability&#39;).rename(&#39;suitability_Maxent&#39;);</span></span>
+<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 4b Evaluation: ROC / AUC on the test set ----------</span></span>
+<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a><span class="co">// ROC curve: for thresholds 0, 0.02 … 1, the true positive rate (test presences scored ≥ threshold) vs the false</span></span>
+<span id="cb2-311"><a href="#cb2-311" aria-hidden="true" tabindex="-1"></a><span class="co">// positive rate (test background scored ≥ threshold). AUC = area under that curve: 0.5 = no better than random,</span></span>
+<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a><span class="co">// 1 = perfect. With background points (not absences) the best possible AUC is below 1.</span></span>
+<span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a><span class="co">function auc(classifier, name, outBand) {</span></span>
+<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a><span class="co">  var scored = test.classify(classifier, &#39;score&#39;);   // RF: the probability goes into property &#39;score&#39;</span></span>
+<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a><span class="co">  // Maxent writes its result to &#39;probability&#39;, so copy that into &#39;score&#39; instead.</span></span>
+<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a><span class="co">  if (outBand) { scored = test.classify(classifier).map(function(f) { return f.set(&#39;score&#39;, f.get(outBand)); }); }</span></span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="co">  var pos = scored.filter(ee.Filter.eq(&#39;pa&#39;, 1)), neg = scored.filter(ee.Filter.eq(&#39;pa&#39;, 0));</span></span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a><span class="co">  var nPos = pos.size(), nNeg = neg.size();</span></span>
+<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a><span class="co">  var thresholds = ee.List.sequence(0, 1, 0.02);</span></span>
+<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a><span class="co">  var roc = ee.FeatureCollection(thresholds.map(function(t) {</span></span>
+<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a><span class="co">    var tpr = pos.filter(ee.Filter.gte(&#39;score&#39;, t)).size().divide(nPos);   // sensitivity</span></span>
+<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="co">    var fpr = neg.filter(ee.Filter.gte(&#39;score&#39;, t)).size().divide(nNeg);   // 1 − specificity</span></span>
+<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a><span class="co">    return ee.Feature(null, {threshold: t, TPR: tpr, FPR: fpr});</span></span>
+<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="co">  })).sort(&#39;FPR&#39;);</span></span>
+<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a><span class="co">  // Trapezoid rule: AUC = sum of (step in FPR) × (average TPR of the two neighbouring points).</span></span>
+<span id="cb2-326"><a href="#cb2-326" aria-hidden="true" tabindex="-1"></a><span class="co">  var fprL = ee.Array(roc.aggregate_array(&#39;FPR&#39;)), tprL = ee.Array(roc.aggregate_array(&#39;TPR&#39;));</span></span>
+<span id="cb2-327"><a href="#cb2-327" aria-hidden="true" tabindex="-1"></a><span class="co">  var n = fprL.length().get([0]);   // number of ROC points</span></span>
+<span id="cb2-328"><a href="#cb2-328" aria-hidden="true" tabindex="-1"></a><span class="co">  var dx = fprL.slice(0, 1).subtract(fprL.slice(0, 0, n.subtract(1)));   // FPR[i+1] − FPR[i]</span></span>
+<span id="cb2-329"><a href="#cb2-329" aria-hidden="true" tabindex="-1"></a><span class="co">  var yAvg = tprL.slice(0, 1).add(tprL.slice(0, 0, n.subtract(1))).divide(2);   // (TPR[i+1] + TPR[i]) / 2</span></span>
+<span id="cb2-330"><a href="#cb2-330" aria-hidden="true" tabindex="-1"></a><span class="co">  var aucVal = dx.multiply(yAvg).reduce(&#39;sum&#39;, [0]).get([0]);</span></span>
+<span id="cb2-331"><a href="#cb2-331" aria-hidden="true" tabindex="-1"></a><span class="co">  print(name + &#39; test AUC&#39;, aucVal);</span></span>
+<span id="cb2-332"><a href="#cb2-332" aria-hidden="true" tabindex="-1"></a><span class="co">  print(ui.Chart.feature.byFeature(roc, &#39;FPR&#39;, &#39;TPR&#39;).setOptions({title: name + &#39; ROC curve&#39;,</span></span>
+<span id="cb2-333"><a href="#cb2-333" aria-hidden="true" tabindex="-1"></a><span class="co">    hAxis: {title: &#39;False positive rate&#39;}, vAxis: {title: &#39;True positive rate&#39;}, pointSize: 2}));</span></span>
+<span id="cb2-334"><a href="#cb2-334" aria-hidden="true" tabindex="-1"></a><span class="co">  return roc;</span></span>
+<span id="cb2-335"><a href="#cb2-335" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span>
+<span id="cb2-336"><a href="#cb2-336" aria-hidden="true" tabindex="-1"></a><span class="co">auc(rf, &#39;Random Forest&#39;);</span></span>
+<span id="cb2-337"><a href="#cb2-337" aria-hidden="true" tabindex="-1"></a><span class="co">auc(maxent, &#39;Maxent&#39;, &#39;probability&#39;);</span></span>
+<span id="cb2-338"><a href="#cb2-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-339"><a href="#cb2-339" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 4c Spatial block cross-validation (50 km blocks, 5 folds) ----------</span></span>
+<span id="cb2-340"><a href="#cb2-340" aria-hidden="true" tabindex="-1"></a><span class="co">// Random splits put test points next to training points, so AUC is optimistic. Hold out whole blocks instead.</span></span>
+<span id="cb2-341"><a href="#cb2-341" aria-hidden="true" tabindex="-1"></a><span class="co">// Nearby points have similar environments (spatial autocorrelation). In a random split the model is tested on points</span></span>
+<span id="cb2-342"><a href="#cb2-342" aria-hidden="true" tabindex="-1"></a><span class="co">// almost identical to ones it trained on, so it looks better than it is. Holding out whole 50 km blocks forces it</span></span>
+<span id="cb2-343"><a href="#cb2-343" aria-hidden="true" tabindex="-1"></a><span class="co">// to predict into new areas — a harder, more honest test, so expect a LOWER AUC than in 4b.</span></span>
+<span id="cb2-344"><a href="#cb2-344" aria-hidden="true" tabindex="-1"></a><span class="co">var BLOCK = 50000;   // metres</span></span>
+<span id="cb2-345"><a href="#cb2-345" aria-hidden="true" tabindex="-1"></a><span class="co">var FOLDS = 5;   // each block is assigned to one of 5 folds; each fold is held out once</span></span>
+<span id="cb2-346"><a href="#cb2-346" aria-hidden="true" tabindex="-1"></a><span class="co">// Assign every point (presence and background) to a 50 km block from its Albers coordinates, then to a fold.</span></span>
+<span id="cb2-347"><a href="#cb2-347" aria-hidden="true" tabindex="-1"></a><span class="co">// (7·bx + 13·by) mod 5 is a simple rule that scatters neighbouring blocks across different folds; abs() avoids</span></span>
+<span id="cb2-348"><a href="#cb2-348" aria-hidden="true" tabindex="-1"></a><span class="co">// negative fold numbers from negative coordinates.</span></span>
+<span id="cb2-349"><a href="#cb2-349" aria-hidden="true" tabindex="-1"></a><span class="co">var blocked = data.map(function(f) {</span></span>
+<span id="cb2-350"><a href="#cb2-350" aria-hidden="true" tabindex="-1"></a><span class="co">  var c = f.geometry().transform(&#39;EPSG:3577&#39;, 1).coordinates();</span></span>
+<span id="cb2-351"><a href="#cb2-351" aria-hidden="true" tabindex="-1"></a><span class="co">  var bx = ee.Number(c.get(0)).divide(BLOCK).floor();   // block column</span></span>
+<span id="cb2-352"><a href="#cb2-352" aria-hidden="true" tabindex="-1"></a><span class="co">  var by = ee.Number(c.get(1)).divide(BLOCK).floor();   // block row</span></span>
+<span id="cb2-353"><a href="#cb2-353" aria-hidden="true" tabindex="-1"></a><span class="co">  return f.set(&#39;fold&#39;, bx.multiply(7).add(by.multiply(13)).mod(FOLDS).abs().int());</span></span>
+<span id="cb2-354"><a href="#cb2-354" aria-hidden="true" tabindex="-1"></a><span class="co">});</span></span>
+<span id="cb2-355"><a href="#cb2-355" aria-hidden="true" tabindex="-1"></a><span class="co">// aucValue(): the same ROC/AUC calculation as in 4b, returning just the AUC number.</span></span>
+<span id="cb2-356"><a href="#cb2-356" aria-hidden="true" tabindex="-1"></a><span class="co">function aucValue(scored) {   // scored needs &#39;pa&#39; and &#39;score&#39;</span></span>
+<span id="cb2-357"><a href="#cb2-357" aria-hidden="true" tabindex="-1"></a><span class="co">  var pos = scored.filter(ee.Filter.eq(&#39;pa&#39;, 1)), neg = scored.filter(ee.Filter.eq(&#39;pa&#39;, 0));</span></span>
+<span id="cb2-358"><a href="#cb2-358" aria-hidden="true" tabindex="-1"></a><span class="co">  var roc = ee.FeatureCollection(ee.List.sequence(0, 1, 0.02).map(function(t) {</span></span>
+<span id="cb2-359"><a href="#cb2-359" aria-hidden="true" tabindex="-1"></a><span class="co">    return ee.Feature(null, {TPR: pos.filter(ee.Filter.gte(&#39;score&#39;, t)).size().divide(pos.size()),</span></span>
+<span id="cb2-360"><a href="#cb2-360" aria-hidden="true" tabindex="-1"></a><span class="co">                             FPR: neg.filter(ee.Filter.gte(&#39;score&#39;, t)).size().divide(neg.size())});</span></span>
+<span id="cb2-361"><a href="#cb2-361" aria-hidden="true" tabindex="-1"></a><span class="co">  })).sort(&#39;FPR&#39;);</span></span>
+<span id="cb2-362"><a href="#cb2-362" aria-hidden="true" tabindex="-1"></a><span class="co">  var x = ee.Array(roc.aggregate_array(&#39;FPR&#39;)), y = ee.Array(roc.aggregate_array(&#39;TPR&#39;));</span></span>
+<span id="cb2-363"><a href="#cb2-363" aria-hidden="true" tabindex="-1"></a><span class="co">  var n = x.length().get([0]);</span></span>
+<span id="cb2-364"><a href="#cb2-364" aria-hidden="true" tabindex="-1"></a><span class="co">  return x.slice(0, 1).subtract(x.slice(0, 0, n.subtract(1)))</span></span>
+<span id="cb2-365"><a href="#cb2-365" aria-hidden="true" tabindex="-1"></a><span class="co">    .multiply(y.slice(0, 1).add(y.slice(0, 0, n.subtract(1))).divide(2)).reduce(&#39;sum&#39;, [0]).get([0]);</span></span>
+<span id="cb2-366"><a href="#cb2-366" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span>
+<span id="cb2-367"><a href="#cb2-367" aria-hidden="true" tabindex="-1"></a><span class="co">// For each fold k: train RF on all other folds, test on fold k. 200 trees (fewer than in 4) to keep it faster.</span></span>
+<span id="cb2-368"><a href="#cb2-368" aria-hidden="true" tabindex="-1"></a><span class="co">// n_test_presences shows how many presences each fold holds — a fold with very few gives an unstable AUC.</span></span>
+<span id="cb2-369"><a href="#cb2-369" aria-hidden="true" tabindex="-1"></a><span class="co">var cv = ee.FeatureCollection(ee.List.sequence(0, FOLDS - 1).map(function(k) {</span></span>
+<span id="cb2-370"><a href="#cb2-370" aria-hidden="true" tabindex="-1"></a><span class="co">  var tr = blocked.filter(ee.Filter.neq(&#39;fold&#39;, k)), te = blocked.filter(ee.Filter.eq(&#39;fold&#39;, k));</span></span>
+<span id="cb2-371"><a href="#cb2-371" aria-hidden="true" tabindex="-1"></a><span class="co">  var m = ee.Classifier.smileRandomForest({numberOfTrees: 200, minLeafPopulation: 5, seed: 1})</span></span>
+<span id="cb2-372"><a href="#cb2-372" aria-hidden="true" tabindex="-1"></a><span class="co">    .setOutputMode(&#39;PROBABILITY&#39;).train(tr, &#39;pa&#39;, bands);</span></span>
+<span id="cb2-373"><a href="#cb2-373" aria-hidden="true" tabindex="-1"></a><span class="co">  return ee.Feature(null, {fold: k, n_test_presences: te.filter(ee.Filter.eq(&#39;pa&#39;, 1)).size(),</span></span>
+<span id="cb2-374"><a href="#cb2-374" aria-hidden="true" tabindex="-1"></a><span class="co">    AUC_spatial: aucValue(te.classify(m, &#39;score&#39;))});</span></span>
+<span id="cb2-375"><a href="#cb2-375" aria-hidden="true" tabindex="-1"></a><span class="co">}));</span></span>
+<span id="cb2-376"><a href="#cb2-376" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;4c: Spatial-block CV (RF) per fold&#39;, cv);</span></span>
+<span id="cb2-377"><a href="#cb2-377" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;4c: Mean spatial-block AUC (compare with the random-split AUC above)&#39;, cv.aggregate_mean(&#39;AUC_spatial&#39;));</span></span>
+<span id="cb2-378"><a href="#cb2-378" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(blocked.filter(ee.Filter.eq(&#39;pa&#39;, 1)).style({color: &#39;black&#39;, pointSize: 3}), {}, &#39;4c: Presences (inspect fold property)&#39;, false);</span></span>
+<span id="cb2-379"><a href="#cb2-379" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-380"><a href="#cb2-380" aria-hidden="true" tabindex="-1"></a><span class="co">// Variable importance from the main RF model: how much each predictor contributed to its splits (larger = more).</span></span>
+<span id="cb2-381"><a href="#cb2-381" aria-hidden="true" tabindex="-1"></a><span class="co">// explain() returns a dictionary; its &#39;importance&#39; entry maps band name → importance score.</span></span>
+<span id="cb2-382"><a href="#cb2-382" aria-hidden="true" tabindex="-1"></a><span class="co">var imp = ee.Dictionary(rf.explain().get(&#39;importance&#39;));</span></span>
+<span id="cb2-383"><a href="#cb2-383" aria-hidden="true" tabindex="-1"></a><span class="co">print(ui.Chart.array.values(imp.values(), 0, imp.keys()).setChartType(&#39;BarChart&#39;)</span></span>
+<span id="cb2-384"><a href="#cb2-384" aria-hidden="true" tabindex="-1"></a><span class="co">  .setOptions({title: &#39;RF variable importance&#39;, legend: {position: &#39;none&#39;}}));</span></span>
+<span id="cb2-385"><a href="#cb2-385" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-386"><a href="#cb2-386" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 5 Visualise ----------</span></span>
+<span id="cb2-387"><a href="#cb2-387" aria-hidden="true" tabindex="-1"></a><span class="co">// Suitability 0 (pale) to 1 (dark green). Compare the two models by switching layers on and off.</span></span>
+<span id="cb2-388"><a href="#cb2-388" aria-hidden="true" tabindex="-1"></a><span class="co">var vis = {min: 0, max: 1, palette: [&#39;#f7fcf5&#39;, &#39;#c7e9c0&#39;, &#39;#74c476&#39;, &#39;#238b45&#39;, &#39;#00441b&#39;]};</span></span>
+<span id="cb2-389"><a href="#cb2-389" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(suitMX, vis, &#39;Suitability — Maxent&#39;, false);</span></span>
+<span id="cb2-390"><a href="#cb2-390" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(suitRF, vis, &#39;Suitability — Random Forest&#39;);</span></span>
+<span id="cb2-391"><a href="#cb2-391" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(presence, {color: &#39;red&#39;}, &#39;Presences (thinned)&#39;);</span></span>
+<span id="cb2-392"><a href="#cb2-392" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-393"><a href="#cb2-393" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 5b Suitability in AREA: the Daly catchment (teaching example) or your tile ----------</span></span>
+<span id="cb2-394"><a href="#cb2-394" aria-hidden="true" tabindex="-1"></a><span class="co">// Mean suitability (0–1) and the share of AREA&#39;s 1 km pixels with suitability &gt; 0.5, for both models.</span></span>
+<span id="cb2-395"><a href="#cb2-395" aria-hidden="true" tabindex="-1"></a><span class="co">// gt(0.5) gives 1 where suitability &gt; 0.5 and 0 elsewhere, so the mean of that 0/1 image is the share (0–1).</span></span>
+<span id="cb2-396"><a href="#cb2-396" aria-hidden="true" tabindex="-1"></a><span class="co">// Only pixels with a suitability value count: if part of AREA lies outside the modelling region it is left out.</span></span>
+<span id="cb2-397"><a href="#cb2-397" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(ee.FeatureCollection(AREA).style({color: &#39;black&#39;, fillColor: &#39;00000000&#39;, width: 2}), {}, &#39;5b: AREA outline&#39;);</span></span>
+<span id="cb2-398"><a href="#cb2-398" aria-hidden="true" tabindex="-1"></a><span class="co">var suitBoth = suitRF.addBands(suitMX);   // bands suitability_RF, suitability_Maxent</span></span>
+<span id="cb2-399"><a href="#cb2-399" aria-hidden="true" tabindex="-1"></a><span class="co">function meanInArea(img) {</span></span>
+<span id="cb2-400"><a href="#cb2-400" aria-hidden="true" tabindex="-1"></a><span class="co">  return img.reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, scale: SCALE, crs: &#39;EPSG:3577&#39;,</span></span>
+<span id="cb2-401"><a href="#cb2-401" aria-hidden="true" tabindex="-1"></a><span class="co">    maxPixels: 1e10, tileScale: 4});</span></span>
+<span id="cb2-402"><a href="#cb2-402" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span>
+<span id="cb2-403"><a href="#cb2-403" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;5b: Mean suitability in AREA (0–1)&#39;, meanInArea(suitBoth));</span></span>
+<span id="cb2-404"><a href="#cb2-404" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;5b: Share of AREA with suitability &gt; 0.5 (0–1; × 100 = %)&#39;, meanInArea(suitBoth.gt(0.5)));</span></span>
+<span id="cb2-405"><a href="#cb2-405" aria-hidden="true" tabindex="-1"></a><span class="co">// Self-check: number of 1 km pixels used. A 20 km tile is 400 km², so about 400 pixels if it lies fully inside the</span></span>
+<span id="cb2-406"><a href="#cb2-406" aria-hidden="true" tabindex="-1"></a><span class="co">// modelling region; fewer means part of AREA has no suitability value (outside the region or a masked predictor).</span></span>
+<span id="cb2-407"><a href="#cb2-407" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;5b: Number of 1 km pixels with a suitability value in AREA&#39;, suitRF.reduceRegion({reducer: ee.Reducer.count(),</span></span>
+<span id="cb2-408"><a href="#cb2-408" aria-hidden="true" tabindex="-1"></a><span class="co">  geometry: AREA, scale: SCALE, crs: &#39;EPSG:3577&#39;, maxPixels: 1e10, tileScale: 4}).get(&#39;suitability_RF&#39;));</span></span>
+<span id="cb2-409"><a href="#cb2-409" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-410"><a href="#cb2-410" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 6 Export ----------</span></span>
+<span id="cb2-411"><a href="#cb2-411" aria-hidden="true" tabindex="-1"></a><span class="co">// Save both suitability maps as one 2-band GeoTIFF to Google Drive (start it in the Tasks tab).</span></span>
+<span id="cb2-412"><a href="#cb2-412" aria-hidden="true" tabindex="-1"></a><span class="co">// region.bounds() = the bounding rectangle of the modelling region; scale: 1 km; crs: Australian Albers (equal-area).</span></span>
+<span id="cb2-413"><a href="#cb2-413" aria-hidden="true" tabindex="-1"></a><span class="co">// The task name says which species (finch or myspecies) and which run (example or mytile).</span></span>
+<span id="cb2-414"><a href="#cb2-414" aria-hidden="true" tabindex="-1"></a><span class="co">Export.image.toDrive({image: suitBoth.float(),</span></span>
+<span id="cb2-415"><a href="#cb2-415" aria-hidden="true" tabindex="-1"></a><span class="co">  description: &#39;Prac12_suitability_&#39; + (USE_MY_SPECIES ? &#39;myspecies&#39; : &#39;finch&#39;) + &#39;_&#39; + (USE_MY_TILE ? &#39;mytile&#39; : &#39;example&#39;),</span></span>
+<span id="cb2-416"><a href="#cb2-416" aria-hidden="true" tabindex="-1"></a><span class="co">  folder: &#39;GEE_NT&#39;, region: region.bounds(), scale: SCALE, crs: &#39;EPSG:3577&#39;, maxPixels: 1e11});</span></span>
+<span id="cb2-417"><a href="#cb2-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-418"><a href="#cb2-418" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Which predictors matter most? Does this fit what is known about Gouldian finch ecology (fire, seeding grasses, water, hollows)</span></span>
+<span id="cb2-419"><a href="#cb2-419" aria-hidden="true" tabindex="-1"></a><span class="co">//    (or the ecology of your assigned species)?</span></span>
+<span id="cb2-420"><a href="#cb2-420" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Where do RF and Maxent disagree? Why might presence-background models over-predict near roads and towns?</span></span>
+<span id="cb2-421"><a href="#cb2-421" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: How could land managers use the map (fire management, grazing, clearing approvals)? What must they be told about its limits?</span></span>
+<span id="cb2-422"><a href="#cb2-422" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: How much lower is the spatial-block AUC than the random-split AUC? What does the gap tell you about spatial autocorrelation?</span></span>
+<span id="cb2-423"><a href="#cb2-423" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Vary BLOCK (25, 50, 100 km), relate it to the range of a variogram of the residuals, and add Maxent to the block CV.</span></span>
+<span id="cb2-424"><a href="#cb2-424" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Correct sampling bias with a target-group background (BACKGROUND = &#39;targetGroup&#39;; other ALA bird records) and compare maps.</span></span>
+<span id="cb2-425"><a href="#cb2-425" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Project the model under a +1.5 °C temperature shift (edit temp layers) and discuss assumptions of SDM transferability.</span></span>
+<span id="cb2-426"><a href="#cb2-426" aria-hidden="true" tabindex="-1"></a><span class="co">/* */</span></span></code></pre></div>
+</details>
+
+<hr />
+<footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027">padiketeku/EnvMonMod</a>.</footer></div><script>
+document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=function(){var t=p.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'});};p.parentNode.insertBefore(b,p);});
+</script></body></html>
