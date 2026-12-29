@@ -22,7 +22,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
 <h1 id="prac-10-urban-sprawl-detection-with-sentinel-1">Prac 10: Urban sprawl detection with Sentinel-1</h1>
-<p><strong>When:</strong> <a href="week10.html">Week 10</a> lab (Wed 29 Sep; Activities 10.1–10.2) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac10_urban_sprawl_sentinel1.js"><code>prac10_urban_sprawl_sentinel1.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac10_urban_sprawl_sentinel1.js"><code>prac10_urban_sprawl_sentinel1.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
 <ol type="1">
@@ -151,7 +151,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>Your site and years (assessment work: can be finished after class).</strong> Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. <strong>Check:</strong> <code>Running on</code> shows your <code>MY_URBAN_SITE</code>, and <code>Years: YEAR_A, YEAR_B, study years (YEARS)</code> shows your <code>MY_URBAN_PAIR</code> and the study years. <strong>Check on the satellite basemap that the yellow <code>Study area outline</code> covers the town or suburbs</strong>; if it does not, tell your tutor. Repeat steps 2–4 of 10.1 and steps 1–7 of 10.2 and record everything. In the <strong>Tasks</strong> tab click <strong>RUN</strong> next to <code>Prac10_urban_S1_mytile</code> (GeoTIFF: one <code>built_&lt;year&gt;</code> band per study year plus <code>expansion_type</code>, EPSG:3577, 10 m) and <code>Prac10_built_area_mytile</code> (CSV of km² per year).</li>
 </ol>
 <h2 id="3-challenge-questions-knowledge-check">3. Challenge questions (knowledge check)</h2>
-<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.</p>
+<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional extension.</p>
 <p><strong>Core</strong></p>
 <ol type="1">
 <li>Why do buildings appear bright in SAR? Name two land covers that cause commission errors.</li>
@@ -169,7 +169,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT4 (radar):</strong> the Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example for cloud-free clearing detection. Your assigned urban site is for practice.</li>
+<li><strong>Optional extension:</strong> not required for any task. The Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example as radar evidence in your AT4 oral.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>
@@ -222,7 +222,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).</span></span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac10-urban-sprawl-detection-with-sentinel-1.md</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 10, AT3 topic C and AT4 (radar).</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 10 (optional extension) and AT4 (radar).</span></span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.</span></span>
