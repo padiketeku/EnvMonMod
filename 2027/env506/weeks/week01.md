@@ -41,7 +41,7 @@
 **Get ready for next week:**
 
 - Week 2 lab: you run `prac00` to get your personal study tile.
-- Article review 1 in the Week 2 lab: read [article review notes](../reference/article-review-notes.md) 1.1–1.3 (about 30 minutes). Bring one strength, one limitation and one question for each article.
+- Article review 1 (self-study, before the Week 2 class): read [article review notes](../reference/article-review-notes.md) 1.1–1.3 (about 45 minutes). For each article, write in your results log its main claim, one strength, one limitation and one question.
 
 ---
 

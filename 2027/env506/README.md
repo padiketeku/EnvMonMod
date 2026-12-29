@@ -3,7 +3,7 @@
 
 **Charles Darwin University · CDU Semester 2, Mon 19 Jul – Fri 15 Oct 2027 (semester break 23–27 Aug); classes in Weeks 1–11, AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
-This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **three parts** on your own tile (AT1 report; AT2 group presentation and AT3 individual report, submitted together; AT4 individual oral examination): the assessment details give each task's description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists **"ENV506 extra this week"**.
+This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **four tasks** on your own tile (AT1 report; AT2 group presentation and AT3 individual report, submitted together; AT4 individual oral examination): the assessment details give each task's description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists **"ENV506 extra this week"**.
 
 ENV306 and ENV506 are taught together in the same lectures and labs, use the same scripts and study tiles, and have the same assessment dates.
 

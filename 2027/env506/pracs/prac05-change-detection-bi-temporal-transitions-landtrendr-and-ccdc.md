@@ -3,7 +3,7 @@
 
 # Prac 05: Change detection: bi-temporal transitions, LandTrendr and CCDC
 
-**When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1, for AT4) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs (ENV506):** 1, 2, 3
+**When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1, for group topic C and AT4) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs (ENV506):** 1, 2, 3
 
 > **ENV506: what this prac gives you.**
 >

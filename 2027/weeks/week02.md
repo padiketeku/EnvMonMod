@@ -2,17 +2,17 @@
 
 # Week 2 · Wednesday 28 July 2027: Vegetation dynamics and your study tile
 
-**Theme.** You receive the personal Daly River tile you will use in every assessment task, build its NDVI time series (part of AT1), and discuss the first articles.
+**Theme.** You receive the personal Daly River tile you will use in every assessment task and build its NDVI time series (part of AT1). Article review 1 is self-study before class.
 
 **This week you will:**
 
 - Build an NDVI time series and describe savanna phenology (ULO 4).
 - Run `prac00` and record your tile, years and settings (ULO 4).
-- Discuss how remote sensing supports landscape ecology and biodiversity monitoring (ULO 1).
+- Explain how remote sensing supports landscape ecology and biodiversity monitoring, from Article review 1 (ULO 1).
 
 **Before class:**
 
-- Read [article review notes](../reference/article-review-notes.md) 1.1–1.3 for Article review 1 (about 30 minutes).
+- Complete Article review 1 (self-study): read [article review notes](../reference/article-review-notes.md) 1.1–1.3 and write the claim, a strength, a limitation and a question for each article in your results log. Bring your questions to the lecture.
 - Read AT1 in the [assessment details](../assessments/README.md).
 
 **Lecture:** Vegetation dynamics (NDVI, EVI, savanna phenology), and how to write AT1.
@@ -23,7 +23,6 @@
 | --- | --- | --- |
 | 1 | Your study tile: Activity 1.0 in [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Run `prac00` and record your TILE_ID, years and settings. |
 | 2 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): vegetation dynamics (NDVI/EVI) | Activity 1.3 (step 5, your tile, can be finished after class). |
-| 3 | Article review 1: landscape ecology and remote sensing ([article review notes](../reference/article-review-notes.md) 1.1–1.3) | Jigsaw discussion: expert groups, then mixed groups. |
 
 **Assessment this week:** No deadline this week. **AT1 report is due Fri 6 Aug** (Week 3).
 

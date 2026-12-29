@@ -2,7 +2,7 @@
 
 # Week 4 · Wednesday 11 August 2027: Climate and hydrology drivers
 
-**Theme.** You link vegetation condition to rainfall, drought, heat and water use for your focus year: the climate evidence for the drivers part of your AT4 oral.
+**Theme.** You link vegetation condition to rainfall, drought, heat and water use for your focus year: group topic A for AT2 and AT3, and the climate evidence for the drivers part of your AT4 oral.
 
 **This week you will:**
 

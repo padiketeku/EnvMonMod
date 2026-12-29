@@ -44,7 +44,7 @@
 **Get ready for next week:**
 
 - **Semester break, 23 Aug – 27 Aug: no class.**
-- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1). All AT2 group presentations are in the Week 8 lab (Wed 15 Sep), to the class.
+- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1). All AT2 group presentations are in the Week 8 class (Wed 15 Sep, 9:00 am – 1:00 pm), to the class.
 - Optional preview: [article review notes](../reference/article-review-notes.md) 2.3 and 2.4, which explain the LandTrendr reading link.
 
 ---

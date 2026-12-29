@@ -22,7 +22,7 @@
 | 1 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): bi-temporal change and **your transition matrix** | Activity 5.1. Export the matrix: topic C groups present it in AT2. |
 | 2 | Group work for AT2 and AT3 | Agree your question and split the work; check each member's results for your tile. |
 
-**Assessment this week:** No deadline this week. **AT2 group presentations are in the Week 8 lab** (Wed 15 Sep).
+**Assessment this week:** No deadline this week. **AT2 group presentations are in the Week 8 class** (Wed 15 Sep, 9:00 am – 1:00 pm).
 
 **End-of-week checklist:**
 

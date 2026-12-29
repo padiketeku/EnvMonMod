@@ -2,7 +2,7 @@
 
 # Week 3 · Wednesday 4 August 2027: Vegetation condition: trends and seasonality
 
-**Theme.** You test where vegetation is greening or browning and describe its seasonal cycle. Your trend map goes into AT1, due this Friday.
+**Theme.** You test where vegetation is greening or browning and describe its seasonal cycle. Your trend map goes into AT1, due this Friday; the seasonal cycle is used later in group topic A.
 
 **This week you will:**
 

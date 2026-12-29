@@ -6,7 +6,7 @@ Charles Darwin University · Semester 2, 2027 · Wednesdays 9:00 am – 1:00 pm 
 
 ## 1. Overview
 
-The unit has **three assessments**, all on **your own study tile** in the Daly River catchment (from `prac00`, Week 2). Each one uses the pracs taught before it.
+The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile** in the Daly River catchment (from `prac00`, Week 2). AT2 and AT3 are one group project in two formats, so there are three pieces of work. Each one uses the pracs taught before it.
 
 1. **A short report** early in the semester (AT1).
 2. **A group project in two parts**, submitted on the same day: the group presentation (AT2, slides) and your individual report (AT3, Word document).
@@ -15,7 +15,7 @@ The unit has **three assessments**, all on **your own study tile** in the Daly R
 | Task | Description | Weight | ULOs | Length | Due |
 | ----------------- | ---------------------- | -------- | -------- | ---------- | ------------ |
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
-| **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class in the Week 8 lab (Wed 15 Sep); slides submitted by Fri 17 Sep 2027, 11:59 pm |
+| **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class in the Week 8 class (Wed 15 Sep, 9:00 am – 1:00 pm); slides submitted by Fri 17 Sep 2027, 11:59 pm |
 | **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words max. | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
 | **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, radar or lidar evidence and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
 
@@ -46,7 +46,7 @@ The unit has **three assessments**, all on **your own study tile** in the Daly R
 | 5 | Wed 18 Aug | Groups for AT2 and AT3 formed in the lab; each group chooses its topic |
 | 5 | Fri 20 Aug | AT1 feedback returned; groups and the AT2 running order posted in Learnline |
 | — | 23–27 Aug | Semester break (no class) |
-| 8 | Wed 15 Sep | **AT2** group presentations, all groups, to the class (10:00 am – 1:00 pm) |
+| 8 | Wed 15 Sep | **AT2** group presentations, all groups, to the class (9:00 am – 1:00 pm) |
 | 8 | Fri 17 Sep | **AT2 slides and AT3 report due** (11:59 pm) |
 | 10 | Wed 29 Sep | Guest lecture (9:00 am) |
 | 10 | Fri 1 Oct | AT2 and AT3 feedback returned; book your AT4 slot in Learnline by today |
@@ -60,7 +60,7 @@ The unit has **three assessments**, all on **your own study tile** in the Daly R
 
 **ULOs 1, 5 · Individual · 1000 words (± 10 %, 900–1100) · Due Fri 6 Aug 2027, 11:59 pm (Week 3) · Submit in Learnline**
 
-**What it is.** A short report on the vegetation of your study tile: what the tile is like, how its greenness changes through the year, and whether it has been greening or browning. It uses the work you do in the labs of Weeks 1–3, and its feedback comes back before the group project starts.
+**What it is.** A short report on the vegetation of your study tile: what the tile is like, how its greenness changes through the year, and whether it has been greening or browning. It uses the work you do in the labs of Weeks 1–3, and its feedback comes back by Fri 20 Aug, before the group work starts after the semester break.
 
 **What to do:**
 
@@ -137,11 +137,11 @@ AT2 and AT3 are **one project in two formats**: your group presents it (AT2, Pow
 | B Land cover and landscape pattern | A land cover map with its accuracy, and landscape metrics | 04 | Random Forest vs SVM |
 | C Land cover change and regrowth | Change between your two years, and disturbance and regrowth over decades | 05 | The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC) |
 
-Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an AT2 or AT3 result. All groups present in the Week 8 lab, after every prac the topics use has been taught.
+Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an AT2 or AT3 result. All groups present in the Week 8 class, after every prac the topics use has been taught.
 
 ## 4. AT2 — Vegetation and land cover in the Daly (group presentation, 20 %)
 
-**ULOs 2, 4, 5 · Groups of 2–3 · 15 minutes per group (10 minutes presenting, 5 minutes questions) · In the Week 8 lab, Wed 15 Sep 2027, 10:00 am – 1:00 pm, to the class and one examiner, in the posted running order · Slides (PowerPoint) and contribution statement submitted in Learnline by Fri 17 Sep 2027, 11:59 pm**
+**ULOs 2, 4, 5 · Groups of 2–3 · 15 minutes per group (10 minutes presenting, 5 minutes questions) · In the Week 8 class, Wed 15 Sep 2027, 9:00 am – 1:00 pm, to the class and one examiner, in the posted running order · Slides (PowerPoint) and contribution statement submitted in Learnline by Fri 17 Sep 2027, 11:59 pm**
 
 **What it is.** Your group shows the catchment advisory group how your topic differs across the group's tiles, and what land managers should do about it.
 
@@ -152,9 +152,9 @@ Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an
 3. **Comparison and management message (about 2 minutes):** how the tiles differ and why; one clear message for land managers, and how far it can be relied on.
 4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results; other students may ask a question if time allows. Questions from students are not marked.
 
-Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every group gets its turn. Stay for the whole lab: you are the audience for the other groups.
+Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every group gets its turn. Stay for the whole session: you are the audience for the other groups.
 
-**Submit in Learnline by Fri 17 Sep 2027, 11:59 pm** (one submission per group): the slides you presented, and a one-page **contribution statement**, signed by every member, saying who did what.
+**Submit in Learnline by Fri 17 Sep 2027, 11:59 pm** (one submission per group): the slides you presented, unchanged, and a one-page **contribution statement**, signed by every member, saying who did what.
 
 **Marks.** Criteria G1–G4 (80 % of AT2) give one shared mark for the group. Criterion I1 (20 %) is marked for each member on their own answers. If the contribution statement or the examiner shows that a member did not contribute, staff may adjust that member's shared mark after discussing it with the group. A member absent with an approved reason presents their part and answers questions to the examiner within one week.
 
@@ -282,13 +282,13 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 **What to present** (up to 8 slides, all for your own tile):
 
-1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05), improved with your AT2 and AT3 feedback.
+1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B or C, show how you improved this work with your AT2 and AT3 feedback.
 2. **Clearing or fire:** clearing and regrowth over your clearing period (Prac 06), or the fire regime over your fire window (Prac 07).
 3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to clearing or fire.
 4. **Radar or lidar:** at least one result from Sentinel-1 (Prac 08) or GEDI (Prac 09), and what it adds to the optical results.
 5. **Recommendation:** your advice for land managers, and how far it can be relied on.
 
-You may also use the species distribution model (Extension E4) or an optional extension (E1–E3) as extra evidence.
+You may also use any optional extension (E1–E4) as extra evidence; it is not required and earns no extra marks on its own.
 
 **Questions (5 minutes).** The examiner asks you to explain or justify one of your results or methods, to open your saved script and explain one step, and about the limitations of your work.
 

@@ -2,7 +2,7 @@
 
 # Reading list (2027)
 
-Recent, findable readings for each prac, with DOIs or stable links. The article reviews (Week 2 lab, Wed 28 Jul; Week 8 lecture slot, Wed 15 Sep; Article review 3 optional) draw on these.
+Recent, findable readings for each prac, with DOIs or stable links. The self-study article reviews (Article review 1 before Week 2, Article review 2 before Week 9, Article review 3 optional) draw on these.
 
 ## Core texts
 

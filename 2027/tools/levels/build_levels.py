@@ -290,12 +290,12 @@ ULOS_506 = [
     'Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports.',
 ]
 # Which ENV506 ULOs each prac develops. ULO 3 where models are fitted and evaluated; ULO 4 (teams) and ULO 5
-# (communication) are developed through the article-review jigsaws and the assessments, not claimed for pracs.
+# (communication) are developed through the assessments, not claimed for pracs.
 PRAC_ULO_506 = {'01': '1, 2', '02': '1, 2', '03': '1, 2, 3', '04': '1, 2, 3', '05': '1, 2, 3', '06': '1, 2', '07': '1, 2',
                 '08': '1, 2', '09': '1, 2, 3', 'E1': '2, 3', 'E2': '1, 2', 'E3': '1, 2, 3', 'E4': '1, 2, 3'}
 # "This week you will" bullets: old tag -> ENV506 tag, keyed by the start of the bullet text.
 WEEK_ULO_506 = {
-    'Present and defend a group analysis': '2, 4, 5', 'Critique published evidence on land clearing and fire': '1, 3',
+    'Present and defend a group analysis': '2, 4, 5', 'Explain how remote sensing supports landscape ecology': '1',
     'Explain why remote sensing is central to landscape ecology': '1', 'Apply the main image processing steps': '2',
     'Build an NDVI time series': '2', 'Run `prac00`': '2', 'Discuss how remote sensing supports landscape ecology': '1, 4',
     "Calculate Sen's slope": '2', 'Fit a harmonic seasonality model': '2, 3',
@@ -313,11 +313,11 @@ WEEK_ULO_506 = {
 }
 ARTICLE_ULO_506 = [
     ('- **Learning outcomes:** ULO 1 (landscape ecology concepts and management relevance) and ULO 2 (image management and processing principles)',
-     '- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation) and ULO 4 (team discussion in the jigsaw)'),
+     '- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation)'),
     ('- **Learning outcomes:** ULO 1 (landscape ecology and management) and ULO 3 (evaluating spatial technologies in policy and decision making)',
-     '- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 4 (team discussion and professional judgement on monitoring problems)'),
+     '- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 3 (evaluating the methods behind clearing and fire evidence)'),
     ('- **Learning outcomes:** ULO 1 (landscape ecology), ULO 3 (applying spatial technologies to management) and ULO 4 (spatial pattern analysis)',
-     '- **Learning outcomes:** ULO 1 (concepts), ULO 3 (evaluating species distribution models) and ULO 4 (team discussion in the jigsaw)'),
+     '- **Learning outcomes:** ULO 1 (concepts) and ULO 3 (evaluating species distribution models)'),
 ]
 
 
@@ -346,7 +346,7 @@ def readme(lvl):
                'not shown here and is not expected of you.')
         extra = ''
     else:
-        who = ('This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **three parts** on your own '
+        who = ('This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **four tasks** on your own '
                'tile (AT1 report; AT2 group presentation and AT3 individual report, submitted together; AT4 individual oral examination): the assessment details '
                'give each task\'s description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this '
                'prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists '

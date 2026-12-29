@@ -148,7 +148,7 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for optional extra evidence in your AT4 oral (if you do the optional group poster, its Q&A is practice for AT3).
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for optional extra evidence in your AT4 oral (if you do the optional group poster, its Q&A is practice for the questions in AT2 and AT4).
 
 **Core**
 

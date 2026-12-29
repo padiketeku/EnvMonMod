@@ -42,24 +42,25 @@ W[1] = dict(name='Remote sensing for landscape ecology and Earth Engine', slides
                          ('before Day 2 if you are new to coding.', 'before Week 2 if you are new to coding.')]}),
  (1, 18, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (1, 19, before(['Save your Prac 01 scripts in your Owner repository', 'Finish Prac 01 Activity 1.2',
-                 'Read article review notes 1.1–1.3 (Foody; Ma et al.; Skidmore et al.)'],
+                 'Article review 1 (self-study): notes 1.1–1.3'],
                 'Before next week, save your Prac 01 scripts in your Owner repository, and finish Activity 1.2 if you did not get through it. '
                 'Read the article review notes for the first three articles: Foody, Ma and colleagues, and Skidmore and colleagues. '
-                'The Week 2 lab includes a jigsaw discussion of those papers. See you then.')),
+                'This is Article review 1, done as self-study: for each article, write its claim, one strength, one limitation and one question in your results log, and post one question in the Learnline discussion board. See you then.')),
 ])
 W[2] = dict(name='Vegetation dynamics and your study tile', slides=[
- (1, 1, title(2, '28 July', '28 July', 'Vegetation dynamics and your study tile', 'NDVI, phenology and the Daly monitoring scenario', 'Prac 01 · prac00 · Article review 1')),
+ (1, 1, title(2, '28 July', '28 July', 'Vegetation dynamics and your study tile', 'NDVI, phenology and the Daly monitoring scenario', 'Prac 01 · prac00')),
  (1, 2, glance([('Lecture', 'Vegetation dynamics; your study tile and AT1', 'Wed 28 Jul'), ('Lab', 'Run prac00 to get your study tile (Activity 1.0)', 'prac00'),
-                ('Lab', 'Vegetation dynamics with NDVI and EVI (Activity 1.3)', 'Prac 01'), ('Lab', 'Article review 1: jigsaw', 'Notes 1.1–1.3')],
+                ('Lab', 'Vegetation dynamics with NDVI and EVI (Activity 1.3)', 'Prac 01'), ('Read', 'Article review 1 (self-study, before class)', 'Notes 1.1–1.3')],
                'Welcome to Week 2. The lecture covers vegetation dynamics and how to write your first report, assessment one. '
                'In the lab you run the prac zero script, which gives you your own study tile. Keep that tile: every assessment task uses it. '
-               'Then you build an NDVI time series, which goes into assessment one, '
-               'and the lab ends with the first article review, run as a jigsaw.')),
+               'Then you build an NDVI time series, which goes into assessment one. '
+               'The first article review is self-study before class; in the lecture we pick up the questions you posted.')),
  (1, 11, {}), (1, 12, {}),
  (1, 14, {'script_sub': [('It also gives you your assessment years and other settings.', 'It also gives you your own years and other settings.'), ('Save the script in your repository and run it at the start of each session.', 'Save the script in your repository; every later script works out the same tile from your student number.')]}),
  (1, 15, {'script_sub': [('Most of what you do this week sits in the two top classes. This is also one of the readings for tomorrow\'s article review.',
-                          'Most of what you do in this unit sits in the two top classes. This is also one of the readings for this week\'s article review.')]}),
- (2, 3, {}),
+                          'Most of what you do in this unit sits in the two top classes. This is also one of the readings for Article review 1.')]}),
+ (2, 3, {'text': {'Article review 1: jigsaw': 'Article review 1: self-study', 'Expert group (20 min) → mixed group (40 min) → whole-class synthesis. (Foody, 2023; Ma et al., 2023; Skidmore et al., 2021)': 'Before class: read notes 1.1–1.3 → write the claim, a strength, a limitation and a question for each article → post one question in Learnline. (Foody, 2023; Ma et al., 2023; Skidmore et al., 2021)'},
+          'script': 'Article review 1 is self-study: read Foody, Ma and colleagues, and Skidmore and colleagues before class, with the summary notes 1.1 to 1.3. For each article, write its claim, one strength, one limitation and one question in your results log, and post one question in the Learnline discussion board. We pick up the common questions here. The three papers set up the pattern, process and scale thinking you use in every prac.\n\nSources: Foody, 2023; Ma et al., 2023; Skidmore et al., 2021'}),
  (1, 18, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (1, 19, before(['Copy your TILE_ID and prac00 values into your results log', 'Finish Prac 01 Activity 1.3 step 5 for your tile',
                  'ENV506: start your AT1 report (due Fri 6 Aug)'],
@@ -121,12 +122,12 @@ W[5] = dict(name='Land cover and landscape pattern', slides=[
  (3, 12, {}), (3, 15, {}), (3, 16, {}),
  (4, 10, {'text': {'AT1 this afternoon': 'ENV506: the group project (AT2 + AT3)', '3:30': '2–3', 'in class today': 'per group',
                    'Your own transition matrix (export it this morning)': 'Topic A seasonality and drought (Pracs 02–03), B land cover (Prac 04), C change (Prac 05)',
-                   'Short answers: what changed, which transitions you trust, why': 'AT2: group presentation to the class, 15 min, Week 8 lab (20 %)',
+                   'Short answers: what changed, which transitions you trust, why': 'AT2: group presentation to the class, 15 min, Week 8 class (20 %)',
                    'ENV306 400–500 words · ENV506 500–700 words': 'AT3: your own 1500-word report, comparing two methods (20 %)',
                    'No generative AI · lockdown Learnline or paper': 'AT2 slides and AT3 report both due Fri 17 Sep'},
           'script': 'ENV506 students: this week you join a group of two or three for the group project, which has two parts. Your group chooses one topic: A, seasonality '
                     'and drought; B, land cover and landscape pattern; or C, land cover change. Each member analyses it in their own tile. In assessment two, your group gives '
-                    'a fifteen-minute presentation to the class in the Week 8 lab: ten minutes presenting and five minutes of questions. In assessment three, you write your own report of up to fifteen hundred words '
+                    'a fifteen-minute presentation to the class in the Week 8 class: ten minutes presenting and five minutes of questions. In assessment three, you write your own report of up to fifteen hundred words '
                     'on your tile, comparing two methods. Both are submitted on Friday the seventeenth of September. Groups and the running order are posted in Learnline this Friday.'}),
  (3, 17, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (3, 18, before(['Export your land cover map and error matrix (AT4)', 'Note two landscape metrics for your tile',
@@ -140,21 +141,21 @@ W[6] = dict(name='Change detection', slides=[
  (4, 2, glance([('Lecture', 'Change detection: transitions, LandTrendr and CCDC', 'Wed 1 Sep'), ('Lab', 'Bi-temporal change and your transition matrix (Activity 5.1)', 'Prac 05'),
                 ('Lab', 'ENV506: group work for AT2 and AT3; all groups present in Week 8', 'AT2'), ('Next', 'LandTrendr and CCDC in the Week 7 lab', 'Prac 05')],
                'Week 6 is change detection. The lecture introduces bi-temporal change and time series methods. In the first part of the lab you compare two years '
-               'and build a transition matrix for your tile, the change part of your final oral. Your matrix is topic C for the group project. ENV506 groups present AT2 to the class in the Week 8 lab. '
+               'and build a transition matrix for your tile, the change part of your final oral. Your matrix is topic C for the group project. ENV506 groups present AT2 to the class in Week 8. '
                'LandTrendr and CCDC follow in the Week 7 lab.')),
  (4, 3, {'script_sub': [('You will use both approaches today.', 'You will use both approaches, this week and next.')]}),
  (4, 4, {'script_sub': [("This afternoon's assessment asks you to judge your own matrix critically.", 'Judge your own matrix critically before you use it.')]}),
  (4, 5, {'script_sub': [('For assessment one, think about which transitions you trust and why.', 'Before you present your matrix in your AT4 oral, decide which transitions you trust, and why.')]}), (4, 9, {}),
  (4, 11, {}), (4, 12, {}),
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
- (4, 14, before(['ENV506: AT2 presentations in the Week 8 lab, Wed 15 Sep', 'Read article review notes 2.3–2.4 for Week 7',
+ (4, 14, before(['ENV506: AT2 presentations in the Week 8 class, Wed 15 Sep', 'Read article review notes 2.3–2.4 for Week 7',
                  'Week 7 lab: LandTrendr, CCDC and land clearing'],
-                'Before next week: ENV506 groups, agree your question and split the work; you present AT2 to the class in the Week 8 lab, on Wednesday the fifteenth of September. '
+                'Before next week: ENV506 groups, agree your question and split the work; you present AT2 to the class in Week 8, on Wednesday the fifteenth of September. '
                 'Everyone, read the article review notes 2.3 and 2.4. Next week you map disturbance history with LandTrendr and CCDC, and land clearing.')),
 ])
 W[7] = dict(name='Disturbance history and land clearing', slides=[
  (5, 1, title(7, '8 September', '8 September', 'Disturbance history and land clearing', 'LandTrendr, CCDC and clearing in the Daly catchment', 'Prac 05 · Prac 06')),
- (5, 2, glance([('Lecture', 'Land clearing in northern Australia; time series change', 'Wed 8 Sep'), ('Next', 'ENV506: AT2 group presentations in the Week 8 lab', 'AT2'),
+ (5, 2, glance([('Lecture', 'Land clearing in northern Australia; time series change', 'Wed 8 Sep'), ('Next', 'ENV506: AT2 group presentations in the Week 8 class', 'AT2'),
                 ('Lab', 'LandTrendr and CCDC, including regrowth (Activity 5.2)', 'Prac 05'), ('Lab', 'Land clearing: a known clearing at Claravale, then your tile', 'Prac 06')],
                'Week 7 is about disturbance history and land clearing. The lecture covers time series change detection and land clearing in northern Australia. '
                'In the lab you map disturbance and regrowth over decades with LandTrendr and CCDC, then, in Prac 06, test clearing maps against a known, permitted clearing at Claravale on the Daly River, and map clearing in your own tile. '
@@ -166,17 +167,16 @@ W[7] = dict(name='Disturbance history and land clearing', slides=[
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['ENV506: AT2 presentations next Wed 15 Sep, to the class', 'Finish Prac 05 Activity 5.2 and Prac 06 for your tile',
-                 'Read article review notes 2.1–2.4 for Article review 2'],
-                'Before next week, finish Activity 5.2 and Prac 06 for your own tile. ENV506 groups, your AT2 presentation is next Wednesday in the lab, to the class: fifteen minutes, ten presenting and five of questions. '
-                'AT2 slides and AT3 reports are due on Friday the seventeenth of September. And read the article review notes 2.1 to 2.4 for Article review 2, in next week\'s lecture slot.')),
+                 'Article review 2 (self-study): notes 2.1–2.4, before Week 9'],
+                'Before next week, finish Activity 5.2 and Prac 06 for your own tile. ENV506 groups, your AT2 presentation is next Wednesday, to the class, between nine and one: fifteen minutes, ten presenting and five of questions. '
+                'AT2 slides and AT3 reports are due on Friday the seventeenth of September. Article review 2, notes 2.1 to 2.4, is self-study: do it before the Week 9 class.')),
 ])
 W[8] = dict(name='Article review 2 and AT2 presentations', slides=[
- (5, 1, title(8, '15 September', '15 September', 'Article review 2 and AT2', 'Land clearing and fire in northern Australia; the group presentations', 'Article review 2 · AT2')),
- (5, 2, glance([('Lecture', 'Article review 2: land clearing and fire (9:00–10:00 am)', 'Notes 2.1–2.4'), ('Lab', 'ENV506: AT2 group presentations, to the class (10:00 am – 1:00 pm)', 'AT2'),
-                ('Due', 'ENV506: AT2 slides and AT3 report, Fri 17 Sep, 11:59 pm', 'AT2/AT3'), ('Next', 'Fire regime in the Week 9 lab', 'Prac 07')],
-               'Week 8 has no new prac. The lecture slot is article review two, a small-group discussion of land clearing and fire in northern Australia. '
-               'In the lab, every ENV506 group gives its AT2 presentation to the class, in the posted running order. AT2 slides and AT3 reports are due on Friday. Fire regime follows in the Week 9 lab.')),
- (6, 3, {'script_sub': [("Article review two connects Friday's pracs to policy and management.", "Article review two connects the Prac 06 clearing work, and the fire regime you map next week, to policy and management.")]}),
+ (5, 1, title(8, '15 September', '15 September', 'AT2 group presentations', 'All groups present to the class, 9:00 am – 1:00 pm', 'AT2')),
+ (5, 2, glance([('Class', 'No lecture: the whole session is AT2', 'Wed 15 Sep'), ('ENV506', 'AT2 group presentations, to the class (9:00 am – 1:00 pm)', 'AT2'),
+                ('Due', 'ENV506: AT2 slides and AT3 report, Fri 17 Sep, 11:59 pm', 'AT2/AT3'), ('Read', 'Article review 2 (self-study) before the Week 9 class', 'Notes 2.1–2.4')],
+               'Week 8 has no lecture and no new prac. The whole session, from nine to one, is the AT2 group presentations: every ENV506 group presents to the class, in the posted running order. '
+               'AT2 slides and AT3 reports are due on Friday. Before the Week 9 class, do article review two as self-study.')),
  (4, 10, {'text': {'AT1 this afternoon': 'ENV506: AT2 today', '3:30': '15', 'in class today': 'min per group',
                    'Your own transition matrix (export it this morning)': '10 minutes presenting, then 5 minutes of questions',
                    'Short answers: what changed, which transitions you trust, why': 'In the posted running order, to the class and one examiner',
@@ -186,9 +186,9 @@ W[8] = dict(name='Article review 2 and AT2 presentations', slides=[
                     'The examiner stops the presentation at ten minutes so that every group gets its turn, and asks each member at least one question on their own results. '
                     'Stay for the whole lab, and ask the other groups questions. Submit your slides, the contribution statement and your AT3 report by Friday the seventeenth of September at 11:59 pm.'}),
  (6, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
- (5, 20, before(['Read article review notes 3.3 and the Prac 07 "Read first" box', 'ENV506: AT2 slides and AT3 report due Fri 17 Sep',
+ (5, 20, before(['Article review 2 (self-study): notes 2.1–2.4, then 3.3 and the Prac 07 "Read first" box', 'ENV506: AT2 slides and AT3 report due Fri 17 Sep',
                  'Week 9 lab: fire regime (Prac 07)'],
-                'Before next week, read the article review notes 3.3 and the Read first box in Prac 07 on fire. ENV506 students, submit the AT2 slides, the contribution statement and your AT3 report '
+                'Before next week, do article review two as self-study: notes 2.1 to 2.4, with the claim, a strength, a limitation and a question for each article in your results log. Then read note 3.3 and the Read first box in Prac 07 on fire. ENV506 students, submit the AT2 slides, the contribution statement and your AT3 report '
                 'by Friday the seventeenth of September at 11:59 pm. Next week you describe the fire regime of your tile.')),
 ])
 W[9] = dict(name='Fire regime', slides=[
@@ -197,6 +197,8 @@ W[9] = dict(name='Fire regime', slides=[
                 ('Lab', 'Fire frequency and season in your tile (Activity 7.2)', 'Prac 07'), ('ENV506', 'Book your AT4 oral slot by Fri 1 Oct', 'AT4')],
                'Week 9 is about fire. The lecture covers fire seasonality, burn severity and fire management in north Australian savannas. In the lab, Prac 07 '
                'describes the fire regime of your tile: the fire option in your AT4 oral. ENV506 students, book your AT4 oral slot by Friday the first of October.')),
+ (6, 3, {'text': {'Article review 2: fire and clearing': 'Article review 2 (self-study): fire and clearing'},
+          'script': 'Article review two was self-study before this class: four articles on fire management and land clearing in northern Australia. We start with the questions you posted in the discussion board. Keep these papers in mind today: they connect the clearing you mapped in Prac 06, and the fire regime you map in Prac 07, to policy and management.\n\nSources: Evans and Russell-Smith, 2020; Edwards et al., 2021; Edwards et al., 2018; Thomas et al., 2024'}),
  (5, 10, {}), (5, 11, {}),
  (5, 12, {'script_sub': [('In AT4 Part 3, you compare NT season classes with Key and Benson.', 'If you present fire in your AT4 oral, say which severity classes you used and why: NT classes or Key and Benson.')]}),
  (5, 13, {}), (5, 14, {}), (5, 15, {}),

@@ -28,7 +28,7 @@
 - [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md):
   - 3 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** No deadline this week. **AT2 group presentations are in the Week 8 lab** (Wed 15 Sep).
+**Assessment this week:** No deadline this week. **AT2 group presentations are in the Week 8 class** (Wed 15 Sep, 9:00 am – 1:00 pm).
 
 **End-of-week checklist:**
 

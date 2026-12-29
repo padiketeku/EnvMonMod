@@ -31,7 +31,7 @@
 
 **Get ready for next week:**
 
-- Week 8: Article review 2 in the lecture slot (read [article review notes](../reference/article-review-notes.md) 2.1–2.4), then the AT2 group presentations in the lab.
+- Week 8: the whole class (9:00 am – 1:00 pm) is the AT2 group presentations. Article review 2 (self-study, [article review notes](../reference/article-review-notes.md) 2.1–2.4) is due before the Week 9 class.
 
 ---
 

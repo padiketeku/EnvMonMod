@@ -3,7 +3,7 @@
 
 # Article review reading list and summary notes
 
-Three article reviews are set: Article review 1 in the Week 2 lab, Article review 2 in the Week 8 lecture slot, and Article review 3 as optional reading. Each one is a guided discussion of three or four recent, peer-reviewed articles that connect the pracs to the research literature and to land management in the Northern Territory (NT). Read the articles for a review before its lab, and use these notes to guide your reading. The notes do not replace the articles: they point you to what matters for this unit and give you questions to bring to class.
+The three article reviews are **self-study**, in keeping with the unit's flipped-classroom approach: no class time is set aside for them. Article review 1 is done before the Week 2 class and Article review 2 before the Week 9 class; Article review 3 is optional. Each one is a guided reading of three or four recent, peer-reviewed articles that connect the pracs to the research literature and to land management in the Northern Territory (NT). Use these notes to guide your reading. The notes do not replace the articles: they point you to what matters for this unit and give you questions to think through.
 
 All articles have a DOI and are available through the CDU Library: search the title or paste the DOI into the Library search.
 
@@ -16,16 +16,21 @@ The same notes are linked from the pracs: each relevant prac starts with a "Read
 | First pass (10 min) | Read the title, abstract, figures and their captions, and the conclusion. Write one sentence on what the paper claims. |
 | Second pass (20–30 min) | Read the methods and results. Note the data (sensor, resolution, period, study area), the method, and how the authors checked accuracy or uncertainty. |
 | Third pass (10 min) | Ask: is the conclusion supported by the evidence? What would change if the study were done in your Daly River tile? What would you do differently? |
-| Bring to class | Your one-sentence claim, one strength, one limitation, and one question for each article. |
+| Write it down | In your results log: your one-sentence claim, one strength, one limitation, and one question for each article. |
 
-## How the article reviews run
+## How the self-study reviews work
 
-Reviews 1 and 3 use a jigsaw format (Review 2 is a small-group discussion followed by a whole-class wrap-up). In the first 45 minutes of a jigsaw, small "expert" groups each take one article and agree its claim, evidence and limitations. Groups then re-mix so each new group has an expert on every article, and the review closes with a whole-class discussion that links the articles to the pracs and to your assessments. ENV506 students lead the critique in each group and answer the extension questions.
+1. Read the articles for the review in your own time, using the three passes above and the summary notes below (about 2 hours per review).
+2. Work through the **Discussion questions** for each article on your own, and write short answers in your results log. ENV506 students also answer the **Extension** questions.
+3. Post one question per review in the Learnline discussion board. Common questions are answered at the start of the next lecture.
+4. Use what you learn: the articles are good references for your assessment tasks, and the "Read first" boxes in the pracs point back to them.
+
+The reviews are not marked on their own.
 
 ## Article review 1: Landscape ecology and remote sensing
 
-- **When:** [Week 2](../weeks/week02.md) lab (Wed 28 Jul)
-- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation) and ULO 4 (team discussion in the jigsaw)
+- **When:** self-study, before the [Week 2](../weeks/week02.md) class (Wed 28 Jul)
+- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation)
 - **Linked pracs:** Prac 01 (Earth Engine, image processing, vegetation dynamics) and Prac 04 (land cover and landscape metrics)
 - **Focus question:** Why is remote sensing central to landscape ecology, what can it measure well, and what can it not measure? This review sets up the pattern–process–scale thinking you will use in every prac and assessment task.
 
@@ -138,8 +143,8 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 
 ## Article review 2: Land clearing and fire in northern Australia
 
-- **When:** [Week 8](../weeks/week08.md) lecture slot (Wed 15 Sep, 9:00–10:00 am): small-group discussion, then a whole-class wrap-up.
-- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 4 (team discussion and professional judgement on monitoring problems)
+- **When:** self-study, before the [Week 9](../weeks/week09.md) class (Wed 22 Sep), after Prac 06 (clearing) and before Prac 07 (fire)
+- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 3 (evaluating the methods behind clearing and fire evidence)
 - **Linked pracs:** Prac 05 (change detection), Prac 06 (land clearing) and Prac 07 (fire regime, burn severity and seasonality)
 - **Focus question:** How have land clearing and fire management changed northern Australian landscapes, how do we measure these changes with satellites, and how well does the evidence support policy?
 
@@ -285,8 +290,8 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 
 ## Article review 3: Species–landscape relationships
 
-- **When:** optional reading (not timetabled in 2027); it supports Extension E4
-- **Learning outcomes:** ULO 1 (concepts), ULO 3 (evaluating species distribution models) and ULO 4 (team discussion in the jigsaw)
+- **When:** optional self-study; it supports Extension E4
+- **Learning outcomes:** ULO 1 (concepts) and ULO 3 (evaluating species distribution models)
 - **Linked pracs:** Extension E4 (species distribution modelling and spatial cross-validation), Extension E3 (AlphaEarth) and Extension E1 (crocodile biomass)
 - **Focus question:** How do landscape pattern, disturbance and habitat condition shape where species occur, and how do we model these relationships with remote sensing without fooling ourselves?
 

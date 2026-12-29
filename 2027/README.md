@@ -6,13 +6,13 @@
 
 > **Start here each week: the [Weekly guide](weeks/README.md).** The week pages (teaching in Weeks 1–11; AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
 
-ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (12 teaching weeks; semester break 23–27 Aug). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of every prac are in [`alternatives/`](alternatives).**
+ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of every prac are in [`alternatives/`](alternatives).**
 
 | Data family | Sensors | Pracs |
 | --- | --- | --- |
-| **Optical** (passive, reflected sunlight) | Landsat 5/7/8/9, Sentinel-2, MODIS | 01–08, 13 (and as predictors in 09–12) |
-| **SAR** (active microwave, all-weather) | Sentinel-1 C-band, ALOS PALSAR-2 L-band | 08, 09, 10, 11 |
-| **Lidar** (active laser, 3-D structure) | GEDI spaceborne waveform lidar | 11 (and in the AlphaEarth inputs, Extension E3) |
+| **Optical** (passive, reflected sunlight) | Landsat 5/7/8/9, Sentinel-2, MODIS | 01–08, E3 (and as predictors in 09, E1, E2 and E4) |
+| **SAR** (active microwave, all-weather) | Sentinel-1 C-band, ALOS PALSAR-2 L-band | 08, 09, E1, E2 |
+| **Lidar** (active laser, 3-D structure) | GEDI spaceborne waveform lidar | 09 (and in the AlphaEarth inputs, Extension E3) |
 
 ## Unit learning outcomes
 
@@ -80,7 +80,7 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 - **NT throughout:** every prac uses Northern Territory case studies.
 - **Three data families:** optical, SAR and lidar, combined in Prac 09 and used in AT4.
 - **Rigorous science:** significance testing, accuracy assessment, spatial cross-validation and uncertainty run through every prac.
-- **Three assessments on your own tile:** a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on seasonality and drought, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Teaching runs in Weeks 1–11.
+- **Four assessment tasks on your own tile (AT2 and AT3 are one group project):** a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on seasonality and drought, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Teaching runs in Weeks 1–11.
 - **Choice of environment:** optional Python, R and QGIS versions; the Code Editor remains the main environment.
 - **Consistent structure:** every prac has concept notes, activities, challenge questions, an assessment link and recent readings.
 

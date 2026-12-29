@@ -12,6 +12,7 @@
 
 **Before class:**
 
+- Complete Article review 2 (self-study): read [article review notes](../reference/article-review-notes.md) 2.1–2.4 and write the claim, a strength, a limitation and a question for each article in your results log. Bring your questions to the lecture.
 - Read [article review notes](../reference/article-review-notes.md) 3.3 and the "Read first" box in [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md).
 
 **Lecture:** Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.
