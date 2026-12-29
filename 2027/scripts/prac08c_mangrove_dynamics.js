@@ -27,7 +27,7 @@
  *     30 m, 2013–present (used here for 2014–2024).
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   Feeds Prac 08 and project Element 4.
+ *   Feeds Prac 08, AT3 topic C and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.
@@ -40,7 +40,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

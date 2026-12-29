@@ -7,7 +7,7 @@
 
 > **ENV506: what this prac gives you.**
 >
-> *For your project:* section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
+> *For your assessment:* section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
 >
 > *Extension questions:* 3 in section 3 (practice for your assessments; not submitted or marked on their own).
 
@@ -123,7 +123,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
    - Check: `5b: Number of 1 km pixels with a suitability value in AREA` is about 400 (a 20 km tile is 400 km² = 400 pixels of 1 km²). Clearly fewer means part of your tile has no suitability value (outside the modelling region or a masked predictor): say so when you report the mean. If it is 0 (and the mean is empty), your tile lies outside the modelling region.
 4. Start the export `Prac12_suitability_finch_example` (or `…_mytile`) in the **Tasks** tab if you want the GeoTIFF.
 
-**Group poster (optional group exercise, not scheduled in 2027).** Each poster group (P1–P4; these are not the project groups) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.
+**Group poster (optional group exercise, not scheduled in 2027).** Each poster group (P1–P4; these are not the AT3 groups) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.
 
 - **P1 – Spatial blocks vs random split.** No setting to change for the first comparison: use Activity 12.2 step 1. Then change `BLOCK` in section `4c Spatial block cross-validation (50 km blocks, 5 folds)` to `25000` and to `100000` (metres), click **Run** each time and record `4c: Mean spatial-block AUC (compare with the random-split AUC above)` and the `n_test_presences` per fold.
 - **P2 – Target-group background.** Download from ALA (steps 1–9) the records of a group of related species recorded in the same region by similar surveys (for example other finches or other savanna birds; agree the list with your group and state it on the poster), and upload them as a second asset (steps 10–13). Paste its ID into `TARGET_GROUP_ASSET` and set `BACKGROUND = 'targetGroup'`. Click **Run**.
@@ -157,7 +157,7 @@ var MAXENT_OPTIONS = {
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4 and the AT4 viva.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4.
 
 **Core**
 
@@ -175,7 +175,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Self-paced (Week 11):** not required for the project. You may use a species distribution model in AT4 as an additional analysis, for example the effect of the clearing you mapped on habitat suitability for your assigned species.
+- **Self-paced (Week 11):** not required. You may use a species distribution model in AT4 as an additional analysis, for example the effect of the clearing you mapped on habitat suitability for your assigned species.
 
 ## 5. Reading
 
@@ -261,7 +261,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

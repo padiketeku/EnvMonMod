@@ -126,7 +126,7 @@ clearingYear = clearingYear.selfMask().rename('clear_year');   // selfMask hides
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.
 
 **Core**
 
@@ -144,9 +144,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 2 (change), questions 1 and 4:** clearing in your tile over your clearing period (Part D); regrowth over the same period comes from Prac 05.
-- **Element 3 (drivers):** clearing is one of the drivers in your attribution.
-- **Element 5:** a sensitivity test of one clearing threshold (for example `NDVI_DROP` or `PERSIST`).
+- **AT3 topic A (land clearing and regrowth):** clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`).
+- **AT4 (drivers):** clearing is one of the drivers of change in your tile.
 
 ## 5. Reading
 
@@ -221,7 +220,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *     29 Jan 2024) that satellite images showed land at Claravale Station cleared, allegedly without a permit, between
  *     June and September 2021, and that a permit for part of the property was then issued retrospectively.
  *
- * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and project Element 2.
+ * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT3 topic A.
  *
  * KEY GEE IDEAS:
  *   - Grouped reducers: Reducer.sum().group() inside reduceRegion gives area per class (here per year).
@@ -234,7 +233,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

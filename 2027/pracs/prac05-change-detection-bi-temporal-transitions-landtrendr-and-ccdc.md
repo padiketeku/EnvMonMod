@@ -2,7 +2,7 @@
 
 # Prac 05: Change detection: bi-temporal transitions, LandTrendr and CCDC
 
-**When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1; your first Element 2 result) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1, for AT2) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs:** 1, 2, 3, 4
 
 **Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix (`prac05a`) is Code Editor only.
 
@@ -61,7 +61,7 @@ The 7 classes are those of Prac 04a: 0 Tree cover, 1 Shrub/grass, 2 Cropland, 3 
 - `USE_MY_TRAINING = false` (default, nothing to prepare): the script samples its own training points from ESA WorldCover 2021 as in Prac 04a (up to 300 points per class, seed 42), keeping only points whose 3 × 3 WorldCover neighbourhood (about one 30 m Landsat pixel) is a single class.
 - `USE_MY_TRAINING = true`: your own polygons, the table asset `prac04_my_polygons` from Prac 04, Activity 4.1 step 12. Paste its Table ID (starting `projects/`) into `MY_TRAINING_ASSET`. Choose this only if a tutor has seen it run before the Week 6 lab: a missing asset or mistyped ID stops the script with an error that the asset was not found, and there is no time to fix that in the lab. If `MY_TRAINING_ASSET` still contains `YOUR_PROJECT`, the script prints a ⚠ warning and uses WorldCover instead.
 
-Either choice is acceptable. Say in your project which one you used, because it changes what your accuracy means (see "Known error sources" below).
+Either choice is acceptable. Say in AT2 which one you used, because it changes what your accuracy means (see "Known error sources" below).
 
 1. Open `prac05a` (only if you chose your own polygons: set `USE_MY_TRAINING` and `MY_TRAINING_ASSET`) and click **Run**.
    **Check:** `Running on` shows your tile ID (`DALY-…`) and `Change-detection years: YEAR_A, YEAR_B` shows your two change-detection years, both the same as `prac00` printed for you. `Tile area (ha)` is about 40,000 (a 20 km tile is 400 km²). `Training data from` names the training source you chose. Record all four in your results log.
@@ -104,7 +104,7 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle 
 
 7. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–6 for your tile.
    **Check:** `Running on` shows your tile ID, `Bi-temporal years: YEAR_A, YEAR_B` shows the same two years as `Change-detection years: YEAR_A, YEAR_B` in `prac05a`, and `Change period (disturbance and regrowth tables)` shows your clearing period from `prac00`. Compare `Bi-temporal dNBR <YEAR_A>−<YEAR_B>` with `Tree cover → Cropland` and `Any change` from Activity 5.1. Optionally set `MY_PROBE` to a `[lon, lat]` inside your tile (read it with the Inspector) to chart a pixel you are interested in.
-8. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (6-band GeoTIFF to Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks), `Prac05b_disturbance_regrowth_mytile` (the step 4 table as a CSV, for project Elements 2 and 3) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
+8. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (6-band GeoTIFF to Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks), `Prac05b_disturbance_regrowth_mytile` (the step 4 table as a CSV, for AT3 topic A and AT4) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
    **Check:** with `CCDC_ASSET` set, the Tasks tab no longer offers `Prac05b_CCDC_asset_…`, and the CCDC layers draw from the saved asset.
 
 > **Reading link (notes 2.3 and 2.4, Edwards et al. 2018 and Thomas et al. 2024).** dNBR (step 2 of Activity 5.2) and LandTrendr respond to any disturbance, fire as well as clearing. Thomas et al. needed clearing only, so permanent clearing must be separated from fire scars that recover within a year or two. Use the recovery after each break in LandTrendr and CCDC (steps 3–5) to make that distinction in your tile.
@@ -126,7 +126,7 @@ Map.addLayer(t2c, {palette: 'red'}, 'Tree cover → Cropland');
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT2 and AT3.
 
 **Core**
 
@@ -144,9 +144,9 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 2 (change), questions 1 and 4:** your transition matrix (Activity 5.1), and LandTrendr or CCDC disturbance history and regrowth per year over your clearing period (Activity 5.2 steps 4 and 7–8, `USE_MY_TILE = true`).
-- **Element 5 (model evaluation):** LandTrendr against CCDC is a ready-made comparison.
-- **AT2:** the transition matrix can be the second of your two first results (Element 1 is the other).
+- **AT2 (individual presentation, Weeks 7–9):** your transition matrix between your two change-detection years (Activity 5.1).
+- **AT3 topic A (land clearing and regrowth):** LandTrendr or CCDC disturbance and regrowth in your tile (Activity 5.2).
+- **AT4:** LandTrendr against CCDC is a method comparison you can make.
 
 ## 5. Reading
 
@@ -169,7 +169,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 <summary><strong>prac05a_transition_matrix.js</strong> (306 lines)</summary>
 
 ```javascript
-/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (project Elements 1–2)
+/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (AT2)
  * ENV306/506 Environmental Monitoring and Modelling (2027)
  * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your change-detection years (MY_CHANGE_YEAR_A,
  *         MY_CHANGE_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
@@ -177,7 +177,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →
  *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model
  *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.
- * Your matrix is a learning activity and can be one of your first results for project Element 2 (AT2 defence).
+ * Your matrix is a learning activity and is part of AT2 (individual presentation).
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?
@@ -211,7 +211,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md
- *   Assessment: Prac 05; project Element 2 (your transition matrix).
+ *   Assessment: Prac 05; AT2 (your transition matrix).
  *
  * KEY GEE IDEAS:
  *   - Post-classification comparison: classify each date, then compare the maps pixel by pixel.
@@ -224,7 +224,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -521,7 +521,7 @@ Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matri
  *   - Landsat 9 OLI-2 C2 L2, LANDSAT/LC09/C02/T1_L2, 30 m, 2021–present.
  *
  * LINKS: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md (course repository).
- *   Feeds Prac 05 and project Elements 2 and 3 (run with USE_MY_TILE = true).
+ *   Feeds Prac 05, AT3 topic A and AT4 (run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - map() a function over an ImageCollection to mask clouds, rescale and rename bands for every image.
@@ -534,7 +534,7 @@ Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matri
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -806,7 +806,7 @@ Map.addLayer(probe, {color: 'blue'}, 'Probe point (chart in Console)');
 Export.image.toDrive({image: yod.addBands(dist.select('mag')).addBands(regrowthOnset).addBands(regrowthMag)
     .addBands(lastBreak).addBands(nBreaks).toFloat(),
   description: 'Prac05b_LT_CCDC_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
-// (b) The disturbance and regrowth table (section 5b) as a CSV, for project Elements 2 and 3.
+// (b) The disturbance and regrowth table (section 5b) as a CSV, for AT3 topic A and AT4.
 Export.table.toDrive({collection: changeTable, description: 'Prac05b_disturbance_regrowth_' + RUN_TAG, folder: 'GEE_NT',
   selectors: ['year', 'disturbance_ha', 'regrowth_ha']});
 // (c) The full CCDC result as an Earth Engine asset, because recomputing CCDC is slow. Start it in the Tasks tab,

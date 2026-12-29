@@ -3,7 +3,7 @@
 
 # Week 6 · Wednesday 1 September 2027: Change detection
 
-**Theme.** You measure change between two dates in your own tile with a transition matrix, and learn where the uncertainty of change maps comes from. Your first results for AT2 come together this week.
+**Theme.** You measure change between two dates in your own tile with a transition matrix, and learn where the uncertainty of change maps comes from. Your transition matrix completes your AT2 material, and you join your AT3 group.
 
 **This week you will:**
 
@@ -20,21 +20,21 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): bi-temporal change and **your transition matrix** | Activity 5.1. Export the matrix: it can be one of your AT2 first results. |
-| 2 | Project work: your AT2 first results | Check your Element 1 map and accuracy and one more first result from a method taught by Week 6 (Pracs 01–04, or Prac 05 Activity 5.1). Draft your one-page methods summary. See AT2 in the [assessment details](../assessments/README.md). |
+| 1 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): bi-temporal change and **your transition matrix** | Activity 5.1. Export the matrix: it is part of AT2. |
+| 2 | AT3 groups | Meet your group of 2–3 (formed in this lab) and choose your topic: land clearing, fire, water or canopy structure. See AT3 in the [assessment details](../assessments/README.md). |
 
 **ENV506 extra this week:**
 
 - [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md):
   - 3 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** No deadline this week. **AT2 starts next week:** session 1 (groups 1–3), Wed 8 Sep, 10:00 am – 1:00 pm, during the lab.
+**Assessment this week:** No deadline this week. **AT2 presentations start next week** (booked slots in the Week 7, 8 and 9 labs). AT3 groups and slots are posted in Learnline by Fri 3 Sep.
 
 **End-of-week checklist:**
 
 - [ ] Transition matrix exported (hectares, 7 classes: Tree cover, Shrub/grass, Cropland, Built-up, Bare, Water, Mangrove).
-- [ ] AT1 feedback applied to your methods.
-- [ ] AT2 methods summary drafted; slot booked.
+- [ ] AT2 slides drafted: map, accuracy, classifier comparison, landscape metrics, transition matrix.
+- [ ] AT3 group joined and topic chosen.
 
 **Get ready for next week:**
 

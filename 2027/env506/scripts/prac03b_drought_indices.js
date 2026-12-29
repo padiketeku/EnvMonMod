@@ -30,7 +30,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; project Element 3 (climate drivers).
+ *   Assessment: Prac 03; AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Scale factors: MODIS bands are stored as integers and must be multiplied (and offset) to get real units.
@@ -43,7 +43,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -242,7 +242,7 @@ Export.image.toDrive({image: vci.addBands(tci).addBands(vhi).addBands(spa3).addB
 //   Nothing else needs editing to run it. With USE_MY_TILE = true (RUN ON block) it uses your tile and TARGET
 //   (October of your focus year) automatically.
 // USES: chirps, TARGET, AREA, CHART_REGION, spa3 and spa12 (the z-score SPI-type maps) from the main script.
-// FOR YOUR PROJECT (ENV506): with USE_MY_TILE = true, report the gamma SPI for your tile in your focus year, with its drought category;
+// FOR YOUR ASSESSMENT (ENV506): with USE_MY_TILE = true, report the gamma SPI for your tile in your focus year, with its drought category;
 //   explain why it differs from the z-score version.
 // READING THE OUTPUT:
 //   - Layers "ENV506-A: SPI-3 (gamma)" and "SPI-12 (gamma)": the standard SPI (McKee et al., 1993).

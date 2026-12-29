@@ -35,7 +35,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; project Element 3 (climate drivers).
+ *   Assessment: Prac 03; AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with bitwiseAnd on a QA band, and scale factors/offsets to convert stored integers to real units.
@@ -48,7 +48,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -216,7 +216,7 @@ Export.table.toDrive({collection: clim.map(function(img) {
 //   year (MY_FOCUS_YEAR) automatically. Lines marked EDIT (stress months, hotspot thresholds) are optional choices.
 // USES: AREA and USE_MY_TILE from the main script; MODIS ET/PET (MOD16A2GF, gap-filled) and day LST (MOD11A2)
 //   2003–2024 at 1 km; Landsat 5/7/8/9 surface temperature at 30 m.
-// FOR YOUR PROJECT (ENV506): show when (months) and where (pixels) your tile was water-stressed in your focus year compared with 2003–2024,
+// FOR YOUR ASSESSMENT (ENV506): show when (months) and where (pixels) your tile was water-stressed in your focus year compared with 2003–2024,
 //   and link the hotspots to land cover (Prac 04) and to the rainfall and drought indices (Pracs 03a–b).
 // READING THE OUTPUT:
 //   - Chart 1: monthly ESI (1 − ET/PET) in the focus year vs the 2003–2024 mean. Above the mean = more stressed.

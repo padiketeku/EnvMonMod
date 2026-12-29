@@ -10,7 +10,7 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Set USE_MY_TILE (RUN ON block): false = Darwin hinterland (class example), true = your own tile (your project).
+ *   (2) Set USE_MY_TILE (RUN ON block): false = Darwin hinterland (class example), true = your own tile (your assessment tasks).
  *       Edit the line marked HARMONICS (section 1): 1 = one peak per year, 2 = allows a second peak.
  *       Click the map to chart observed vs fitted NDVI for any pixel inside the area.
  *   (3) Click Run.
@@ -29,7 +29,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; project Elements 2–3 (trend and seasonality, drivers).
+ *   Assessment: Prac 02; AT1 (trend map) and AT4.
  *
  * KEY GEE IDEAS:
  *   - map() to add predictor bands (constant, time, cos, sin) to every image.
@@ -43,7 +43,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

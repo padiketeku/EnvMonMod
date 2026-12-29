@@ -13,7 +13,7 @@
 
 **Also available in:** Python [`prac03_climate_hydrology_drought.py`](../alternatives/python/prac03_climate_hydrology_drought.py) · R [`prac03_climate_hydrology_drought.R`](../alternatives/r/prac03_climate_hydrology_drought.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Explain the climate drivers behind the vegetation trends of Prac 02, and supply rainfall for RESTREND. With Prac 02, this prac gives the climate evidence for Element 3 (drivers) of your project.
+**Purpose.** Explain the climate drivers behind the vegetation trends of Prac 02, and supply rainfall for RESTREND. With Prac 02, this prac gives the climate evidence for the drivers section of AT4.
 
 ## 1. Concept notes
 
@@ -107,7 +107,7 @@ The z-score is then `target.subtract(mean).divide(sd)`, shown on the map as `'St
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.
 
 **Core**
 
@@ -131,7 +131,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 3 (drivers):** rainfall anomalies and drought indices over your period test whether climate explains the change in your tile. Report effect sizes (for example a correlation or slope, with its uncertainty).
+- **AT4 (drivers):** rainfall anomalies and drought indices for your tile test whether climate explains the change you report. Give a number for the link (for example a correlation or slope, with its uncertainty).
 
 ## 5. Reading
 
@@ -185,7 +185,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; project Element 3 (climate drivers).
+ *   Assessment: Prac 03; AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection by mapping a function over a list of years (ee.List.sequence(...).map()).
@@ -198,7 +198,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -383,7 +383,7 @@ Export.image.toDrive({image: anomMm.addBands(pctNormal).addBands(zScore).addBand
 //   Nothing else needs editing to run it. It uses your tile automatically when USE_MY_TILE = true (RUN ON block);
 //   with false it uses a small example square in the Daly. The EDIT line (MAX_LAG) is optional.
 // USES: chirps and USE_MY_TILE / MY_TILE from the main script; MODIS monthly NDVI (MOD13A3), 2001–2024.
-// FOR YOUR PROJECT (ENV506): show how quickly vegetation in your tile responds to rain, and which land covers respond fastest; use the lag to
+// FOR YOUR ASSESSMENT (ENV506): show how quickly vegetation in your tile responds to rain, and which land covers respond fastest; use the lag to
 //   explain why your focus year's NDVI anomaly may follow the rainfall anomaly by one or more months.
 // READING THE OUTPUT:
 //   - Column chart: mean correlation (r) between monthly rainfall and NDVI anomalies at lags 0–6 months.
@@ -485,7 +485,7 @@ ENV506-A END */
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; project Element 3 (climate drivers).
+ *   Assessment: Prac 03; AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Scale factors: MODIS bands are stored as integers and must be multiplied (and offset) to get real units.
@@ -498,7 +498,7 @@ ENV506-A END */
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -697,7 +697,7 @@ Export.image.toDrive({image: vci.addBands(tci).addBands(vhi).addBands(spa3).addB
 //   Nothing else needs editing to run it. With USE_MY_TILE = true (RUN ON block) it uses your tile and TARGET
 //   (October of your focus year) automatically.
 // USES: chirps, TARGET, AREA, CHART_REGION, spa3 and spa12 (the z-score SPI-type maps) from the main script.
-// FOR YOUR PROJECT (ENV506): with USE_MY_TILE = true, report the gamma SPI for your tile in your focus year, with its drought category;
+// FOR YOUR ASSESSMENT (ENV506): with USE_MY_TILE = true, report the gamma SPI for your tile in your focus year, with its drought category;
 //   explain why it differs from the z-score version.
 // READING THE OUTPUT:
 //   - Layers "ENV506-A: SPI-3 (gamma)" and "SPI-12 (gamma)": the standard SPI (McKee et al., 1993).
@@ -791,7 +791,7 @@ ENV506-A END */
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; project Element 3 (climate drivers).
+ *   Assessment: Prac 03; AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with bitwiseAnd on a QA band, and scale factors/offsets to convert stored integers to real units.
@@ -804,7 +804,7 @@ ENV506-A END */
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -972,7 +972,7 @@ Export.table.toDrive({collection: clim.map(function(img) {
 //   year (MY_FOCUS_YEAR) automatically. Lines marked EDIT (stress months, hotspot thresholds) are optional choices.
 // USES: AREA and USE_MY_TILE from the main script; MODIS ET/PET (MOD16A2GF, gap-filled) and day LST (MOD11A2)
 //   2003–2024 at 1 km; Landsat 5/7/8/9 surface temperature at 30 m.
-// FOR YOUR PROJECT (ENV506): show when (months) and where (pixels) your tile was water-stressed in your focus year compared with 2003–2024,
+// FOR YOUR ASSESSMENT (ENV506): show when (months) and where (pixels) your tile was water-stressed in your focus year compared with 2003–2024,
 //   and link the hotspots to land cover (Prac 04) and to the rainfall and drought indices (Pracs 03a–b).
 // READING THE OUTPUT:
 //   - Chart 1: monthly ESI (1 − ET/PET) in the focus year vs the 2003–2024 mean. Above the mean = more stressed.

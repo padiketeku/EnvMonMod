@@ -3,7 +3,7 @@
 
 # Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves
 
-**Theme.** You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves: SAR for Element 4 of your project.
+**Theme.** You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves: AT3 topic C, and the radar evidence for AT4.
 
 **This week you will:**
 
@@ -13,7 +13,7 @@
 
 **Before class:**
 
-- Groups 7–9: submit your one-page methods summary in Learnline by 9:00 am, and bring your saved scripts and results log to your AT2 slot.
+- If your AT2 slot is this week: bring your laptop with your saved scripts.
 - Read the "Read first" box in [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md).
 
 **Lecture:** Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.
@@ -22,7 +22,7 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT2 oral defence, session 3 (groups 7–9)**, 10:00 am – 1:00 pm, in a separate room | 15-minute booked slots (10 minutes presenting, 5 minutes questions). Outside your slot, take part in the lab. |
+| 1 | **AT2 individual presentations** (booked slots), in a separate room | 15 minutes each (10 presenting, 5 questions). Outside your slot, take part in the lab. |
 | 2 | [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md): surface water and Sentinel-1 flood mapping | Activities 8.1–8.2. |
 | 3 | [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md): wetlands and mangroves | Activity 8.3. |
 
@@ -31,12 +31,12 @@
 - [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md):
   - 3 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** **AT2 oral defence, session 3 (groups 7–9), Wed 22 Sep (20 %).** See the [assessment details](../assessments/README.md).
+**Assessment this week:** **AT2 individual presentations, Wed 22 Sep (booked slots; 20 %).** See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
 - [ ] Sentinel-1 flood map, with statistics in linear units.
-- [ ] Sentinel-1 wet-season change or inundation for your tile (Element 4; Prac 08, Activity 8.2 step 8).
+- [ ] Sentinel-1 wet-season change or inundation for your tile (Prac 08, Activity 8.2 step 8; AT3 topic C and AT4).
 
 **Get ready for next week:**
 

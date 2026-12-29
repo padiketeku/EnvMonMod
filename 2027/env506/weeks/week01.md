@@ -3,7 +3,7 @@
 
 # Week 1 · Wednesday 21 July 2027: Getting started: remote sensing for landscape ecology and Earth Engine
 
-**Theme.** You set up Earth Engine and learn how satellite images are managed, corrected and enhanced. You also meet the project that runs through all four assessment tasks.
+**Theme.** You set up Earth Engine and learn how satellite images are managed, corrected and enhanced. You also meet the four assessment tasks, which all use your own study tile.
 
 **This week you will:**
 
@@ -15,7 +15,7 @@
 - Read [article review notes](../reference/article-review-notes.md) 1.1 (Foody, 2023) and 1.3 (Skidmore et al., 2021): about 20 minutes. They are the "Read first" for [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md).
 - Bring a laptop and a Google account you can use for Earth Engine.
 
-**Lecture:** Remote sensing for landscape ecology: what optical, SAR and lidar sensors measure; Google Earth Engine; the project briefing (the Daly monitoring scenario and the four assessment tasks).
+**Lecture:** Remote sensing for landscape ecology: what optical, SAR and lidar sensors measure; Google Earth Engine; the assessment briefing (the four tasks and your study tile).
 
 **Laboratory:**
 
@@ -30,7 +30,7 @@
 - [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md):
   - 4 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** No deadline this week. Read the [assessment details](../assessments/README.md): the project, its four questions and AT1 (due Fri 6 Aug).
+**Assessment this week:** No deadline this week. Read AT1 in the [assessment details](../assessments/README.md) (due Fri 6 Aug).
 
 **End-of-week checklist:**
 
@@ -40,7 +40,7 @@
 
 **Get ready for next week:**
 
-- Week 2 lab: you run `prac00` to get your personal tile, join your project group (2–3 students) and choose its question.
+- Week 2 lab: you run `prac00` to get your personal study tile.
 - Article review 1 in the Week 2 lab: read [article review notes](../reference/article-review-notes.md) 1.1–1.3 (about 30 minutes). Bring one strength, one limitation and one question for each article.
 
 ---

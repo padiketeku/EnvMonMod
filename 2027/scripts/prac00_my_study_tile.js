@@ -3,7 +3,7 @@
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
  * script (and the staff check-value coordinates) and check that your figures and numbers came from YOUR tile (all four assessment tasks).
- * Copy your outputs into your results log and your AT1 proposal. Do not swap tiles or years without written approval.
+ * Copy your outputs into your results log. Do not swap tiles or years without written approval.
  *
  * WHAT THIS SCRIPT DOES:
  *   Works out YOUR study area and YOUR years for the assessments. It splits the Daly River catchment (NT) into
@@ -16,7 +16,7 @@
  *       (Section 6 suggests an optional extra edit for exploring data coverage on your tile.)
  *       Type your digits only — for s123456 type 123456. Do not change COHORT_SALT.
  *   (3) Click Run.
- *   (4) Read the Console (right panel) and copy every printed value into your results log and your AT1 proposal.
+ *   (4) Read the Console (right panel) and copy every printed value into your results log.
  *       Turn layers on/off in the Map's Layers list.
  *   (5) Later scripts work out the same tile and years from your student number (their MY ALLOCATION block),
  *       so you do not need to export or paste anything. The "Prac00_my_tile" export in the Tasks tab is optional.
@@ -32,7 +32,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Activity 1.0).
- *   Assessment: the project (AT1–AT4): your personal tile, years and settings.
+ *   Assessment: all tasks (AT1–AT4): your personal tile, years and settings.
  *
  * KEY GEE IDEAS:
  *   - FeatureCollection filtering with filterBounds (keep the basin that touches a point).
@@ -119,18 +119,18 @@ var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5
 var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
 var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09 river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
-// Elective (d): urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
+// Prac 10: urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
 var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29));
-// Elective (a) species: staff check Atlas of Living Australia record counts (and coordinate generalisation of
+// Prac 12 species: staff check Atlas of Living Australia record counts (and coordinate generalisation of
 // sensitive species) before the cohort starts, and edit this list if needed.
 var species = pick(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
                     'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
                     'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);
 var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // Prac 13 year pair
 
-// ---------- 3 Print (copy these into your results log and your AT1 proposal) ----------
+// ---------- 3 Print (copy these into your results log) ----------
 // print() sends each value to the Console. The values are worked out on Google's servers, so they may take
-// a few seconds to appear. Copy all of them into your results log and your AT1 proposal.
+// a few seconds to appear. Copy all of them into your results log.
 print('Student number', STUDENT_NUMBER, 'cohort', COHORT_SALT);   // check this is YOUR number before copying anything
 print('Tiles available in the Daly catchment', n);
 print('Your tile index', tileIndex, 'tile centroid (lon, lat)', TILE.centroid(1).coordinates());   // centre point, degrees
@@ -143,8 +143,8 @@ print('AlphaEarth years (Prac 13)', alphaPair);
 print('Focal river system (Prac 09)', crocRiver);
 print('Urban site and years (Prac 10)', urbanSite, urbanPair);
 // TILE_ID is your tile index written with 3 digits, e.g. tile 7 → "DALY-007".
-// Your project group (2–3 students) and your AT2 and AT3 session times are set by staff and posted in Learnline.
-print('Project group and AT2/AT3 sessions', 'see Learnline (posted by Fri 30 Jul, Week 2)');
+// Your AT2 slot (booked by Fri 20 Aug) and your AT3 group and slot (posted by Fri 3 Sep) are in Learnline.
+print('AT2 slot and AT3 group', 'see Learnline (AT2 booking by Fri 20 Aug; AT3 groups by Fri 3 Sep)');
 var TILE_ID = ee.String('DALY-').cat(tileIndex.int().format('%03d'));
 print('Your TILE_ID (label every figure with it and your student ID)', TILE_ID);
 // Allocation code = tile index × 1000 + (last two digits of focus year) × 10 + change gap. Staff use it to check your allocation.

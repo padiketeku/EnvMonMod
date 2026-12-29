@@ -7,7 +7,7 @@
 
 > **ENV506: what this prac gives you.**
 >
-> *For your project:* section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
+> *For your assessment:* section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
 >
 > *Extension questions:* 3 in section 3 (practice for your assessments; not submitted or marked on their own).
 
@@ -90,7 +90,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for Element 4 of your project.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.
 
 **Core**
 
@@ -109,7 +109,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 4 (multi-source):** the Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example for cloud-free clearing detection. Your assigned urban site is for practice.
+- **AT4 (radar):** the Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example for cloud-free clearing detection. Your assigned urban site is for practice.
 
 ## 5. Reading
 
@@ -165,7 +165,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).
  *
  * LINKS: pracs/prac10-urban-sprawl-detection-with-sentinel-1.md
- *   Feeds Prac 10 and project Element 4 (SAR).
+ *   Feeds Prac 10, AT3 topic C and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.
@@ -178,7 +178,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

@@ -7,7 +7,7 @@
 
 > **ENV506: what this prac gives you.**
 >
-> *For your project:* section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
+> *For your assessment:* section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
 >
 > *Extension questions:* 5 in section 3 (practice for your assessments; not submitted or marked on their own).
 
@@ -148,7 +148,7 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4 and the AT4 viva (if you do the optional group poster, its Q&A is practice for it).
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4 (if you do the optional group poster, its Q&A is practice for AT3).
 
 **Core**
 
@@ -168,7 +168,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Self-paced (Week 12):** not required for the project. You may use the crocodile biomass model in AT4 as an additional analysis, evaluated against a simpler alternative (ULO 3).
+- **Self-paced (Week 12):** not required. You may use the crocodile biomass model in AT4 as an additional analysis, evaluated against a simpler alternative.
 
 ## 5. Reading
 
@@ -271,7 +271,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

@@ -104,7 +104,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 6. Set `DIFF_T_DB` (section 3) to −2, click **Run** and record `Flooded area (km²)`. Repeat with −5, then set it back to −3.
    - Check: −2 dB (a smaller drop needed) gives the same or a larger area than −3 dB, and −5 dB gives the same or a smaller area.
 7. Read the chart `Mean VV at the probe, one relative orbit (mean of linear σ⁰, shown in dB)`. Look for the dip during the flood and record its date. The chart uses only the relative orbit printed in step 3, so all points share one viewing geometry.
-8. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. The dates follow one rule: `BEFORE` = 1 September – 31 October of `MY_WET_YEAR` − 1 (late dry season) and `AFTER` = 1 February – 31 March of `MY_WET_YEAR` (late wet season). `MY_WET_YEAR` defaults to `MY_CLEARING_START + 4` (2023 or 2024), the last year of your clearing period (project Element 2). You may change it (for example to a year with a big wet season); if you do, record the year and your reason. `PROBE` is the centre of your tile; you may move it to a floodplain or wetland in your tile. Repeat steps 2–7 and record every number, then start the exports (names contain `mytile`) in the **Tasks** tab.
+8. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. The dates follow one rule: `BEFORE` = 1 September – 31 October of `MY_WET_YEAR` − 1 (late dry season) and `AFTER` = 1 February – 31 March of `MY_WET_YEAR` (late wet season). `MY_WET_YEAR` defaults to `MY_CLEARING_START + 4` (2023 or 2024), the last year of your clearing period (Prac 06). You may change it (for example to a year with a big wet season); if you do, record the year and your reason. `PROBE` is the centre of your tile; you may move it to a floodplain or wetland in your tile. Repeat steps 2–7 and record every number, then start the exports (names contain `mytile`) in the **Tasks** tab.
    - Check: `Running on` shows your tile ID, `Study area (km²)` is about 400 km² (a 20 km tile), and `Images used: before / after` is at least 1 for both. If the chart is empty, the probe is outside the chosen orbit's images: move `PROBE` or set `ORBIT`.
 
 **Activity 8.3 – Mangrove dieback (`prac08c`).**
@@ -132,7 +132,7 @@ var flood = ratio.lt(dbToLin(DIFF_T_DB)).and(after.lt(dbToLin(WATER_T_DB)));   /
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.
 
 **Core**
 
@@ -150,8 +150,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 4 (multi-source):** Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection in your tile (Activity 8.2 step 8).
-- **Element 2 (change), question 3 (water and wetlands):** inundation and wetland or mangrove change.
+- **AT3 topic C (surface water and floods):** wet-season inundation in your tile and its change between years (Activity 8.2 step 8).
+- **AT4 (radar):** Sentinel-1, in linear units, is one way to add radar evidence to your report.
 
 ## 5. Reading
 
@@ -204,7 +204,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08 and project Element 4.
+ *   (course repository). Feeds Prac 08, AT3 topic C and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Using a ready-made global product (JRC) and its band meanings and class codes.
@@ -217,7 +217,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -385,7 +385,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_a
  *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08 and project Element 4; also supports Prac 09.
+ *   (course repository). Feeds Prac 08, AT3 topic C and AT4 (radar); also supports Prac 09.
  *
  * KEY GEE IDEAS:
  *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.
@@ -398,7 +398,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_a
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -451,7 +451,7 @@ print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Victoria River
 // Your tile: wet-season change between a late-dry reference and the late wet season, with one simple rule:
 //   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)
 //   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)
-// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so project Element 4 uses the
+// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so the AT4 radar result uses the
 // same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.
 var MY_WET_YEAR = MY_CLEARING_START + 4;   // <-- EDIT (optional, only used when USE_MY_TILE = true)
 // filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.
@@ -625,7 +625,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  *     30 m, 2013–present (used here for 2014–2024).
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   Feeds Prac 08 and project Element 4.
+ *   Feeds Prac 08, AT3 topic C and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.
@@ -638,7 +638,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

@@ -27,7 +27,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; foundations for the project (AT1–AT4).
+ *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
  *
  * KEY GEE IDEAS:
  *   - ImageCollection filtering (filterBounds, filterDate) and map() to apply a function to every image.
@@ -40,7 +40,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

@@ -1,4 +1,4 @@
-/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (project Elements 1–2)
+/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (AT2)
  * ENV306/506 Environmental Monitoring and Modelling (2027)
  * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your change-detection years (MY_CHANGE_YEAR_A,
  *         MY_CHANGE_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
@@ -6,7 +6,7 @@
  * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →
  *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model
  *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.
- * Your matrix is a learning activity and can be one of your first results for project Element 2 (AT2 defence).
+ * Your matrix is a learning activity and is part of AT2 (individual presentation).
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?
@@ -40,7 +40,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md
- *   Assessment: Prac 05; project Element 2 (your transition matrix).
+ *   Assessment: Prac 05; AT2 (your transition matrix).
  *
  * KEY GEE IDEAS:
  *   - Post-classification comparison: classify each date, then compare the maps pixel by pixel.
@@ -53,7 +53,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

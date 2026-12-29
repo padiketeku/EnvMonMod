@@ -29,7 +29,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; project Element 3 (climate drivers).
+ *   Assessment: Prac 03; AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection by mapping a function over a list of years (ee.List.sequence(...).map()).
@@ -42,7 +42,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -227,7 +227,7 @@ Export.image.toDrive({image: anomMm.addBands(pctNormal).addBands(zScore).addBand
 //   Nothing else needs editing to run it. It uses your tile automatically when USE_MY_TILE = true (RUN ON block);
 //   with false it uses a small example square in the Daly. The EDIT line (MAX_LAG) is optional.
 // USES: chirps and USE_MY_TILE / MY_TILE from the main script; MODIS monthly NDVI (MOD13A3), 2001–2024.
-// FOR YOUR PROJECT (ENV506): show how quickly vegetation in your tile responds to rain, and which land covers respond fastest; use the lag to
+// FOR YOUR ASSESSMENT (ENV506): show how quickly vegetation in your tile responds to rain, and which land covers respond fastest; use the lag to
 //   explain why your focus year's NDVI anomaly may follow the rainfall anomaly by one or more months.
 // READING THE OUTPUT:
 //   - Column chart: mean correlation (r) between monthly rainfall and NDVI anomalies at lags 0–6 months.

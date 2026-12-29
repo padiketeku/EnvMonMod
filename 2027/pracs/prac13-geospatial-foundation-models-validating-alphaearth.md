@@ -105,7 +105,7 @@ var change = eA.multiply(e).reduce('sum').rename('dot_' + YEAR_A + '_' + YEAR_B)
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4 and the AT4 viva.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4.
 
 **Core**
 
@@ -123,7 +123,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Self-paced (Week 12):** not required for the project. You may use AlphaEarth embeddings in AT4 as an additional analysis, tested against your Element 1 map and Element 2 change with a conventional baseline.
+- **Self-paced (Week 12):** not required. You may use AlphaEarth embeddings in AT4 as an additional analysis, tested against your land cover map with a conventional baseline.
 
 ## 5. Reading
 
@@ -204,7 +204,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

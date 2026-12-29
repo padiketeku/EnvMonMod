@@ -134,7 +134,7 @@ def box_506(md):
         lines += ['> - ' + r for r in req]
     else:
         lines.append('>')
-        lines.append('> *For your project:* section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).')
+        lines.append('> *For your assessment:* section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).')
     if chal:
         lines.append('>')
         lines.append('> *Ready-made ENV506 challenge code* is at the end of %s (see section 3).' % ', '.join('`%s`' % c for c in chal))
@@ -345,10 +345,10 @@ def readme(lvl):
                'not shown here and is not expected of you.')
         extra = ''
     else:
-        who = ('This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment is **one project in four '
-               'tasks** (AT1 proposal, AT2 oral defence, AT3 group presentation, AT4 scientific report): the assessment details '
+        who = ('This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **four tasks** on your own '
+               'tile (AT1 report, AT2 individual presentation, AT3 group presentation, AT4 scientific report): the assessment details '
                'give each task\'s description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this '
-               'prac gives you"** box and says in section 4 which project elements it supports; each week page lists '
+               'prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists '
                '**"ENV506 extra this week"**.')
         extra = '\n- ENV506 challenge code in Pracs 02 and 03 is at the end of the scripts, switched off until you remove its two comment lines (see each prac page).'
     ulos = ''

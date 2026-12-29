@@ -48,7 +48,7 @@
  *     29 Jan 2024) that satellite images showed land at Claravale Station cleared, allegedly without a permit, between
  *     June and September 2021, and that a permit for part of the property was then issued retrospectively.
  *
- * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and project Element 2.
+ * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT3 topic A.
  *
  * KEY GEE IDEAS:
  *   - Grouped reducers: Reducer.sum().group() inside reduceRegion gives area per class (here per year).
@@ -61,7 +61,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

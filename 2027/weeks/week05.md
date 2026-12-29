@@ -2,7 +2,7 @@
 
 # Week 5 · Wednesday 18 August 2027: Land cover and landscape pattern
 
-**Theme.** You classify land cover, test its accuracy, and turn the map into landscape metrics: Element 1 (baseline) of your project. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).
+**Theme.** You classify land cover, test its accuracy, and turn the map into landscape metrics: the core of AT2. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).
 
 **This week you will:**
 
@@ -27,16 +27,17 @@
 
 **End-of-week checklist:**
 
-- [ ] At least 30 of your own training polygons drawn in `prac04a` for your tile (Activity 4.1 step 9); keep your saved script for project Element 1.
+- [ ] At least 30 of your own training polygons drawn in `prac04a` for your tile (Activity 4.1 step 9); keep your saved script for AT2.
 - [ ] Optional (only if you want your Prac 05a matrix trained on your own polygons): `prac04_my_polygons` exported (Activity 4.1 step 12), its Table ID pasted into `prac05a`, and the script shown running to a tutor **before the Week 6 lab**. Otherwise Prac 05a uses WorldCover points and needs no asset.
-- [ ] Random Forest map of your tile with error matrix, producer's and user's accuracy and area per class (Element 1).
-- [ ] Landscape metrics for your tile for 2017 and 2024 (Element 1).
+- [ ] Random Forest map of your tile with error matrix, producer's and user's accuracy and area per class (AT2).
+- [ ] Random Forest compared with CART and SVM for your tile (AT2).
+- [ ] Landscape metrics for your tile for 2017 and 2024 (AT2).
 - [ ] AT2 slot booked.
 
 **Get ready for next week:**
 
-- **Semester break, 23 Aug – 27 Aug: no class.** Keep your project analysis moving.
-- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1): a first result for Element 2 of your project.
+- **Semester break, 23 Aug – 27 Aug: no class.**
+- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1), the last part of AT2.
 - Optional preview: [article review notes](../reference/article-review-notes.md) 2.3 and 2.4, which explain the LandTrendr reading link.
 
 ---

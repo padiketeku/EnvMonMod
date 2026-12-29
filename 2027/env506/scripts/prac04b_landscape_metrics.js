@@ -32,7 +32,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; project Element 1 (landscape metrics of your tile: run with USE_MY_TILE = true).
+ *   Assessment: Prac 04; AT2 (landscape metrics of your tile: run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - Projections and scale: reproject() fixes the analysis grain, so metrics change when SCALE changes.
@@ -45,7 +45,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

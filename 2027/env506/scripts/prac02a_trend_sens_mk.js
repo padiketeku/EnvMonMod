@@ -10,7 +10,7 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Set USE_MY_TILE (RUN ON block): false = the whole NT (class example), true = your own tile (your project).
+ *   (2) Set USE_MY_TILE (RUN ON block): false = the whole NT (class example), true = your own tile (your assessment tasks).
  *       Optional edits: START and END years (section 1) and ALPHA (significance level, section 3b). Click the map to
  *       chart any pixel.
  *   (3) Click Run. The NT-wide calculations can take a minute or two.
@@ -28,7 +28,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; project Elements 2–3 (trend and seasonality, drivers).
+ *   Assessment: Prac 02; AT1 (trend map) and AT4.
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection with ee.List.sequence(...).map() (one image per year).
@@ -41,7 +41,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -221,7 +221,7 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
 //   Nothing else needs editing to run it. It works on AREA from the RUN ON block: set USE_MY_TILE = true at the top
 //   and it runs on your tile automatically. The EDIT line (BH_STEPS) is optional.
 // USES: p (Mann–Kendall p-values), sens, ALPHA, area, slopeVis and AREA from the main script above.
-// FOR YOUR PROJECT (ENV506): map greening and browning that stays significant after the FDR correction, and report both areas (raw p < 0.05 and FDR).
+// FOR YOUR ASSESSMENT (ENV506): map greening and browning that stays significant after the FDR correction, and report both areas (raw p < 0.05 and FDR).
 // READING THE OUTPUT:
 //   - "BH cut-off p-value" is the new significance threshold. It is always ≤ ALPHA; the more pixels tested, the
 //     smaller it usually gets. A cut-off of 0 means no pixel survives the correction.
@@ -263,7 +263,7 @@ ENV506-A END */
 //   Nothing else needs editing to run it. It works on AREA from the RUN ON block: set USE_MY_TILE = true at the top
 //   and it runs on your tile automatically. The EDIT line (RAIN_START_MONTH) is optional.
 // USES: annual (annual NDVI), START, END, n, ALPHA, area, slopeVis, sens, probe and AREA from the main script; CHIRPS rainfall.
-// FOR YOUR PROJECT (ENV506): compare the NDVI trend map with the RESTREND map for your tile: where NDVI trends disappear, rainfall explains them;
+// FOR YOUR ASSESSMENT (ENV506): compare the NDVI trend map with the RESTREND map for your tile: where NDVI trends disappear, rainfall explains them;
 //   where RESTREND stays negative, something other than rainfall (clearing, fire, grazing) is reducing vegetation.
 // READING THE OUTPUT:
 //   - Layer "ENV506-B: NDVI–rainfall correlation (r)": high r = vegetation tracks rainfall closely. RESTREND is only
@@ -275,7 +275,7 @@ ENV506-A END */
 // RESTREND (Evans & Geerken, 2004; Wessels et al., 2007): fit NDVI = offset + scale × rainfall in every pixel over all
 // years, take the residuals (NDVI − predicted), and test the residuals for a trend with Sen's slope and Mann–Kendall.
 var RAIN_START_MONTH = 10;   // EDIT (optional): rainfall window = 12 months starting 1 Oct of the previous year (the wet season
-                             //       that feeds this year's growth). Justify your window in your project.
+                             //       that feeds this year's growth). Justify your window in your report.
 var chirpsR = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD').select('precipitation');
 var rsPairs = annual.map(function(img) {
   var y = ee.Number(img.get('year'));

@@ -3,11 +3,11 @@
 
 # Prac 01: Earth Engine, image processing fundamentals and vegetation dynamics
 
-**When:** [Week 1](../weeks/week01.md) lab (Wed 21 Jul; Activities 1.1–1.2) and [Week 2](../weeks/week02.md) lab (Wed 28 Jul; Activity 1.0 (`prac00`), after the project briefing in the Week 2 lecture, then Activity 1.3) · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs (ENV506):** 1, 2
+**When:** [Week 1](../weeks/week01.md) lab (Wed 21 Jul; Activities 1.1–1.2) and [Week 2](../weeks/week02.md) lab (Wed 28 Jul; Activity 1.0 (`prac00`), after the Week 2 lecture, then Activity 1.3) · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs (ENV506):** 1, 2
 
 > **ENV506: what this prac gives you.**
 >
-> *For your project:* section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
+> *For your assessment:* section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
 >
 > *Extension questions:* 4 in section 3 (practice for your assessments; not submitted or marked on their own).
 
@@ -121,7 +121,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
 
-**Activity 1.0 – Your study tile (`prac00`). Do this in the Week 2 lab, after the project briefing in the Week 2 lecture.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
+**Activity 1.0 – Your study tile (`prac00`). Do this in the Week 2 lab, after the Week 2 lecture.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
 
 1. Open [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), save it in your Owner repository, set `STUDENT_NUMBER` (section 0, the line marked `<-- EDIT HERE`) and click **Run**.
 2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `Change-detection years (Prac 05): YEAR_A, YEAR_B`, `Focus year (Pracs 02–03)`, `Clearing period (Prac 06)`, `Fire window (Prac 07)` and the four lines for the Prac 09, 10, 12 and 13 settings (`Species (Prac 12)`, `AlphaEarth years (Prac 13)`, `Focal river system (Prac 09)`, `Urban site and years (Prac 10)`).
@@ -185,7 +185,7 @@ function prepLandsat(img) {
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT1.
 
 **Core (ENV306 and ENV506)**
 
@@ -205,8 +205,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **The project (all tasks):** run `prac00` (Activity 1.0) for your tile, years and settings, and label every figure with your student ID and tile ID.
-- **AT1 proposal:** the ideas here (resolution, cloud, registration, enhancement) belong in the uncertainty and data sections of your proposal.
+- **AT1 (report, due Week 3):** your tile map (Activity 1.0, `prac00`) and the NDVI or EVI time series for your tile (Activity 1.3 step 5).
+- **All tasks:** run `prac00` for your tile, years and settings, and label every figure with your student ID and tile ID.
 
 ## 5. Reading
 
@@ -239,7 +239,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
  * script (and the staff check-value coordinates) and check that your figures and numbers came from YOUR tile (all four assessment tasks).
- * Copy your outputs into your results log and your AT1 proposal. Do not swap tiles or years without written approval.
+ * Copy your outputs into your results log. Do not swap tiles or years without written approval.
  *
  * WHAT THIS SCRIPT DOES:
  *   Works out YOUR study area and YOUR years for the assessments. It splits the Daly River catchment (NT) into
@@ -252,7 +252,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *       (Section 6 suggests an optional extra edit for exploring data coverage on your tile.)
  *       Type your digits only — for s123456 type 123456. Do not change COHORT_SALT.
  *   (3) Click Run.
- *   (4) Read the Console (right panel) and copy every printed value into your results log and your AT1 proposal.
+ *   (4) Read the Console (right panel) and copy every printed value into your results log.
  *       Turn layers on/off in the Map's Layers list.
  *   (5) Later scripts work out the same tile and years from your student number (their MY ALLOCATION block),
  *       so you do not need to export or paste anything. The "Prac00_my_tile" export in the Tasks tab is optional.
@@ -268,7 +268,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Activity 1.0).
- *   Assessment: the project (AT1–AT4): your personal tile, years and settings.
+ *   Assessment: all tasks (AT1–AT4): your personal tile, years and settings.
  *
  * KEY GEE IDEAS:
  *   - FeatureCollection filtering with filterBounds (keep the basin that touches a point).
@@ -355,18 +355,18 @@ var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5
 var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
 var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09 river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
-// Elective (d): urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
+// Prac 10: urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
 var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29));
-// Elective (a) species: staff check Atlas of Living Australia record counts (and coordinate generalisation of
+// Prac 12 species: staff check Atlas of Living Australia record counts (and coordinate generalisation of
 // sensitive species) before the cohort starts, and edit this list if needed.
 var species = pick(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
                     'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
                     'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);
 var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // Prac 13 year pair
 
-// ---------- 3 Print (copy these into your results log and your AT1 proposal) ----------
+// ---------- 3 Print (copy these into your results log) ----------
 // print() sends each value to the Console. The values are worked out on Google's servers, so they may take
-// a few seconds to appear. Copy all of them into your results log and your AT1 proposal.
+// a few seconds to appear. Copy all of them into your results log.
 print('Student number', STUDENT_NUMBER, 'cohort', COHORT_SALT);   // check this is YOUR number before copying anything
 print('Tiles available in the Daly catchment', n);
 print('Your tile index', tileIndex, 'tile centroid (lon, lat)', TILE.centroid(1).coordinates());   // centre point, degrees
@@ -379,8 +379,8 @@ print('AlphaEarth years (Prac 13)', alphaPair);
 print('Focal river system (Prac 09)', crocRiver);
 print('Urban site and years (Prac 10)', urbanSite, urbanPair);
 // TILE_ID is your tile index written with 3 digits, e.g. tile 7 → "DALY-007".
-// Your project group (2–3 students) and your AT2 and AT3 session times are set by staff and posted in Learnline.
-print('Project group and AT2/AT3 sessions', 'see Learnline (posted by Fri 30 Jul, Week 2)');
+// Your AT2 slot (booked by Fri 20 Aug) and your AT3 group and slot (posted by Fri 3 Sep) are in Learnline.
+print('AT2 slot and AT3 group', 'see Learnline (AT2 booking by Fri 20 Aug; AT3 groups by Fri 3 Sep)');
 var TILE_ID = ee.String('DALY-').cat(tileIndex.int().format('%03d'));
 print('Your TILE_ID (label every figure with it and your student ID)', TILE_ID);
 // Allocation code = tile index × 1000 + (last two digits of focus year) × 10 + change gap. Staff use it to check your allocation.
@@ -551,7 +551,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; foundations for the project (AT1–AT4).
+ *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
  *
  * KEY GEE IDEAS:
  *   - ImageCollection filtering (filterBounds, filterDate) and map() to apply a function to every image.
@@ -564,7 +564,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -742,7 +742,7 @@ Export.image.toDrive({
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; foundations for the project (AT1–AT4).
+ *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
  *
  * KEY GEE IDEAS:
  *   - Collection metadata: aggregate_array, filter on properties, sort, first().
@@ -755,7 +755,7 @@ Export.image.toDrive({
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -1010,7 +1010,7 @@ Export.image.toDrive({image: RUN_PCA ? tc.addBands(pcs.select(['PC1', 'PC2', 'PC
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; foundations for the project (AT1–AT4).
+ *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
  *
  * KEY GEE IDEAS:
  *   - map() over an ImageCollection to mask, scale and calculate indices for every image.
@@ -1023,7 +1023,7 @@ Export.image.toDrive({image: RUN_PCA ? tc.addBands(pcs.select(['PC1', 'PC2', 'PC
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE

@@ -33,7 +33,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; project Element 1 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   Assessment: Prac 04; AT2 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
  *   so nothing from this script is needed for Prac 05a, unless you choose to train Prac 05a on your own polygons
  *   (optional export (c) in section 6).
  *
@@ -48,7 +48,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -321,7 +321,7 @@ print('Total mapped area (ha), RF', areaTable.aggregate_sum('area_ha'));
 Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcover_2021_' + RUN_TAG, folder: 'GEE_NT',
   region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 // (b) Your tile only (USE_MY_TILE = true): the RF map as an Earth Engine asset named prac04_landcover_mytile.
-// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for project Element 1 landscape metrics.
+// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for AT2 landscape metrics.
 // pyramidingPolicy 'mode' keeps class numbers intact when the map is viewed zoomed out.
 if (USE_MY_TILE) {
   Export.image.toAsset({image: classRF.toByte(), description: 'Prac04a_RF_landcover_asset_mytile',
