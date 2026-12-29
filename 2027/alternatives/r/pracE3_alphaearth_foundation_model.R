@@ -13,7 +13,7 @@ eB <- E(YEAR_B); eA <- E(YEAR_A); A <- sprintf("A%02d", 0:63)
 
 wc <- ee$ImageCollection("ESA/WorldCover/v200")$first()$clip(aoi)
 labels <- wc$remap(c(10L, 20L, 30L, 40L, 50L, 60L, 80L, 90L, 95L), c(0L, 1L, 1L, 2L, 3L, 4L, 5L, 1L, 0L))$rename("class")   # integers (L), as in the Python version: R numbers are otherwise sent as floats
-s2 <- s2_sr(aoi, paste0(YEAR_B, "-05-01"), paste0(YEAR_B, "-09-30"))$median()$select(c("B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"))
+s2 <- s2_sr(aoi, paste0(YEAR_B, "-05-01"), paste0(YEAR_B, "-10-01"))$median()$select(c("B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"))
 pool <- na.omit(fc_df(eB$addBands(s2)$addBands(labels)$stratifiedSample(numPoints = 400L, classBand = "class",
                                                                          region = aoi, scale = 10, seed = 7L, tileScale = 4L)))
 set.seed(9); te_i <- sample(nrow(pool), round(0.4 * nrow(pool))); te <- pool[te_i, ]; trp <- pool[-te_i, ]
@@ -23,7 +23,7 @@ curve <- do.call(rbind, lapply(c(5, 10, 25, 50, 100), function(n) {
   accE <- mean(knn(tr[, A], te[, A], factor(tr$class), k = 3) == te$class)
   rf <- ranger(x = tr[, S2B], y = factor(tr$class), num.trees = 100, seed = 1)
   accS <- mean(predict(rf, te[, S2B])$predictions == te$class)
-  data.frame(labels_per_class = n, embeddings_kNN = accE, S2_RF = accS)
+  data.frame(labels_per_class = n, embeddings_kNN = accE, s2_RF = accS)
 }))
 print(curve)
 ggplot(tidyr::pivot_longer(curve, -labels_per_class), aes(labels_per_class, value, colour = name)) +

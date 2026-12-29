@@ -1,4 +1,5 @@
-# Prac 09 (R / rgee): Gouldian finch SDM with spatial-block cross-validation
+# Prac 09 (R / rgee): Gouldian finch SDM with a spatial-block hold-out test (one third of the 50 km blocks held out;
+# simpler than the 5-fold block cross-validation in the Code Editor version)
 # R extras: ALA CSV via read.csv (or the galah package); AUC with pROC.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 library(pROC)
@@ -15,14 +16,17 @@ mod13 <- ee$ImageCollection("MODIS/061/MOD13A3")$filterDate("2015-01-01", "2025-
 mcd <- ee$ImageCollection("MODIS/061/MCD64A1")$select("BurnDate")
 yr <- function(f) ee$ImageCollection(lapply(2005:2024, function(y) f(mcd$filter(ee$Filter$calendarRange(y, y, "year"))$max())))$sum()
 water <- ee$Image("JRC/GSW1_4/GlobalSurfaceWater")$select("occurrence")$gt(50)$unmask(0)
+dist_water <- water$fastDistanceTransform(500L)$sqrt()$multiply(ee$Image$pixelArea()$sqrt())$
+  reproject(crs = "EPSG:3577", scale = 250)   # metres, on a fixed 250 m grid as in the Code Editor
+# The same 12 predictors and band names as the Code Editor version
 X <- ee$Image$cat(list(
-  bio$select("bio01")$divide(10)$rename("temp_mean"), bio$select("bio05")$divide(10)$rename("temp_max"),
-  bio$select("bio12")$rename("rain"), bio$select("bio15")$rename("rain_seas"), dem$rename("elev"),
-  ee$Terrain$slope(dem)$rename("slope"), mod13$mean()$multiply(1e-4)$rename("ndvi"),
+  bio$select("bio01")$divide(10)$rename("temp_mean"), bio$select("bio05")$divide(10)$rename("temp_max_warm"),
+  bio$select("bio12")$rename("rain_annual"), bio$select("bio15")$rename("rain_seasonality"), dem$rename("elevation"),
+  ee$Terrain$slope(dem)$rename("slope"), mod13$mean()$multiply(1e-4)$rename("ndvi_mean"),
   mod13$filter(ee$Filter$calendarRange(8, 10, "month"))$mean()$multiply(1e-4)$rename("ndvi_dry"),
-  ee$ImageCollection("MODIS/061/MOD44B")$filterDate("2015-01-01", "2024-12-31")$select("Percent_Tree_Cover")$mean()$rename("tree"),
-  yr(function(b) b$gt(0)$unmask(0))$rename("fire_freq"), yr(function(b) b$gte(213)$unmask(0))$rename("late_fire"),
-  water$fastDistanceTransform(500L)$sqrt()$multiply(ee$Image$pixelArea()$sqrt())$rename("dist_water")))$
+  ee$ImageCollection("MODIS/061/MOD44B")$filterDate("2015-01-01", "2025-01-01")$select("Percent_Tree_Cover")$mean()$rename("tree_cover"),
+  yr(function(b) b$gt(0)$unmask(0))$rename("fire_freq"), yr(function(b) b$gte(213)$unmask(0))$rename("late_fire_freq"),
+  dist_water$rename("dist_water_m")))$
   clip(region)$reproject(crs = "EPSG:3577", scale = SCALE)
 bands <- unlist(X$bandNames()$getInfo())
 

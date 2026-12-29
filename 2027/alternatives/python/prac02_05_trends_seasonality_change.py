@@ -64,10 +64,11 @@ def prep57(i):
 def prep89(i):
     return nt.mask_scale_landsat(i).select(["SR_B5", "SR_B7"], ["nir", "swir2"])
 ls = (ee.ImageCollection("LANDSAT/LT05/C02/T1_L2").map(prep57)
+      .merge(ee.ImageCollection("LANDSAT/LE07/C02/T1_L2").filterDate("1999-01-01", "2003-05-31").map(prep57))   # L7 before the SLC failure
       .merge(ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").map(prep89))
       .merge(ee.ImageCollection("LANDSAT/LC09/C02/T1_L2").map(prep89)).filterBounds(aoi3))
 ann = []
-for y in range(1988, 2025):
+for y in range(1988, 2026):   # 1988–2025, as in prac05b (END = 2025)
     c = ls.filter(ee.Filter.calendarRange(y, y, "year")).filter(ee.Filter.calendarRange(5, 9, "month"))
     nbr_inv = c.median().normalizedDifference(["nir", "swir2"]).multiply(-1).rename("NBR_inv")
     # Years with no images (2012: Landsat 5 ended 2011, Landsat 8 starts 2013) get a placeholder, then are dropped by "n"

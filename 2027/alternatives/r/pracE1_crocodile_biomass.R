@@ -23,7 +23,9 @@ boxcar <- function(img) img$convolve(ee$Kernel$square(radius = 1, units = "pixel
 flood_map <- function(before, after, drop_db = 3) {
   # linear ratio after/before; flood = darkening of at least drop_db (never a ratio of dB values)
   f <- boxcar(after)$divide(boxcar(before))$lt(db_to_lin(-drop_db))$where(permanent, 0)
-  f <- f$updateMask(f); f <- f$updateMask(f$connectedPixelCount()$gte(8)); f$updateMask(slope$lte(5))
+  f <- f$updateMask(f)
+  f <- f$updateMask(f$connectedPixelCount(9L, TRUE)$gte(8))   # keep patches of at least 8 connected pixels, as in the .js
+  f$updateMask(slope$lte(5))
 }
 area_ha <- function(mask, region, scale) ee$Image$pixelArea()$divide(1e4)$updateMask(mask)$
   reduceRegion(ee$Reducer$sum(), region, scale, maxPixels = 1e11, tileScale = 8L)$getNumber("area")
@@ -51,7 +53,7 @@ metrics <- function(river, year) {
     b <- col$filterDate(paste0(year - 1, "-09-01"), paste0(year - 1, "-11-01"))
     a <- col$filterDate(paste0(year, "-01-01"), paste0(year, "-05-01"))
     if (b$size()$getInfo() > 0 && a$size()$getInfo() > 0)
-      out$s1_peak_ha <- area_ha(flood_map(b$median()$clip(region), a$min()$clip(region)), region, 20)
+      out$s1_peak_ha <- area_ha(flood_map(b$median()$clip(region), a$min()$clip(region)), region, 30)   # 30 m, as in the .js
   }
   if (length(out)) as.data.frame(ee$Dictionary(out)$getInfo()) else data.frame(jrc_seasonal_ha = NA_real_)   # one row, so cbind never meets an empty data frame
 }

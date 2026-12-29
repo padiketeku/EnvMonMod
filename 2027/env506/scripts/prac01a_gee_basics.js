@@ -46,7 +46,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -111,7 +111,7 @@ function prepLandsat(img) {
 var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
   .merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))   // combine Landsat 8 and 9 into one collection
   .filterBounds(aoi)   // keep only scenes that overlap the aoi
-  .filterDate('2024-05-01', '2024-09-30')   // NT dry season = fewer clouds
+  .filterDate('2024-05-01', '2024-10-01')   // NT dry season = fewer clouds
   .map(prepLandsat);   // apply the cloud mask and scaling to every image
 print('Number of Landsat scenes', landsat.size());
 
@@ -119,7 +119,7 @@ print('Number of Landsat scenes', landsat.size());
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
 var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterBounds(aoi)
-  .filterDate('2024-05-01', '2024-09-30')
+  .filterDate('2024-05-01', '2024-10-01')
   .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band (cs_cdf) to each Sentinel-2 image
   .map(function(img) {
     // cs_cdf runs from 0 (cloudy) to 1 (clear). Keep pixels ≥ 0.6 — a starting value, test others (see EXT).

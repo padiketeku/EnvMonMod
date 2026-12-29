@@ -14,7 +14,7 @@ water = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select("occurrence").gt(50).un
 slope = ee.Terrain.slope(ee.Image("NASA/NASADEM_HGT/001").select("elevation"))
 
 def built_up(y):
-    c = s1.filterDate(f"{y}-05-01", f"{y}-10-31")
+    c = s1.filterDate(f"{y}-05-01", f"{y}-11-01")
     med = c.median()                                                   # linear sigma0 (nt.s1_grd)
     cv = c.select("VV").reduce(ee.Reducer.stdDev()).divide(c.select("VV").mean())
     b = (med.select("VV").gt(nt.db_to_lin(VV_T_DB)).And(med.select("VH").gt(nt.db_to_lin(VH_T_DB))).And(cv.lt(CV_T))

@@ -208,7 +208,7 @@ Map.addLayer(wc.remap([10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100], [0, 1, 2, 3
 Map.addLayer(everWater.selfMask().clip(TILE), {palette: '#08519c'}, 'Tile profile: water seen 1984–2021 (JRC)', false);
 
 // Later scripts recompute your tile from STUDENT_NUMBER, so nothing needs saving. The corners and export are optional extras.
-print('Your tile corners (paste into later scripts as ee.Geometry.Polygon)', TILE.coordinates());   // lon, lat pairs
+print('Your tile corners (optional: lon, lat pairs to rebuild the tile with ee.Geometry.Polygon outside these scripts)', TILE.coordinates());
 print('Note: 5 coordinates for 4 corners. The first is the same as the last, to close the tile polygon.');
 // This export does not run by itself: open the Tasks tab and click RUN next to "Prac00_my_tile".
 // It saves your tile as a table called "my_tile" in your Assets (optional: no prac script needs it).
@@ -233,9 +233,9 @@ var s2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(daly).fi
 print('First S2 image to inspect metadata:', s2.first());
 // First we want to know how many different orbit paths occur over the Daly ('SENSING_ORBIT_NUMBER' value in metadata)
 // aggregate_array collects one metadata property from every image into a list; distinct() keeps each value once
-print('S2 orbits', s2.aggregate_array('SENSING_ORBIT_NUMBER').distinct()); // for the Daly we have orbits 131 and 31
+print('S2 orbits', s2.aggregate_array('SENSING_ORBIT_NUMBER').distinct()); // when written (2024 data): orbits 131 and 31
 // We can also check which specific tiles cover the site
-print('S2 tiles:', s2.aggregate_array('MGRS_TILE').distinct()); // 16 S2 tiles cover the Daly
+print('S2 tiles:', s2.aggregate_array('MGRS_TILE').distinct()); // when written: 16 S2 tiles cover the Daly (check your own output)
 
 // MGRS is a fixed global grid, not a record of what each orbit imaged, so we check the tiles orbit by orbit
 // We want to know the tiles that belong to orbit 131. We also want a list of them that we can use in later code
@@ -244,17 +244,17 @@ var tiles131 = ee.List(s2.filter(ee.Filter.eq('SENSING_ORBIT_NUMBER', 131))
 // now we're only looking at imagery from orbit 131, we can aggregate for distinct MGRS_TILE labels
   .aggregate_array('MGRS_TILE').distinct());
 // print the list to see which tiles belong to orbit 131
-print('Orbit 131 tiles:', tiles131); // 13 tiles for orbit 131
+print('Orbit 131 tiles:', tiles131); // when written: 13 tiles for orbit 131
 
 // Same steps as above, but for orbit 31
 var tiles31 = ee.List(s2.filter(ee.Filter.eq('SENSING_ORBIT_NUMBER', 31))
   .aggregate_array('MGRS_TILE').distinct());
-print('Orbit 31 tiles list:', tiles31); // 6 tiles for orbit 31. 
+print('Orbit 31 tiles list:', tiles31); // when written: 6 tiles for orbit 31
 // 13 + 6 = 19? If we had 16 total over the Daly we clearly have overlap
 
 // See which tiles are in both orbits using the .inList() filter
 var sharedTiles = tiles131.filter(ee.Filter.inList('item', tiles31));
-print('Tiles in both orbit 131 and 31:', sharedTiles); // 3 shared, that explains the 19 tiles
+print('Tiles in both orbit 131 and 31:', sharedTiles); // when written: 3 shared, which explains the 19
 
 // To visualise tile boundaries we'll use the footprint geometry for each
 // this function takes an orbit number as input and gives us a footprint polygon for each tile
@@ -281,17 +281,17 @@ Map.addLayer(fp31.style({color: 'purple', fillColor: '00000000', width: 2}), {},
 // If this seems annoying, that's only because it is!
 // Bauer-Marschallinger & Falkner state in no uncertain terms just how wasteful the MGRS system is in their 2023 paper:
 // "Wasting petabytes: A survey of the Sentinel-2 UTM tiling grid and its spatial overhead" 
-//  https://www.sciencedirect.com/science/article/pii/S0924271623001971?via%3Dihub
-// The positive trade off is that S2 imagery is delivered in constant tile geometries. 
+//  ISPRS Journal of Photogrammetry and Remote Sensing, 202, 682–690. https://doi.org/10.1016/j.isprsjprs.2023.07.015
+// The positive trade-off is that S2 imagery is delivered in constant tile geometries. 
 
 
-// Landsat uses a system specific World Reference System (WRS), based on path and row.
+// Landsat uses its own grid, the Worldwide Reference System (WRS-2), based on path and row.
 // This is also a static grid but scenes can shift slightly.
 // Using the same imagery footprint trick we can still get a good idea of general coverage.
 
 // Because WRS is defined by a separate PATH and ROW value, it can be annoying to filter.
 // To make life easier, we can give each tile a unique ID by combining both
-// this function joins the WRS_PATH and WRS_ROW value (to 3 digits each) and gives us a single Tile_ID
+// this function joins the WRS_PATH and WRS_ROW values (3 digits each, e.g. 104_069) into a single Tile_ID
 function IDl8(image) {
   var path = ee.Number(image.get('WRS_PATH')).format('%03d');
   var row = ee.Number(image.get('WRS_ROW')).format('%03d');

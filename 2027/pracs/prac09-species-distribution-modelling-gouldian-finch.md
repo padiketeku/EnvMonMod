@@ -264,7 +264,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -387,7 +387,7 @@ var ndviMean = ee.ImageCollection('MODIS/061/MOD13A3').filterDate('2015-01-01', 
 var ndviDry = ee.ImageCollection('MODIS/061/MOD13A3').filterDate('2015-01-01', '2025-01-01')
   .filter(ee.Filter.calendarRange(8, 10, 'month')).select('NDVI').mean().multiply(0.0001);
 // Mean percent tree cover (0–100 %) over 2015–2024: hollow-bearing trees are needed for nesting.
-var treeCover = ee.ImageCollection('MODIS/061/MOD44B').filterDate('2015-01-01', '2024-12-31').select('Percent_Tree_Cover').mean();
+var treeCover = ee.ImageCollection('MODIS/061/MOD44B').filterDate('2015-01-01', '2025-01-01').select('Percent_Tree_Cover').mean();
 // Fire frequency: for each year 2005–2024, BurnDate (day of year burnt; 0 = not burnt) > 0 means burnt that year.
 // unmask(0) treats missing as unburnt. sum() over the 20 yearly 1/0 images = number of years burnt.
 var fires = ee.ImageCollection.fromImages(ee.List.sequence(2005, 2024).map(function(y) {

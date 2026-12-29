@@ -6,8 +6,8 @@ NT <- nt_boundary()
 # dNBR severity, 2023
 aoi <- ee$Geometry$Rectangle(c(132.70, -13.00, 133.60, -12.30))
 nbr <- function(col) col$median()$normalizedDifference(c("B8A", "B12"))$rename("NBR")
-pre <- nbr(s2_sr(aoi, "2023-05-01", "2023-06-15"))$clip(aoi)
-post <- nbr(s2_sr(aoi, "2023-10-15", "2023-11-20"))$clip(aoi)
+pre <- nbr(s2_sr(aoi, "2023-05-01", "2023-06-16"))$clip(aoi)
+post <- nbr(s2_sr(aoi, "2023-10-15", "2023-11-21"))$clip(aoi)
 d <- pre$subtract(post)
 sev <- ee$Image(0)$where(d$lt(-0.25), 1)$where(d$gte(-0.25)$And(d$lt(-0.1)), 2)$where(d$gte(-0.1)$And(d$lt(0.1)), 3)$
   where(d$gte(0.1)$And(d$lt(0.27)), 4)$where(d$gte(0.27)$And(d$lt(0.44)), 5)$where(d$gte(0.44)$And(d$lt(0.66)), 6)$

@@ -7,7 +7,7 @@ water <- ee$Image("JRC/GSW1_4/GlobalSurfaceWater")$select("occurrence")$gt(50)$u
 slope <- ee$Terrain$slope(ee$Image("NASA/NASADEM_HGT/001")$select("elevation"))
 
 built_up <- function(y) {
-  c <- s1$filterDate(paste0(y, "-05-01"), paste0(y, "-10-31"))
+  c <- s1$filterDate(paste0(y, "-05-01"), paste0(y, "-11-01"))
   med <- c$median(); cv <- c$select("VV")$reduce(ee$Reducer$stdDev())$divide(c$select("VV")$mean())   # linear sigma0
   b <- med$select("VV")$gt(db_to_lin(VV_T_DB))$And(med$select("VH")$gt(db_to_lin(VH_T_DB)))$And(cv$lt(CV_T))$And(water$Not())$And(slope$lt(10))$focalMode(1)
   b$updateMask(b$connectedPixelCount(50L, TRUE)$gte(10))$unmask(0)$clip(aoi)

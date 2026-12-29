@@ -19,7 +19,8 @@ def comp(s, e, suffix):
     out = c.addBands(idx)
     return out.rename(out.bandNames().map(lambda b: ee.String(b).cat(suffix)))
 dem = ee.Image("NASA/NASADEM_HGT/001").select("elevation")
-X = comp("2021-05-01", "2021-09-30", "_dry").addBands(comp("2021-03-01", "2021-04-30", "_wet")) \
+# Dry season May–Sep and wet season Mar–Apr 2021 (end dates exclusive), as in prac04a
+X = comp("2021-05-01", "2021-10-01", "_dry").addBands(comp("2021-03-01", "2021-05-01", "_wet")) \
     .addBands(dem).addBands(ee.Terrain.slope(dem)).clip(aoi)
 bands = X.bandNames()
 
@@ -31,7 +32,7 @@ samples = X.addBands(labels).stratifiedSample(numPoints=300, classBand="class", 
                                               seed=42, geometries=True, tileScale=4).randomColumn("r", 7)
 train, test = samples.filter(ee.Filter.lt("r", 0.7)), samples.filter(ee.Filter.gte("r", 0.7))
 
-# %% Train three classifiers (standardise for SVM)
+# %% Train two classifiers: Random Forest and SVM (standardise the inputs for SVM)
 rf = ee.Classifier.smileRandomForest(numberOfTrees=200, seed=1).train(train, "class", bands)
 mu = X.reduceRegion(ee.Reducer.mean(), aoi, 100, maxPixels=1e10)
 sd = X.reduceRegion(ee.Reducer.stdDev(), aoi, 100, maxPixels=1e10)
@@ -54,9 +55,9 @@ m
 
 # %% Prac 04b: Landscape metrics: woodland habitat, Douglas–Daly, 2017 vs 2024
 aoi2 = ee.Geometry.Rectangle([131.05, -14.05, 131.45, -13.65])
-proj = ee.Projection("EPSG:32752").atScale(30)
+proj = ee.Projection("EPSG:3577").atScale(30)   # Australian Albers at 30 m, as in prac04b
 def habitat(year):
-    lc = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(aoi2).filterDate(f"{year}-05-01", f"{year}-09-30") \
+    lc = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(aoi2).filterDate(f"{year}-05-01", f"{year}-10-01") \
         .select("label").mode().clip(aoi2)
     return lc.eq(1).Or(lc.eq(5)).reproject(proj)
 def metrics(hab):

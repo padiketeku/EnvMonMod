@@ -51,7 +51,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -124,7 +124,7 @@ print('Study area (ha)', AREA.area(10).divide(1e4).round());
 // May–Sep) gives one stable map per year and avoids wet-season cloud and flooding.
 function dryMode(year) {
   return ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA)
-    .filterDate(year + '-05-01', year + '-09-30').select('label').mode().clip(AREA);   // mode = most common class per pixel
+    .filterDate(year + '-05-01', year + '-10-01').select('label').mode().clip(AREA);   // mode = most common class per pixel
 }
 // DW classes: 0 water 1 trees 2 grass 3 flooded veg 4 crops 5 shrub 6 built 7 bare 8 snow
 // official DW colours, classes 0–8

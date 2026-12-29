@@ -25,13 +25,13 @@ plt.show()
 # Your tile (clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS = list(range(START - 1, START + 6)).
 YEARS = list(range(2019, 2025))
 def dry(y):
-    c = nt.s2_sr(aoi, f"{y}-06-01", f"{y}-09-30").median()
+    c = nt.s2_sr(aoi, f"{y}-06-01", f"{y}-10-01").median()   # 1 Jun – 30 Sep (end date exclusive)
     ndvi = c.normalizedDifference(["B8", "B4"]).rename("NDVI")
     bsi = c.expression("((S+R)-(N+B))/((S+R)+(N+B))", {"S": c.select("B11"), "R": c.select("B4"),
                                                         "N": c.select("B8"), "B": c.select("B2")}).rename("BSI")
     return ndvi.addBands(bsi).clip(aoi)
 comps = [dry(y) for y in YEARS]
-woody = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(aoi).filterDate(f"{YEARS[0]}-05-01", f"{YEARS[0]}-09-30") \
+woody = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(aoi).filterDate(f"{YEARS[0]}-05-01", f"{YEARS[0]}-10-01") \
     .select("trees").mean().gt(0.4).clip(aoi)
 clear = ee.Image(0)
 for i in range(1, len(YEARS) - 1):
@@ -53,6 +53,6 @@ gdf = geemap.ee_to_gdf(patches.limit(500))
 print(gdf.sort_values("area_ha", ascending=False).head(10))
 ee.batch.Export.table.toDrive(collection=patches, description="Prac06_patches_py", folder="GEE_NT", fileFormat="SHP").start()
 
-m = geemap.Map(center=[-13.9, 131.25], zoom=10)
+m = geemap.Map(center=[-14.15, 131.76], zoom=12)   # centre of the teaching box
 m.addLayer(clear, {"min": 2020, "max": 2023, "palette": ["#fee08b", "#f46d43", "#a50026"]}, "S2 clearing year")
 m

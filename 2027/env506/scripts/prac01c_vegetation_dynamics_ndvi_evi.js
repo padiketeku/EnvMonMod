@@ -50,7 +50,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -184,8 +184,8 @@ print('Sentinel-2 images used in the EVI chart (a chart fails above 5000)', s2.s
 // ---------- 5 Map: wet- and dry-season NDVI 2024 across the NT (MODIS) ----------
 // Median of the 16-day images in each season; median ignores leftover cloud better than mean.
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));
-var dry2024 = modis.filterDate('2024-05-01', '2024-09-30').select('NDVI').median().clip(nt);
-var wet2024 = modis.filterDate('2024-01-01', '2024-03-31').select('NDVI').median().clip(nt);
+var dry2024 = modis.filterDate('2024-05-01', '2024-10-01').select('NDVI').median().clip(nt);
+var wet2024 = modis.filterDate('2024-01-01', '2024-04-01').select('NDVI').median().clip(nt);
 var vis = {min: 0, max: 0.8, palette: ['#8c510a', '#d8b365', '#f6e8c3', '#c7eae5', '#5ab4ac', '#01665e']};   // brown → teal
 Map.addLayer(wet2024, vis, 'NDVI wet season Jan–Mar 2024');
 Map.addLayer(dry2024, vis, 'NDVI dry season May–Sep 2024');

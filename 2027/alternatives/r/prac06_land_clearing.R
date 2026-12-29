@@ -17,13 +17,13 @@ ggplot(loss_df, aes(factor(year), area, fill = factor(threshold))) + geom_col(po
 # Your tile (clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS <- (START - 1):(START + 5).
 YEARS <- 2019:2024
 dry <- function(y) {
-  c <- s2_sr(aoi, paste0(y, "-06-01"), paste0(y, "-09-30"))$median()
+  c <- s2_sr(aoi, paste0(y, "-06-01"), paste0(y, "-10-01"))$median()
   c$normalizedDifference(c("B8", "B4"))$rename("NDVI")$addBands(
     c$expression("((S+R)-(N+B))/((S+R)+(N+B))", list(S = c$select("B11"), R = c$select("B4"),
                                                      N = c$select("B8"), B = c$select("B2")))$rename("BSI"))$clip(aoi)
 }
 comps <- lapply(YEARS, dry)
-woody <- ee$ImageCollection("GOOGLE/DYNAMICWORLD/V1")$filterBounds(aoi)$filterDate(paste0(YEARS[1], "-05-01"), paste0(YEARS[1], "-09-30"))$
+woody <- ee$ImageCollection("GOOGLE/DYNAMICWORLD/V1")$filterBounds(aoi)$filterDate(paste0(YEARS[1], "-05-01"), paste0(YEARS[1], "-10-01"))$
   select("trees")$mean()$gt(0.4)$clip(aoi)
 clear <- ee$Image(0)
 for (i in 2:(length(YEARS) - 1)) {

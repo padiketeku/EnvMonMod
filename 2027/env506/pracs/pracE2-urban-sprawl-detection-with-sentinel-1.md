@@ -185,7 +185,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -283,7 +283,7 @@ print('Descending S1 scenes per year',
 
 // annualS1(): one dry-season (May–Oct) composite per year with three bands: VV and VH medians, and VV_cv.
 function annualS1(year) {
-  var c = s1.filterDate(ee.Date.fromYMD(year, 5, 1), ee.Date.fromYMD(year, 10, 31));   // dry season: less soil moisture effect
+  var c = s1.filterDate(ee.Date.fromYMD(year, 5, 1), ee.Date.fromYMD(year, 11, 1));   // dry season: less soil moisture effect
   // Median per pixel per band: robust to single bright or dark outliers (e.g. rain, ships, speckle).
   var med = c.median();                                                      // linear σ⁰
   // Coefficient of variation = standard deviation ÷ mean of linear VV over the season (unitless).
@@ -296,11 +296,11 @@ function annualS1(year) {
 // Use ONE relative orbit so the look geometry is identical. The ratio is computed in linear units and shown in dB.
 // Take the relative orbit of the first YEAR_B dry-season scene, and keep only scenes from that orbit.
 // If YEAR_B has no dry-season scene, orbit is set to -1 (no such orbit): the counts below then print 0 instead of an error.
-var dryB = s1.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31));
+var dryB = s1.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 11, 1));
 var orbit = ee.Number(ee.Algorithms.If(dryB.size().gt(0), dryB.first().get('relativeOrbitNumber_start'), -1));
 var s1o = s1.filter(ee.Filter.eq('relativeOrbitNumber_start', orbit)).select('VV');
-var s1oA = s1o.filterDate(ee.Date.fromYMD(YEAR_A, 5, 1), ee.Date.fromYMD(YEAR_A, 10, 31));
-var s1oB = s1o.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31));
+var s1oA = s1o.filterDate(ee.Date.fromYMD(YEAR_A, 5, 1), ee.Date.fromYMD(YEAR_A, 11, 1));
+var s1oB = s1o.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 11, 1));
 var vvA = s1oA.median();   // dry-season median, linear σ⁰
 var vvB = s1oB.median();
 var ratio = vvB.divide(vvA).rename('ratio').clip(AREA);   // linear ratio σ⁰(YEAR_B) / σ⁰(YEAR_A)
@@ -377,7 +377,7 @@ print('New urban area by type (1 infill, 2 edge, 3 outlying), km²', leiArea);
 // GHSL built_surface = m² of built surface in each 100 m cell (10,000 m²), so > 1000 m² means > 10 % built.
 var ghsl2020 = ee.Image('JRC/GHSL/P2023A/GHS_BUILT_S/2020').select('built_surface').gt(1000).clip(AREA);   // >10 % built in 100 m cell
 // Dynamic World: mean 'built' probability over the 2020 dry season; > 0.5 = more likely built than not (a starting value).
-var dwBuilt = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA).filterDate('2020-05-01', '2020-10-31')
+var dwBuilt = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA).filterDate('2020-05-01', '2020-11-01')
   .select('built').mean().gt(0.5).clip(AREA);
 var s1_2020 = built[YEARS.indexOf(VAL_YEAR)];   // the 2020 map (VAL_YEAR is always in YEARS)
 // agreement(): cross-tabulate the S1 map against a reference map, as areas in km², and print overall agreement (%).

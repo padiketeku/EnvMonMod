@@ -46,7 +46,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -163,8 +163,8 @@ function mndwi(start, end) {
       return img.updateMask(img.select('cs_cdf').gte(0.5)).normalizedDifference(['B3', 'B11']).rename('MNDWI');
     }).median().clip(aoi);   // median of the window: robust to leftover cloud and shadow
 }
-var wetMNDWI = mndwi('2024-03-01', '2024-04-15');   // end of wet season (cloud permitting)
-var dryMNDWI = mndwi('2024-09-15', '2024-10-31');   // end of dry season
+var wetMNDWI = mndwi('2024-03-01', '2024-04-15');   // late wet season, 1 Mar – 14 Apr (end date exclusive; cloud permitting)
+var dryMNDWI = mndwi('2024-09-15', '2024-11-01');   // late dry season, 15 Sep – 31 Oct (end date exclusive)
 // Threshold 0 is a common starting value — test others (see the Otsu EXT below). selfMask hides non-water.
 var wetWater = wetMNDWI.gt(0).selfMask();
 var dryWater = dryMNDWI.gt(0).selfMask();

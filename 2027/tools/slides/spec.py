@@ -24,11 +24,11 @@ W = {}
 W[1] = dict(name='Remote sensing for landscape ecology and Earth Engine', slides=[
  (1, 1, title(1, '21 July', '21 July', 'Getting started', 'Remote sensing for landscape ecology and Earth Engine', 'Prac 01 · Activities 1.1–1.2')),
  (1, 2, glance([('Lecture', 'Landscape ecology; optical, SAR and lidar data', 'Wed 21 Jul'), ('Lab', 'Sign up for Earth Engine and choose a Cloud project', 'Prac 01'),
-                ('Lab', 'Earth Engine interface; image management, rectification, registration (Activity 1.1)', 'Prac 01'),
-                ('Lab', 'Enhancement and transformation (Activity 1.2)', 'Prac 01')],
+                ('Lab', 'Earth Engine basics: composites, NDVI, statistics, export (Activity 1.1)', 'Prac 01'),
+                ('Lab', 'Image management, registration, enhancement, transformation (Activity 1.2)', 'Prac 01')],
                'Welcome to Week 1. This week you set up Google Earth Engine and learn the image processing ideas that every later prac depends on. '
                'In the lecture we look at landscape ecology and the three families of sensors. In the lab you sign up for Earth Engine, work through '
-               'the interface and how images are managed, corrected and lined up, and then enhance and transform images. Next week you meet '
+               'the interface with your first composites and NDVI, and then manage, correct, line up, enhance and transform images. Next week you meet '
                'vegetation indices and receive your own study tile in the Daly River catchment.')),
  (1, 3, {}), (1, 4, {}),
  (1, 5, {'script_sub': [('This week we start with optical data.', 'The first weeks use optical data; radar and lidar come in Week 10.')]}),
@@ -97,7 +97,7 @@ W[4] = dict(name='Climate and hydrology drivers', slides=[
           'script': 'Your work in Prac 02 and 03 is the evidence for the drivers part of your final oral, assessment four. The trend map and seasonality from Prac 02 '
                     'show how vegetation condition changed. The rainfall anomalies, drought indices, surface temperature and evapotranspiration from Prac 03 '
                     'show what the climate and water balance were doing at the same time. In your oral you test how far the change is associated with these drivers, '
-                    'and later with fire and clearing, and reports effect sizes with their uncertainty.'}),
+                    'and later with fire and clearing, and report effect sizes with their uncertainty.'}),
  (2, 16, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (2, 17, before(['Save your rainfall anomaly and VCI/VHI for your focus year', 'ENV506: AT1 feedback comes back by Fri 20 Aug',
                  'Skim Prac 04: you will draw training polygons'],

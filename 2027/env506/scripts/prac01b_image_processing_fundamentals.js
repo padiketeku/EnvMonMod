@@ -50,7 +50,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -86,10 +86,10 @@ var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geom
 var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
 print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
+// Rectangle corners are [west lon, south lat, east lon, north lat] in degrees.
 var aoi = ee.Geometry.Rectangle([130.85, -12.75, 131.35, -12.35]);   // Darwin rural area to Adelaide River
 // Section E3, principal components analysis (PCA): true = run it; false = skip it (saves Earth Engine compute).
 var RUN_PCA = true;   // <-- optional EDIT
-// Rectangle corners are [west lon, south lat, east lon, north lat] in degrees.
 Map.centerObject(aoi, 10);
 
 // ======================= A. IMAGE MANAGEMENT =======================
@@ -159,7 +159,7 @@ var stretched = ee.Image.cat(   // cat() stacks the three stretched bands into o
   img.select('blue').unitScale(pct.getNumber('blue_p2'), pct.getNumber('blue_p98')));
 Map.addLayer(stretched, {min: 0, max: 1}, 'C: 2–98% stretch', false);
 // Histogram equalisation via the cumulative distribution function (CDF)
-// Each pixel value is replaced by the fraction of pixels darker than it, so values spread evenly from 0 to 1.
+// Each pixel value is replaced by the fraction of pixels at or below its value (the CDF), so values spread evenly from 0 to 1.
 function equalize(image, band) {
   var hist = ee.Dictionary(image.select(band).reduceRegion({
     reducer: ee.Reducer.histogram({maxBuckets: 256}), geometry: aoi, scale: 60, maxPixels: 1e9}).get(band));

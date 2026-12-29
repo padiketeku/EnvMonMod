@@ -52,9 +52,10 @@ aoi3 <- ee$Geometry$Rectangle(c(131.10, -14.00, 131.40, -13.75))
 p57 <- function(i) mask_scale_landsat(i)$select(c("SR_B4", "SR_B7"), c("nir", "swir2"))
 p89 <- function(i) mask_scale_landsat(i)$select(c("SR_B5", "SR_B7"), c("nir", "swir2"))
 ls <- ee$ImageCollection("LANDSAT/LT05/C02/T1_L2")$map(p57)$
+  merge(ee$ImageCollection("LANDSAT/LE07/C02/T1_L2")$filterDate("1999-01-01", "2003-05-31")$map(p57))$   # L7 before the SLC failure
   merge(ee$ImageCollection("LANDSAT/LC08/C02/T1_L2")$map(p89))$
   merge(ee$ImageCollection("LANDSAT/LC09/C02/T1_L2")$map(p89))$filterBounds(aoi3)
-ann <- ee$ImageCollection(lapply(1988:2024, function(y) {
+ann <- ee$ImageCollection(lapply(1988:2025, function(y) {   # 1988–2025, as in prac05b (END = 2025)
   c <- ls$filter(ee$Filter$calendarRange(y, y, "year"))$filter(ee$Filter$calendarRange(5, 9, "month"))
   nbr_inv <- c$median()$normalizedDifference(c("nir", "swir2"))$multiply(-1)$rename("NBR_inv")
   # Years with no images (2012: Landsat 5 ended 2011, Landsat 8 starts 2013) get a placeholder, then are dropped by "n"

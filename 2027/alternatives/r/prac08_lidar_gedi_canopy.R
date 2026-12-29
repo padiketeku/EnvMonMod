@@ -6,13 +6,13 @@ aoi <- ee$Geometry$Rectangle(c(131.15, -13.00, 131.90, -12.30))   # teaching exa
 
 qa <- function(img) img$updateMask(img$select("quality_flag")$eq(1))$updateMask(img$select("degrade_flag")$eq(0))$
   updateMask(img$select("sensitivity")$gt(0.95))
-gedi <- ee$ImageCollection("LARSE/GEDI/GEDI02_A_002_MONTHLY")$filterBounds(aoi)$filterDate("2019-04-01", "2023-03-31")$
+gedi <- ee$ImageCollection("LARSE/GEDI/GEDI02_A_002_MONTHLY")$filterBounds(aoi)$filterDate("2019-04-01", "2023-04-01")$
   map(qa)$select("rh98")$mosaic()$clip(aoi)$rename("height")
 
-s2 <- s2_sr(aoi, "2021-05-01", "2021-09-30")$median()
+s2 <- s2_sr(aoi, "2021-05-01", "2021-10-01")$median()
 opt <- s2$select(c("B2", "B3", "B4", "B5", "B8", "B11", "B12"))$addBands(s2$normalizedDifference(c("B8", "B4"))$rename("NDVI"))$
   addBands(s2$normalizedDifference(c("B8", "B11"))$rename("NDMI"))
-s1 <- s1_grd(aoi, "2021-05-01", "2021-09-30")$median()
+s1 <- s1_grd(aoi, "2021-05-01", "2021-10-01")$median()
 sarC <- s1$addBands(s1$select("VH")$divide(s1$select("VV"))$rename("VH_VV"))   # linear sigma0 and linear cross-pol ratio
 pal <- ee$ImageCollection("JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH")$filterDate("2021-01-01", "2022-01-01")$first()
 sarL <- pal$select(c("HH", "HV"))$pow(2)$multiply(10^-8.3)$rename(c("L_HH", "L_HV"))   # linear gamma0 = DN^2 * 10^-8.3

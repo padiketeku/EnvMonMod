@@ -1,7 +1,8 @@
 # %% [markdown]
 # # Extension E3 (Python): validating AlphaEarth satellite embeddings
 # Optional Python version of `pracE3_alphaearth_foundation_model.js`.
-# Python extra: download a sample of embeddings and explore them with scikit-learn (PCA, t-SNE, kNN curves).
+# Python extra: download a sample of embeddings and draw the learning curves with scikit-learn (kNN on embeddings vs
+# random forest on Sentinel-2 bands).
 
 # %%
 import ee, geemap, pandas as pd, matplotlib.pyplot as plt
@@ -22,7 +23,7 @@ A = [f"A{i:02d}" for i in range(64)]
 # %% Sample embeddings + S2 bands + WorldCover labels, then learning curves locally
 wc = ee.ImageCollection("ESA/WorldCover/v200").first().clip(aoi)
 labels = wc.remap([10, 20, 30, 40, 50, 60, 80, 90, 95], [0, 1, 1, 2, 3, 4, 5, 1, 0]).rename("class")
-s2 = nt.s2_sr(aoi, f"{YEAR_B}-05-01", f"{YEAR_B}-09-30").median().select(["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"])
+s2 = nt.s2_sr(aoi, f"{YEAR_B}-05-01", f"{YEAR_B}-10-01").median().select(["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"])
 pool = nt.fc_to_df(eB.addBands(s2).addBands(labels).stratifiedSample(
     numPoints=400, classBand="class", region=aoi, scale=10, seed=7, tileScale=4)).dropna()
 test = pool.sample(frac=0.4, random_state=9); trainpool = pool.drop(test.index)
@@ -32,7 +33,7 @@ for n in [5, 10, 25, 50, 100]:
     tr = trainpool.groupby("class").head(n)
     accE = accuracy_score(test["class"], KNeighborsClassifier(3).fit(tr[A], tr["class"]).predict(test[A]))
     accS = accuracy_score(test["class"], RandomForestClassifier(100, random_state=1).fit(tr[S2B], tr["class"]).predict(test[S2B]))
-    rows.append({"labels_per_class": n, "embeddings_kNN": accE, "S2_RF": accS})
+    rows.append({"labels_per_class": n, "embeddings_kNN": accE, "s2_RF": accS})
 curve = pd.DataFrame(rows).set_index("labels_per_class"); print(curve)
 curve.plot(logx=True, marker="o", title="Accuracy vs labels per class"); plt.show()
 
@@ -47,5 +48,7 @@ m
 
 # %% Similarity search from a reference point
 ref = eB.reduceRegion(ee.Reducer.mean(), ee.Geometry.Point([131.05, -12.55]).buffer(30), 10)
-sim = eB.multiply(ee.Image.constant(ref.values(A)).rename(A)).reduce("sum")
+ref_img = ee.Image.constant(ref.values(A)).rename(A)
+ref_img = ref_img.divide(ref_img.pow(2).reduce("sum").sqrt())   # rescale the averaged vector to unit length, as in the .js
+sim = eB.multiply(ref_img).reduce("sum")                          # cosine similarity
 m.addLayer(sim.gt(0.9).selfMask(), {"palette": ["FF00FF"]}, "Similarity > 0.9")

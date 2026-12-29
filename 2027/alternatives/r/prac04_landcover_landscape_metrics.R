@@ -11,7 +11,7 @@ comp <- function(s, e, sfx) {
   out$rename(out$bandNames()$map(ee_utils_pyfunc(function(b) ee$String(b)$cat(sfx))))
 }
 dem <- ee$Image("NASA/NASADEM_HGT/001")$select("elevation")
-X <- comp("2021-05-01", "2021-09-30", "_dry")$addBands(comp("2021-03-01", "2021-04-30", "_wet"))$
+X <- comp("2021-05-01", "2021-10-01", "_dry")$addBands(comp("2021-03-01", "2021-05-01", "_wet"))$
   addBands(dem)$addBands(ee$Terrain$slope(dem))$clip(aoi)
 bands <- X$bandNames()
 
@@ -36,10 +36,10 @@ Map$addLayer(X$classify(rf), list(min = 0, max = 6, palette = c("#006400", "#ffb
 
 # Prac 04b: Landscape metrics (Dynamic World woodland, Douglas–Daly) --------------------------
 aoi2 <- ee$Geometry$Rectangle(c(131.05, -14.05, 131.45, -13.65))
-proj <- ee$Projection("EPSG:32752")$atScale(30)
+proj <- ee$Projection("EPSG:3577")$atScale(30)   # Australian Albers at 30 m, as in prac04b
 habitat <- function(y) {
   lc <- ee$ImageCollection("GOOGLE/DYNAMICWORLD/V1")$filterBounds(aoi2)$
-    filterDate(paste0(y, "-05-01"), paste0(y, "-09-30"))$select("label")$mode()$clip(aoi2)
+    filterDate(paste0(y, "-05-01"), paste0(y, "-10-01"))$select("label")$mode()$clip(aoi2)
   lc$eq(1)$Or(lc$eq(5))$reproject(proj)
 }
 metrics <- function(hab) {

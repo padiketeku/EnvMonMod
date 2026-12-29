@@ -10,8 +10,8 @@ nt.init("YOUR-CLOUD-PROJECT")          # <-- edit
 
 # %% 1.1 GEE basics: Landsat 8/9 and Sentinel-2 composites, NDVI, statistics
 aoi = ee.Geometry.Point([130.8456, -12.4634]).buffer(20000)
-ls = nt.landsat89(aoi, "2024-05-01", "2024-09-30")
-s2 = nt.s2_sr(aoi, "2024-05-01", "2024-09-30")
+ls = nt.landsat89(aoi, "2024-05-01", "2024-10-01")   # May–Sep 2024 (end date exclusive), as in prac01a
+s2 = nt.s2_sr(aoi, "2024-05-01", "2024-10-01")
 print("Landsat scenes:", ls.size().getInfo(), " Sentinel-2 scenes:", s2.size().getInfo())
 s2c = s2.median().clip(aoi)
 ndvi = s2c.normalizedDifference(["B8", "B4"]).rename("NDVI")
@@ -29,10 +29,12 @@ task = ee.batch.Export.image.toDrive(image=ndvi, description="Prac01a_NDVI_Darwi
                                      region=aoi, scale=10, crs="EPSG:32752", maxPixels=1e10)
 task.start(); print("Export started:", task.status()["state"])
 
-# %% 1.2 Image management: metadata and tiers
+# %% 1.2 Image management: metadata and tiers (same area as prac01b: Darwin rural area to Adelaide River)
+aoi = ee.Geometry.Rectangle([130.85, -12.75, 131.35, -12.35])
 l9 = ee.ImageCollection("LANDSAT/LC09/C02/T1_L2").filterBounds(aoi).filterDate("2024-01-01", "2025-01-01")
+print("Landsat 9 scenes in 2024:", l9.size().getInfo())
 print("Cloud cover per scene:", l9.aggregate_array("CLOUD_COVER").getInfo())
-scene = ee.Image(l9.sort("CLOUD_COVER").first())
+scene = ee.Image(l9.filter(ee.Filter.lt("CLOUD_COVER", 5)).sort("CLOUD_COVER").first())   # clearest scene under 5 % cloud
 print("Geometric RMSE (m):", scene.get("GEOMETRIC_RMSE_MODEL").getInfo())
 
 # %% 1.2 Registration: Landsat 9 vs Sentinel-2 offset
@@ -77,5 +79,7 @@ for name, xy in sites.items():
     ax.plot(df["date"], df["NDVI"], lw=0.8, label=name)
 ax.set_ylabel("NDVI"); ax.set_title("MODIS NDVI 2001–2025"); ax.legend(); plt.show()
 
-# %% Your tile: replace the point with the centroid of your tile from prac00 and re-run the cell above.
+# %% Your tile (Activity 1.3 step 5): add your tile centre and re-run the cell above, e.g.
+#   A = nt.my_allocation(123456)          # your digits; A["tile_id"].getInfo() must equal the TILE_ID prac00 printed
+#   sites["My tile centre"] = A["tile"].centroid(1).coordinates().getInfo()
 # Q / EXT questions: see pracs/prac01-...md

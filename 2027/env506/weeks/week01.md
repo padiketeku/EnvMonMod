@@ -22,8 +22,8 @@
 | Part | Activity | What to do |
 | --- | --- | --- |
 | 1 | Sign up for Earth Engine; [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) concept notes 1.1–1.2 | Sign up and choose a Cloud project. |
-| 2 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): the Earth Engine interface; image management, rectification and registration | Activity 1.1. |
-| 3 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): enhancement and transformation | Activity 1.2. |
+| 2 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): Earth Engine basics: composites, NDVI, statistics and export | Activity 1.1. |
+| 3 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): image management, rectification and registration, enhancement, filtering and transformation | Activity 1.2. |
 
 **ENV506 extra this week:**
 

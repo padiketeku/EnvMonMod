@@ -3,7 +3,8 @@
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 km2 <- ee$Image$pixelArea()$divide(1e6)
 
-# JRC seasonal vs permanent water (Kakadu / Mary River floodplains)
+# JRC seasonal vs permanent water (Kakadu / Mary River floodplains), every third year 1990–2020 (fewer requests;
+# use 1990:2021 for every year, as in the .js)
 aoi <- ee$Geometry$Rectangle(c(131.60, -12.95, 132.70, -12.10))
 yearly <- ee$ImageCollection("JRC/GSW1_4/YearlyHistory")
 water <- bind_rows(lapply(seq(1990L, 2021L, 3L), function(y) {

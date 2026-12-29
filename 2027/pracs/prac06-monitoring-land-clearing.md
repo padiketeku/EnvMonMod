@@ -245,7 +245,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -352,11 +352,11 @@ function prepLs(img, nir, red) {
   return sr.normalizedDifference([nir, red]).rename('NDVI').updateMask(mask);   // NDVI is unitless, −1 to 1
 }
 // Median of all clear dry-season (May–Sep) images in each year: less cloud and a robust "typical" value.
-var ndvi2005 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2').filterBounds(AREA).filterDate('2005-05-01', '2005-09-30')
+var ndvi2005 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2').filterBounds(AREA).filterDate('2005-05-01', '2005-10-01')
   .map(function(i) { return prepLs(i, 'SR_B4', 'SR_B3'); }).median();   // Landsat 5: B4 = NIR, B3 = red
 var ndvi2023 = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2').merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
   // Landsat 8/9: B5 = NIR, B4 = red
-  .filterBounds(AREA).filterDate('2023-05-01', '2023-09-30').map(function(i) { return prepLs(i, 'SR_B5', 'SR_B4'); }).median();
+  .filterBounds(AREA).filterDate('2023-05-01', '2023-10-01').map(function(i) { return prepLs(i, 'SR_B5', 'SR_B4'); }).median();
 // Red = NDVI fell (possible clearing), blue = NDVI rose.
 Map.addLayer(ndvi2023.subtract(ndvi2005).clip(AREA), {min: -0.4, max: 0.4, palette: ['#b2182b', '#f7f7f7', '#2166ac']}, 'A: Landsat dNDVI 2005→2023', false);
 
@@ -372,7 +372,7 @@ var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');   /
 // found 6–37 scenes for every pixel of the Daly catchment in May–Sep 2018; still check the printed counts for your AREA.
 function s2Dry(year) {
   var c = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA)
-    .filterDate(ee.Date.fromYMD(year, 6, 1), ee.Date.fromYMD(year, 9, 30))
+    .filterDate(ee.Date.fromYMD(year, 6, 1), ee.Date.fromYMD(year, 10, 1))   // 1 Jun – 30 Sep (end date exclusive)
     .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band to each S2 image
     .map(function(img) {
       // cs_cdf runs 0 (cloudy) to 1 (clear); keep ≥ 0.6 (a common starting value — test others).
@@ -397,7 +397,7 @@ print('B: Sentinel-2 scenes per dry-season composite (year: number of scenes)',
 // Woody vegetation baseline: Dynamic World tree probability in the first composite year (YEARS[0])
 // Mean 'trees' probability > 0.4 = woody (a starting value — test others). Only woody pixels can be "cleared".
 var woodyBase = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA)
-  .filterDate(ee.Date.fromYMD(YEARS[0], 5, 1), ee.Date.fromYMD(YEARS[0], 9, 30)).select('trees').mean().gt(0.4).clip(AREA);
+  .filterDate(ee.Date.fromYMD(YEARS[0], 5, 1), ee.Date.fromYMD(YEARS[0], 10, 1)).select('trees').mean().gt(0.4).clip(AREA);
 
 // Rules (teaching thresholds — test them!):
 //  cleared in year t if NDVI fell by > 0.20 from year t−1, NDVI(t) < 0.30, BSI rose by > 0.05,

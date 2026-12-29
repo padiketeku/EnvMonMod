@@ -59,7 +59,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -140,7 +140,7 @@ function prep(img) {
 function composite(year) {
   var med = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2').merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
     // median: robust to leftover cloud and shadow
-    .filterBounds(AREA).filterDate(year + '-05-01', year + '-10-31').map(prep).median();
+    .filterBounds(AREA).filterDate(year + '-05-01', year + '-11-01').map(prep).median();
   // Note: Landsat 9 starts in late 2021; for years before 2021 the composite is Landsat 8 only.
   // Add three indices as extra predictors: NDVI (greenness), MNDWI (water), NDBI (built-up/bare).
   return med.addBands(med.normalizedDifference(['nir', 'red']).rename('NDVI'))

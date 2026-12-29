@@ -60,7 +60,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -177,7 +177,7 @@ var labels = wc.remap([10, 20, 30, 40, 50, 60, 80, 90, 95], [0, 1, 1, 2, 3, 4, 5
 // 1 = clear); ≥ 0.6 is a starting value — test others. ÷ 10000 converts stored integers to reflectance (0–1).
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
 var s2Col = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA)
-  .filterDate(YEAR_B + '-05-01', YEAR_B + '-09-30');
+  .filterDate(YEAR_B + '-05-01', YEAR_B + '-10-01');
 print('3: Sentinel-2 scenes in the May–Sep ' + YEAR_B + ' composite (must be > 0)', s2Col.size());
 var s2 = s2Col
   .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band to each Sentinel-2 image
@@ -257,9 +257,10 @@ var refPoint = USE_MY_TILE ? MY_TILE.centroid(10) : ee.Geometry.Point([131.05, -
 var refVec = e.reduceRegion({reducer: ee.Reducer.mean(), geometry: refPoint.buffer(30), scale: 10});
 // Turn the 64 numbers into a constant 64-band image so it can be multiplied pixel by pixel.
 var refImg = ee.Image.constant(bands.map(function(b) { return refVec.get(b); })).rename(bands);
-// Multiply band by band and sum = dot product. (The averaged reference vector is slightly shorter than unit length,
-// so values are a close approximation of cosine similarity: 1 = same direction, 0 = unrelated.)
-var similarity = e.multiply(refImg).reduce('sum').rename('cosine');   // unit vectors: dot product = cosine similarity
+// An average of unit vectors is slightly shorter than unit length, so rescale it to length 1 first.
+refImg = refImg.divide(refImg.pow(2).reduce('sum').sqrt());
+// Multiply band by band and sum = dot product of two unit vectors = cosine similarity (1 = same direction, 0 = unrelated).
+var similarity = e.multiply(refImg).reduce('sum').rename('cosine');
 Map.addLayer(similarity, {min: 0.5, max: 1, palette: ['black', 'yellow', 'white']}, '4: Similarity to reference point', false);
 // 0.9 is a starting value — test others.
 Map.addLayer(similarity.gt(0.9).selfMask(), {palette: 'magenta'}, '4: Pixels with similarity > 0.9', false);
@@ -275,7 +276,7 @@ Map.addLayer(changed, {palette: 'red'}, '5: Changed (dot < 0.7)', false);
 // Validate against Dynamic World 'built' change (an independent 10 m product).
 // dwBuilt(y): mean Dynamic World 'built' probability over the May–Oct dry season of year y; > 0.5 = built (starting value).
 var dwBuilt = function(y) { return ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA)
-  .filterDate(y + '-05-01', y + '-10-31').select('built').mean().gt(0.5); };
+  .filterDate(y + '-05-01', y + '-11-01').select('built').mean().gt(0.5); };
 var newBuilt = dwBuilt(YEAR_B).and(dwBuilt(YEAR_A).not()).clip(AREA);   // built in YEAR_B but not in YEAR_A
 // Area (ha) of new built-up land, grouped by the embedding change flag (band 1: 0 = not flagged, 1 = flagged).
 // unmask(0) makes unflagged pixels 0 instead of masked so they are counted too. scale: 10 m; tileScale: 4 saves memory.

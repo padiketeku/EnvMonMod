@@ -54,7 +54,7 @@
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -122,8 +122,8 @@ function s2Composite(start, end) {
         .select(['B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B11', 'B12']).divide(10000);   // ÷ 10000 → reflectance (0–1)
     }).median();   // per-pixel median of clear observations: removes leftover cloud and shadow outliers
 }
-var dry = s2Composite('2021-05-01', '2021-09-30');
-var wet = s2Composite('2021-03-01', '2021-04-30');   // late wet season: still green, fewer clouds than Jan
+var dry = s2Composite('2021-05-01', '2021-10-01');   // May–Sep (end date exclusive)
+var wet = s2Composite('2021-03-01', '2021-05-01');   // late wet season: still green, fewer clouds than Jan
 
 // Adds NDVI (greenness), MNDWI (open water) and NDBI (built-up/bare) and tags every band name with the season.
 function addIndices(img, suffix) {

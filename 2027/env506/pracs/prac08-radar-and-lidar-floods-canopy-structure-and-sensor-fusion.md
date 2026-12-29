@@ -397,7 +397,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -665,7 +665,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -736,11 +736,11 @@ function qaL2A(img) {
 // rh98 = height (m) above ground at which 98 % of the returned laser energy has been received ≈ top-of-canopy height.
 // mosaic() stacks all months into one image of footprints.
 var gediH = ee.ImageCollection('LARSE/GEDI/GEDI02_A_002_MONTHLY').filterBounds(AREA)
-  .filterDate('2019-04-01', '2023-03-31').map(qaL2A).select('rh98').mosaic().clip(AREA).rename('height');
+  .filterDate('2019-04-01', '2023-04-01').map(qaL2A).select('rh98').mosaic().clip(AREA).rename('height');
 // L4A monthly biomass footprints (Mg/ha)
 // agbd = aboveground biomass density in Mg/ha (1 Mg = 1 tonne). Same quality idea, with L4A's own flag.
 var gediB = ee.ImageCollection('LARSE/GEDI/GEDI04_A_002_MONTHLY').filterBounds(AREA)
-  .filterDate('2019-04-01', '2023-03-31')
+  .filterDate('2019-04-01', '2023-04-01')
   .map(function(img) { return img.updateMask(img.select('l4_quality_flag').eq(1)).updateMask(img.select('degrade_flag').eq(0)); })
   .select('agbd').mosaic().clip(AREA);
 // L4B gridded 1 km mean biomass for the whole NT
@@ -764,11 +764,11 @@ Map.addLayer(gediB, {min: 0, max: 120, palette: ['#fff7bc', '#fe9929', '#993404'
 var transect = ee.FeatureCollection([
   ee.Feature(ee.Geometry.Point([131.15, -12.50]).buffer(20000), {site: '1 Darwin hinterland (~1700 mm)'}),
   ee.Feature(ee.Geometry.Point([132.26, -14.47]).buffer(20000), {site: '2 Katherine (~1100 mm)'}),
-  ee.Feature(ee.Geometry.Point([133.40, -16.60]).buffer(20000), {site: '3 Daly Waters (~650 mm)'}),
+  ee.Feature(ee.Geometry.Point([133.37, -16.25]).buffer(20000), {site: '3 Daly Waters (~650 mm)'}),
   ee.Feature(ee.Geometry.Point([134.19, -19.65]).buffer(20000), {site: '4 Tennant Creek (~450 mm)'})
 ]);
 var gediAll = ee.ImageCollection('LARSE/GEDI/GEDI02_A_002_MONTHLY').filterBounds(transect)
-  .filterDate('2019-04-01', '2023-03-31').map(qaL2A).select('rh98').mosaic();
+  .filterDate('2019-04-01', '2023-04-01').map(qaL2A).select('rh98').mosaic();
 // reduceRegions: statistics for every site at once. combine() joins reducers so one pass gives the median,
 // the 90th percentile (tallest trees) and the number of footprints. scale: 25 m ≈ GEDI footprint size.
 // Output properties are named 'median', 'p90' and 'count'.
@@ -789,7 +789,7 @@ print(ui.Chart.feature.byFeature(transectStats, 'site', ['median', 'p90']).setCh
 // ≥ 0.6 is a common starting value — test others. ÷ 10000 converts the stored integers to reflectance (0–1).
 // median() over the dry season removes leftover cloud and haze.
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
-var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA).filterDate('2021-05-01', '2021-09-30')
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA).filterDate('2021-05-01', '2021-10-01')
   .linkCollection(csPlus, ['cs_cdf'])
   .map(function(img) { return img.updateMask(img.select('cs_cdf').gte(0.6)).divide(10000); }).median();
 // Blue, green, red, red-edge, NIR and two SWIR bands, plus NDVI (greenness) and NDMI (canopy moisture), both unitless −1 to 1.
@@ -810,7 +810,7 @@ var optical = s2.select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11', 'B12'])
 function toDb(img) { return ee.Image(img).log10().multiply(10); }                                                    // display only
 function dbToLin(x) { return Math.pow(10, x / 10); }   // not used in this script; kept so all SAR scripts share the same helpers
 // Sentinel-1 dry-season 2021: IW mode, dual-pol (VV+VH), already linear σ⁰ (S1_GRD_FLOAT), so the median is of power values.
-var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT').filterBounds(AREA).filterDate('2021-05-01', '2021-09-30')
+var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT').filterBounds(AREA).filterDate('2021-05-01', '2021-10-01')
   .filter(ee.Filter.eq('instrumentMode', 'IW')).filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VH'))
   .select(['VV', 'VH']).median();   // median of linear σ⁰
 // VH/VV: cross-pol (volume scattering from branches and leaves) relative to co-pol. A ratio must use linear values.
@@ -1047,7 +1047,7 @@ print('6: Total quality-filtered GEDI footprints in AREA', gediH.reduceRegion({r
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -1164,8 +1164,8 @@ function mndwi(start, end) {
       return img.updateMask(img.select('cs_cdf').gte(0.5)).normalizedDifference(['B3', 'B11']).rename('MNDWI');
     }).median().clip(aoi);   // median of the window: robust to leftover cloud and shadow
 }
-var wetMNDWI = mndwi('2024-03-01', '2024-04-15');   // end of wet season (cloud permitting)
-var dryMNDWI = mndwi('2024-09-15', '2024-10-31');   // end of dry season
+var wetMNDWI = mndwi('2024-03-01', '2024-04-15');   // late wet season, 1 Mar – 14 Apr (end date exclusive; cloud permitting)
+var dryMNDWI = mndwi('2024-09-15', '2024-11-01');   // late dry season, 15 Sep – 31 Oct (end date exclusive)
 // Threshold 0 is a common starting value — test others (see the Otsu EXT below). selfMask hides non-water.
 var wetWater = wetMNDWI.gt(0).selfMask();
 var dryWater = dryMNDWI.gt(0).selfMask();
@@ -1244,7 +1244,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08c_JRC_water_a
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }

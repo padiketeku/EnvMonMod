@@ -287,7 +287,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -355,8 +355,8 @@ function s2Composite(start, end) {
         .select(['B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B11', 'B12']).divide(10000);   // ÷ 10000 → reflectance (0–1)
     }).median();   // per-pixel median of clear observations: removes leftover cloud and shadow outliers
 }
-var dry = s2Composite('2021-05-01', '2021-09-30');
-var wet = s2Composite('2021-03-01', '2021-04-30');   // late wet season: still green, fewer clouds than Jan
+var dry = s2Composite('2021-05-01', '2021-10-01');   // May–Sep (end date exclusive)
+var wet = s2Composite('2021-03-01', '2021-05-01');   // late wet season: still green, fewer clouds than Jan
 
 // Adds NDVI (greenness), MNDWI (open water) and NDBI (built-up/bare) and tags every band name with the season.
 function addIndices(img, suffix) {
@@ -635,7 +635,7 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -708,7 +708,7 @@ print('Study area (ha)', AREA.area(10).divide(1e4).round());
 // May–Sep) gives one stable map per year and avoids wet-season cloud and flooding.
 function dryMode(year) {
   return ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA)
-    .filterDate(year + '-05-01', year + '-09-30').select('label').mode().clip(AREA);   // mode = most common class per pixel
+    .filterDate(year + '-05-01', year + '-10-01').select('label').mode().clip(AREA);   // mode = most common class per pixel
 }
 // DW classes: 0 water 1 trees 2 grass 3 flooded veg 4 crops 5 shrub 6 built 7 bare 8 snow
 // official DW colours, classes 0–8

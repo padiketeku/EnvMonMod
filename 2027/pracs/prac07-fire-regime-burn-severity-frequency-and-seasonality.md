@@ -258,7 +258,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
@@ -308,8 +308,8 @@ print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: eastern Kakadu
 
 // ---------- 1 Study area & parameters ----------
 // One area (AREA), one year (YEAR), and two date windows: PRE (start of the dry season) and POST (end of the dry season).
-var PRE = [YEAR + '-05-01', YEAR + '-06-15'];   // early dry season: after the wet, before most fires
-var POST = [YEAR + '-10-15', YEAR + '-11-20'];  // before the first wet-season green-up
+var PRE = [YEAR + '-05-01', YEAR + '-06-16'];   // 1 May – 15 Jun (end date exclusive): after the wet, before most fires
+var POST = [YEAR + '-10-15', YEAR + '-11-21'];  // 15 Oct – 20 Nov (end date exclusive): before the first wet-season green-up
 Map.centerObject(AREA, USE_MY_TILE ? 12 : 9);
 Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // outline only (width 2 px)
 
@@ -414,8 +414,8 @@ print('Mean dNBR: season 1 = early dry, 2 = late dry', dnbrBySeason);
 var firstBurn = ee.ImageCollection('MODIS/061/MCD64A1').filterDate(YEAR + '-01-01', (YEAR + 1) + '-01-01')
   .select('BurnDate').map(function(i) { return i.updateMask(i.gt(0)); }).min().clip(AREA);   // first burn of the year (DOY)
 // Window pairs. EDS: pre 1 Apr–10 May, post 15–31 Jul. LDS: pre July, post = the main POST window (15 Oct–20 Nov).
-var W = {EDS_PRE: [YEAR + '-04-01', YEAR + '-05-10'], EDS_POST: [YEAR + '-07-15', YEAR + '-07-31'],
-         LDS_PRE: [YEAR + '-07-01', YEAR + '-07-31'], LDS_POST: POST};
+var W = {EDS_PRE: [YEAR + '-04-01', YEAR + '-05-11'], EDS_POST: [YEAR + '-07-15', YEAR + '-08-01'],   // end dates exclusive
+         LDS_PRE: [YEAR + '-07-01', YEAR + '-08-01'], LDS_POST: POST};
 // nbrMedian(w): median NBR for one window. If the window has no Sentinel-2 scenes it returns a fully masked image
 // (instead of an error), so the 4b statistics below come out as "not computed" rather than stopping the script.
 function nbrMedian(w) {
@@ -584,7 +584,7 @@ Export.image.toDrive({image: dNBR.addBands(RdNBR).addBands(sev).float(),
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }

@@ -41,7 +41,7 @@ def flood_map(before, after, drop_db=3):
     # linear ratio after/before; flood = darkening of at least drop_db (never a ratio of dB values)
     f = boxcar(after).divide(boxcar(before)).lt(nt.db_to_lin(-drop_db)).where(permanent, 0)
     f = f.updateMask(f)
-    f = f.updateMask(f.connectedPixelCount().gte(8))
+    f = f.updateMask(f.connectedPixelCount(9, True).gte(8))   # keep patches of at least 8 connected pixels, as in the .js
     return f.updateMask(slope.lte(5))
 
 def area_ha(mask, region, scale):
@@ -70,7 +70,7 @@ def metrics(river, year):
         col = s1.filterBounds(region)
         b = col.filterDate(f"{year-1}-09-01", f"{year-1}-11-01"); a = col.filterDate(f"{year}-01-01", f"{year}-05-01")
         if b.size().getInfo() and a.size().getInfo():
-            out["s1_peak_ha"] = area_ha(flood_map(b.median().clip(region), a.min().clip(region)), region, 20)
+            out["s1_peak_ha"] = area_ha(flood_map(b.median().clip(region), a.min().clip(region)), region, 30)   # 30 m, as in the .js
     return out
 rows = []
 for r in croc.itertuples():
