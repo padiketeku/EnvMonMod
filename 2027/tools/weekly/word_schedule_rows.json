@@ -3,7 +3,7 @@
   "week": "1",
   "date": "21Jul",
   "lecture": [
-   "Remote sensing for landscape ecology; Google Earth Engine; project briefing"
+   "Remote sensing for landscape ecology; Google Earth Engine; assessment briefing"
   ],
   "lab": [
    "Sign up for Earth Engine",
@@ -79,7 +79,7 @@
   ],
   "lab": [
    "Prac 05: your transition matrix (Activity 5.1)",
-   "Group work for AT2"
+   "Group work for AT2 and AT3"
   ],
   "due": [
    ""
@@ -134,7 +134,8 @@
    "(recorded lecture: radar and lidar)"
   ],
   "lab": [
-   "Prac 08: Sentinel-1 floods, GEDI lidar and sensor fusion"
+   "Prac 08: Sentinel-1 floods, GEDI lidar and sensor fusion",
+   "Prac 08: tile check, and choose your AT4 option"
   ],
   "due": [
    "AT2 and AT3 feedback by Friday 1 Oct",
@@ -149,7 +150,7 @@
    "Species distribution models; preparing for AT4"
   ],
   "lab": [
-   "Prac 09: species distribution model (AT4 part 5)",
+   "Prac 09: species distribution model (AT4 part 4, option e)",
    "Preparing your AT4 oral"
   ],
   "due": [

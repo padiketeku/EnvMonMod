@@ -62,6 +62,8 @@ def link(src, text, url, day, pracs_here):
         return text + (' (script file in this module)' if SCRIPT_DAY[s] == day else ' (Week %d module)' % SCRIPT_DAY[s])
     if t == 'scripts':
         return text + ' (the script files in each Week module)'
+    if t == 'pracs':
+        return text + ' (the prac pages are in the Week modules)'
     repo_path = posixpath.normpath(posixpath.join(PREFIX, t))
     kind = 'tree' if os.path.isdir(os.path.join(os.path.dirname(YEAR_DIR), repo_path)) else 'blob'
     return '[%s](%s)' % (text, GH.format(kind=kind, path=repo_path) + ('#' + frag if frag else ''))

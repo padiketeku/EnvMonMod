@@ -206,7 +206,7 @@ var flood = ratio.lt(dbToLin(DIFF_T_DB)).and(after.lt(dbToLin(WATER_T_DB)));   /
 3. Delete marker 1 (above `2a Part A analysis: canopy height along the rainfall gradient`) and click **Run**. Open `A: GEDI rh98 by site (median, p90, n footprints)` and read the chart `A: Canopy height (m) along the NT rainfall gradient`. Record median, p90 and count for the four sites in your results log.
    - Check: for every site p90 is greater than or equal to the median (the 90th percentile can never be below the 50th), and `count` is the number of footprints the statistics are based on.
 
-**Activity 8.3 – Sensor fusion: radar and lidar together (`prac08b`, in class about 70 minutes).**
+**Activity 8.3 – Sensor fusion: radar and lidar together (`prac08b`, in class about 75 minutes).**
 
 1. Delete markers 2, 3 and 4 (in order) and click **Run**. Turn on `PALSAR-2 L-band (HV-HH-HV, dB)` and `Sentinel-1 C-band (VH-VV-VH, dB)` and compare floodplain, woodland and riparian forest (the predictors are linear; dB is for display only).
 2. Delete marker 5 and click **Run**. Open `Predictor band names (should be 16, ending elevation, slope)`.
