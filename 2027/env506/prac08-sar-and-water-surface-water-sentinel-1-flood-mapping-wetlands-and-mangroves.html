@@ -25,7 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>When:</strong> <a href="week09.html">Week 9</a> lab (Wed 22 Sep; surface water and Sentinel-1 floods, Activities 8.1–8.2; wetlands and mangroves, Activity 8.3) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac08a_surface_water_wetlands.js"><code>prac08a_surface_water_wetlands.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac08b_flood_sentinel1.js"><code>prac08b_flood_sentinel1.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac08c_mangrove_dynamics.js"><code>prac08c_mangrove_dynamics.js</code></a> · <strong>ULOs (ENV506):</strong> 1, 2</p>
 <blockquote>
 <p><strong>ENV506: what this prac gives you.</strong></p>
-<p><em>For your project:</em> section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
+<p><em>For your assessment:</em> section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
 <p><em>Extension questions:</em> 3 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac08_water_floods_mangroves.py"><code>prac08_water_floods_mangroves.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac08_water_floods_mangroves.R"><code>prac08_water_floods_mangroves.R</code></a> · QGIS <a href="qgis.html">recipe</a>. The Code Editor remains the main environment.</p>
@@ -182,7 +182,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Check: −2 dB (a smaller drop needed) gives the same or a larger area than −3 dB, and −5 dB gives the same or a smaller area.</li>
 </ul></li>
 <li>Read the chart <code>Mean VV at the probe, one relative orbit (mean of linear σ⁰, shown in dB)</code>. Look for the dip during the flood and record its date. The chart uses only the relative orbit printed in step 3, so all points share one viewing geometry.</li>
-<li><strong>Your tile</strong> (assessment work: can be finished after class). Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. The dates follow one rule: <code>BEFORE</code> = 1 September – 31 October of <code>MY_WET_YEAR</code> − 1 (late dry season) and <code>AFTER</code> = 1 February – 31 March of <code>MY_WET_YEAR</code> (late wet season). <code>MY_WET_YEAR</code> defaults to <code>MY_CLEARING_START + 4</code> (2023 or 2024), the last year of your clearing period (project Element 2). You may change it (for example to a year with a big wet season); if you do, record the year and your reason. <code>PROBE</code> is the centre of your tile; you may move it to a floodplain or wetland in your tile. Repeat steps 2–7 and record every number, then start the exports (names contain <code>mytile</code>) in the <strong>Tasks</strong> tab.
+<li><strong>Your tile</strong> (assessment work: can be finished after class). Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. The dates follow one rule: <code>BEFORE</code> = 1 September – 31 October of <code>MY_WET_YEAR</code> − 1 (late dry season) and <code>AFTER</code> = 1 February – 31 March of <code>MY_WET_YEAR</code> (late wet season). <code>MY_WET_YEAR</code> defaults to <code>MY_CLEARING_START + 4</code> (2023 or 2024), the last year of your clearing period (Prac 06). You may change it (for example to a year with a big wet season); if you do, record the year and your reason. <code>PROBE</code> is the centre of your tile; you may move it to a floodplain or wetland in your tile. Repeat steps 2–7 and record every number, then start the exports (names contain <code>mytile</code>) in the <strong>Tasks</strong> tab.
 <ul>
 <li>Check: <code>Running on</code> shows your tile ID, <code>Study area (km²)</code> is about 400 km² (a 20 km tile), and <code>Images used: before / after</code> is at least 1 for both. If the chart is empty, the probe is outside the chosen orbit's images: move <code>PROBE</code> or set <code>ORBIT</code>.</li>
 </ul></li>
@@ -209,7 +209,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> WATER_T_DB <span class="op">=</span> <span class="op">-</span><span class="dv">16</span><span class="op">;</span>  <span class="co">// ... to calm open water, typically darker than −16 dB in VV</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> flood <span class="op">=</span> ratio<span class="op">.</span><span class="fu">lt</span>(<span class="fu">dbToLin</span>(DIFF_T_DB))<span class="op">.</span><span class="fu">and</span>(after<span class="op">.</span><span class="fu">lt</span>(<span class="fu">dbToLin</span>(WATER_T_DB)))<span class="op">;</span>   <span class="co">// compared in linear: 0.50 and 0.025</span></span></code></pre></div>
 <h2 id="3-challenge-questions-knowledge-check">3. Challenge questions (knowledge check)</h2>
-<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.</p>
+<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.</p>
 <p><strong>Core</strong></p>
 <ol type="1">
 <li>Which parts of the Kakadu floodplains are permanent vs seasonal water? Link this to connectivity.</li>
@@ -226,8 +226,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>Element 4 (multi-source):</strong> Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection in your tile (Activity 8.2 step 8).</li>
-<li><strong>Element 2 (change), question 3 (water and wetlands):</strong> inundation and wetland or mangrove change.</li>
+<li><strong>AT3 topic C (surface water and floods):</strong> wet-season inundation in your tile and its change between years (Activity 8.2 step 8).</li>
+<li><strong>AT4 (radar):</strong> Sentinel-1, in linear units, is one way to add radar evidence to your report.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>
@@ -277,7 +277,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.</span></span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08 and project Element 4.</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08, AT3 topic C and AT4 (radar).</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Using a ready-made global product (JRC) and its band meanings and class codes.</span></span>
@@ -290,7 +290,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from</span></span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
 <span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
 <span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>
@@ -455,7 +455,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.</span></span>
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md</span></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08 and project Element 4; also supports Prac 09.</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08, AT3 topic C and AT4 (radar); also supports Prac 09.</span></span>
 <span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.</span></span>
@@ -468,7 +468,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from</span></span>
 <span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
 <span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
 <span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>
@@ -521,7 +521,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a><span class="co">// Your tile: wet-season change between a late-dry reference and the late wet season, with one simple rule:</span></span>
 <span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a><span class="co">//   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)</span></span>
 <span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="co">//   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)</span></span>
-<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="co">// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so project Element 4 uses the</span></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="co">// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so the AT4 radar result uses the</span></span>
 <span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="co">// same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.</span></span>
 <span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_WET_YEAR <span class="op">=</span> MY_CLEARING_START <span class="op">+</span> <span class="dv">4</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT (optional, only used when USE_MY_TILE = true)</span></span>
 <span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a><span class="co">// filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.</span></span>
@@ -692,7 +692,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="co"> *     30 m, 2013–present (used here for 2014–2024).</span></span>
 <span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 08 and project Element 4.</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 08, AT3 topic C and AT4 (radar).</span></span>
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.</span></span>
@@ -705,7 +705,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from</span></span>
 <span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
 <span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
 <span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>

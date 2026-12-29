@@ -25,7 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>When:</strong> <a href="week10.html">Week 10</a> lab (Wed 29 Sep; Activities 10.1–10.2) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac10_urban_sprawl_sentinel1.js"><code>prac10_urban_sprawl_sentinel1.js</code></a> · <strong>ULOs (ENV506):</strong> 1, 2</p>
 <blockquote>
 <p><strong>ENV506: what this prac gives you.</strong></p>
-<p><em>For your project:</em> section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
+<p><em>For your assessment:</em> section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
 <p><em>Extension questions:</em> 3 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
 <blockquote>
@@ -156,7 +156,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>Your site and years (assessment work: can be finished after class).</strong> Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. <strong>Check:</strong> <code>Running on</code> shows your <code>MY_URBAN_SITE</code>, and <code>Years: YEAR_A, YEAR_B, study years (YEARS)</code> shows your <code>MY_URBAN_PAIR</code> and the study years. <strong>Check on the satellite basemap that the yellow <code>Study area outline</code> covers the town or suburbs</strong>; if it does not, tell your tutor. Repeat steps 2–4 of 10.1 and steps 1–7 of 10.2 and record everything. In the <strong>Tasks</strong> tab click <strong>RUN</strong> next to <code>Prac10_urban_S1_mytile</code> (GeoTIFF: one <code>built_&lt;year&gt;</code> band per study year plus <code>expansion_type</code>, EPSG:3577, 10 m) and <code>Prac10_built_area_mytile</code> (CSV of km² per year).</li>
 </ol>
 <h2 id="3-challenge-questions-knowledge-check">3. Challenge questions (knowledge check)</h2>
-<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for Element 4 of your project.</p>
+<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.</p>
 <p><strong>Core</strong></p>
 <ol type="1">
 <li>Why do buildings appear bright in SAR? Name two land covers that cause commission errors.</li>
@@ -174,7 +174,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>Element 4 (multi-source):</strong> the Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example for cloud-free clearing detection. Your assigned urban site is for practice.</li>
+<li><strong>AT4 (radar):</strong> the Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example for cloud-free clearing detection. Your assigned urban site is for practice.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>
@@ -227,7 +227,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).</span></span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac10-urban-sprawl-detection-with-sentinel-1.md</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 10 and project Element 4 (SAR).</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 10, AT3 topic C and AT4 (radar).</span></span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.</span></span>
@@ -240,7 +240,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from</span></span>
 <span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
 <span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
 <span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>

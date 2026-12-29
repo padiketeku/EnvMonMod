@@ -25,7 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>When:</strong> <a href="week08.html">Week 8</a> lab (Wed 15 Sep; Activities 7.1, 7.1b and 7.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac07a_dnbr_burn_severity.js"><code>prac07a_dnbr_burn_severity.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac07b_fire_frequency.js"><code>prac07b_fire_frequency.js</code></a> · <strong>ULOs (ENV506):</strong> 1, 2</p>
 <blockquote>
 <p><strong>ENV506: what this prac gives you.</strong></p>
-<p><em>For your project:</em> section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
+<p><em>For your assessment:</em> section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
 <p><em>Extension questions:</em> 4 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac07_fire_regime.py"><code>prac07_fire_regime.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac07_fire_regime.R"><code>prac07_fire_regime.R</code></a> · QGIS <a href="qgis.html">recipe</a>. The Code Editor remains the main environment.</p>
@@ -267,7 +267,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">// ...</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(sev<span class="op">,</span> {<span class="dt">min</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">7</span><span class="op">,</span> <span class="dt">palette</span><span class="op">:</span> sevPal}<span class="op">,</span> <span class="st">&#39;Severity (Key &amp; Benson)&#39;</span>)<span class="op">;</span></span></code></pre></div>
 <h2 id="3-challenge-questions-knowledge-check">3. Challenge questions (knowledge check)</h2>
-<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.</p>
+<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.</p>
 <p><strong>Core</strong></p>
 <ol type="1">
 <li>Why does NBR use SWIR? What happens physically to the surface after fire?</li>
@@ -286,8 +286,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>Element 2 (change), questions 2 and 4:</strong> fire frequency and seasonality over your fire window (MCD64A1 checked against ESA FireCCI51).</li>
-<li><strong>Element 3 (drivers):</strong> fire as a driver of change, and burn severity for one fire year (Activity 7.1b).</li>
+<li><strong>AT3 topic B (fire regime):</strong> fire frequency, season and severity in your tile over your fire window (MCD64A1 checked against ESA FireCCI51; Activity 7.1b for severity).</li>
+<li><strong>AT4 (drivers):</strong> fire is one of the drivers of change; MODIS against FireCCI is a method comparison you can make.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>
@@ -350,7 +350,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - MODIS burned area, MODIS/061/MCD64A1, 500 m, monthly, band BurnDate (day of year), Jan–Dec of YEAR.</span></span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).</span></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and project Element 3.</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and AT4 (drivers).</span></span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - filterDate/filterBounds + map() to build cloud-masked collections; median() composites.</span></span>
@@ -363,7 +363,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from</span></span>
 <span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
 <span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
 <span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>
@@ -673,7 +673,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - FAO GAUL 2015 level 1 boundaries, FAO/GAUL/2015/level1 (NT outline).</span></span>
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and project Element 3.</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and AT4 (drivers).</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Building an annual ImageCollection from a list of years with ee.List.sequence and map().</span></span>
@@ -686,7 +686,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from</span></span>
 <span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
 <span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
 <span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>
@@ -819,7 +819,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="co">// the number of years (</span><span class="re">END</span><span class="co"> − START + 1); mean_LDS_share is between 0 and 1.</span></span>
 <span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 4b Product comparison: MCD64A1 vs ESA FireCCI51 (START to the earlier of </span><span class="re">END</span><span class="co"> and 2020) ----------</span></span>
-<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="co">// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). project Element 3 uses this check for your tile.</span></span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="co">// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). AT3 topic B and AT4 use this check for your tile.</span></span>
 <span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a><span class="co">// ESA FireCCI51 covers 2001–2020 only, so the comparison stops at 2020.</span></span>
 <span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> cci <span class="op">=</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">&#39;ESA/CCI/FireCCI/5_1&#39;</span>)<span class="op">;</span></span>
 <span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="co">// One feature per year with km² burned by each product, and km² where BOTH say burned (their overlap).</span></span>

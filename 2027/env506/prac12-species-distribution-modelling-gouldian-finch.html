@@ -25,7 +25,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>When:</strong> <a href="week11.html">Week 11</a> lab (Wed 6 Oct; Activities 12.1–12.2, after article review 3 on species–landscape relationships in the same lab); the group poster is an optional group exercise (not scheduled in 2027) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac12_species_distribution_model.js"><code>prac12_species_distribution_model.js</code></a> · <strong>ULOs (ENV506):</strong> 1, 2, 3</p>
 <blockquote>
 <p><strong>ENV506: what this prac gives you.</strong></p>
-<p><em>For your project:</em> section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
+<p><em>For your assessment:</em> section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
 <p><em>Extension questions:</em> 3 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac12_species_distribution_model.py"><code>prac12_species_distribution_model.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac12_species_distribution_model.R"><code>prac12_species_distribution_model.R</code></a> · QGIS <a href="qgis.html">recipe</a>. The Code Editor remains the main environment.</p>
@@ -207,7 +207,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul></li>
 <li>Start the export <code>Prac12_suitability_finch_example</code> (or <code>…_mytile</code>) in the <strong>Tasks</strong> tab if you want the GeoTIFF.</li>
 </ol>
-<p><strong>Group poster (optional group exercise, not scheduled in 2027).</strong> Each poster group (P1–P4; these are not the project groups) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.</p>
+<p><strong>Group poster (optional group exercise, not scheduled in 2027).</strong> Each poster group (P1–P4; these are not the AT3 groups) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.</p>
 <ul>
 <li><strong>P1 – Spatial blocks vs random split.</strong> No setting to change for the first comparison: use Activity 12.2 step 1. Then change <code>BLOCK</code> in section <code>4c Spatial block cross-validation (50 km blocks, 5 folds)</code> to <code>25000</code> and to <code>100000</code> (metres), click <strong>Run</strong> each time and record <code>4c: Mean spatial-block AUC (compare with the random-split AUC above)</code> and the <code>n_test_presences</code> per fold.</li>
 <li><strong>P2 – Target-group background.</strong> Download from ALA (steps 1–9) the records of a group of related species recorded in the same region by similar surveys (for example other finches or other savanna birds; agree the list with your group and state it on the poster), and upload them as a second asset (steps 10–13). Paste its ID into <code>TARGET_GROUP_ASSET</code> and set <code>BACKGROUND = 'targetGroup'</code>. Click <strong>Run</strong>.
@@ -245,7 +245,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">all</span><span class="op">:</span>             {<span class="dt">autoFeature</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">linear</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">quadratic</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">product</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">threshold</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">hinge</span><span class="op">:</span> <span class="kw">true</span>}</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
 <h2 id="3-challenge-questions-knowledge-check">3. Challenge questions (knowledge check)</h2>
-<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4 and the AT4 viva.</p>
+<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4.</p>
 <p><strong>Core</strong></p>
 <ol type="1">
 <li>Why do SDMs use background points rather than absences with ALA data?</li>
@@ -262,7 +262,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>Self-paced (Week 11):</strong> not required for the project. You may use a species distribution model in AT4 as an additional analysis, for example the effect of the clearing you mapped on habitat suitability for your assigned species.</li>
+<li><strong>Self-paced (Week 11):</strong> not required. You may use a species distribution model in AT4 as an additional analysis, for example the effect of the clearing you mapped on habitat suitability for your assigned species.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>
@@ -345,7 +345,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from</span></span>
 <span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
 <span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
 <span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>
