@@ -43,7 +43,7 @@ for name, cols in sets.items():
 # %% Wall-to-wall map with the GEE RF (all predictors)
 fc = X.addBands(gedi).sample(region=aoi, scale=25, numPixels=20000, seed=1, tileScale=4).filter(ee.Filter.notNull(["height"]))
 rf = ee.Classifier.smileRandomForest(200, minLeafPopulation=5, seed=1).setOutputMode("REGRESSION").train(fc, "height", X.bandNames())
-m = geemap.Map(center=[-12.8, 131.2], zoom=10)
+m = geemap.Map(center=[-12.65, 131.525], zoom=10)   # centre of the teaching rectangle
 vis = {"min": 0, "max": 30, "palette": ["#ffffcc", "#78c679", "#006837"]}
 m.addLayer(X.classify(rf), vis, "Predicted canopy height (m)"); m.addLayer(gedi, vis, "GEDI rh98")
 m
