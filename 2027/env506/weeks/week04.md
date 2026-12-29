@@ -3,13 +3,13 @@
 
 # Week 4 · Wednesday 11 August 2027: Climate and hydrology drivers
 
-**Theme.** You link vegetation condition to rainfall, drought, heat and water use for your AT3 focus year, and plan your AT3 article.
+**Theme.** You link vegetation condition to rainfall, drought, heat and water use for your focus year: the climate evidence for Element 3 of your project. With your group, you plan the figures your project needs.
 
 **This week you will:**
 
-- Calculate rainfall anomalies and drought indices for your AT3 focus year (ULO 2).
+- Calculate rainfall anomalies and drought indices for your focus year (ULO 2).
 - Interpret land surface temperature and evapotranspiration (ULO 1, 2).
-- Plan your AT3 magazine article: question, figures and structure (ULO 5).
+- Plan the figures your project needs, with your group (ULO 4, 5).
 
 **Before class:**
 
@@ -22,30 +22,25 @@
 | Part | Activity | What to do |
 | --- | --- | --- |
 | 1 | [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md): rainfall anomalies and drought indices | Activities 3.1–3.2, steps 1–3 (teaching example); step 4 of each (your tile) can be finished after class. |
-| 2 | [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md): land surface temperature and evapotranspiration | Activity 3.3 (ENV506 AT3 extension). |
-| 3 | Assignment 3 workshop: magazine article (vegetation condition and climate drivers) | Bring your Prac 02–03 results. See AT3 in the [assessment details](../assessments/README.md). |
+| 2 | [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md): land surface temperature and evapotranspiration | Activity 3.3. |
+| 3 | Project workshop: from results to figures | With your group, agree the maps, charts and tables each member will make, so that the group can compare its tiles in AT3. See the [assessment details](../assessments/README.md). |
 
 **ENV506 extra this week:**
 
 - [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md):
-  - **AT3:** a gamma-fitted SPI, 3- and 12-month (ENV506 challenge A in `prac03b`), and the lagged correlation between rainfall and NDVI (challenge A in `prac03a`).
-  - **AT3:** LST and ET, or the evaporative stress index, to locate water stress in your focus year (ENV506 challenge A in `prac03c`).
-  - **AT4 Part 3:** the climate evidence for your attribution analysis (how much of the change is associated with climate, fire and clearing, with effect sizes).
   - ENV506 challenge code at the end of `prac03a`, `prac03b`, `prac03c`.
   - 6 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** **AT2 project proposal due Fri 13 Aug, 11:59 pm (10 %).** See the [assessment details](../assessments/README.md).
+**Assessment this week:** No deadline this week. AT1 feedback is returned by Fri 20 Aug (Week 5).
 
 **End-of-week checklist:**
 
-- [ ] Rainfall anomaly and VCI/VHI for your AT3 focus year (AT3).
-- [ ] AT3 outline and figure plan.
-- [ ] AT2 submitted.
+- [ ] Rainfall anomaly and VCI/VHI for your focus year (Element 3).
+- [ ] Your group's figure plan agreed.
 
 **Get ready for next week:**
 
-- [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md) (land cover and landscape metrics): re-read [article review notes](../reference/article-review-notes.md) 1.1 and 1.2, focusing on grain and metric choice.
-- ENV506: prepare your 3-minute AT2 pitch for the start of the Week 5 lab.
+- [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md) (land cover and landscape metrics): the baseline map, Element 1 of your project. Re-read [article review notes](../reference/article-review-notes.md) 1.1 and 1.2, focusing on grain and metric choice.
 
 ---
 

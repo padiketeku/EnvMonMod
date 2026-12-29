@@ -3,7 +3,7 @@
 
 # Week 10 · Wednesday 29 September 2027: Canopy structure and cities
 
-**Theme.** You measure canopy height with GEDI lidar, fuse optical, radar and lidar data, and map urban growth with radar.
+**Theme.** You measure canopy height with GEDI lidar, fuse optical, radar and lidar data, and map urban growth with radar: the last methods for Element 4 of your project. Then your group prepares AT3.
 
 **This week you will:**
 
@@ -13,7 +13,6 @@
 
 **Before class:**
 
-- Group B: bring your Parts 1–2 and fire results for the check-in.
 - Read [article review notes](../reference/article-review-notes.md) 1.3 and 3.1 for [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) (about 15 minutes).
 
 **Lecture:** Lidar and canopy structure (GEDI), sensor fusion, and SAR for urban growth.
@@ -22,32 +21,28 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT4 check-in, Group B** (during the lab, about 5 minutes each) | Covers Parts 1–2 and the fire analysis in Part 3, as far as you have gone. Group A works on Prac 11. |
-| 2 | [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md): lidar canopy structure (GEDI) and sensor fusion | Activities 11.1–11.2; Activity 11.3 (your tile, AT4 Part 4) can be finished after class. |
-| 3 | [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md): urban sprawl with Sentinel-1 (elective (d)) | Activities 10.1–10.2. |
+| 1 | [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md): lidar canopy structure (GEDI) and sensor fusion | Activities 11.1–11.2; Activity 11.3 (your tile, Element 4) can be finished after class. |
+| 2 | [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md): urban sprawl with Sentinel-1 | Activities 10.1–10.2. |
+| 3 | AT2 make-up defences (approved absences only) | Booked slots during the lab. |
 
 **ENV506 extra this week:**
 
 - [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md):
-  - **AT4 Part 4 is required for you** (ENV306 students choose Part 4 or an elective): GEDI canopy height or biomass by land cover class; with Prac 08 this is where you meet the multi-sensor requirement.
-  - **AT2:** your proposal needs a multi-sensor design (optical, SAR and lidar).
   - 3 extension questions in section 3 (practice; not marked on their own).
 - [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md):
-  - **AT4 elective (d), if you choose it:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (AT4 ENV506 item 7).
-  - **AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.
   - 3 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** Group B: first AT4 check-in (ungraded).
+**Assessment this week:** No deadline this week. **AT2 feedback returned by Fri 1 Oct.** AT3 is next week (groups 1–5) and in Week 12 (groups 6–9): slides and the contribution statement are due in Learnline by 9:00 am on your presentation day.
 
 **End-of-week checklist:**
 
-- [ ] GEDI canopy height summary for your tile (AT4 Part 4).
-- [ ] Urban expansion map, if you are considering elective (d).
+- [ ] GEDI canopy height summary for your tile (Element 4).
+- [ ] Your own-tile results (Elements 1–5) ready for AT3, with their uncertainty.
+- [ ] AT3 slides drafted with your group.
 
 **Get ready for next week:**
 
-- Week 11 lab: Article review 3 and [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md). Read [article review notes](../reference/article-review-notes.md) 3.1–3.3 (about 30 minutes) and download Gouldian finch records from ala.org.au as set out in [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md) Activity 12.1.
-- **Group A:** second AT4 check-in in the Week 11 lab (Part 3 (fire and climate), Part 4 (SAR and lidar), your elective (results if its prac has been taught; otherwise your choice and plan) and your synthesis plan).
+- **Week 11: AT3 presentations, groups 1–5** (9:00 am – 1:00 pm). The Week 11 lecture is recorded; [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md) and Article review 3 are self-paced: recorded walkthrough in Learnline and a drop-in help session.
 
 ---
 

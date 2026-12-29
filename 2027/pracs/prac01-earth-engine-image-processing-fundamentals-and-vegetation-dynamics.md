@@ -2,7 +2,7 @@
 
 # Prac 01: Earth Engine, image processing fundamentals and vegetation dynamics
 
-**When:** [Week 1](../weeks/week01.md) lab (Wed 21 Jul; Activities 1.1–1.2) and [Week 2](../weeks/week02.md) lab (Wed 28 Jul; Activity 1.0 (`prac00`), after the Assignment 2 briefing in the Week 2 lecture, then Activity 1.3) · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2, 4
+**When:** [Week 1](../weeks/week01.md) lab (Wed 21 Jul; Activities 1.1–1.2) and [Week 2](../weeks/week02.md) lab (Wed 28 Jul; Activity 1.0 (`prac00`), after the project briefing in the Week 2 lecture, then Activity 1.3) · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2, 4
 
 > **Before you start.**
 >
@@ -114,10 +114,10 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
 
-**Activity 1.0 – Your study tile (`prac00`). Do this in the Week 2 lab, after the Assignment 2 briefing in the Week 2 lecture.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
+**Activity 1.0 – Your study tile (`prac00`). Do this in the Week 2 lab, after the project briefing in the Week 2 lecture.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
 
 1. Open [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), save it in your Owner repository, set `STUDENT_NUMBER` (section 0, the line marked `<-- EDIT HERE`) and click **Run**.
-2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `AT1 transition years (Prac 05): YEAR_A, YEAR_B`, `AT3 focus year (Pracs 02–03)`, `AT4 Part 2 clearing period (Prac 06)`, `AT4 Part 3 fire window (Prac 07)` and the four `AT4 elective` lines.
+2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `Change-detection years (Prac 05): YEAR_A, YEAR_B`, `Focus year (Pracs 02–03)`, `Clearing period (Prac 06)`, `Fire window (Prac 07)` and the four lines for the Prac 09, 10, 12 and 13 settings (`Species (Prac 12)`, `AlphaEarth years (Prac 13)`, `Focal river system (Prac 09)`, `Urban site and years (Prac 10)`).
 3. On the map, find the red layer `'MY TILE'` inside the blue `'Daly catchment (HydroATLAS level 5)'` outline.
 4. **Data coverage (section 5 of `prac00`).** In the Layers list turn on `'S2 orbit 131 tiles'` (orange), `'S2 orbit 31 tiles'` (purple) and `'L8 tiles'` (yellow). Record whether your red tile lies where two Sentinel-2 (or two Landsat) tile outlines overlap: overlapping tiles can repeat the same date, which matters when you count scenes or build composites later. Section 6 of the script describes an optional edit that repeats this for your tile only.
 5. **Check:** the TILE_ID has the form `DALY-` plus three digits, and every script from `prac01a` on prints the same TILE_ID after `MY ALLOCATION — student` when you set the same `STUDENT_NUMBER`.
@@ -178,7 +178,7 @@ function prepLandsat(img) {
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT1 and AT2.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.
 
 **Core (ENV306 and ENV506)**
 
@@ -198,8 +198,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT2:** run [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js) (Activity 1.0) to get your Daly tile, years and AT4 parameters. Your AT2 proposal plans your integrated AT4.
-- **AT1:** the image-processing principles in this prac underpin the supervised short answers.
+- **The project (all tasks):** run `prac00` (Activity 1.0) for your tile, years and settings, and label every figure with your student ID and tile ID.
+- **AT1 proposal:** the ideas here (resolution, cloud, registration, enhancement) belong in the uncertainty and data sections of your proposal.
 
 ## 5. Reading
 
@@ -231,8 +231,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * ENV306/506 Environmental Monitoring and Modelling (2027)
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
- * script (and the staff check-value coordinates) and check that your figures and numbers came from YOUR tile (AT1, AT3, AT4).
- * Paste your outputs into your AT2 proposal. Do not swap tiles or years without written approval.
+ * script (and the staff check-value coordinates) and check that your figures and numbers came from YOUR tile (all four assessment tasks).
+ * Copy your outputs into your results log and your AT1 proposal. Do not swap tiles or years without written approval.
  *
  * WHAT THIS SCRIPT DOES:
  *   Works out YOUR study area and YOUR years for the assessments. It splits the Daly River catchment (NT) into
@@ -245,14 +245,14 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *       (Section 6 suggests an optional extra edit for exploring data coverage on your tile.)
  *       Type your digits only — for s123456 type 123456. Do not change COHORT_SALT.
  *   (3) Click Run.
- *   (4) Read the Console (right panel) and copy every printed value into your AT2 proposal and results log.
+ *   (4) Read the Console (right panel) and copy every printed value into your results log and your AT1 proposal.
  *       Turn layers on/off in the Map's Layers list.
  *   (5) Later scripts work out the same tile and years from your student number (their MY ALLOCATION block),
  *       so you do not need to export or paste anything. The "Prac00_my_tile" export in the Tasks tab is optional.
  *
  * WHAT YOU WILL SEE:
  *   Map: the Daly catchment outline (blue), the 20 km tile grid (grey, off by default) and MY TILE (red).
- *   Console: number of tiles, your tile index and TILE_ID, your AT1/AT3/AT4 years, elective sites and species,
+ *   Console: number of tiles, your tile index and TILE_ID, your change-detection years, focus year, clearing period and fire window, and your Prac 09, 10, 12 and 13 settings,
  *   an allocation code for the staff master sheet, and your tile's corner coordinates.
  *
  * DATA:
@@ -261,7 +261,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Activity 1.0).
- *   Assessment: AT1–AT4 (your personal tile, years and AT4 settings).
+ *   Assessment: the project (AT1–AT4): your personal tile, years and settings.
  *
  * KEY GEE IDEAS:
  *   - FeatureCollection filtering with filterBounds (keep the basin that touches a point).
@@ -329,11 +329,11 @@ var tile = ee.Feature(grid.toList(n).get(tileIndex));   // take the tile at that
 var TILE = tile.geometry();   // your tile's square outline — later scripts call this TILE
 
 // Your assessment years and sites. Each line picks one item from a list using pick(list, multiplier).
-var at3Year = ee.Number(pick(ee.List.sequence(2005, 2024), 31));          // AT3 focus year
-var at1Gap = ee.Number(pick([5, 6, 7, 8], 17));   // number of years between your two AT1 dates
-var at1YearA = ee.Number(pick(ee.List.sequence(2014, ee.Number(2024).subtract(at1Gap)), 37));   // Landsat 8/9 era
+var focusYear = ee.Number(pick(ee.List.sequence(2005, 2024), 31));          // focus year
+var changeGap = ee.Number(pick([5, 6, 7, 8], 17));   // number of years between your two change-detection dates
+var changeYearA = ee.Number(pick(ee.List.sequence(2014, ee.Number(2024).subtract(changeGap)), 37));   // Landsat 8/9 era
 // YEAR_A is chosen from 2014 up to (2024 − gap), so that YEAR_B = YEAR_A + gap is never later than 2024.
-var at1YearB = at1YearA.add(at1Gap);                                                               // ≤ 2024
+var changeYearB = changeYearA.add(changeGap);                                                               // ≤ 2024
 // The lists below were changed in Dec 2026 so every personal period fits the data the pracs use:
 //   clearing period 2019–2023 or 2020–2024 = Sentinel-2 surface-reflectance detection years (Prac 06; composites
 //   to 2025) and Hansen GFC v1.12 loss years (to 2024);
@@ -346,7 +346,7 @@ var at1YearB = at1YearA.add(at1Gap);                                            
 // If you change a list here, change it identically in tools/allocation_block.js and run tools/sync_allocation.py.
 var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5-year clearing period (2019–2023 or 2020–2024)
 var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
-var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c) river system
+var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09 river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
 // Elective (d): urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
 var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29));
@@ -355,29 +355,29 @@ var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2
 var species = pick(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
                     'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
                     'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);
-var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // elective (b) year pair
+var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // Prac 13 year pair
 
-// ---------- 3 Print (copy these into your AT2 proposal) ----------
+// ---------- 3 Print (copy these into your results log and your AT1 proposal) ----------
 // print() sends each value to the Console. The values are worked out on Google's servers, so they may take
-// a few seconds to appear. Copy all of them into your AT2 proposal.
+// a few seconds to appear. Copy all of them into your results log and your AT1 proposal.
 print('Student number', STUDENT_NUMBER, 'cohort', COHORT_SALT);   // check this is YOUR number before copying anything
 print('Tiles available in the Daly catchment', n);
 print('Your tile index', tileIndex, 'tile centroid (lon, lat)', TILE.centroid(1).coordinates());   // centre point, degrees
-print('AT1 transition years (Prac 05): YEAR_A, YEAR_B', at1YearA, at1YearB);
-print('AT3 focus year (Pracs 02–03)', at3Year);
-print('AT4 Part 2 clearing period (Prac 06)', clearingStart, '→', clearingStart.add(4));   // 5 years, inclusive
-print('AT4 Part 3 fire window (Prac 07)', fireStart, '→', fireStart.add(9));   // 10 years, inclusive
-print('AT4 elective (a) species (Prac 12)', species);
-print('AT4 elective (b) AlphaEarth years (Prac 13)', alphaPair);
-print('AT4 elective (c) focal river system (Prac 09)', crocRiver);
-print('AT4 elective (d) urban site and years (Prac 10)', urbanSite, urbanPair);
+print('Change-detection years (Prac 05): YEAR_A, YEAR_B', changeYearA, changeYearB);
+print('Focus year (Pracs 02–03)', focusYear);
+print('Clearing period (Prac 06)', clearingStart, '→', clearingStart.add(4));   // 5 years, inclusive
+print('Fire window (Prac 07)', fireStart, '→', fireStart.add(9));   // 10 years, inclusive
+print('Species (Prac 12)', species);
+print('AlphaEarth years (Prac 13)', alphaPair);
+print('Focal river system (Prac 09)', crocRiver);
+print('Urban site and years (Prac 10)', urbanSite, urbanPair);
 // TILE_ID is your tile index written with 3 digits, e.g. tile 7 → "DALY-007".
-// AT4 check-in group (A or B) is allocated by staff from the class list and posted in Learnline by Fri 3 Sep (Week 7).
-print('AT4 check-in group', 'see Learnline. Group A: Week 9 and Week 11 labs; Group B: Week 10 and Week 12 labs (Wednesdays)');
+// Your project group (2–3 students) and your AT2 and AT3 session times are set by staff and posted in Learnline.
+print('Project group and AT2/AT3 sessions', 'see Learnline (posted by Fri 30 Jul, Week 2)');
 var TILE_ID = ee.String('DALY-').cat(tileIndex.int().format('%03d'));
 print('Your TILE_ID (label every figure with it and your student ID)', TILE_ID);
-// Allocation code = tile index × 1000 + (last two digits of AT3 year) × 10 + AT1 gap. Staff use it to check your allocation.
-print('Allocation code (staff master sheet)', tileIndex.multiply(1000).add(at3Year.mod(100).multiply(10)).add(at1Gap));
+// Allocation code = tile index × 1000 + (last two digits of focus year) × 10 + change gap. Staff use it to check your allocation.
+print('Allocation code (staff master sheet)', tileIndex.multiply(1000).add(focusYear.mod(100).multiply(10)).add(changeGap));
 
 // ---------- 4 Map ----------
 // Draw the catchment, the grid and your tile so you can see where you will be working.
@@ -544,7 +544,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; foundations for AT1–AT4.
+ *   Assessment: Prac 01; foundations for the project (AT1–AT4).
  *
  * KEY GEE IDEAS:
  *   - ImageCollection filtering (filterBounds, filterDate) and map() to apply a function to every image.
@@ -557,7 +557,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -569,20 +569,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -735,7 +735,7 @@ Export.image.toDrive({
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; foundations for AT1–AT4.
+ *   Assessment: Prac 01; foundations for the project (AT1–AT4).
  *
  * KEY GEE IDEAS:
  *   - Collection metadata: aggregate_array, filter on properties, sort, first().
@@ -748,7 +748,7 @@ Export.image.toDrive({
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -760,20 +760,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -1003,7 +1003,7 @@ Export.image.toDrive({image: RUN_PCA ? tc.addBands(pcs.select(['PC1', 'PC2', 'PC
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; foundations for AT1–AT4.
+ *   Assessment: Prac 01; foundations for the project (AT1–AT4).
  *
  * KEY GEE IDEAS:
  *   - map() over an ImageCollection to mask, scale and calculate indices for every image.
@@ -1016,7 +1016,7 @@ Export.image.toDrive({image: RUN_PCA ? tc.addBands(pcs.select(['PC1', 'PC2', 'PC
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -1028,20 +1028,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();

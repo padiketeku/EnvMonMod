@@ -3,7 +3,7 @@
 
 **Charles Darwin University · 12 teaching weeks, Mon 19 Jul – Fri 15 Oct 2027 (semester break 6–10 Sep) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
-This is the **ENV506 (postgraduate)** version of the unit pages. It contains everything in the core, plus what ENV506 students must do in addition. Each prac page starts with an **"ENV506: what is extra for you"** box, each week page lists **"ENV506 extra this week"**, and the assessment details give one complete requirement list per task.
+This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment is **one project in four tasks** (AT1 proposal, AT2 oral defence, AT3 group presentation, AT4 scientific report): the assessment details give each task's description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this prac gives you"** box and says in section 4 which project elements it supports; each week page lists **"ENV506 extra this week"**.
 
 ENV306 and ENV506 are taught together in the same lectures and labs, use the same scripts and study tiles, and have the same assessment dates.
 

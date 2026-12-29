@@ -3,7 +3,7 @@
 
 # Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves
 
-**Theme.** You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves.
+**Theme.** You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves: SAR for Element 4 of your project.
 
 **This week you will:**
 
@@ -13,38 +13,37 @@
 
 **Before class:**
 
-- Group A: bring your Parts 1–2 and fire results for the check-in.
+- Watch the recorded Week 9 lecture (Learnline).
+- Groups 7–9: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.
 - Read the "Read first" box in [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md).
 
-**Lecture:** Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.
+**Lecture:** Recorded lecture (AT2 session 3 runs during class time): synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT4 check-in, Group A** (during the lab, about 5 minutes each) | Covers Parts 1–2 and the fire analysis in Part 3, as far as you have gone. Group B works on Prac 08. |
+| 1 | **AT2 oral defence, session 3 (groups 7–9)**, 9:00 am – 1:00 pm, in a separate room | 30-minute booked slots. Outside your slot, take part in the lab. |
 | 2 | [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md): surface water and Sentinel-1 flood mapping | Activities 8.1–8.2. |
 | 3 | [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md): wetlands and mangroves | Activity 8.3. |
 
 **ENV506 extra this week:**
 
 - [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md):
-  - **AT4 Part 4 is required for you** (ENV306 students choose Part 4 or an elective): Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection.
-  - **AT2:** your proposal needs a multi-sensor design (optical, SAR and lidar).
   - 3 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** Group A: first AT4 check-in (ungraded).
+**Assessment this week:** **AT2 oral defence, session 3 (groups 7–9), Wed 22 Sep (20 %).** See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
 - [ ] Sentinel-1 flood map, with statistics in linear units.
-- [ ] Sentinel-1 wet-season change or inundation for your tile (AT4 Part 4; Prac 08, Activity 8.2 step 8).
+- [ ] Sentinel-1 wet-season change or inundation for your tile (Element 4; Prac 08, Activity 8.2 step 8).
 
 **Get ready for next week:**
 
-- **Group B:** first AT4 check-in in the Week 10 lab.
+- AT2 feedback is returned by Fri 1 Oct (Week 10). AT2 make-ups: Wed 29 Sep.
 - [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md): read the "Read first" notes ([article review notes](../reference/article-review-notes.md) 1.3 and 3.1).
-- [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) (urban sprawl, elective (d)) is also in the Week 10 lab: read its "Read first" box.
+- [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) (urban sprawl with Sentinel-1) is also in the Week 10 lab: read its "Read first" box.
 
 ---
 

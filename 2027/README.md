@@ -30,7 +30,7 @@ ENV306 students complete the **Core** activities and questions. ENV506 students 
 1. **Concept notes:** the theory, key formulas and NT context.
 2. **Practical activities:** step-by-step, hands-on work in the Code Editor with a ready-to-run script.
 3. **Challenge questions (knowledge check):** Core questions for everyone, plus Extension (ENV506) questions.
-4. **Link to summative assessment:** how the prac feeds AT1–AT4.
+4. **Link to summative assessment:** which elements of the project the prac supports.
 5. **Reading:** recent, findable references with DOIs or stable links.
 
 Scripts follow the layout **1 Study area → 2 Data → 3 Processing → 4 Analysis → 5 Visualise → 6 Export**. Core questions appear as `// Q:` comments and ENV506 extensions as `// EXT:`. Students save their own copy in their Code Editor **Owner** repository, because the version history is assessment evidence.
@@ -53,22 +53,22 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | Week | Prac | Topic | Scripts |
 | --- | --- | --- | --- |
 | 1–2 | [01](pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Earth Engine, image processing fundamentals, vegetation dynamics | `prac00`, `prac01a`–`c` |
-| 3 | [02](pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md) | Vegetation condition: trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression) (AT3) | `prac02a`, `prac02b` |
-| 4 | [03](pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) | Climate and hydrology drivers: rainfall anomalies, drought indices, LST, ET (AT3) | `prac03a`–`c` |
-| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, CART, SVM) and landscape metrics (AT1 input; AT4 Part 1) | `prac04a`, `prac04b` |
-| 6–7 | [05](pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) | Change detection: transition matrix (AT1), LandTrendr, CCDC (AT4 Part 2) | `prac05a`, `prac05b` |
-| 7 | [06](pracs/prac06-monitoring-land-clearing.md) | Monitoring land clearing (AT4 Part 2) | `prac06` |
-| 8 | [07](pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md) | Fire regime: severity, frequency, seasonality (AT4 Part 3) | `prac07a`, `prac07b` |
-| 9 | [08](pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) | SAR and water: surface water, Sentinel-1 floods, wetlands, mangroves (AT4 Part 4) | `prac08a`–`c` |
-| 10 | [11](pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) | Lidar: GEDI canopy structure and sensor fusion (AT4 Part 4) | `prac11` |
-| 10 | [10](pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) | Urban sprawl with Sentinel-1 (AT4 elective) | `prac10` |
-| 11 | [12](pracs/prac12-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (AT4 elective) | `prac12` |
-| 12 | [13](pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (AT4 elective) | `prac13` |
-| 12 | [09](pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) | Crocodile biomass modelling (AT4 elective) | `prac09` |
+| 3 | [02](pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md) | Vegetation condition: trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression) (Elements 2–3) | `prac02a`, `prac02b` |
+| 4 | [03](pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) | Climate and hydrology drivers: rainfall anomalies, drought indices, LST, ET (Element 3) | `prac03a`–`c` |
+| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, CART, SVM) and landscape metrics (Element 1) | `prac04a`, `prac04b` |
+| 6–7 | [05](pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) | Change detection: transition matrix, LandTrendr, CCDC (Element 2) | `prac05a`, `prac05b` |
+| 7 | [06](pracs/prac06-monitoring-land-clearing.md) | Monitoring land clearing (Element 2) | `prac06` |
+| 8 | [07](pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md) | Fire regime: severity, frequency, seasonality (Elements 2–3) | `prac07a`, `prac07b` |
+| 9 | [08](pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) | SAR and water: surface water, Sentinel-1 floods, wetlands, mangroves (Element 4) | `prac08a`–`c` |
+| 10 | [11](pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) | Lidar: GEDI canopy structure and sensor fusion (Element 4) | `prac11` |
+| 10 | [10](pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) | Urban sprawl with Sentinel-1 (Element 4) | `prac10` |
+| 11 | [12](pracs/prac12-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (self-paced; optional in AT4) | `prac12` |
+| 12 | [13](pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (self-paced; optional in AT4) | `prac13` |
+| 12 | [09](pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) | Crocodile biomass modelling (self-paced; optional in AT4) | `prac09` |
 
-Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) in the Week 2 lab (Prac 01, Activity 1.0, after the Assignment 2 briefing in the Week 2 lecture) to get your personal Daly tile, years and AT4 parameters.
+Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) in the Week 2 lab (Prac 01, Activity 1.0) to get your personal Daly tile, years and project settings.
 
-- **Summative assessments** (AT1–AT4, ENV306 and ENV506 versions, AI-resilient design): [assessments/README.md](assessments/README.md)
+- **Summative assessment** (ENV506: one project in four tasks, AT1–AT4, with rubrics; AT3 and AT4 secured): [assessments/README.md](assessments/README.md). The ENV306 assessment is being set; the ENV306 pages are frozen until then.
 - **Reading list:** [reference/reading-list.md](reference/reading-list.md)
 - **Article review reading list and summary notes:** [reference/article-review-notes.md](reference/article-review-notes.md)
 - **Datasets and troubleshooting:** [reference/datasets-and-troubleshooting.md](reference/datasets-and-troubleshooting.md)
@@ -78,9 +78,9 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 
 - **A logical sequence:** foundations, then vegetation condition and its climate drivers, then pattern and change, disturbance, SAR and lidar, and finally modelling and AI. SAR flood mapping (Prac 08) is taught before it is applied to crocodiles (Prac 09) and cities (Prac 10). AlphaEarth comes last, so it is judged against methods students already know.
 - **NT throughout:** every prac uses Northern Territory case studies.
-- **Three data families:** optical, SAR and lidar, combined in Prac 11 and in AT4.
+- **Three data families:** optical, SAR and lidar, combined in Prac 11 and in every project (Element 4).
 - **Rigorous science:** significance testing, accuracy assessment, spatial cross-validation and uncertainty run through every prac.
-- **Assessments that build skills:** AT1 (change), AT3 (vegetation condition and climate) and AT4 (integration) all use the student's own tile. AT1 and AT3 build the skills that AT4 applies to new questions, without reusing their work. All tasks are verified by check values, version history, a supervised AT1 and an ungraded verification check (viva). ENV506 versions are more demanding.
+- **One project, four steps:** each student plans (AT1), defends (AT2), presents with their group (AT3) and reports (AT4) one project on their own tile, using six elements taught in the pracs. AT3 (in person, individual questioning) and AT4 (report confirmed by a viva) are secured; check values, version history and a checkpoint record link the tasks.
 - **Choice of environment:** optional Python, R and QGIS versions; the Code Editor remains the main environment.
 - **Consistent structure:** every prac has concept notes, activities, challenge questions, an assessment link and recent readings.
 
@@ -90,7 +90,7 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 2. Open the shared course repository in the Code Editor (**Scripts → Reader**), or create a new script and paste in any file from [`scripts/`](scripts). Each prac page also ends with a **Full scripts** section holding a copy of every script for that prac.
 3. **Save as** your own copy in your **Owner** repository before editing. The Code Editor version history is assessment evidence.
 4. Create a Google Drive folder called `GEE_NT`. All exports go there.
-5. **Set your student number in every script.** Every script from `prac01a` onwards starts with a `MY ALLOCATION` block. Change only `STUDENT_NUMBER` (it must be the same number you used in `prac00`); the block then works out your tile, years and AT4 settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.
+5. **Set your student number in every script.** Every script from `prac01a` onwards starts with a `MY ALLOCATION` block. Change only `STUDENT_NUMBER` (it must be the same number you used in `prac00`); the block then works out your tile, years and project settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.
 6. **Teaching example or your tile.** Most scripts have a `RUN ON` switch, `var USE_MY_TILE = false;`. Leave it `false` to follow the class example; set it to `true` (and click **Run**) for your own tile, years or site. The Console line `Running on` always says which one you are looking at.
 
 ## Licence and data

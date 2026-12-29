@@ -10,7 +10,7 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Set USE_MY_TILE (RUN ON block): false = the whole NT (class example), true = your own tile (AT3).
+ *   (2) Set USE_MY_TILE (RUN ON block): false = the whole NT (class example), true = your own tile (your project).
  *       Optional edits: START and END years (section 1) and ALPHA (significance level, section 3b). Click the map to
  *       chart any pixel.
  *   (3) Click Run. The NT-wide calculations can take a minute or two.
@@ -28,7 +28,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; AT3 (trend and seasonality); AT4 Part 3.
+ *   Assessment: Prac 02; project Elements 2–3 (trend and seasonality, drivers).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection with ee.List.sequence(...).map() (one image per year).
@@ -41,7 +41,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -53,20 +53,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -88,7 +88,7 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // The teaching example is the whole NT. With true, every map layer, area total, probe and the export use MY_TILE.
-// The trend years (START–END below) include every AT3 focus year (MY_AT3_YEAR is between 2005 and 2024).
+// The trend years (START–END below) include every focus year (MY_FOCUS_YEAR is between 2005 and 2024).
 
 // ---------- 1 Study area ----------
 // The study area (AREA), and the range of years to analyse.
@@ -96,7 +96,7 @@ var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_
 var TEACHING_AREA = nt.geometry();   // teaching example: the whole Northern Territory
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: whole Northern Territory');
-print('AT3 focus year (MY_AT3_YEAR)', MY_AT3_YEAR);
+print('Focus year (MY_FOCUS_YEAR)', MY_FOCUS_YEAR);
 // Size of AREA, for checking: greening + browning (section 4) can never be more than this.
 print('Size of AREA (km²)', AREA.area(1000).divide(1e6));
 Map.centerObject(AREA, USE_MY_TILE ? 11 : 5);
@@ -185,7 +185,7 @@ Map.onClick(function(coords) {
                  trendlines: {0: {color: 'red'}}, pointSize: 4}));
   print('Clicked pixel: Sen slope / tau / p', sens.select('slope').addBands(tau).addBands(p).reduceRegion(ee.Reducer.first(), pt, 1000));
 });
-// Your tile only: annual NDVI averaged over the whole tile, so you can read the value for your focus year (MY_AT3_YEAR).
+// Your tile only: annual NDVI averaged over the whole tile, so you can read the value for your focus year (MY_FOCUS_YEAR).
 if (USE_MY_TILE) {
   print(ui.Chart.image.series(annual, AREA, ee.Reducer.mean(), 1000, 'year')
     .setOptions({title: 'Annual NDVI, mean of my tile', trendlines: {0: {color: 'red'}}, pointSize: 4}));
@@ -221,7 +221,7 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
 //   Nothing else needs editing to run it. It works on AREA from the RUN ON block: set USE_MY_TILE = true at the top
 //   and it runs on your tile automatically. The EDIT line (BH_STEPS) is optional.
 // USES: p (Mann–Kendall p-values), sens, ALPHA, area, slopeVis and AREA from the main script above.
-// FOR AT3 (ENV506): map greening and browning that stays significant after the FDR correction, and report both areas (raw p < 0.05 and FDR).
+// FOR YOUR PROJECT (ENV506): map greening and browning that stays significant after the FDR correction, and report both areas (raw p < 0.05 and FDR).
 // READING THE OUTPUT:
 //   - "BH cut-off p-value" is the new significance threshold. It is always ≤ ALPHA; the more pixels tested, the
 //     smaller it usually gets. A cut-off of 0 means no pixel survives the correction.
@@ -263,7 +263,7 @@ ENV506-A END */
 //   Nothing else needs editing to run it. It works on AREA from the RUN ON block: set USE_MY_TILE = true at the top
 //   and it runs on your tile automatically. The EDIT line (RAIN_START_MONTH) is optional.
 // USES: annual (annual NDVI), START, END, n, ALPHA, area, slopeVis, sens, probe and AREA from the main script; CHIRPS rainfall.
-// FOR AT3 (ENV506): compare the NDVI trend map with the RESTREND map for your tile: where NDVI trends disappear, rainfall explains them;
+// FOR YOUR PROJECT (ENV506): compare the NDVI trend map with the RESTREND map for your tile: where NDVI trends disappear, rainfall explains them;
 //   where RESTREND stays negative, something other than rainfall (clearing, fire, grazing) is reducing vegetation.
 // READING THE OUTPUT:
 //   - Layer "ENV506-B: NDVI–rainfall correlation (r)": high r = vegetation tracks rainfall closely. RESTREND is only
@@ -275,7 +275,7 @@ ENV506-A END */
 // RESTREND (Evans & Geerken, 2004; Wessels et al., 2007): fit NDVI = offset + scale × rainfall in every pixel over all
 // years, take the residuals (NDVI − predicted), and test the residuals for a trend with Sen's slope and Mann–Kendall.
 var RAIN_START_MONTH = 10;   // EDIT (optional): rainfall window = 12 months starting 1 Oct of the previous year (the wet season
-                             //       that feeds this year's growth). Justify your window in AT3.
+                             //       that feeds this year's growth). Justify your window in your project.
 var chirpsR = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD').select('precipitation');
 var rsPairs = annual.map(function(img) {
   var y = ee.Number(img.get('year'));

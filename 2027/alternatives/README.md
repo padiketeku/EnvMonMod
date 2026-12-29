@@ -57,12 +57,12 @@ rgee depends on a working Python environment. If installation fails on a lab mac
 
 ## Assessment evidence with alternative environments
 
-You may complete AT2, AT3 and AT4 in Python, R or QGIS. Your evidence must remain **re-runnable**:
+You may do your project analysis (AT1–AT4) in Python, R or QGIS. Your evidence must remain **re-runnable**:
 
 - **Your tile and years:** the Python and R files run on the teaching examples. To use your own allocation, call the helper in `nt_common`, which reproduces the Code Editor's MY ALLOCATION block exactly (same lists, same multipliers, same 20 km grid):
-  - Python: `A = nt.my_allocation(123456)` (your digits), then `aoi = A["tile"]`; `A["tile_id"].getInfo()` must equal the TILE_ID `prac00` printed. Years and settings are plain values: `A["at3_year"]`, `A["at1_year_a"]`, `A["at1_year_b"]`, `A["clearing_start"]`, `A["fire_start"]`, `A["croc_river"]`, `A["urban_site"]`, `A["urban_pair"]`, `A["species"]`, `A["alpha_pair"]`.
+  - Python: `A = nt.my_allocation(123456)` (your digits), then `aoi = A["tile"]`; `A["tile_id"].getInfo()` must equal the TILE_ID `prac00` printed. Years and settings are plain values: `A["focus_year"]`, `A["change_year_a"]`, `A["change_year_b"]`, `A["clearing_start"]`, `A["fire_start"]`, `A["croc_river"]`, `A["urban_site"]`, `A["urban_pair"]`, `A["species"]`, `A["alpha_pair"]`.
   - R: `A <- my_allocation(123456)`, then `aoi <- A$tile`; `A$tile_id$getInfo()` must equal your TILE_ID. The same names as Python, with `$`.
   - Then replace the script's area (`aoi`) and set the years where the script says `<-- edit` or names your allocation. If the TILE_ID does not match `prac00`, use the Code Editor results (the Python year picks were tested against the Code Editor block for 400 student numbers; the R helper and the server-side tile have not been run).
 - **Python/R:** submit the notebook or script, with outputs, and its Git history or dated versions. Report the three **check values**. Markers re-run the code with their own Earth Engine credentials.
 - **QGIS:** submit the Earth Engine export script, the Processing History or graphical model, and the check values.
-- The **viva** (AT4) and **supervised AT1** are the same for everyone.
+- The **oral tasks** (AT2, AT3) and the **AT4 viva** are the same for everyone.

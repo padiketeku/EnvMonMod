@@ -25,12 +25,12 @@ R = ['[Home](../README.md) · [Schedule](../schedule-2027.md) · [Assessments](.
      '# Weekly guide: twelve weeks of ENV306/506 (Semester 2, 2027)', '',
      'Start each week here. Each week page tells you what you will learn, what to read before class, the lecture topic, what to do in the laboratory (with links to the prac activities), what is due, and a checklist to finish the week. The prac pages hold the full instructions and stay available as a reference.', '',
      'Classes run on **Wednesdays, 9:00 am – 1:00 pm Darwin time (ACST)**: a 1-hour lecture (9–10 am), then a 3-hour hands-on laboratory (prac, 10 am – 1 pm). Times and rooms are in the CDU timetable and Learnline.', '',
-     '| Week | Class (Wednesday) | Focus | Due or check-in |', '| --- | --- | --- | --- |']
-dues = {4: f'AT2 due Fri {w.d(w.fri(4),False)}, 11:59 pm', 6: f'AT1 in class (Wed {w.d(w.wed(6),False)} lab)', 8: f'AT3 due Fri {w.d(w.fri(8),False)}, 11:59 pm',
-        9: 'Check-in 1: Group A', 10: 'Check-in 1: Group B', 11: 'Check-in 2: Group A', 12: f'Check-in 2: Group B; confirm AT4 elective by Fri {w.d(w.fri(12),False)}'}
+     '| Week | Class (Wednesday) | Focus | Assessment |', '| --- | --- | --- | --- |']
+dues = {3: f'AT1 proposal due Fri {w.d(w.fri(3),False)}, 11:59 pm', 7: 'AT2 oral defence, session 1 (groups 1–3)', 8: 'AT2 session 2 (groups 4–6)',
+        9: 'AT2 session 3 (groups 7–9)', 11: 'AT3 group presentations (groups 1–5)', 12: 'AT3 group presentations (groups 6–9)'}
 for i in range(1, 13):
     R.append(f'| [Week {i}](week{i:02d}.md) | {w.d(w.wed(i))} | {w.W[i]["title"]} | {dues.get(i, "")} |')
     if i == 7: R.append('| Break | (Wed 8 Sep) | Semester break (6–10 Sep): no classes |  |')
-R += ['', f'AT4 is due **Fri {w.d(w.AT4_DUE,False)} 2027, 11:59 pm**, one week after Week 12.', '']
+R += ['', f'AT4 (scientific report) is due **Fri {w.d(w.AT4_DUE,False)} 2027, 11:59 pm**, one week after Week 12; the AT4 vivas run {w.d(w.VIVA_FIRST,False)} – {w.d(w.VIVA_LAST,False)}. Details: [assessments](../assessments/README.md).', '']
 open(f'{OUT}/README.md', 'w', encoding='utf-8').write('\n'.join(R))
 print('ok')

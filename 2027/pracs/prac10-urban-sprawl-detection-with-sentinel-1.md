@@ -9,7 +9,7 @@
 > 1. Open the script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
 > 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history is assessment evidence).
 > 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number.
-> 4. The script has a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). In this prac "my tile" means your **urban site and years** (`MY_URBAN_SITE` and `MY_URBAN_PAIR`, AT4 elective (d)). Leave it `false` for the class example (Darwin–Palmerston, 2016 → 2024); set it to `true` for your own site and years.
+> 4. The script has a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). In this prac "my tile" means your **urban site and years** (`MY_URBAN_SITE` and `MY_URBAN_PAIR`). Leave it `false` for the class example (Darwin–Palmerston, 2016 → 2024); set it to `true` for your own site and years.
 
 **Also available in:** Python [`prac10_urban_sprawl_sentinel1.py`](../alternatives/python/prac10_urban_sprawl_sentinel1.py) · R [`prac10_urban_sprawl_sentinel1.R`](../alternatives/r/prac10_urban_sprawl_sentinel1.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -83,7 +83,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 elective (d) (urban expansion).
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for Element 4 of your project.
 
 **Core**
 
@@ -102,9 +102,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 elective (d), urban expansion:** map urban expansion at your site and years (from `prac00`; run with `USE_MY_TILE = true`) with Sentinel-1.
-    - **ENV306:** log ratio plus annual built-up mapping, with validation.
-    - **ENV506:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test.
+- **Element 4 (multi-source):** the Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example for cloud-free clearing detection. Your assigned urban site is for practice.
 
 ## 5. Reading
 
@@ -138,7 +136,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository. Set STUDENT_NUMBER in MY ALLOCATION (same number as prac00).
- *   (2) Leave USE_MY_TILE = false for the class example; set it to true for your own site and years (AT4 elective (d)).
+ *   (2) Leave USE_MY_TILE = false for the class example; set it to true for your own assigned site and years.
  *       Calibrate the thresholds VV_T_DB, VH_T_DB and CV_T in section 3 (Q below).
  *   (3) Click Run.
  *   (4) Read the Console (site and years, scene counts, chart, growth rate, LEI and agreement tables), turn layers
@@ -160,7 +158,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).
  *
  * LINKS: pracs/prac10-urban-sprawl-detection-with-sentinel-1.md
- *   Feeds Prac 10 and AT4 elective (d).
+ *   Feeds Prac 10 and project Element 4 (SAR).
  *
  * KEY GEE IDEAS:
  *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.
@@ -173,7 +171,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -185,20 +183,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -220,7 +218,7 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // In this prac "your own tile" means your urban site MY_URBAN_SITE and your years MY_URBAN_PAIR from MY ALLOCATION
-// (AT4 elective (d)). The teaching example is Darwin–Palmerston, 2016 → 2024.
+//. The teaching example is Darwin–Palmerston, 2016 → 2024.
 
 // ---------- 1 Study area and years ----------
 // Site rectangles [west, south, east, north] in degrees. Darwin northern suburbs, Palmerston and Litchfield rural

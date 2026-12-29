@@ -3,7 +3,7 @@
 
 # Week 8 · Wednesday 15 September 2027: Fire regime
 
-**Theme.** You describe the fire regime of your tile: severity, frequency and season (AT4 Part 3), and discuss land clearing and fire in northern Australia.
+**Theme.** You describe the fire regime of your tile: severity, frequency and season (Element 3 of your project), and discuss land clearing and fire in northern Australia.
 
 **This week you will:**
 
@@ -12,36 +12,36 @@
 
 **Before class:**
 
+- Watch the recorded Week 8 lecture (Learnline).
 - Read [article review notes](../reference/article-review-notes.md) 2.1–2.4 and 3.3 for Article review 2 and [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md).
+- Groups 4–6: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.
 
-**Lecture:** Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.
+**Lecture:** Recorded lecture (AT2 session 2 runs during class time): fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md): fire regime | Activities 7.1, 7.1b and 7.2, including Activity 7.1b step 5 and Activity 7.2 step 6 for your tile (`USE_MY_TILE = true`). |
-| 2 | Article review 2: land clearing and fire in northern Australia ([article review notes](../reference/article-review-notes.md) 2.1–2.4) | Small-group discussion, then wrap-up. |
+| 1 | **AT2 oral defence, session 2 (groups 4–6)**, 9:00 am – 1:00 pm, in a separate room | 30-minute booked slots. Outside your slot, take part in the lab. |
+| 2 | [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md): fire regime | Activities 7.1, 7.1b and 7.2, including Activity 7.1b step 5 and Activity 7.2 step 6 for your tile (`USE_MY_TILE = true`). |
+| 3 | Article review 2: land clearing and fire in northern Australia ([article review notes](../reference/article-review-notes.md) 2.1–2.4) | Small-group discussion, then wrap-up. |
 
 **ENV506 extra this week:**
 
 - [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md):
-  - **AT4 Part 3:** the fire evidence for your attribution analysis (how much of the change is associated with climate, fire and clearing, with effect sizes).
   - 4 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** **AT3 magazine article due Fri 17 Sep, 11:59 pm (30 %).** See the [assessment details](../assessments/README.md).
+**Assessment this week:** **AT2 oral defence, session 2 (groups 4–6), Wed 15 Sep (20 %).** See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
 - [ ] Fire regime summary for your tile and fire window: frequency, late dry season share, years since last fire.
 - [ ] MCD64A1 and FireCCI51 burned area compared for your tile.
-- [ ] Key numbers noted for your AT4 check-in: woodland area, cleared hectares, burned area.
-- [ ] Your check-in group (A or B) checked in Learnline.
-- [ ] AT3 submitted.
+- [ ] Key numbers in your results log (woodland area, cleared or burned hectares): they go on your checkpoint record.
 
 **Get ready for next week:**
 
-- **Group A:** first AT4 check-in in the Week 9 lab (Parts 1–2 and the fire analysis in Part 3, as far as you have gone).
+- **AT2 session 3 (groups 7–9)** is next week, Wed 22 Sep.
 - [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) (surface water, floods, wetlands and mangroves).
 
 ---

@@ -87,14 +87,14 @@ grouped_area <- function(area_img, class_img, geometry, scale, name = "class") {
 
 # ---------------------------------------------------------------------------------------------------------------
 # MY ALLOCATION: the same picks as tools/allocation_block.js and scripts/prac00_my_study_tile.js (keep identical).
-# Usage:  A <- my_allocation(123456); aoi <- A$tile; A$tile_id$getInfo(); A$at3_year
+# Usage:  A <- my_allocation(123456); aoi <- A$tile; A$tile_id$getInfo(); A$focus_year
 # ---------------------------------------------------------------------------------------------------------------
 my_allocation <- function(student_number, cohort_salt = 2027) {
   n <- as.numeric(student_number)
   if (n == 123456) warning("student_number is still the example (123456); results are not for your tile.")
   pick <- function(lst, k) lst[[((n * k + cohort_salt) %% length(lst)) + 1]]
   gap <- pick(list(5, 6, 7, 8), 17)
-  at1_a <- pick(as.list(2014:(2024 - gap)), 37)
+  change_a <- pick(as.list(2014:(2024 - gap)), 37)
   daly <- ee$FeatureCollection("WWF/HydroATLAS/v1/Basins/level05")$
     filterBounds(ee$Geometry$Point(c(131.25, -14.07)))$geometry()
   grid <- daly$coveringGrid(ee$Projection("EPSG:3577")$atScale(20000))$
@@ -105,8 +105,8 @@ my_allocation <- function(student_number, cohort_salt = 2027) {
     map(ee_utils_pyfunc(function(c) c$setGeometry(c$geometry()$transform("EPSG:4326", 10))))$sort("system:index")
   idx <- ee$Number(n)$multiply(7919L)$add(cohort_salt)$mod(grid$size())
   list(
-    at3_year = pick(as.list(2005:2024), 31),
-    at1_year_a = at1_a, at1_year_b = at1_a + gap,
+    focus_year = pick(as.list(2005:2024), 31),
+    change_year_a = change_a, change_year_b = change_a + gap,
     clearing_start = pick(list(2019, 2020), 13),
     fire_start = pick(list(2010, 2011), 11),
     croc_river = pick(list("Adelaide", "Mary", "Daly", "Liverpool", "Blyth", "Glyde"), 19),

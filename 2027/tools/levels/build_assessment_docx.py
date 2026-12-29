@@ -3,7 +3,8 @@
 
 Usage: python3 tools/levels/build_assessment_docx.py <reference.docx> <out_dir>
 Writes ENV306_Assessment_Details_2027.docx (from env306/), ENV506_Assessment_Details_2027.docx (from env506/) and
-ENV306-506_Assessment_Details_2027.docx (the combined staff copy, from assessments/README.md). <reference.docx> supplies
+ENV306-506_Assessment_Details_2027.docx (the combined staff copy, from assessments/README.md). Tables take their column widths from the
+length of the dashes in each separator row. <reference.docx> supplies
 the styles and page setup (pandoc --reference-doc). Links to course files become plain text; web links are kept.
 Optional: set SOFFICE_CMD to a LibreOffice command (e.g. "soffice") to re-save each file through LibreOffice, which
 puts pandoc's XML into strict schema order (the files open in Word either way).
@@ -33,6 +34,8 @@ def to_md(src, unit, aqf):
     lines = [l for l in md.split('\n') if not l.startswith('[Home]')]
     md = '\n'.join(lines)
     md = re.sub(r'^# [^\n]*\n', HEAD.format(unit=unit, aqf=aqf), md, count=1, flags=re.M)
+    # the page's own 'Charles Darwin University · ...' line repeats HEAD: keep only its last sentence
+    md = re.sub(r'^Charles Darwin University · Semester 2, 2027 · Wednesdays[^\n]*?· (The marking rubrics[^\n]*)$', r'\1', md, count=1, flags=re.M)
     # course-file links -> their text (a script name keeps its code formatting); web links stay
     md = re.sub(r'\[((?:`[^`]*`|[^\]\[])*)\]\((?![a-z]+:)[^)\s]+\)', r'\1', md)
     return md
@@ -56,7 +59,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     for src, unit, aqf, name in VERSIONS:
         md = to_md(src, unit, aqf)
-        subprocess.run(['pandoc', '-f', 'gfm', '-t', 'docx', '--reference-doc', ref, '-o', os.path.join(out, name)],
+        subprocess.run(['pandoc', '-f', 'markdown-smart', '--columns=60', '-t', 'docx', '--reference-doc', ref, '-o', os.path.join(out, name)],
                        input=md, text=True, check=True)
         full_width_tables(os.path.join(out, name))
         if os.environ.get('SOFFICE_CMD'):

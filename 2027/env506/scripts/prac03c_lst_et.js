@@ -7,11 +7,11 @@
  *   to vegetation? It builds a median Landsat LST and NDVI composite for 2021–2024 and plots LST against NDVI.
  *   Part B asks: how do rainfall, evapotranspiration (ET) and temperature change through the year in the Daly River
  *   basin? It builds monthly climatologies (2003–2024) and maps late-dry-season evaporative stress and annual ET
- *   for FOCUS_YEAR (2023 in the example; your AT3 focus year with USE_MY_TILE = true).
+ *   for FOCUS_YEAR (2023 in the example; your focus year with USE_MY_TILE = true).
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Set USE_MY_TILE (RUN ON block): false = class example; true = your tile and AT3 focus year (Part B maps,
+ *   (2) Set USE_MY_TILE (RUN ON block): false = class example; true = your tile and focus year (Part B maps,
  *       AREA means and ENV506 challenge A). You may change START and END (Part B, 1 January dates) to explore.
  *   (3) Click Run.
  *   (4) Read the charts and basin area in the Console (right panel), turn layers on/off in the Map's Layers list,
@@ -35,7 +35,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; AT3 (climate drivers); AT4 Part 3.
+ *   Assessment: Prac 03; project Element 3 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with bitwiseAnd on a QA band, and scale factors/offsets to convert stored integers to real units.
@@ -48,7 +48,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -60,20 +60,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -97,10 +97,10 @@ var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // Part A (Darwin) and the Part B climatology charts (whole Daly basin) are fixed teaching examples.
 // The switch sets AREA and FOCUS_YEAR, used by the Part B maps and AREA means and by ENV506 challenge A:
 //   false: an example square in the Daly (not anyone's tile) and 2023 (ENV506 challenge A: 2019);
-//   true:  MY_TILE and your AT3 focus year MY_AT3_YEAR.
+//   true:  MY_TILE and your focus year MY_FOCUS_YEAR.
 var TEACHING_AREA = ee.Geometry.Rectangle([131.10, -14.00, 131.28, -13.82]);   // example square in the Daly
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
-var FOCUS_YEAR = USE_MY_TILE ? MY_AT3_YEAR : 2023;   // year of the Part B ESI and annual ET maps
+var FOCUS_YEAR = USE_MY_TILE ? MY_FOCUS_YEAR : 2023;   // year of the Part B ESI and annual ET maps
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Darwin (Part A), Daly basin and example square (Part B)');
 print('Part B focus year', FOCUS_YEAR);
 
@@ -212,11 +212,11 @@ Export.table.toDrive({collection: clim.map(function(img) {
 // ##  ENV306 students: you do not need this block. Leave it commented out; it does not affect the rest of the script.
 // #####################################################################################################################
 // HOW TO RUN (ENV506): delete the line  /* ENV506-A START  and the line  ENV506-A END */  below, then click Run.
-//   Nothing else needs editing to run it. With USE_MY_TILE = true (RUN ON block) it uses MY_TILE and your AT3 focus
-//   year (MY_AT3_YEAR) automatically. Lines marked EDIT (stress months, hotspot thresholds) are optional choices.
+//   Nothing else needs editing to run it. With USE_MY_TILE = true (RUN ON block) it uses MY_TILE and your focus
+//   year (MY_FOCUS_YEAR) automatically. Lines marked EDIT (stress months, hotspot thresholds) are optional choices.
 // USES: AREA and USE_MY_TILE from the main script; MODIS ET/PET (MOD16A2GF, gap-filled) and day LST (MOD11A2)
 //   2003–2024 at 1 km; Landsat 5/7/8/9 surface temperature at 30 m.
-// FOR AT3 (ENV506): show when (months) and where (pixels) your tile was water-stressed in your focus year compared with 2003–2024,
+// FOR YOUR PROJECT (ENV506): show when (months) and where (pixels) your tile was water-stressed in your focus year compared with 2003–2024,
 //   and link the hotspots to land cover (Prac 04) and to the rainfall and drought indices (Pracs 03a–b).
 // READING THE OUTPUT:
 //   - Chart 1: monthly ESI (1 − ET/PET) in the focus year vs the 2003–2024 mean. Above the mean = more stressed.
@@ -227,9 +227,9 @@ Export.table.toDrive({collection: clim.map(function(img) {
 //   Note: ESI here is the simple index used in this prac (1 − ET/PET), not the ALEXI-based ESI used in the USA.
 /* ENV506-A START
 var ST_TILE = AREA;   // your tile (USE_MY_TILE = true), or the example square in the Daly
-// Focus year: your AT3 focus year with USE_MY_TILE = true; 2019 (Australia's driest year on record) in the example.
+// Focus year: your focus year with USE_MY_TILE = true; 2019 (Australia's driest year on record) in the example.
 // (A new variable name, so the Part B FOCUS_YEAR above is not changed.)
-var ST_YEAR = USE_MY_TILE ? MY_AT3_YEAR : 2019;
+var ST_YEAR = USE_MY_TILE ? MY_FOCUS_YEAR : 2019;
 print('ENV506-A: tile and focus year', USE_MY_TILE ? MY_TILE_ID : 'example square in the Daly', ST_YEAR);
 // Stress months: STRESS_START to STRESS_END (calendar months, both included). Aug–Oct = late dry season.
 // What does this window show in the stress anomaly? Try other windows too, and justify your choice.

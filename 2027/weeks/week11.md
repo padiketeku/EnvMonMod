@@ -2,7 +2,7 @@
 
 # Week 11 · Wednesday 6 October 2027: Species distribution modelling
 
-**Theme.** You link species to landscapes: what drives where species occur, and how to model habitat suitability without fooling yourself.
+**Theme.** AT3 presentations (groups 1–5) take the whole class. Prac 12 (species distribution modelling) and Article review 3 are self-paced this week.
 
 **This week you will:**
 
@@ -12,31 +12,32 @@
 
 **Before class:**
 
-- Read [article review notes](../reference/article-review-notes.md) 3.1–3.3 (about 30 minutes) and download Gouldian finch records from ala.org.au as set out in [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md) Activity 12.1.
-- Group A: bring your Parts 3–4 and elective results for the check-in.
+- Groups 1–5: submit your slides and contribution statement in Learnline by 9:00 am.
+- Watch the recorded Week 11 lecture (Learnline).
+- For the self-paced [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md): download the Gouldian finch records from ala.org.au as set out in Activity 12.1, and read [article review notes](../reference/article-review-notes.md) 3.1–3.3.
 
-**Lecture:** Species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation.
+**Lecture:** Recorded lecture (AT3 presentations run during class time): species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT4 check-in, Group A** (during the lab, about 5 minutes each) | Covers Part 3 (fire and climate), Part 4 (SAR and lidar), your elective (results if its prac has been taught; otherwise your choice and plan) and your synthesis plan. |
-| 2 | Article review 3: species–landscape relationships ([article review notes](../reference/article-review-notes.md) 3.1–3.3) | Jigsaw discussion. |
-| 3 | [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md): species distribution modelling (elective (a)) | Activities 12.1–12.2. |
+| 1 | **AT3 group presentations, groups 1–5** (9:00 am – 1:00 pm) | In person, 45 minutes per group. Groups 6–9: work on your presentation or the self-paced pracs. |
+| 2 | [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md): species distribution modelling | Activities 12.1–12.2, self-paced: recorded walkthrough in Learnline and a drop-in help session. |
+| 3 | Article review 3: species–landscape relationships ([article review notes](../reference/article-review-notes.md) 3.1–3.3) | Online: post your expert-group summary and reply to two others in the Learnline discussion by Fri 8 Oct. |
 
-**Assessment this week:** Group A: second AT4 check-in (ungraded). If you are not satisfactory after it, a short online follow-up is arranged.
+**Assessment this week:** **AT3 group presentations, groups 1–5, Wed 6 Oct (40 %).** See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
-- [ ] Records uploaded; RF and Maxent fitted; spatial-block AUC recorded.
-- [ ] Mean suitability of your tile and the share above 0.5 (elective (a)).
+- [ ] AT3 presented (groups 1–5), or your group's slides ready (groups 6–9).
+- [ ] Article review 3 posts made.
+- [ ] Optional: Prac 12 records uploaded; RF and Maxent fitted; spatial-block AUC recorded.
 
 **Get ready for next week:**
 
-- **Group B:** second AT4 check-in in the Week 12 lab.
-- [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): read the "Read first" notes ([article review notes](../reference/article-review-notes.md) 3.2 and 1.1).
-- [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md): download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: never post them; share only with markers).
+- **Week 12: guest lecture (9:00 am), then AT3 presentations, groups 6–9** (10:00 am – 1:00 pm).
+- [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) and [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) are self-paced: recorded walkthrough in Learnline and a drop-in help session. For Prac 09, download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: never post them; share only with markers).
 
 ---
 

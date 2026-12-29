@@ -123,7 +123,7 @@ def grouped_area(img_area, class_img, geometry, scale, name="class"):
 
 # ---------------------------------------------------------------------------------------------------------------
 # MY ALLOCATION: the same picks as tools/allocation_block.js and scripts/prac00_my_study_tile.js (keep identical).
-# Usage:  A = nt.my_allocation(123456);  aoi = A["tile"];  print(A["tile_id"].getInfo(), A["at3_year"])
+# Usage:  A = nt.my_allocation(123456);  aoi = A["tile"];  print(A["tile_id"].getInfo(), A["focus_year"])
 # ---------------------------------------------------------------------------------------------------------------
 def my_allocation(student_number, cohort_salt=2027):
     n = int(student_number)
@@ -131,7 +131,7 @@ def my_allocation(student_number, cohort_salt=2027):
         print("WARNING: student_number is still the example (123456); results are not for your tile.")
     pick = lambda lst, k: lst[(n * k + cohort_salt) % len(lst)]
     gap = pick([5, 6, 7, 8], 17)
-    at1_a = pick(list(range(2014, 2024 - gap + 1)), 37)
+    change_a = pick(list(range(2014, 2024 - gap + 1)), 37)
     daly = (ee.FeatureCollection("WWF/HydroATLAS/v1/Basins/level05")
             .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry())
     def _inside(cell):
@@ -142,8 +142,8 @@ def my_allocation(student_number, cohort_salt=2027):
             .map(lambda c: c.setGeometry(c.geometry().transform("EPSG:4326", 10))).sort("system:index"))
     idx = ee.Number(n).multiply(7919).add(cohort_salt).mod(grid.size())
     return {
-        "at3_year": pick(list(range(2005, 2025)), 31),
-        "at1_year_a": at1_a, "at1_year_b": at1_a + gap,
+        "focus_year": pick(list(range(2005, 2025)), 31),
+        "change_year_a": change_a, "change_year_b": change_a + gap,
         "clearing_start": pick([2019, 2020], 13),
         "fire_start": pick([2010, 2011], 11),
         "croc_river": pick(["Adelaide", "Mary", "Daly", "Liverpool", "Blyth", "Glyde"], 19),

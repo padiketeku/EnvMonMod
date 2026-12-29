@@ -4,8 +4,8 @@
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks when, how much and how often the landscape changed between 1988 and 2025, and how much regrew, in a
- *   Douglas–Daly teaching rectangle or (USE_MY_TILE = true) in your own 20 km tile with your AT1 years and your
- *   AT4 clearing period.
+ *   Douglas–Daly teaching rectangle or (USE_MY_TILE = true) in your own 20 km tile with your change-detection years and your
+ *   clearing period.
  *   It builds a cleaned Landsat 5/7/8/9 time series, maps a two-date dNBR (YEAR_A → YEAR_B), then runs two
  *   time-series change algorithms:
  *   LandTrendr (fits straight-line segments to one dry-season NBR value per year; falling segments = disturbance,
@@ -14,7 +14,7 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
- *   (2) Settings (RUN ON block): USE_MY_TILE (false = teaching example, true = your tile and AT1 years);
+ *   (2) Settings (RUN ON block): USE_MY_TILE (false = teaching example, true = your tile and change-detection years);
  *       optional MY_PROBE (the point charted) and CCDC_ASSET (reuse a saved CCDC result).
  *       Optional EDIT lines: MAG_T (section 5) and REC_T (section 5b).
  *   (3) Click Run. LandTrendr and CCDC are heavy — tiles can take a minute or more to draw. Zoom in before
@@ -36,7 +36,7 @@
  *   - Landsat 9 OLI-2 C2 L2, LANDSAT/LC09/C02/T1_L2, 30 m, 2021–present.
  *
  * LINKS: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md (course repository).
- *   Feeds Prac 05 and AT4 Parts 2 and 3 (run with USE_MY_TILE = true).
+ *   Feeds Prac 05 and project Elements 2 and 3 (run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - map() a function over an ImageCollection to mask clouds, rescale and rename bands for every image.
@@ -49,7 +49,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -61,20 +61,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -103,13 +103,13 @@ var TEACHING_PROBE = ee.Geometry.Point([131.19, -13.83]);                      /
 var MY_PROBE = null;   // <-- EDIT (optional): [lon, lat] inside your tile
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 var probe = !USE_MY_TILE ? TEACHING_PROBE : (MY_PROBE ? ee.Geometry.Point(MY_PROBE) : MY_TILE.centroid(1));
-// Bi-temporal years (section 4): teaching example 2017 and 2024; your tile = your AT1 years from MY ALLOCATION.
-var YEAR_A = USE_MY_TILE ? MY_AT1_YEAR_A : 2017;   // "before"
-var YEAR_B = USE_MY_TILE ? MY_AT1_YEAR_B : 2024;   // "after"
+// Bi-temporal years (section 4): teaching example 2017 and 2024; your tile = your change-detection years from MY ALLOCATION.
+var YEAR_A = USE_MY_TILE ? MY_CHANGE_YEAR_A : 2017;   // "before"
+var YEAR_B = USE_MY_TILE ? MY_CHANGE_YEAR_B : 2024;   // "after"
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Douglas–Daly box');
 print('Bi-temporal years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
 // Change period for the disturbance and regrowth tables (section 5b): teaching example 2019–2023;
-// your tile = your AT4 Part 2 clearing period (MY_CLEARING_START to MY_CLEARING_START + 4) from MY ALLOCATION.
+// your tile = your clearing period (MY_CLEARING_START to MY_CLEARING_START + 4) from MY ALLOCATION.
 var PERIOD_FIRST = USE_MY_TILE ? MY_CLEARING_START : 2019;
 var PERIOD_LAST = PERIOD_FIRST + 4;
 print('Change period (disturbance and regrowth tables)', PERIOD_FIRST + '–' + PERIOD_LAST);
@@ -321,7 +321,7 @@ Map.addLayer(probe, {color: 'blue'}, 'Probe point (chart in Console)');
 Export.image.toDrive({image: yod.addBands(dist.select('mag')).addBands(regrowthOnset).addBands(regrowthMag)
     .addBands(lastBreak).addBands(nBreaks).toFloat(),
   description: 'Prac05b_LT_CCDC_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
-// (b) The disturbance and regrowth table (section 5b) as a CSV, for AT4 Parts 2 and 3.
+// (b) The disturbance and regrowth table (section 5b) as a CSV, for project Elements 2 and 3.
 Export.table.toDrive({collection: changeTable, description: 'Prac05b_disturbance_regrowth_' + RUN_TAG, folder: 'GEE_NT',
   selectors: ['year', 'disturbance_ha', 'regrowth_ha']});
 // (c) The full CCDC result as an Earth Engine asset, because recomputing CCDC is slow. Start it in the Tasks tab,

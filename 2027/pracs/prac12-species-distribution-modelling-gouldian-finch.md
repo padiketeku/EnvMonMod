@@ -102,7 +102,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 20. Read the chart `RF variable importance` and record the three most important predictors.
 21. Turn on `Suitability — Random Forest`, `Suitability — Maxent` and `Presences (thinned)`, and note where the two models disagree.
 
-**If few records remain.** A model built on very few thinned presences is unstable (the AUC values change a lot when anything changes). If `3: Thinned presences (one per 1 km cell)` is small, in this order: (1) check that you did not filter out more than intended (e.g. the State filter); (2) relax the coordinate uncertainty limit (for example keep records up to 2,000 m) and say so in your results log; (3) for your own species in AT4, ask staff before going further. Never invent or copy records you did not download.
+**If few records remain.** A model built on very few thinned presences is unstable (the AUC values change a lot when anything changes). If `3: Thinned presences (one per 1 km cell)` is small, in this order: (1) check that you did not filter out more than intended (e.g. the State filter); (2) relax the coordinate uncertainty limit (for example keep records up to 2,000 m) and say so in your results log; (3) for your own species, ask staff before going further. Never invent or copy records you did not download.
 
 > **Reading link (notes 3.1–3.3), for step 17.** Use Randin et al. to link each predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000, but the NDVI and tree-cover predictors cover 2015–2024 and fire 2005–2024: note the date mismatch.
 
@@ -116,7 +116,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
    - Check: `5b: Number of 1 km pixels with a suitability value in AREA` is about 400 (a 20 km tile is 400 km² = 400 pixels of 1 km²). Clearly fewer means part of your tile has no suitability value (outside the modelling region or a masked predictor): say so when you report the mean. If it is 0 (and the mean is empty), your tile lies outside the modelling region.
 4. Start the export `Prac12_suitability_finch_example` (or `…_mytile`) in the **Tasks** tab if you want the GeoTIFF.
 
-**Group poster (optional group exercise, not scheduled in 2027).** Each poster group (P1–P4; these are not the AT4 check-in Groups A and B) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.
+**Group poster (optional group exercise, not scheduled in 2027).** Each poster group (P1–P4; these are not the project groups) changes one element and reports its effect on the AUC values, the variable importance and the maps. Run the class version first and keep its numbers as the comparison. Change only your group's setting, then set it back afterwards.
 
 - **P1 – Spatial blocks vs random split.** No setting to change for the first comparison: use Activity 12.2 step 1. Then change `BLOCK` in section `4c Spatial block cross-validation (50 km blocks, 5 folds)` to `25000` and to `100000` (metres), click **Run** each time and record `4c: Mean spatial-block AUC (compare with the random-split AUC above)` and the `n_test_presences` per fold.
 - **P2 – Target-group background.** Download from ALA (steps 1–9) the records of a group of related species recorded in the same region by similar surveys (for example other finches or other savanna birds; agree the list with your group and state it on the poster), and upload them as a second asset (steps 10–13). Paste its ID into `TARGET_GROUP_ASSET` and set `BACKGROUND = 'targetGroup'`. Click **Run**.
@@ -128,7 +128,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 > **Reading link (notes 3.1 and 3.3).** Group P3 removes the fire predictors. Both papers suggest that fire pattern matters to savanna fauna, so predict the effect before you run it, then explain the result. If removing fire changes little, check whether another predictor (for example tree cover or NDVI) is carrying the same information, the correlated-predictor problem raised in the notes.
 
-> **Using your assigned species (AT4 elective a).** Your species is printed in the Console as `Your assigned species (AT4 elective a)` (it is `MY_SPECIES` in the MY ALLOCATION block).
+> **Using your assigned species.** Your species is printed in the Console as `Your assigned species` (it is `MY_SPECIES` in the MY ALLOCATION block).
 >
 > 1. Download its records from ALA exactly as in Activity 12.1 steps 1–9, using its scientific name.
 > 2. Upload them as a separate asset (steps 10–13), named for the species, e.g. `northern_quoll_ALA`, and paste the ID into `MY_SPECIES_ASSET` (SETTINGS section).
@@ -150,7 +150,7 @@ var MAXENT_OPTIONS = {
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 elective (a) and the AT4 viva.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4 and the AT4 viva.
 
 **Core**
 
@@ -168,8 +168,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 elective (a), habitat suitability:** model your assigned species in the Daly River Catchment with spatial-block cross-validation, and test the effect of the clearing you mapped in Part 2.
-- If you do the optional group poster (not scheduled in 2027), its Q&A is practice for the AT4 viva.
+- **Self-paced (Week 11):** not required for the project. You may use a species distribution model in AT4 as an additional analysis, for example the effect of the clearing you mapped on habitat suitability for your assigned species.
 
 ## 5. Reading
 
@@ -217,7 +216,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *       and click Run again for the models. The cross-validation in 4c trains five extra models: allow a few minutes.
  *   (4) Read the Console, turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
  *   Other settings (SETTINGS section): USE_MY_TILE (area for the suitability summary), USE_MY_SPECIES and
- *   MY_SPECIES_ASSET (your assigned species, AT4 elective a), and the poster settings BACKGROUND,
+ *   MY_SPECIES_ASSET (your assigned species), and the poster settings BACKGROUND,
  *   TARGET_GROUP_ASSET, DROP_PREDICTORS and MAXENT_FEATURES.
  *
  * WHAT YOU WILL SEE:
@@ -242,7 +241,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   All predictors are resampled to 1 km (SCALE) in EPSG:3577.
  *
  * LINKS: pracs/prac12-species-distribution-modelling-gouldian-finch.md
- *   Feeds Prac 12 and AT4 elective (a).
+ *   Feeds Prac 12 (self-paced; optional extra analysis in AT4).
  *
  * KEY GEE IDEAS:
  *   - Building a multi-band predictor stack and fixing its projection and scale (reproject).
@@ -255,7 +254,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -267,20 +266,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -309,7 +308,7 @@ var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Daly River catchment');
 
 // ---------- SETTINGS: species, presence asset and poster options ----------
-// Species. false = Gouldian finch (the teaching example). true = your assigned species (AT4 elective a):
+// Species. false = Gouldian finch (the teaching example). true = your assigned species:
 // upload its ALA records the same way and paste the asset ID into MY_SPECIES_ASSET.
 var USE_MY_SPECIES = false;   // <-- EDIT: true for your assigned species
 var FINCH_ASSET = 'projects/YOUR_PROJECT/assets/gouldian_finch_ALA';    // <-- EDIT: your Gouldian finch asset ID
@@ -317,7 +316,7 @@ var MY_SPECIES_ASSET = 'projects/YOUR_PROJECT/assets/my_species_ALA';   // <-- E
 var SPECIES_NAME = USE_MY_SPECIES ? MY_SPECIES : 'Gouldian finch (Erythrura gouldiae)';
 var OCC_ASSET = USE_MY_SPECIES ? MY_SPECIES_ASSET : FINCH_ASSET;
 print('Species modelled', SPECIES_NAME);
-print('Your assigned species (AT4 elective a)', MY_SPECIES);
+print('Your assigned species', MY_SPECIES);
 if (OCC_ASSET.indexOf('YOUR_PROJECT') >= 0) {
   print('⚠ The presence asset ID is still the placeholder. Paste your own asset ID into ' +
         (USE_MY_SPECIES ? 'MY_SPECIES_ASSET' : 'FINCH_ASSET') + ' (SETTINGS section), or the next lines will show an error.');

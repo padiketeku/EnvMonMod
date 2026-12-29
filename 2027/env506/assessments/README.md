@@ -3,169 +3,455 @@
 
 # ENV506 Summative assessment 2027
 
-All four tasks use each student's own 20 km tile in the Daly River Catchment. AT1 interprets land cover change, AT2 plans the AT4 analysis, and AT3 explains vegetation condition and its climate drivers; together they build the skills that AT4 applies to new questions in one integrated landscape assessment. AT4 does not reuse AT1 or AT3 work, so no analysis is marked twice. Personal tiles and years make every student's numbers unique, and check values, version history, a supervised AT1 and an ungraded AT4 verification check (viva) verify the work. Confirm the due dates in Learnline.
+Charles Darwin University · Semester 2, 2027 · Wednesdays 9:00 am – 1:00 pm Darwin time · The marking rubrics below are also in Learnline.
 
-| Task | Weight | Linked pracs | Length | Due |
-| --- | --- | --- | --- | --- |
-| AT1 Critical assessment: short answers on land cover change | 10 % | 04, 05 | 500–700 words | In class, last hour of the Week 6 lab (12–1 pm), Wed 25 Aug 2027 |
-| AT2 Project proposal: the plan for your AT4 | 10 % | 01, plus the AT4 design | 1000 words ± 10 % (900–1100) | Fri 13 Aug 2027, 11:59 pm (Week 4) |
-| AT3 Magazine article: vegetation condition and climate drivers | 30 % | 02, 03 | 1000–1500 words | Fri 17 Sep 2027, 11:59 pm (Week 8) |
-| AT4 Integrated landscape assessment: scientific article + ungraded verification check (viva) | 50 % | All (core 02–08 and 11; one elective from 09, 10, 12 or 13) | 3000 words ± 10 % (2700–3300) | Fri 22 Oct 2027, 11:59 pm; check-ins in the Week 9–12 labs |
+## 1. Overview: one project, four steps
 
-Word limits exclude the title, references, figure and table captions, and the appendix.
+All four assessment tasks are steps in **one project** on the Daly River Catchment:
 
-## Scenario: the Daly River Catchment monitoring program
+1. you plan the project (AT1);
+2. you defend your methods (AT2);
+3. your group presents its results (AT3);
+4. you write the final scientific report (AT4).
 
-The Daly River Catchment is under growing pressure from land clearing for agriculture, demand for irrigation water, changing fire regimes and a variable climate. It also holds valued river and floodplain ecosystems, and it is Country of deep cultural significance to its Traditional Owners. A catchment advisory group has commissioned a satellite monitoring program and divided the catchment into 20 km monitoring tiles. **You are the analyst responsible for one tile.**
+Each task builds on the one before, and you use the feedback from each task in the next. **AT3 and AT4 are the major tasks (70 %) and are secured:** they are assessed in person (AT3), or confirmed in person (AT4), so that the marks show your own learning.
 
-| Task | Your role | What you deliver | Audience |
-| --- | --- | --- | --- |
-| AT1 | Analyst | A briefing note answering the program manager's questions on your change matrix (in class) | The program manager |
-| AT2 | Analyst | A project plan for monitoring your tile | The program manager |
-| AT3 | Analyst | A feature article on vegetation condition and climate drivers | Land managers and the interested public |
-| AT4 | Senior analyst | A technical article with a recommendation, explained at two lab check-ins (an ungraded viva) | The advisory group and its scientific reviewers |
+| Task | Description | Weight | ULOs | Length | Due |
+| ------------- | ---------------------- | ------- | ------- | -------- | ------------ |
+| AT1 Project proposal report | Individual. Your question, data, methods, validation and timeline for your tile within your group's project | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
+| AT2 Oral defence of project methodology | Individual. You present your methods and first results, then defend your choices in questions | 20 % | 2, 3 | 30 minutes | Your booked slot on Wed 1, 15 or 22 Sep 2027 (Week 7, 8 or 9), 9:00 am – 1:00 pm |
+| AT3 Group oral presentation of project results (secured) | Group of 2–3, in person. Each member presents their own-tile results; the group compares its tiles and makes a joint recommendation; each member is questioned individually | 40 % | 2, 4, 5 | 45 minutes per group | Your group's booked slot, Wed 6 Oct (Week 11) or Wed 13 Oct 2027 (Week 12) |
+| AT4 Scientific report for the final project (secured) | Individual. A scientific article on your tile, graded on the report; a 15-minute in-person viva checks that you understand it (no marks; a penalty applies if you cannot show your understanding) | 30 % | 1, 2, 3, 5 | 3000 words (± 10 %); viva 15 minutes | Report Fri 22 Oct 2027, 11:59 pm (Week 13); viva in your booked slot, 25–29 Oct 2027 |
 
-As an ENV506 student you act as a senior analyst: in AT4 you also advise on the design of the monitoring program and on how far its results can be relied on for decisions.
+**Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
 
-The advisory group, its program manager and the decisions they face are hypothetical. Real policies, plans and legislation can be cited as background, but the scenario does not describe any real agency's decisions.
+1. Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.
+2. Analyse and interpret complex, multi-source geospatial datasets to detect, quantify, and attribute environmental change across spatial and temporal scales.
+3. Critically evaluate modelling techniques to investigate environmental change in research and applied contexts.
+4. Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems.
+5. Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports.
 
+| ULO | AT1 | AT2 | AT3 | AT4 |
+| ---------------------------------- | --- | --- | --- | --- |
+| 1 Concepts: scale, uncertainty, spatiotemporal dynamics | ✓ |  |  | ✓ |
+| 2 Detect, quantify and attribute change with multi-source data |  | ✓ | ✓ | ✓ |
+| 3 Evaluate modelling techniques |  | ✓ |  | ✓ |
+| 4 Teamwork and professional judgement |  |  | ✓ |  |
+| 5 Communication: maps, visualisations, reports | ✓ |  | ✓ | ✓ |
 
-## Personal parameters (Week 2, Assignment 2 briefing)
+**Grade bands** (every task and every criterion): HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. A task's mark is the weighted sum of its criterion marks.
 
-Each student runs [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js) with their student number and records:
+## 2. The project
 
-- a 20 × 20 km **tile in the Daly River Catchment** (used in AT1, AT3 and AT4);
-- an **AT1 year pair** (2014–2024, 5–8 years apart);
-- an **AT3 focus year** (2005–2024), whose rainfall and vegetation condition they characterise;
-- **AT4 parameters:** a clearing period (Part 2), a 10-year fire window (Part 3), and one setting for each elective (an assigned species, a pair of AlphaEarth years, a focal crocodile river system, and an urban site and year pair).
+### Scenario
 
-Staff keep the master allocation sheet and check, before allocation, that each listed species has enough Atlas of Living Australia records.
+The Daly River Catchment is under growing pressure from land clearing for agriculture, changing fire regimes and a variable climate. It also holds valued river and floodplain ecosystems, and it is Country of deep cultural significance to its Traditional Owners. A catchment advisory group has commissioned a satellite monitoring program. Your group is one of its analysis teams. The advisory group, its program manager and the decisions they face are hypothetical. Real policies, plans and legislation can be cited as background, but the scenario does not describe any real agency's decisions.
 
-> **Before you start any assessment: check your assigned values.** In 2026 several students did part of an assignment before noticing they had not used their own assigned years or settings. Each time you start AT1, AT3 or AT4 work:
-> 1. Copy your values from `prac00` into the first lines of your results log: tile ID, AT1 year pair, AT3 focus year, AT4 clearing period, fire window and elective setting.
-> 2. In every script you run, set `USE_MY_TILE = true` (where the script has it) and check the Console: `MY ALLOCATION` must show your student number and tile, and `Running on` must show your tile ID, not the teaching example.
-> 3. Check that the years each script prints are the ones in your results log.
+### Groups and tiles
 
-## Safeguards against AI-generated work
+- In the **Week 2 lab**, staff place you in a group of 2–3 ENV506 students, and your group chooses **one project question** (below).
+- **You work on your own 20 km tile.** Run [`prac00`](../scripts/prac00_my_study_tile.js) with your student number in the Week 2 lab and copy your values into the first lines of your results log: tile ID, change-detection years, focus year, clearing period, fire window and the settings for the self-paced pracs. Every number you report must be for your tile and your years.
+- **Shared by the group:** the question, the comparison of the group's tiles, the joint recommendation and the AT3 presentation.
+- **Your own work:** the AT1 proposal, the AT2 defence, your own-tile analysis and its part of AT3, and the AT4 report.
 
-No take-home task can be made completely "AI-proof". This design follows TEQSA's *Assessment reform for the age of artificial intelligence* (Lodge et al., 2023): assess process, personalise data, and secure key outcomes under supervision.
+> **Before you start any task, check your assigned values.** In every script, set `USE_MY_TILE = true` where the script has it, and check that the Console shows your student number and tile (`MY ALLOCATION`) and your tile ID (`Running on`). Check that the years the script prints are the ones in your results log.
 
-| Safeguard | How it works | Applies to |
-| --- | --- | --- |
-| 1. Personalised tile and years | Results are unique to each student. | AT1–AT4 |
-| 2. Re-runnable check values | A versioned Code Editor link (or a Python/R notebook, or a QGIS model plus its export script) and a results log with three check values at staff-specified coordinates. Markers re-run the work, and the values must match. | AT3, AT4 |
-| 3. Process evidence | Version history across at least 3 dates, Tasks screenshots, and figures labelled with the student ID and tile code. | AT3, AT4 |
-| 4. Supervised writing | AT1 is answered in class, with no generative AI, on unseen questions about the student's **own** transition matrix. | AT1 |
-| 5. Oral verification | Two ungraded AT4 lab check-ins (5 min each), with a checkpoint record and the 50 % cap if the student cannot explain their work; and the AT2 pitch. | AT2, AT4 |
-| 6. Internal consistency | AT4 parts reuse each other's numbers (e.g. woodland area in Part 1 and cleared area in Part 2). Markers cross-check them. | AT4 |
-| 7. Feedback loop | A response-to-feedback table shows how AT2 feedback on the plan was applied in AT4. | AT4 |
-| 8. Situated content | NT data, in-class references, and the student's own error analysis. | All |
-| 9. Verifiable references | A DOI or stable URL for every reference. | All |
-| 10. GenAI declaration | Permitted: debugging, grammar, explaining errors. Not permitted: generating analysis, interpretation, figures or references. | All |
+### Project questions (choose one per group)
 
-**Viva gate (AT4):** the check-ins are ungraded: they add no marks. If the student still cannot reproduce or explain their workflow after the second check-in, or the article does not match the checkpoint record, the AT4 mark is capped at 50 % of the awarded mark, with a possible integrity referral.
+1. **Clearing and recovery.** How much woody vegetation was cleared in your tiles over your clearing periods, how much has regrown, and what explains the differences between tiles?
+2. **Fire and vegetation condition.** Has the fire regime changed in your tiles over your fire windows, and how is it related to vegetation condition trends?
+3. **Water and wetlands.** How do wet-season inundation and wetland or riparian vegetation vary between your tiles and years, and what drives the variation?
+4. **Canopy structure and disturbance.** How do canopy height and land cover pattern differ between your tiles, and how are they related to clearing and fire history?
 
-**Justifying your methods (AT2–AT4):** for each key method in your methods section, give one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: *I used [method] because [reason] (Author, year); its main limitation here is [limitation].* Each prac page has a **Why these methods** table (end of section 1) to start from, but read and cite the original source, not the table.
+### The six elements every project contains (each student, own tile)
 
-**Restricted data:** the crocodile survey data and floodplain shapefiles come from Learnline only. Students must not post them publicly, and should share their assets only with markers.
+| Element | What you produce | Pracs |
+| -------- | ------------------------------------- | ----- |
+| 1 Baseline | A Random Forest land cover map of your tile from your own training and validation points; error matrix; producer's and user's accuracy; area-adjusted accuracy and area with 95 % confidence intervals (Olofsson et al., 2014) | 04 |
+| 2 Change | The change your question asks about, detected and quantified over your assigned period, with the Element 1 uncertainty carried into the estimate | Q1: 05, 06 · Q2: 02, 07 · Q3: 08 · Q4: 05–07, 11 |
+| 3 Drivers | A test of how far the change is associated with climate, fire and clearing, with effect sizes (e.g. slopes, correlations or differences, with their uncertainty) | 02, 03, 06, 07 |
+| 4 Multi-source | Data from at least two sensor families: optical plus SAR (Sentinel-1) or lidar (GEDI) | 08, 10, 11 |
+| 5 Model evaluation | For one step, a comparison of at least two modelling techniques (e.g. Random Forest vs SVM; LandTrendr vs CCDC; GEDI height from Random Forest vs a simpler model), and a sensitivity test of one key parameter; justify your choice | 04, 05, 11 |
+| 6 Recommendation | Advice for a named NT decision (e.g. a clearing permit, a fire management plan, a water allocation), and how far it can be relied on | All |
 
-**Grade bands:** HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. The marking criteria for each task are in Learnline.
+Pracs 12, 13 and 09 are self-paced: the Week 11 and 12 classes are used for AT3, so you work through these pracs on your own, with their recorded walkthroughs in Learnline and a drop-in help session. They are not required for the project, but you may use one of them in AT4 as an additional analysis.
 
-## AT1 — Critical assessment: short answers (10 %), from Pracs 04–05, supervised
+**Justify every key method.** For each method, write one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: *I used [method] because [reason] (Author, year); its main limitation here is [limitation].* Each [prac page](../weeks/README.md)'s **Why these methods** table is a starting point, but read and cite the original source.
 
-**Role and audience:** the program manager has your transition matrix and calls you in for a briefing. Your answers form a briefing note: short, specific and honest about uncertainty.
+### Timeline
 
-**Before (Prac 05, first part of the Week 6 lab):** run [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js) for your tile and AT1 year pair, and export your transition matrix. By default the script builds its training points from WorldCover 2021 in the same way as Prac 04a (no assets needed); optionally it trains on your own Prac 04a polygons (`USE_MY_TRAINING = true`, checked by a tutor before the Week 6 lab). Either is acceptable; state which you used. (In your matrix: woodland = Tree cover, agriculture = Cropland, bare soil = Bare.)
+| Week | Date | What happens |
+| ---- | ---------- | ---------------------------------------- |
+| 1 | Wed 21 Jul | Project briefing (lecture); Earth Engine set-up |
+| 2 | Wed 28 Jul | `prac00`: your tile and values; groups formed; group chooses its question |
+| 3 | Fri 6 Aug | **AT1 due** (11:59 pm) |
+| 5 | Fri 20 Aug | AT1 feedback returned |
+| 7 | Wed 1 Sep | **AT2**, session 1 (groups 1–3, booked slots, 9:00 am – 1:00 pm) |
+| 8 | Wed 15 Sep | **AT2**, session 2 (groups 4–6, booked slots, 9:00 am – 1:00 pm) |
+| 9 | Wed 22 Sep | **AT2**, session 3 (groups 7–9, booked slots, 9:00 am – 1:00 pm) |
+| 10 | Fri 1 Oct | AT2 feedback returned |
+| 11 | Wed 6 Oct | **AT3**, groups 1–5 (9:00 am – 1:00 pm); Week 11 lecture recorded; Prac 12 self-paced |
+| 12 | Wed 13 Oct | Guest lecture (9:00 am); **AT3**, groups 6–9 (10:00 am – 1:00 pm); Pracs 13 and 09 self-paced |
+| 13 | Fri 22 Oct | **AT4 report due** (11:59 pm) |
+| 14 | Mon 25 – Fri 29 Oct | **AT4 vivas** (booked slots) |
 
-**In class (last hour of the Week 6 lab, 12–1 pm, no generative AI, lockdown Learnline or paper):** answer the program manager's unseen questions about **your own** matrix, such as:
+Groups and session times are posted in Learnline by Fri 30 Jul 2027 (Week 2).
 
-1. Report and explain the transition matrix.
-2. Explain the relationship between woodland and agriculture.
-3. Justify the uncertainty in the woodland–agriculture change, given that the data are remotely sensed.
-4. Explain the relationship between water, agriculture and bare soil.
-5. Discuss the sources of uncertainty in that change.
+## 3. AT1 — Project proposal report (10 %)
 
-- **ENV506:** 500–700 words. Also quantify how a stated classification error rate (given in class) would change the woodland-loss estimate, and judge whether the matrix is fit for a named NT decision.
+**ULOs 1, 5 · 1000 words (± 10 %, 900–1100) · Individual · Due Fri 6 Aug 2027, 11:59 pm (Week 3) · Submit in Learnline**
 
+**Purpose.** To plan your part of the group project, before most methods are taught, so that you start with a clear question, and so that the feedback reaches you before AT2. Plan from the Week 1–2 lectures and the prac pages, which are all available from Week 1.
 
+**What to do:**
 
-## AT2 — Project proposal (10 %)
+1. With your group, agree the group's question (Week 2 lab).
+2. Run `prac00` and record your tile and values. Look at your tile in Pracs 01–02: land cover, rivers, roads, an NDVI time series.
+3. Write your own question for your tile within the group's question.
+4. For each of the six elements, read the prac pages listed above and choose the data and method you plan to use.
+5. Write the proposal using the structure below.
 
-**Role and audience:** as the analyst for your tile, you submit a project plan to the program manager.
+**Structure (suggested words):**
 
-Students plan their **integrated AT4** for their own tile. AT2 is due in Week 4, before most AT4 methods are taught: plan the later parts from the Week 2 briefing and the prac pages (all are available from Week 1), and update the plan after feedback and as the pracs are taught. The elective named in AT2 is provisional and is confirmed by Fri 15 Oct 2027 (Week 12).
+| Section | Content | Words |
+| -------------- | ---------------------------------------- | ----- |
+| Title, student ID, tile ID, group question | — | — |
+| 1 Problem and significance | Your question for your tile, why it matters, and who would use the answer | 200 |
+| 2 Study area | Your tile: location, land cover, land use, rivers; a Code Editor map of your tile labelled with your student ID and tile ID | 150 |
+| 3 Data and methods | A planning table: for each element (1–6), the data (sensor, product, resolution, dates) and the method; one sentence of justification per method, with a reference | 350 |
+| 4 Uncertainty, scale and validation | The main sources of uncertainty you expect (classification error, data gaps, cloud, scale and resolution) and how you will validate each element | 200 |
+| 5 Timeline | The work you will complete by AT2, AT3 and AT4 | 100 |
+| References | At least eight, with DOIs or stable URLs; at least five published since 2020 | — |
 
-- **ENV506 (1000 words ± 10 %):** the management question for your tile and its end user; landscape-ecology framing; a Code Editor map of your tile with your student ID; a planning table giving the data and method for each AT4 part; your choice of Part 4 or an elective; validation plan; timeline; a working script link. Plus:
-  - testable hypotheses grounded in theory, including one on attribution (climate, fire or clearing);
-  - a multi-sensor design (optical, SAR and lidar; Pracs 08–11);
-  - a validation sample-size or spatial cross-validation design;
-  - a plan for carrying uncertainty from Part 1 into Parts 2, 5 and 6;
-  - the decision pathway;
-  - at least eight references with DOIs (at least five since 2020);
-  - a **3-minute pitch with 2 minutes of Q&A** (start of the Week 5 lab).
+The planning table counts towards the word limit; the map, its caption and the references do not.
 
+### AT1 rubric
 
+**C1 Problem framing and significance (20 %, ULOs 1, 5)**
 
-## AT3 — Magazine article: vegetation condition and climate drivers (30 %), from Pracs 02–03
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | A specific, answerable question for your tile, clearly within the group question; significance argued from the literature for a named user |
+| D | A specific question with clear significance and a named user; minor gaps in the argument |
+| C | A clear question; significance stated but general |
+| P | A question that is broad or partly answerable; significance asserted, not argued |
+| F | No clear question, or not linked to the tile or the group question |
 
-**Role and audience:** the advisory group publishes a feature article from each analyst for land managers and the interested public. Write for readers who know the land but not remote sensing.
+**C2 Data and methods plan (30 %, ULO 1)**
 
-**Task:** *Is the vegetation in your tile changing, and is climate the reason?* Write a short scientific article for a magazine read by ecologists and land managers. Cover the background (including past studies), aim, study area, methods, results, discussion and references.
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | All six elements planned with appropriate data and methods, each justified with a reference; alternatives considered; the plan is feasible in the time |
+| D | All six elements planned and justified; minor gaps in justification or feasibility |
+| C | All six elements planned; justification uneven |
+| P | Most elements planned; some data or methods unsuitable or unjustified |
+| F | Several elements missing or unsuitable |
 
-- **ENV506 (1000–1500 words):**
-  1. an NDVI or EVI trend map of your tile for 2001–2024 (MODIS), with Sen's slope and Mann–Kendall significance, and the area greening and browning;
-  2. seasonality from harmonic regression (amplitude and timing of peak greenness) for at least two land covers in your tile;
-  3. rainfall anomalies (CHIRPS) and VCI/VHI for your focus year, compared with the long-term record;
-  4. an interpretation: is rainfall consistent with the trend, what else could explain it, and what does it mean for land managers?
-  5. a Benjamini–Hochberg false-discovery-rate correction of the trend significance;
-  6. a gamma-fitted SPI (3- and 12-month) and the lagged correlation between rainfall and NDVI;
-  7. RESTREND: the trend in NDVI residuals after rainfall, mapping change that rainfall does not explain;
-  8. LST and ET (or the evaporative stress index) to locate water stress in your focus year.
+**C3 Uncertainty, scale and validation (25 %, ULO 1)**
 
-The appendix contains the script link, results log and check values, process evidence and the GenAI declaration.
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | The main sources of uncertainty and scale effects are identified for your tile and data, with a credible validation design for each element |
+| D | Main sources identified with validation for most elements |
+| C | Uncertainty and validation addressed, but generically |
+| P | Uncertainty or validation mentioned briefly |
+| F | Not addressed |
 
+**C4 Communication, map and references (25 %, ULO 5)**
 
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Clear, concise and well structured; a publication-quality labelled map; at least eight relevant, correctly cited references (five since 2020); within the word limit |
+| D | Clear and well structured; a good map; references meet the requirement with minor citation errors |
+| C | Generally clear; the map is adequate; references meet the minimum |
+| P | Some unclear writing; the map lacks labels; references incomplete |
+| F | Hard to follow; no map; few or unverifiable references; well outside the word limit |
 
-## AT4 — Integrated landscape assessment (50 %) + ungraded check-ins
+## 4. AT2 — Oral defence of project methodology (20 %)
 
-**Role and audience:** the advisory group must make a decision that affects your tile. Your article goes to the group and its scientific reviewers, and you explain your analysis at two lab check-ins (an ungraded viva). As a senior analyst you also advise on the design of the monitoring program.
+**ULOs 2, 3 · 30 minutes · Individual · Your booked slot on Wed 1 Sep (Week 7), Wed 15 Sep (Week 8) or Wed 22 Sep 2027 (Week 9), between 9:00 am and 1:00 pm · In person (online only for an approved reason, camera on)**
 
-**Question:** *What is changing in your tile, why, and what should managers do?* Write a submission-ready article in the format of the MDPI *Remote Sensing* template: Abstract; Introduction (literature review, aims and objectives); Methods; Results; Discussion (with limitations); Conclusion; References. Figures and tables carry the results; method details go in the appendix.
+**Purpose.** To show that your methods are sound and that you can justify them, while there is still time to change them.
 
-| Part | Question | What you produce | Pracs |
-| --- | --- | --- | --- |
-| 1 Pattern | What is where, and how fragmented is it? | A Random Forest land cover map of your tile from your own training and validation points; error matrix, producer's and user's accuracy, area per class; at least two landscape metrics | 04 |
-| 2 Change | What changed, when, and how fast? | Clearing over your clearing period (Hansen GFC and Sentinel-2, Prac 06), regrowth per year over the same period (LandTrendr recovery, Prac 05b), and the disturbance history from LandTrendr or CCDC | 05, 06 |
-| 3 Drivers | Is the change linked to climate or fire? | Climate over your clearing period and fire window (CHIRPS rainfall anomalies, or SPI/SPEI), tested against the year-to-year clearing, regrowth and burned area from Parts 2–3; fire frequency and seasonality over your 10-year window (MCD64A1 checked against ESA FireCCI51, `ESA/CCI/FireCCI/5_1`); burn severity for one fire year, with the NT season classes compared with Key & Benson | 02, 03, 07 |
-| 4 Beyond optical | What do SAR and lidar add? | Sentinel-1 (linear units) for wet-season change, inundation or cloud-free clearing detection, and GEDI canopy height or biomass by land cover class | 08, 11 |
-| 5 Elective (choose one) | A linked case study | (a) habitat suitability for your assigned species, with spatial-block cross-validation and the effect of your Part 2 clearing; (b) AlphaEarth embeddings tested against your Part 1 map and Part 2 change for your AlphaEarth years; (c) crocodile biomass vs floodplain inundation for your focal river within the multi-river model; (d) urban expansion at your assigned site and years with Sentinel-1 | 12, 13, 09, 10 |
-| 6 Synthesis | What should a named NT decision-maker do, and how certain is that advice? | An integration of the parts, their uncertainties, and a recommendation for a named decision (e.g. a clearing permit, a fire management plan, water allocation) | All |
+**On your session day.** The defences run in a separate room while the lab runs as usual. The lectures in Weeks 7, 8 and 9 are recorded: watch them in Learnline. Your session is set by your group (posted in Learnline by Fri 30 Jul); book your 30-minute slot in Learnline by Fri 20 Aug 2027. Outside your slot, take part in the lab.
 
-- **ENV506 (3000 words ± 10 %):** all six parts. Each part needs a reproducible workflow and an accuracy or validation step; the Discussion covers limitations. Plus:
-  1. an attribution analysis: how much of the change in your tile is associated with climate, fire and clearing, with effect sizes;
-  2. area-adjusted accuracy with 95 % confidence intervals, carried into the change and elective estimates;
-  3. a sensitivity analysis of at least two parameters;
-  4. a scale analysis (e.g. tile vs catchment, or 30 m vs 250 m) interpreted through landscape-ecology theory;
-  5. a policy evaluation of the named NT decision;
-  6. advice on the monitoring program: what to measure, how often and at what resolution, and how far the results can be relied on for decisions.
-  7. for elective (c), crocodile biomass: river effects, lags, a zone-design sensitivity test, and an optical vs SAR comparison (Prac 09); for elective (d), urban expansion: Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (Prac 10).
+**Format:**
 
-Numbers reused across parts must agree; explain any difference.
+- **10 minutes, you present** (up to 6 slides, or your Code Editor):
+  - your question;
+  - your methods for all six elements, updated after the AT1 feedback;
+  - your **first results**: Element 1 (your baseline map and its error matrix) and at least one other element done with a method from Pracs 01–07 (the same for all three sessions). For example, a first change estimate (Q1, Q2), the climate or fire record of your tile (Element 3), or the vegetation condition trend (Q2).
+- **20 minutes, questions.** The examiners ask you:
+  - to justify each method against an alternative they propose;
+  - to open your saved script and explain one step;
+  - what you would change, and why.
 
-**Viva: two lab check-ins (ungraded verification)**
+**Bring:**
 
-The viva carries no marks. It confirms, while the work is fresh, that your AT4 analysis is your own. Instead of one long viva at the end of semester, you have **two short check-ins during your laboratory, after the AT4 work has been taught**. Each check-in covers the AT4 parts taught so far.
+- your saved scripts (Owner repository) and their version history;
+- your results log;
+- a one-page methods summary (submitted in Learnline by 9:00 am on the day of your defence).
 
-Staff place you in Group A or Group B from the class list, balancing group size and the number of ENV306 and ENV506 students. Your group is posted in Learnline by Fri 3 Sep 2027 (Week 7).
+**Checkpoint record.** The examiners record your key values (for example woodland area and its 95 % confidence interval, cleared or burned hectares). Your AT3 and AT4 numbers must match these, or you must explain the change.
 
-| Check-in | Group A | Group B | What is covered |
-| --- | --- | --- | --- |
-| First | Week 9 lab | Week 10 lab | Part 1 (land cover and accuracy), Part 2 (clearing, and LandTrendr or CCDC) and the fire analysis in Part 3, as far as you have gone |
-| Second | Week 11 lab | Week 12 lab | Part 3 (fire and climate), Part 4 (SAR and lidar), your elective (results if its prac has been taught; otherwise your choice and plan), and your synthesis plan |
+**Missed defence.** With an approved reason (for example, illness), you defend in a make-up slot (Wed 29 Sep 2027, Week 10) or online within one week.
 
-- **ENV506 (5 min per check-in):** open your saved script and its version history, explain one step and one decision, and interpret one figure. At the second check-in, also defend a method choice against an alternative the examiner proposes.
-- **Checkpoint record:** the examiner notes your key values (for example, woodland area, cleared hectares, burned area) on a checkpoint record. The numbers in your submitted article must match it, or you must explain any change.
-- **Missed check-in:** if you miss a check-in for an approved reason (for example, illness), you do it in the make-up slot (Week 12 lab) or online within one week; a Group B student who misses check-in 2 (itself in the Week 12 lab) does it online.
+### AT2 rubric
 
-The outcome is recorded as *satisfactory* or *not satisfactory*. If you cannot explain a part at your first check-in, you get help and try again at your second. If the outcome is still *not satisfactory* after the second check-in, or your article's numbers do not match your checkpoint record and a short online follow-up does not resolve it, your AT4 mark is capped at 50 % of the mark awarded for the article, with a possible integrity referral.
+**C1 Methods and first results (30 %, ULO 2)**
 
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Methods for all six elements are appropriate and complete; first results for Element 1 and one more element are correct, for your tile, with accuracy reported |
+| D | Methods appropriate and complete; first results correct with minor issues |
+| C | Methods mostly appropriate; first results present with some errors or gaps |
+| P | Methods partly appropriate; first results incomplete or for the wrong area or years |
+| F | Methods unsuitable or missing; no first results |
+
+**C2 Justification and evaluation of methods (30 %, ULO 3)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Every choice is justified against a real alternative, with evidence and references; trade-offs (accuracy, resolution, assumptions, cost) are weighed convincingly |
+| D | Choices justified against alternatives with evidence; most trade-offs discussed |
+| C | Choices justified, but mainly by description rather than comparison |
+| P | Justification limited to "it was used in the prac" |
+| F | Choices cannot be justified |
+
+**C3 Understanding of your code and reproducibility (20 %, ULO 2)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Explains the chosen step line by line, links it to the method, and reproduces a recorded value; version history shows steady work |
+| D | Explains the step clearly and reproduces a value |
+| C | Explains the step in general terms; reproduces a value with help |
+| P | Partial explanation; cannot reproduce a value |
+| F | Cannot explain the code |
+
+**C4 Response to questions and plan (20 %, ULO 3)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Answers are accurate and reflective; recognises the limitations of the method and proposes specific, feasible improvements |
+| D | Answers accurate; sensible improvements proposed |
+| C | Answers mostly accurate; improvements general |
+| P | Answers partly accurate; few improvements |
+| F | Cannot answer core questions |
+
+## 5. AT3 — Group oral presentation of project results (40 %, secured)
+
+**ULOs 2, 4, 5 · 45 minutes per group (about 30 minutes presenting, 15 minutes questions) · Groups of 2–3 · Your group's booked slot, Wed 6 Oct (Week 11) or Wed 13 Oct 2027 (Week 12) · In person**
+
+**Purpose.** To present your project's results to the advisory group, which includes specialist reviewers and non-specialist managers. The presentation must work for both.
+
+**Format:**
+
+1. **Group introduction (about 4 minutes):** the question and why it matters, the group's tiles on one map, and who did what.
+2. **Each member's results (about 7–8 minutes each):** your own tile, Elements 1–5, with the uncertainty of each result; presented by you.
+3. **Group comparison and recommendation (about 6 minutes):**
+   - what is similar and different across the group's tiles, and why;
+   - the joint recommendation for a named NT decision (Element 6), and how far it can be relied on.
+4. **Questions (15 minutes):** the examiners question each member individually on their own tile's analysis, and may ask any member about any part.
+
+**Secured conditions.** AT3 is held in person, in the lab, in front of at least two staff examiners.
+
+- Each member presents their own part and answers questions without notes, scripts or devices (the slides stay on screen).
+- A member who is absent without an approved reason, or who cannot answer for their own part, does not receive the individual part of the mark.
+- The examiners add each member's key values to the checkpoint record.
+
+**Submit in Learnline by 9:00 am on the day of your session:**
+
+- the slides (one file per group);
+- a one-page **contribution statement**, signed by every member, saying who did what.
+
+**Marks.** 40 % of the AT3 mark is shared by the group (G1–G3) and 60 % is individual (I1–I3). If the contribution statement or the examiners' observation shows that a member did not contribute to the shared parts, staff may adjust that member's share of the group mark, after discussing it with the group.
+
+### AT3 rubric: group part (40 % of AT3)
+
+**G1 Question, cross-tile comparison and joint recommendation (20 %, ULOs 2, 4)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | The comparison explains the differences between tiles with evidence and uncertainty; the recommendation follows from it, names a real decision, and states its confidence and limits |
+| D | A sound comparison with evidence; a clear, well-supported recommendation |
+| C | The tiles are compared, but descriptively; the recommendation is reasonable but general |
+| P | A limited comparison; the recommendation is weakly linked to the results |
+| F | No comparison or recommendation |
+
+**G2 Collaboration and coherence (10 %, ULO 4)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | One integrated argument: consistent methods, figures and terms across members; smooth hand-overs; on time; roles clear and fair |
+| D | Well integrated with minor inconsistencies; on time |
+| C | Parts fit together, but read as separate talks; roughly on time |
+| P | Weakly integrated; inconsistent figures or terms; over or under time |
+| F | No evident collaboration |
+
+**G3 Visual communication for a mixed audience (10 %, ULO 5)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Maps and figures are publication quality (title, legend, scale, north arrow, units, student and tile IDs); the key message is clear to non-specialists without losing technical accuracy |
+| D | High-quality visuals; clear for both audiences, with minor issues |
+| C | Adequate visuals; some figures are hard to read or too technical |
+| P | Visuals often unclear, unlabelled or cluttered |
+| F | Visuals missing or misleading |
+
+### AT3 rubric: individual part (60 % of AT3)
+
+**I1 Your own-tile results (35 %, ULO 2)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Elements 1–5 complete and correct for your tile; change and drivers quantified with uncertainty; at least two sensor families used well; the model comparison is insightful |
+| D | Elements 1–5 complete and correct; uncertainty reported; minor gaps |
+| C | Most elements complete; uncertainty partly reported |
+| P | Several elements incomplete or with errors |
+| F | Results missing, not for your tile, or not consistent with your checkpoint record (unexplained) |
+
+**I2 Communication of your part (10 %, ULO 5)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Clear, confident and well paced; explains technical results in plain language without losing accuracy |
+| D | Clear and well paced |
+| C | Generally clear; some jargon or uneven pacing |
+| P | Hard to follow in places |
+| F | Unclear, or reads from the slides throughout |
+
+**I3 Answers to questions (15 %, ULOs 2, 4)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Accurate, specific answers about your own analysis and the group's; recognises limitations and exercises sound professional judgement |
+| D | Accurate answers with good judgement |
+| C | Mostly accurate answers; limited reflection |
+| P | Partly accurate answers |
+| F | Cannot answer for your own part |
+
+## 6. AT4 — Scientific report for the final project (30 %, secured)
+
+**ULOs 1, 2, 3, 5 · 3000 words (± 10 %, 2700–3300) · Individual · Report due Fri 22 Oct 2027, 11:59 pm (Week 13) · Viva 15 minutes, in person, in your booked slot, Mon 25 – Fri 29 Oct 2027 · Submit in Learnline**
+
+**Purpose.** To report your project for your tile as a submission-ready scientific article for the advisory group's scientific reviewers, using what you learned from the AT1–AT3 feedback.
+
+**Format.** Follow the MDPI *Remote Sensing* template. Figures and tables carry the results; put method details in the appendix. You may refer to the group's comparison (AT3), with acknowledgement, but every analysis you report must be your own and for your own tile.
+
+**Structure (suggested words):**
+
+| Section | Content | Words |
+| -------------- | ---------------------------------------- | ----- |
+| Abstract | Question, methods, key numbers with uncertainty, recommendation | 200 |
+| 1 Introduction | Literature review of the problem and methods; aims and objectives | 450 |
+| 2 Methods | Study area (your tile), data, and the method for each element, each justified with a reference | 600 |
+| 3 Results | Elements 1–5, with uncertainty (figures and tables do most of the work) | 650 |
+| 4 Discussion | Interpretation and attribution; comparison with the literature and with the group's tiles; scale; limitations | 750 |
+| 5 Conclusion and recommendation | Element 6: the advice, for a named decision, and how far it can be relied on | 350 |
+| References | Every reference with a DOI or stable URL | — |
+| Appendix (not counted) | Script links; results log with three check values at staff-specified coordinates; version history across at least three dates; a response-to-feedback table (AT1–AT3); method details; GenAI declaration | — |
+
+**Numbers must agree.** Numbers that appear in more than one place must agree with each other, with your AT2 checkpoint record and with your AT3 results, or you must explain the difference.
+
+**Secured by a viva.** AT4 is graded on your report only. After you submit, you have a 15-minute in-person viva on it. The viva carries no marks: it checks that you understand the report you submitted. If you cannot show that, a penalty applies to your AT4 mark (see below).
+
+**When and where.** Book a 15-minute slot in Learnline by Fri 15 Oct 2027. Vivas run Mon 25 – Fri 29 Oct 2027, in person. An online viva, with your camera on, is possible only for an approved reason.
+
+**Bring:** your laptop, signed in to the Earth Engine Code Editor with your saved scripts; your results log; and a copy of your report (on screen or printed).
+
+**What happens in the viva:**
+
+1. The examiner chooses two or three items from your report: for example a result, a figure, a method decision or a number.
+2. You explain each one: what you did, why, and what it shows.
+3. You open your saved script and reproduce one value from your report (for example an area, an accuracy or a trend).
+4. You answer one or two questions on the limitations of your work and your recommendation.
+
+The examiner is checking understanding, not presentation. Nervousness, accent and pace do not count against you, and you may look at your report and results log during the viva.
+
+**What counts as showing your understanding.** You can explain the chosen items in your own words, you can reproduce the value (or explain clearly why it differs), and your report's numbers match your checkpoint record from AT2 and AT3, or you can account for any difference.
+
+**Outcome and penalty:**
+
+| Viva outcome | What it means | Effect on your AT4 mark |
+| ------------- | ---------------------------------------- | ------------------------- |
+| Satisfactory | You show that you understand your report | Your report mark stands |
+| Not satisfactory | You cannot explain the chosen items or reproduce the value, or your numbers do not match your checkpoint record and you cannot account for it | Your AT4 mark is capped at 50 % of the mark awarded for the report (for example, a report marked 80/100 becomes 40/100) |
+| Concern about authorship | The viva suggests the work may not be your own | The cap applies, and the matter is referred under CDU's academic integrity policy |
+| Did not attend | No viva without an approved reason | Treated as not satisfactory |
+
+The examiner tells you the outcome at the end of the viva and records it, with the reasons, in Learnline. If you are unwell or have another approved reason, you do the viva in a make-up slot within one week.
+
+### AT4 rubric (the report; criterion weights are % of the AT4 mark)
+
+**C1 Introduction and literature (10 %, ULO 1)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | A critical, well-synthesised review of the problem and the methods that identifies a gap; aims follow directly from it |
+| D | A sound review with clear aims |
+| C | A relevant review, mostly descriptive; aims stated |
+| P | Limited review; aims vague |
+| F | No meaningful review or aims |
+
+**C2 Methods: appropriate, justified, reproducible (20 %, ULO 3)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Every method is appropriate, justified against an alternative with a reference, and reproducible from the description and appendix; the model comparison and sensitivity test are well designed |
+| D | Methods appropriate, justified and reproducible, with minor gaps |
+| C | Methods appropriate; justification or reproducibility uneven |
+| P | Some methods unsuitable or poorly described |
+| F | Methods missing, unsuitable or not reproducible |
+
+**C3 Results with uncertainty (25 %, ULO 2)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Elements 1–5 complete, correct and consistent; area-adjusted estimates with 95 % confidence intervals carried through; multi-source evidence used well; effect sizes reported |
+| D | Elements 1–5 complete and correct; uncertainty reported for most results |
+| C | Most elements complete; uncertainty partly reported |
+| P | Several elements incomplete or with errors |
+| F | Results missing, wrong, or inconsistent with the checkpoint record (unexplained) |
+
+**C4 Discussion: interpretation, attribution, scale and limitations (20 %, ULOs 1, 2)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Insightful interpretation; attribution is weighed against alternative explanations; scale and uncertainty effects are critically evaluated; compared with the literature and the group's tiles; limitations are specific |
+| D | Sound interpretation and attribution; scale, uncertainty and limitations discussed |
+| C | Reasonable interpretation; attribution and limitations general |
+| P | Mainly restates results; little attribution or critique |
+| F | No meaningful discussion |
+
+**C5 Recommendation and conclusion (10 %, ULO 1)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | A specific, defensible recommendation for a named NT decision, clearly following from the results, with its confidence and conditions stated |
+| D | A clear, supported recommendation with its confidence stated |
+| C | A reasonable recommendation, partly supported |
+| P | A vague or weakly supported recommendation |
+| F | No recommendation |
+
+**C6 Presentation: figures, maps, writing and references (15 %, ULO 5)**
+
+| Grade | Descriptor |
+| ------ | -------------------------------------------------- |
+| HD | Publication-quality figures and maps (title, legend, scale, north arrow, units, student and tile IDs); clear, concise scientific writing; follows the template; complete appendix; correct references; within the word limit |
+| D | High-quality figures and clear writing; minor formatting or citation issues |
+| C | Adequate figures and writing; some formatting issues |
+| P | Figures or writing often unclear; appendix incomplete |
+| F | Poorly presented; references unverifiable; appendix missing; well outside the word limit |
+
+## 7. Rules for all tasks
+
+- **Academic integrity and AI.** Personalised tiles and years, re-runnable check values, version history, the oral defence, the secured AT3 and the AT4 viva all show that the work is yours. This design follows TEQSA's *Assessment reform for the age of artificial intelligence* (Lodge et al., 2023).
+  - *Generative AI permitted:* debugging code, grammar, and explaining error messages.
+  - *Generative AI not permitted:* generating analysis, interpretation, figures or references.
+  - Every written submission includes a GenAI declaration.
+- **Restricted data.** The crocodile survey data and floodplain shapefiles (Prac 09) come from Learnline only. Do not post them publicly; share your Earth Engine assets only with your markers.
+- **Earth Engine quota.** Plan heavy runs early in a month (see [Datasets and troubleshooting](../reference/datasets-and-troubleshooting.md#earth-engine-compute-quota-free-projects)); the quota resets at the start of each month.
+- **Extensions and special consideration** follow CDU policy; apply through Learnline before the due date.
+
+---
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [Weekly guide](../weeks/README.md)

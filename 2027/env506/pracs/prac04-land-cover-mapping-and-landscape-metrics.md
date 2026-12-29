@@ -5,11 +5,9 @@
 
 **When:** [Week 5](../weeks/week05.md) lab (Wed 18 Aug; land cover mapping, Activity 4.1 steps 1–8; your own polygons, accuracy assessment and landscape metrics, Activity 4.1 steps 9–12 and Activity 4.2) · **Scripts:** [`prac04a_landcover_classification.js`](../scripts/prac04a_landcover_classification.js), [`prac04b_landscape_metrics.js`](../scripts/prac04b_landscape_metrics.js) · **ULOs (ENV506):** 1, 2, 3
 
-> **ENV506: what is extra for you in this prac.**
+> **ENV506: what this prac gives you.**
 >
-> *Needed for your assessments:*
-> - **AT4 Part 1:** area-adjusted accuracy with 95 % confidence intervals (Olofsson et al., 2014), which you then carry into your change and elective estimates.
-> - **AT4:** a scale analysis (e.g. tile vs catchment, or 30 m vs 250 m) interpreted through landscape-ecology theory; landscape metrics at two grains are one way to do it.
+> *For your project:* section 4 of this page says which project elements this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
 >
 > *Extension questions:* 4 in section 3 (practice for your assessments; not submitted or marked on their own).
 
@@ -133,8 +131,8 @@ The 7 classes (the same in Prac 04a, Prac 04b's own-map option and Prac 05a):
     **Check:** the testing count in `Training / testing points` counts 10 m pixels inside your test polygons (not polygons), so it changes when you add or resize polygons. The split is by polygon, so a class needs several polygons to appear in both training and testing.
 11. In the **Tasks** tab start `Prac04a_RF_landcover_2021_mytile` (GeoTIFF to Drive) and `Prac04a_RF_landcover_asset_mytile` (an Earth Engine asset named `prac04_landcover_mytile`). The asset is an optional input to Prac 04b (step 6 of Activity 4.2). These two tasks map whichever training source was active when you clicked Run.
     **Check:** when the asset task has finished, `prac04_landcover_mytile` appears in the **Assets** tab.
-12. **Optional, for AT1: save your polygons for Prac 05a.** By default Prac 05a trains on WorldCover points and needs nothing from Prac 04; this step is only if you want your AT1 matrix trained on your own polygons. With `USE_MY_TILE = true` and `USE_MY_POLYGONS = true`, the **Tasks** tab also lists `Prac04a_my_polygons_asset`. Click **RUN** to save your polygons as the table asset `prac04_my_polygons`. When it has finished, click it in the **Assets** tab and copy its **Table ID** (it starts with `projects/`) into your results log. An existing asset cannot be overwritten: to export again after redrawing, delete it in the Assets tab first.
-    **Check:** `prac04_my_polygons` appears in the **Assets** tab, and in Prac 05a (Activity 5.1 step 2) its polygons per class match `Your polygons per class`. **Before the Week 6 lab (AT1), show a tutor that Prac 05a runs with your asset** (see the [Week 5](../weeks/week05.md) checklist).
+12. **Optional: save your polygons for Prac 05a.** By default Prac 05a trains on WorldCover points and needs nothing from Prac 04; this step is only if you want your Prac 05a matrix trained on your own polygons. With `USE_MY_TILE = true` and `USE_MY_POLYGONS = true`, the **Tasks** tab also lists `Prac04a_my_polygons_asset`. Click **RUN** to save your polygons as the table asset `prac04_my_polygons`. When it has finished, click it in the **Assets** tab and copy its **Table ID** (it starts with `projects/`) into your results log. An existing asset cannot be overwritten: to export again after redrawing, delete it in the Assets tab first.
+    **Check:** `prac04_my_polygons` appears in the **Assets** tab, and in Prac 05a (Activity 5.1 step 2) its polygons per class match `Your polygons per class`. **Before the Week 6 lab, show a tutor that Prac 05a runs with your asset** (see the [Week 5](../weeks/week05.md) checklist).
 
 > **Reading link (notes 1.2, Ma et al. 2023).** Ma et al. calculated their metrics from a global forest map. Your metrics in Activity 4.2 will inherit every error in your map, so the accuracy from step 3 (and the effect of your own polygons in steps 9–10) sets how far you can trust them.
 
@@ -156,7 +154,7 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly box of about 43 × 
 
 6. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–3 for your tile, and start `Prac04b_landscape_metrics_DW_mytile` and `Prac04b_patches_DW_mytile` in the Tasks tab.
    **Check:** `Running on` shows your tile ID and `Study area (ha)` is about 40,000.
-7. Optional, for AT4 Part 1 metrics from your own classification: after the Prac 04a asset task has finished (step 11 of Activity 4.1), open the **Assets** tab, click `prac04_landcover_mytile`, copy its ID and paste it between the quotes of `MY_LC_ASSET`. Set `LC_SOURCE = 'my_prac04_map'` (keep `USE_MY_TILE = true`) and click **Run**. Habitat is then Tree cover (class 0) only, because Prac 04a merges shrub with grass; the map is from 2021, so there is one set of metrics, `Landscape metrics 2021 my Prac 04a map`, and no 'habitat lost' layer.
+7. Optional, for Element 1 metrics from your own classification: after the Prac 04a asset task has finished (step 11 of Activity 4.1), open the **Assets** tab, click `prac04_landcover_mytile`, copy its ID and paste it between the quotes of `MY_LC_ASSET`. Set `LC_SOURCE = 'my_prac04_map'` (keep `USE_MY_TILE = true`) and click **Run**. Habitat is then Tree cover (class 0) only, because Prac 04a merges shrub with grass; the map is from 2021, so there is one set of metrics, `Landscape metrics 2021 my Prac 04a map`, and no 'habitat lost' layer.
    **Check:** `Land-cover source` shows `my Prac 04a map:` followed by your asset ID. If the Console shows an error that the asset was not found or cannot be accessed, the Prac 04a task has not finished, or the ID in `MY_LC_ASSET` is not exactly the one shown in the Assets tab (keep the quotes).
 
 > **Reading link (notes 1.1 and 1.2, Foody 2023 and Ma et al. 2023).** ED, NP and MPS in step 2 are the same three metrics (edge density, patch density, mean patch area) that Ma et al. combined into their Forest Fragmentation Index. Step 4 is Foody's point about grain: watch which metrics change most between 10, 30 and 90 m. Step 6 is Ma et al.'s two-date comparison at the scale of your tile; decide whether your woodland became more or less fragmented, and whether a different metric would give a different answer (see Zou et al., 2025, in section 5 below and in the Further reading of the [article review notes](../reference/article-review-notes.md)).
@@ -182,7 +180,7 @@ var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})   // 200
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 Part 1 and AT1.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project.
 
 **Core**
 
@@ -201,8 +199,9 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 Part 1:** classify **your Daly tile** with your own training and validation points (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`); report the error matrix, producer's and user's accuracy, area per class and at least two landscape metrics (Activity 4.2 steps 6–7) (ENV506: area-adjusted accuracy with 95 % confidence intervals).
-- **AT1:** Prac 05a classifies your tile with the same 7 classes and accuracy measures as Activity 4.1. By default it trains on WorldCover points and needs nothing from Prac 04; optionally it trains on your own polygons (Activity 4.1 step 12).
+- **Element 1 (baseline):** classify **your tile** with your own training and validation points (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`). Report the error matrix, producer's and user's accuracy, area per class, area-adjusted accuracy with 95 % confidence intervals, and at least two landscape metrics (Activity 4.2 steps 6–7).
+- **Element 5 (model evaluation):** Random Forest against CART and SVM is a ready-made comparison.
+- **AT2:** your Element 1 map and its accuracy are a required first result.
 
 ## 5. Reading
 
@@ -265,8 +264,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 Part 1 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
- *   so nothing from this script is needed for AT1, unless you choose to train Prac 05a on your own polygons
+ *   Assessment: Prac 04; project Element 1 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   so nothing from this script is needed for Prac 05a, unless you choose to train Prac 05a on your own polygons
  *   (optional export (c) in section 6).
  *
  * KEY GEE IDEAS:
@@ -280,7 +279,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -292,20 +291,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -553,7 +552,7 @@ print('Total mapped area (ha), RF', areaTable.aggregate_sum('area_ha'));
 Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcover_2021_' + RUN_TAG, folder: 'GEE_NT',
   region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 // (b) Your tile only (USE_MY_TILE = true): the RF map as an Earth Engine asset named prac04_landcover_mytile.
-// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for AT4 Part 1 landscape metrics.
+// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for project Element 1 landscape metrics.
 // pyramidingPolicy 'mode' keeps class numbers intact when the map is viewed zoomed out.
 if (USE_MY_TILE) {
   Export.image.toAsset({image: classRF.toByte(), description: 'Prac04a_RF_landcover_asset_mytile',
@@ -562,7 +561,7 @@ if (USE_MY_TILE) {
 }
 // (c) Your tile AND your own polygons (USE_MY_TILE = true and USE_MY_POLYGONS = true): your drawn polygons, each with
 // its 'class' number 0–6, as an Earth Engine table asset named prac04_my_polygons. Optional input to Prac 05a
-// (setting USE_MY_TRAINING = true) if you want your AT1 matrix trained on your own labels. Draw them on the
+// (setting USE_MY_TRAINING = true) if you want your Prac 05a matrix trained on your own labels. Draw them on the
 // 'S2 dry season 2021' layer: Prac 05a trains on 2021 imagery too. An existing asset is not overwritten:
 // delete the old prac04_my_polygons in the Assets tab before exporting again.
 if (USE_MY_TILE && USING_MY_POLYGONS) {
@@ -619,7 +618,7 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 Part 1 (landscape metrics of your tile: run with USE_MY_TILE = true).
+ *   Assessment: Prac 04; project Element 1 (landscape metrics of your tile: run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - Projections and scale: reproject() fixes the analysis grain, so metrics change when SCALE changes.
@@ -632,7 +631,7 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -644,20 +643,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();

@@ -1,12 +1,12 @@
-/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (for AT1)
+/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (project Elements 1–2)
  * ENV506 Environmental Monitoring and Modelling (2027)
- * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your AT1 years (MY_AT1_YEAR_A,
- *         MY_AT1_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
+ * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your change-detection years (MY_CHANGE_YEAR_A,
+ *         MY_CHANGE_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
  *         Optional: USE_MY_TRAINING = true trains on your own Prac 04a polygons instead (section 0).
  * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →
  *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model
  *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.
- * AT1 (in class, last hour of the Week 6 lab): short answers about THIS matrix. Bring the printed table and the export.
+ * Your matrix is a learning activity and can be one of your first results for project Element 2 (AT2 defence).
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?
@@ -15,16 +15,16 @@
  *   your own Prac 04a polygons). It trains a Random Forest on a 2021
  *   dry-season Landsat composite (the year of the labels), classifies the YEAR_A and YEAR_B composites with that one
  *   model, and counts the hectares in every from-class → to-class combination.
- *   The result is YOUR transition matrix (7 × 7) — the table you bring to the in-class AT1.
+ *   The result is YOUR transition matrix (7 × 7) — record it in your results log.
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
  *   (2) Set STUDENT_NUMBER in the MY ALLOCATION block (the same number as in prac00). There is no teaching-example
- *       switch: the script always runs on your tile and your AT1 years. Optional: in section 0 set
+ *       switch: the script always runs on your tile and your change-detection years. Optional: in section 0 set
  *       USE_MY_TRAINING = true and paste your Prac 04a polygon asset ID into MY_TRAINING_ASSET.
  *   (3) Click Run.
  *   (4) Read the training points, accuracy and the transition matrix in the Console (right panel), turn layers on/off
- *       in the Map's Layers list, and start the export in the Tasks tab. The exported CSV is what you bring to AT1.
+ *       in the Map's Layers list, and start the export in the Tasks tab. Keep the exported CSV with your results log.
  *
  * WHAT YOU WILL SEE:
  *   Map layers: composites for 2021, YEAR_A and YEAR_B; land cover for YEAR_A and YEAR_B; Tree cover → Cropland (red);
@@ -40,7 +40,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md
- *   Assessment: Prac 05; AT1 (your transition matrix).
+ *   Assessment: Prac 05; project Element 2 (your transition matrix).
  *
  * KEY GEE IDEAS:
  *   - Post-classification comparison: classify each date, then compare the maps pixel by pixel.
@@ -53,7 +53,7 @@
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -65,20 +65,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -95,17 +95,17 @@ var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geom
 var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
 print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
-// ---------- 0 Your tile, your AT1 years and the classes ----------
-// AT1 is about YOUR matrix, so this script always runs on your tile and your AT1 years from MY ALLOCATION.
+// ---------- 0 Your tile, your change-detection years and the classes ----------
+// This prac is about YOUR matrix, so this script always runs on your tile and your change-detection years from MY ALLOCATION.
 // The only thing you may edit here is the optional TRAINING DATA setting below.
 var AREA = MY_TILE;
-var YEAR_A = MY_AT1_YEAR_A;   // the earlier year
-var YEAR_B = MY_AT1_YEAR_B;   // the later year
+var YEAR_A = MY_CHANGE_YEAR_A;   // the earlier year
+var YEAR_B = MY_CHANGE_YEAR_B;   // the later year
 var TRAIN_YEAR = 2021;        // the year of the training labels: the classifier is trained on this year's composite
 // TRAINING DATA (the only optional setting in this script):
 //   false = training points sampled from ESA WorldCover 2021 (default; nothing to prepare).
 //   true  = YOUR OWN polygons drawn for your tile in Prac 04a and exported there as the asset prac04_my_polygons
-//           (Prac 04, Activity 4.1 step 12). A tutor should check that the asset loads BEFORE the Week 6 lab (AT1).
+//           (Prac 04, Activity 4.1 step 12). A tutor should check that the asset loads BEFORE the Week 6 lab.
 var USE_MY_TRAINING = false;   // <-- EDIT (optional): true to train on your own Prac 04a polygons
 var MY_TRAINING_ASSET = 'projects/YOUR_PROJECT/assets/prac04_my_polygons';   // <-- EDIT if true: paste your asset ID
 // If the ID still contains YOUR_PROJECT the script warns you and uses WorldCover instead, so it never stops here.
@@ -115,7 +115,7 @@ if (USE_MY_TRAINING && !TRAINING_IS_MINE) {
         'Paste your asset ID (Assets tab → click the asset → copy the Table ID). Using WorldCover training points instead.');
 }
 print('Running on', MY_TILE_ID);
-print('AT1 years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
+print('Change-detection years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
 // Size of your tile, for self-checks (a 20 km tile is 400 km² = 40,000 ha).
 print('Tile area (ha)', AREA.area(10).divide(1e4).round());
 
@@ -258,7 +258,7 @@ IDX.forEach(function(j) {
 totals.row_total = grandTotal.round();
 rows.push(ee.Feature(null, totals));
 var matrix = ee.FeatureCollection(rows);
-// THIS IS YOUR AT1 MATRIX. Diagonal cells (Water → Water, ...) = persistence; off-diagonal cells = change.
+// THIS IS YOUR TRANSITION MATRIX. Diagonal cells (Water → Water, ...) = persistence; off-diagonal cells = change.
 // Cells are rounded to whole hectares, so a total can differ from the sum of its rounded cells by a few ha.
 print(ui.Chart.feature.byFeature(matrix, 'from_class', COLS.concat(['row_total'])).setChartType('Table')
   .setOptions({title: 'Transition matrix (ha): rows = ' + YEAR_A + ', columns = ' + YEAR_B}));
@@ -289,11 +289,11 @@ NAMES.forEach(function(n, i) {   // client-side loop over the JavaScript list
 });
 Map.add(legend);
 
-// ---------- 7 Export (bring to AT1) ----------
+// ---------- 7 Export (keep with your results log) ----------
 // Saves the transition matrix as a CSV (the default format) to the GEE_NT folder in Google Drive.
 // selectors fixes the column order: from_class, the 7 'to_' columns, row_total.
-// Go to the Tasks tab and click Run. Bring this CSV (and the printed Console table) to the in-class AT1.
-Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' + YEAR_A + '_' + YEAR_B, folder: 'GEE_NT',
+// Go to the Tasks tab and click Run. Keep this CSV (and the printed Console table) with your results log.
+Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matrix_' + YEAR_A + '_' + YEAR_B, folder: 'GEE_NT',
   selectors: ['from_class'].concat(COLS).concat(['row_total'])});
 
 // Known error sources (see the prac page): labels come from another map (WorldCover) or from your own reading of the

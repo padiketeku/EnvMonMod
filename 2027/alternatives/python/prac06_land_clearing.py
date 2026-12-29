@@ -22,7 +22,7 @@ plt.show()
 
 # %% Part B: annual Sentinel-2 clearing detection
 # Teaching example (as in prac06_land_clearing.js): composites 2019–2024, clearing detected 2020–2023.
-# Your tile (AT4 clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS = list(range(START - 1, START + 6)).
+# Your tile (clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS = list(range(START - 1, START + 6)).
 YEARS = list(range(2019, 2025))
 def dry(y):
     c = nt.s2_sr(aoi, f"{y}-06-01", f"{y}-09-30").median()

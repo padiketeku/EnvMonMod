@@ -3,7 +3,7 @@
 
 # Week 12 · Wednesday 13 October 2027: Foundation models, floodplains and AT4
 
-**Theme.** You test Google's AlphaEarth embeddings against the methods you now know, model crocodile biomass from floodplain inundation, and finish the checks for AT4.
+**Theme.** The guest lecture, then AT3 presentations (groups 6–9). Prac 13 (AlphaEarth) and Prac 09 (crocodiles) are self-paced; you may use one of them in AT4 as an additional analysis.
 
 **This week you will:**
 
@@ -13,41 +13,41 @@
 
 **Before class:**
 
-- Watch the recorded Week 12 lecture (Learnline) before the lab: the live lecture slot this week is the guest lecture.
-- Group B: bring your Parts 3–4 and elective results for the check-in.
-- Read [article review notes](../reference/article-review-notes.md) 3.2 and 1.1 for [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) (about 15 minutes).
+- Groups 6–9: submit your slides and contribution statement in Learnline by 9:00 am.
+- Watch the recorded Week 12 lecture (Learnline).
+- For the self-paced [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): read [article review notes](../reference/article-review-notes.md) 3.2 and 1.1 (about 15 minutes).
 
-**Lecture:** **Guest lecture** (speaker and topic TBC). Before the lab, watch the recorded Week 12 lecture on Learnline: geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and bringing AT4 together.
+**Lecture:** **Guest lecture** (speaker and topic TBC), 9:00–10:00 am. Recorded lecture (Learnline): geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and writing your AT4 report.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT4 check-in, Group B** (during the lab, about 5 minutes each), and make-up check-ins for approved absences | Covers Part 3 (fire and climate), Part 4 (SAR and lidar), your elective (results if its prac has been taught; otherwise your choice and plan) and your synthesis plan. |
-| 2 | [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): validating the AlphaEarth foundation model (elective (b)) | Activities 13.1–13.2; Activity 13.3 (your tile) can be finished after class. |
-| 3 | [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md): crocodile biomass modelling (elective (c)) | Activity 9.0 (upload the Learnline data to your own assets), then the model. |
+| 1 | Guest lecture (9:00–10:00 am) | Speaker and topic TBC. |
+| 2 | **AT3 group presentations, groups 6–9** (10:00 am – 1:00 pm) | In person, 45 minutes per group. |
+| 3 | [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): validating the AlphaEarth foundation model | Activities 13.1–13.3, self-paced: recorded walkthrough in Learnline and a drop-in help session. |
+| 4 | [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md): crocodile biomass modelling | Activity 9.0 (upload the Learnline data to your own assets), then the model, self-paced: recorded walkthrough in Learnline and a drop-in help session. |
 
 **ENV506 extra this week:**
 
 - [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md):
-  - **AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.
   - 3 extension questions in section 3 (practice; not marked on their own).
 - [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md):
-  - **AT4 elective (c), if you choose it:** river effects, lags, a zone-design sensitivity test, and an optical vs SAR comparison (AT4 ENV506 item 7).
-  - **AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.
   - 5 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** Group B: second AT4 check-in (ungraded). **Confirm your AT4 elective by Fri 15 Oct.** **AT4 is due Fri 22 Oct, 11:59 pm (50 %).** See the [assessment details](../assessments/README.md).
+**Assessment this week:** **AT3 group presentations, groups 6–9, Wed 13 Oct (40 %).** **AT4 report due Fri 22 Oct, 11:59 pm (30 %); viva 25 Oct – 29 Oct** (book your slot by Fri 15 Oct). See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
-- [ ] AT4 elective confirmed.
-- [ ] Every AT4 part has its numbers, figures and validation; numbers match your checkpoint record.
+- [ ] AT3 presented.
+- [ ] AT4 viva slot booked.
+- [ ] Every element of your report has its numbers, figures and uncertainty; numbers match your checkpoint record.
 - [ ] Script links, results log and check values ready for the appendix.
 
 **After Week 12:**
 
-- **Your week to AT4 (due Fri 22 Oct, 11:59 pm), a suggested plan:** finish results and figures for every part; write Methods and Results; write the Introduction, Discussion and synthesis with your recommendation; then check word count, references and the appendix (script link, results log, check values, version history, GenAI declaration) and submit.
+- **Your week to AT4 (due Fri 22 Oct, 11:59 pm), a suggested plan:** finish results and figures for every element; write Methods and Results; write the Introduction, Discussion and recommendation, using your AT3 feedback; then check word count, references and the appendix (script links, results log, check values, version history, response-to-feedback table, GenAI declaration) and submit.
+- **AT4 viva** (25 Oct – 29 Oct, 15 minutes, in person): bring your laptop with your saved scripts, your results log and your report. See the [assessment details](../assessments/README.md) for what happens and how it affects your mark.
 
 ---
 

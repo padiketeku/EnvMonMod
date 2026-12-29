@@ -80,7 +80,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | 6 | `3 Training data: sample predictors at GEDI footprints` | Console: `GEDI footprints with predictors: train / test`, `Training rh98 range (m): min, max` |
 | 7 | `3b Model comparison: which sensors predict canopy height best?` | Console: five lines ending `: RMSE (m), R²` (`Optical only`, `C-band SAR only (Sentinel-1)`, `L-band SAR only (PALSAR-2)`, `SAR only (C + L band)`, `Optical + SAR + terrain`), the charts `Observed GEDI rh98 vs predicted (m)` and `B: Hold-out residuals, observed − predicted (m)`. Map (off): `B: Hold-out residuals, observed − predicted (m)` |
 | 8 | `4 Wall-to-wall canopy height map` (and `5 Export`) | Map: `B: Predicted canopy height 10 m (m)`. Tasks tab: `Prac11_canopy_height_example` |
-| 9 | `6 GEDI canopy height by land cover class in AREA (AT4 Part 4)` | Console: `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` with a table, and `6: Total quality-filtered GEDI footprints in AREA` |
+| 9 | `6 GEDI canopy height by land cover class in AREA (project Element 4)` | Console: `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` with a table, and `6: Total quality-filtered GEDI footprints in AREA` |
 
 **Activity 11.1 – Explore GEDI.**
 
@@ -106,13 +106,13 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 **Activity 11.3 – Canopy height by land cover in your tile** (assessment work: can be finished after class).
 
-1. Delete marker 9 (above `6 GEDI canopy height by land cover class in AREA (AT4 Part 4)`), and make sure markers 1–8 are deleted too (otherwise section 6 is still switched off). Set `USE_MY_TILE = true` and click **Run**.
+1. Delete marker 9 (above `6 GEDI canopy height by land cover class in AREA (project Element 4)`), and make sure markers 1–8 are deleted too (otherwise section 6 is still switched off). Set `USE_MY_TILE = true` and click **Run**.
 2. Read `Running on`: it should show your tile ID (the same as in prac00). The red `AREA outline` is your tile.
-3. Read the table under `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` and `6: Total quality-filtered GEDI footprints in AREA`. Record the table in your results log: it is the AT4 Part 4 summary of GEDI canopy height by land cover class for your tile. These are measured GEDI heights (no model).
+3. Read the table under `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` and `6: Total quality-filtered GEDI footprints in AREA`. Record the table in your results log: it is the project Element 4 summary of GEDI canopy height by land cover class for your tile. These are measured GEDI heights (no model).
    - Check: the `n_footprints` column adds up to about `6: Total quality-filtered GEDI footprints in AREA`. A class with only a few footprints gives an unreliable mean: report `n_footprints` beside every mean.
    - Known limitation: WorldCover is a 2021 map; GEDI footprints are from April 2019 to March 2023.
-4. The model sections also re-run for your tile (the `: RMSE (m), R²` lines and `B: Predicted canopy height 10 m (m)`); you may use them, but the table in step 3 is what AT4 Part 4 asks for. The export is now `Prac11_canopy_height_mytile`.
-5. Judge what canopy height adds to your AT4 assessment, and which GEDI products (rh98 here, or L2B; see the reading link below) would best describe habitat complexity in your tile.
+4. The model sections also re-run for your tile (the `: RMSE (m), R²` lines and `B: Predicted canopy height 10 m (m)`); you may use them, but the table in step 3 is what project Element 4 asks for. The export is now `Prac11_canopy_height_mytile`.
+5. Judge what canopy height adds to your project, and which GEDI products (rh98 here, or L2B; see the reading link below) would best describe habitat complexity in your tile.
 
 > **Reading link (notes 1.3 and 3.1).** Stobo-Wilson et al. found that habitat complexity, much of it in the ground and shrub layers, shaped feral cat occurrence and native mammal richness. GEDI rh98 describes the top of the canopy; GEDI L2B products (canopy cover, plant area index and foliage height diversity) describe the vertical profile. Use this in Activity 11.3, step 5.
 
@@ -131,7 +131,7 @@ var best = fitAndTest(bands, 'Optical + SAR + terrain');
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 Part 4 and for revising your AT2 plan.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for your project and your AT2 defence.
 
 **Core**
 
@@ -148,8 +148,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 Part 4:** summarise GEDI canopy height or biomass by land cover class in your tile; ENV506 students meet the multi-sensor requirement here.
-- **AT2:** every proposal must justify its choice of optical, SAR and lidar data. AT2 is due in Week 4, before this prac, so plan from this page; after this prac, revisit your sensor choice for AT4 and note the change in your response-to-feedback table.
+- **Element 4 (multi-source):** GEDI canopy height or biomass by land cover class in your tile (Activity 11.3). Question 4 also uses it for Element 2.
+- **Element 5 (model evaluation):** the fusion model (RMSE, R²) compared with a simpler model is one comparison you can make.
 
 ## 5. Reading
 
@@ -216,7 +216,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).
  *
  * LINKS: pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
- *   Feeds Prac 11 and AT4 Part 4.
+ *   Feeds Prac 11 and project Element 4.
  *
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
@@ -241,7 +241,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR project settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
@@ -253,20 +253,20 @@ if (STUDENT_NUMBER === 123456) {
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -535,9 +535,9 @@ Export.image.toDrive({image: heightMap.float(), description: 'Prac11_canopy_heig
 /*
 //--------------------------------------------------
 
-// ---------- 6 GEDI canopy height by land cover class in AREA (AT4 Part 4) ----------
+// ---------- 6 GEDI canopy height by land cover class in AREA (project Element 4) ----------
 // Uses only real GEDI measurements (no model): the quality-filtered rh98 footprints (gediH, section 2) inside AREA,
-// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the AT4 Part 4 table for your tile.
+// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the project Element 4 table for your tile.
 // WorldCover is a 2021 map, inside the GEDI period (2019–2023) used here.
 var WC_NAMES = ee.Dictionary({'10': 'Tree cover', '20': 'Shrubland', '30': 'Grassland', '40': 'Cropland',
   '50': 'Built-up', '60': 'Bare / sparse vegetation', '70': 'Snow and ice', '80': 'Permanent water bodies',
