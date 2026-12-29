@@ -147,7 +147,7 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly box of about 43 × 
 
 6. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–3 for your tile, and start `Prac04b_landscape_metrics_DW_mytile` and `Prac04b_patches_DW_mytile` in the Tasks tab.
    **Check:** `Running on` shows your tile ID and `Study area (ha)` is about 40,000.
-7. Optional, for AT2 metrics from your own classification: after the Prac 04a asset task has finished (step 11 of Activity 4.1), open the **Assets** tab, click `prac04_landcover_mytile`, copy its ID and paste it between the quotes of `MY_LC_ASSET`. Set `LC_SOURCE = 'my_prac04_map'` (keep `USE_MY_TILE = true`) and click **Run**. Habitat is then Tree cover (class 0) only, because Prac 04a merges shrub with grass; the map is from 2021, so there is one set of metrics, `Landscape metrics 2021 my Prac 04a map`, and no 'habitat lost' layer.
+7. Optional, for metrics from your own classification: after the Prac 04a asset task has finished (step 11 of Activity 4.1), open the **Assets** tab, click `prac04_landcover_mytile`, copy its ID and paste it between the quotes of `MY_LC_ASSET`. Set `LC_SOURCE = 'my_prac04_map'` (keep `USE_MY_TILE = true`) and click **Run**. Habitat is then Tree cover (class 0) only, because Prac 04a merges shrub with grass; the map is from 2021, so there is one set of metrics, `Landscape metrics 2021 my Prac 04a map`, and no 'habitat lost' layer.
    **Check:** `Land-cover source` shows `my Prac 04a map:` followed by your asset ID. If the Console shows an error that the asset was not found or cannot be accessed, the Prac 04a task has not finished, or the ID in `MY_LC_ASSET` is not exactly the one shown in the Assets tab (keep the quotes).
 
 > **Reading link (notes 1.1 and 1.2, Foody 2023 and Ma et al. 2023).** ED, NP and MPS in step 2 are the same three metrics (edge density, patch density, mean patch area) that Ma et al. combined into their Forest Fragmentation Index. Step 4 is Foody's point about grain: watch which metrics change most between 10, 30 and 90 m. Step 6 is Ma et al.'s two-date comparison at the scale of your tile; decide whether your woodland became more or less fragmented, and whether a different metric would give a different answer (see Zou et al., 2025, in section 5 below and in the Further reading of the [article review notes](../reference/article-review-notes.md)).
@@ -173,7 +173,7 @@ var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})   // 200
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT2.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.
 
 **Core**
 
@@ -192,8 +192,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT2 (individual presentation, Weeks 7–9):** your Random Forest map of your tile from your own training polygons (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`): error matrix, overall, producer's and user's accuracy, and area per class; the comparison with CART and SVM; and two landscape metrics (Activity 4.2).
-- **AT4:** the same map, improved with your AT2 feedback.
+- **AT4 (oral, land cover):** your Random Forest map of your tile from your own training polygons (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`), with its error matrix, accuracy and area per class. Comparing Random Forest with CART and SVM helps you justify your method.
 
 ## 5. Reading
 
@@ -256,7 +255,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT2 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   Assessment: Prac 04; AT4 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
  *   so nothing from this script is needed for Prac 05a, unless you choose to train Prac 05a on your own polygons
  *   (optional export (c) in section 6).
  *
@@ -544,7 +543,7 @@ print('Total mapped area (ha), RF', areaTable.aggregate_sum('area_ha'));
 Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcover_2021_' + RUN_TAG, folder: 'GEE_NT',
   region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 // (b) Your tile only (USE_MY_TILE = true): the RF map as an Earth Engine asset named prac04_landcover_mytile.
-// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for AT2 landscape metrics.
+// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for your landscape metrics.
 // pyramidingPolicy 'mode' keeps class numbers intact when the map is viewed zoomed out.
 if (USE_MY_TILE) {
   Export.image.toAsset({image: classRF.toByte(), description: 'Prac04a_RF_landcover_asset_mytile',
@@ -610,7 +609,7 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT2 (landscape metrics of your tile: run with USE_MY_TILE = true).
+ *   Assessment: Prac 04; AT4 (landscape metrics of your tile: run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - Projections and scale: reproject() fixes the analysis grain, so metrics change when SCALE changes.

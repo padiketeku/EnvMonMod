@@ -45,4 +45,4 @@ QGIS work counts as process evidence when it is reproducible:
 
 - Save the **Processing History** (Processing → History) or a **Graphical Model** (`.model3`).
 - Include the Earth Engine export script that produced your input rasters.
-- Report the check values from the Earth Engine script. Markers verify those values in Earth Engine.
+- Keep the Earth Engine script: you may be asked to open it and explain a step in your AT4 oral.

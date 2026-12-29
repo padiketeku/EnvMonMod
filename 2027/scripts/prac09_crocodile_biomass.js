@@ -64,7 +64,7 @@
  *   - AU/GA/DEM_1SEC/v10/DEM-H — Geoscience Australia hydrologically enforced DEM, 1 arc-second (~30 m).
  *
  * LINKS: pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md
- *   Feeds Prac 09 (self-paced; optional extra analysis in AT4). Restricted data from Learnline.
+ *   Feeds Prac 09 (optional extension; extra evidence for AT4). Restricted data from Learnline.
  *
  * KEY GEE IDEAS:
  *   - Loading your own uploaded assets (FeatureCollection from an asset path).

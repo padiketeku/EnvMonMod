@@ -41,7 +41,7 @@
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World 'built' probability, 10 m, May–Oct of YEAR_A and YEAR_B (change check).
  *
  * LINKS: pracs/prac13-geospatial-foundation-models-validating-alphaearth.md
- *   Feeds Prac 13 (self-paced; optional extra analysis in AT4).
+ *   Feeds Prac 13 (optional extension; extra evidence for AT4).
  *
  * KEY GEE IDEAS:
  *   - Image band maths across all 64 bands (multiply then reduce('sum') = dot product per pixel).

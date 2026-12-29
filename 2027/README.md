@@ -4,7 +4,7 @@
 
 > **Students: use the version for your unit.** [ENV306 (undergraduate)](env306/README.md) shows only the core work and the ENV306 assessment requirements. [ENV506 (postgraduate)](env506/README.md) shows everything, with an "ENV506: what is extra for you" box on every prac page and one complete requirement list per assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run `python3 tools/levels/build_levels.py`).
 
-> **Start here each week: the [Weekly guide](weeks/README.md).** Twelve week pages (Week 1 to Week 12) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
+> **Start here each week: the [Weekly guide](weeks/README.md).** The week pages (teaching in Weeks 1–11; AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
 
 ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (12 teaching weeks; semester break 23–27 Aug). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of every prac are in [`alternatives/`](alternatives).**
 
@@ -55,20 +55,20 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | 1–2 | [01](pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Earth Engine, image processing fundamentals, vegetation dynamics | `prac00`, `prac01a`–`c` |
 | 3 | [02](pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md) | Vegetation condition: trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression) (AT1, AT4) | `prac02a`, `prac02b` |
 | 4 | [03](pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) | Climate and hydrology drivers: rainfall anomalies, drought indices, LST, ET (AT4) | `prac03a`–`c` |
-| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, CART, SVM) and landscape metrics (AT2) | `prac04a`, `prac04b` |
-| 6–7 | [05](pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) | Change detection: transition matrix, LandTrendr, CCDC (AT2, AT3) | `prac05a`, `prac05b` |
-| 7 | [06](pracs/prac06-monitoring-land-clearing.md) | Monitoring land clearing (AT3) | `prac06` |
-| 8 | [07](pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md) | Fire regime: severity, frequency, seasonality (AT3, AT4) | `prac07a`, `prac07b` |
-| 9 | [08](pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) | SAR and water: surface water, Sentinel-1 floods, wetlands, mangroves (AT3, AT4) | `prac08a`–`c` |
-| 10 | [11](pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) | Lidar: GEDI canopy structure and sensor fusion (AT3, AT4) | `prac11` |
-| 10 | [10](pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) | Urban sprawl with Sentinel-1 (AT4) | `prac10` |
-| 11 | [12](pracs/prac12-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (self-paced; optional in AT4) | `prac12` |
-| 12 | [13](pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (self-paced; optional in AT4) | `prac13` |
-| 12 | [09](pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) | Crocodile biomass modelling (self-paced; optional in AT4) | `prac09` |
+| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, CART, SVM) and landscape metrics (AT4) | `prac04a`, `prac04b` |
+| 6–7 | [05](pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) | Change detection: transition matrix, LandTrendr, CCDC (AT2, AT3, AT4) | `prac05a`, `prac05b` |
+| 7 | [06](pracs/prac06-monitoring-land-clearing.md) | Monitoring land clearing (AT2, AT3) | `prac06` |
+| 8 | [07](pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md) | Fire regime: severity, frequency, seasonality (AT2, AT3, AT4) | `prac07a`, `prac07b` |
+| 9 | [08](pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) | SAR and water: surface water, Sentinel-1 floods, wetlands, mangroves (AT2, AT3, AT4) | `prac08a`–`c` |
+| 10 | [11](pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) | Lidar: GEDI canopy structure and sensor fusion (AT4) | `prac11` |
+| 10 | [10](pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) | Urban sprawl with Sentinel-1 (optional extension) | `prac10` |
+| 11 | [12](pracs/prac12-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (Week 11) | `prac12` |
+| 12 | [13](pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (optional extension) | `prac13` |
+| 12 | [09](pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) | Crocodile biomass modelling (optional extension) | `prac09` |
 
 Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) in the Week 2 lab (Prac 01, Activity 1.0) to get your personal Daly tile, years and settings.
 
-- **Summative assessment** (ENV506: four tasks, AT1–AT4, each with its description, weight, ULOs and rubric): [assessments/README.md](assessments/README.md). The ENV306 assessment is being set; the ENV306 pages are frozen until then.
+- **Summative assessment** (ENV506: AT1–AT4, each with its description, weight, ULOs and rubric): [assessments/README.md](assessments/README.md). The ENV306 assessment is being set; the ENV306 pages are frozen until then.
 - **Reading list:** [reference/reading-list.md](reference/reading-list.md)
 - **Article review reading list and summary notes:** [reference/article-review-notes.md](reference/article-review-notes.md)
 - **Datasets and troubleshooting:** [reference/datasets-and-troubleshooting.md](reference/datasets-and-troubleshooting.md)
@@ -80,7 +80,7 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 - **NT throughout:** every prac uses Northern Territory case studies.
 - **Three data families:** optical, SAR and lidar, combined in Prac 11 and used in AT4.
 - **Rigorous science:** significance testing, accuracy assessment, spatial cross-validation and uncertainty run through every prac.
-- **Four assessment tasks on your own tile:** a report on vegetation condition (AT1, Pracs 01–02), an individual presentation on land cover and change (AT2, Pracs 04–05), a group presentation on one kind of disturbance (AT3, Pracs 05–08, 11) and a final scientific report (AT4). Each task uses the pracs taught just before it.
+- **Three assessments on your own tile:** a report on vegetation condition (AT1, Pracs 01–02); a group project in two parts submitted on the same day, a group presentation (AT2) and an individual report (AT3), on clearing, fire or water (Pracs 05–08); and a final individual oral examination (AT4) in Weeks 12–13. Teaching runs in Weeks 1–11.
 - **Choice of environment:** optional Python, R and QGIS versions; the Code Editor remains the main environment.
 - **Consistent structure:** every prac has concept notes, activities, challenge questions, an assessment link and recent readings.
 

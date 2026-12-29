@@ -40,7 +40,7 @@
 
 **Get ready for next week:**
 
-- [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) (rainfall, drought, LST and ET): the climate drivers you will use in AT4.
+- [Prac 03](../pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) (rainfall, drought, LST and ET): the climate drivers you will use in your AT4 oral.
 
 ---
 

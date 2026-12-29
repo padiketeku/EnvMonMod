@@ -3,7 +3,7 @@
 
 # Week 4 · Wednesday 11 August 2027: Climate and hydrology drivers
 
-**Theme.** You link vegetation condition to rainfall, drought, heat and water use for your focus year: the climate evidence for the drivers section of AT4.
+**Theme.** You link vegetation condition to rainfall, drought, heat and water use for your focus year: the climate evidence for the drivers part of your AT4 oral.
 
 **This week you will:**
 
@@ -37,7 +37,7 @@
 
 **Get ready for next week:**
 
-- [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md) (land cover and landscape metrics): the map you present in AT2. Re-read [article review notes](../reference/article-review-notes.md) 1.1 and 1.2, focusing on grain and metric choice.
+- [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md) (land cover and landscape metrics): the land cover map you present in your AT4 oral. Re-read [article review notes](../reference/article-review-notes.md) 1.1 and 1.2, focusing on grain and metric choice.
 
 ---
 

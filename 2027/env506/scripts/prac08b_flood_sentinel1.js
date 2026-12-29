@@ -31,7 +31,7 @@
  *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08, AT3 topic C and AT4 (radar); also supports Prac 09.
+ *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar); also supports Prac 09.
  *
  * KEY GEE IDEAS:
  *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.

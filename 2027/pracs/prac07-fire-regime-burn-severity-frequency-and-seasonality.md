@@ -151,7 +151,7 @@ Map.addLayer(sev, {min: 1, max: 7, palette: sevPal}, 'Severity (Key & Benson)');
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT2, AT3 and AT4.
 
 **Core**
 
@@ -171,8 +171,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT3 topic B (fire regime):** fire frequency, season and severity in your tile over your fire window (MCD64A1 checked against ESA FireCCI51; Activity 7.1b for severity).
-- **AT4 (drivers):** fire is one of the drivers of change; MODIS against FireCCI is a method comparison you can make.
+- **AT2 and AT3, topic B (fire regime):** fire frequency, season and severity in your tile over your fire window (Activity 7.1b for severity); MODIS (MCD64A1) against ESA FireCCI51 is the comparison for AT3.
+- **AT4 (oral, drivers):** fire is one of the drivers of change in your tile.
 
 ## 5. Reading
 
@@ -710,7 +710,7 @@ print('Most recent fire year in AREA (last_fire_year)', lastFireInArea.get('year
 // the number of years (END − START + 1); mean_LDS_share is between 0 and 1.
 
 // ---------- 4b Product comparison: MCD64A1 vs ESA FireCCI51 (START to the earlier of END and 2020) ----------
-// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). AT3 topic B and AT4 use this check for your tile.
+// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). Group topic B (AT2, AT3) and AT4 use this check for your tile.
 // ESA FireCCI51 covers 2001–2020 only, so the comparison stops at 2020.
 var cci = ee.ImageCollection('ESA/CCI/FireCCI/5_1');
 // One feature per year with km² burned by each product, and km² where BOTH say burned (their overlap).

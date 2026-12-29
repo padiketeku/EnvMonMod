@@ -47,7 +47,7 @@
  *   All predictors are resampled to 1 km (SCALE) in EPSG:3577.
  *
  * LINKS: pracs/prac12-species-distribution-modelling-gouldian-finch.md
- *   Feeds Prac 12 (self-paced; optional extra analysis in AT4).
+ *   Feeds Prac 12 (Week 11; optional extra evidence for AT4).
  *
  * KEY GEE IDEAS:
  *   - Building a multi-band predictor stack and fixing its projection and scale (reproject).

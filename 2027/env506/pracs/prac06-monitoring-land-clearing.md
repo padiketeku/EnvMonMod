@@ -133,7 +133,7 @@ clearingYear = clearingYear.selfMask().rename('clear_year');   // selfMask hides
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT2, AT3 and AT4.
 
 **Core**
 
@@ -151,8 +151,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT3 topic A (land clearing and regrowth):** clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`).
-- **AT4 (drivers):** clearing is one of the drivers of change in your tile.
+- **AT2 and AT3, topic A (land clearing and regrowth):** clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`); Hansen GFC against the annual Sentinel-2 rule is one comparison you can make in AT3.
+- **AT4 (oral, drivers):** clearing is one of the drivers of change in your tile.
 
 ## 5. Reading
 
@@ -227,7 +227,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *     29 Jan 2024) that satellite images showed land at Claravale Station cleared, allegedly without a permit, between
  *     June and September 2021, and that a permit for part of the property was then issued retrospectively.
  *
- * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT3 topic A.
+ * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and group topic A (AT2, AT3).
  *
  * KEY GEE IDEAS:
  *   - Grouped reducers: Reducer.sum().group() inside reduceRegion gives area per class (here per year).

@@ -140,7 +140,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (drivers):** rainfall anomalies and drought indices for your tile test whether climate explains the change you report. Give a number for the link (for example a correlation or slope, with its uncertainty).
+- **AT4 (oral, drivers):** rainfall anomalies and drought indices for your tile test whether climate explains the change you report. Give a number for the link (for example a correlation or slope).
 
 ## 5. Reading
 

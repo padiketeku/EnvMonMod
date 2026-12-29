@@ -3,7 +3,7 @@
 
 **Charles Darwin University · 12 teaching weeks, Mon 19 Jul – Fri 15 Oct 2027 (semester break 23–27 Aug) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
-This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **four tasks** on your own tile (AT1 report, AT2 individual presentation, AT3 group presentation, AT4 scientific report): the assessment details give each task's description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists **"ENV506 extra this week"**.
+This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **three parts** on your own tile (AT1 report; AT2 group presentation and AT3 individual report, submitted together; AT4 individual oral examination): the assessment details give each task's description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists **"ENV506 extra this week"**.
 
 ENV306 and ENV506 are taught together in the same lectures and labs, use the same scripts and study tiles, and have the same assessment dates.
 
@@ -21,7 +21,7 @@ Each prac page and each week page shows the ULOs it develops.
 
 ## Start here
 
-- [Weekly guide](weeks/README.md): what to do each week, Week 1 to Week 12.
+- [Weekly guide](weeks/README.md): what to do each week (teaching in Weeks 1–11; AT4 orals in Weeks 12–13).
 - [Assessment details](assessments/README.md) for ENV506.
 - [Schedule](schedule-2027.md): weeks, topics and due dates.
 - Prac pages: in the weekly guide, or in the [pracs](pracs) folder. Code Editor scripts: [scripts](scripts).

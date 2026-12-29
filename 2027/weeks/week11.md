@@ -1,42 +1,39 @@
 [Home](../README.md) · [Weekly guide](README.md) · [← Week 10](week10.md) · [Week 12 →](week12.md)
 
-# Week 11 · Wednesday 6 October 2027: Species distribution modelling
+# Week 11 · Wednesday 6 October 2027: Species distribution modelling, and preparing for AT4
 
-**Theme.** The lab is the first AT3 session (groups 1–5); everyone attends. Prac 12 (species distribution modelling) and Article review 3 are self-paced this week.
+**Theme.** The last teaching week. You model species distributions, the remaining AT2 groups present, and AT2 and AT3 are submitted on Friday.
 
 **This week you will:**
 
-- Explain how habitat condition, fire pattern and predators shape species occurrence (ULO 1).
 - Fit Random Forest and Maxent species distribution models with justified predictors (ULO 3, 4).
 - Evaluate models with spatial-block cross-validation (ULO 4).
 
 **Before class:**
 
-- Groups 1–5: submit your slides and contribution statement in Learnline by 9:00 am.
-- For the self-paced [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md): download the Gouldian finch records from ala.org.au as set out in Activity 12.1, and read [article review notes](../reference/article-review-notes.md) 3.1–3.3.
+- For [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md): download the Gouldian finch records from ala.org.au as set out in Activity 12.1.
+- If your group presents this week: bring your laptops with your saved scripts.
 
-**Lecture:** Species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation.
+**Lecture:** Species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation. Then: preparing your AT4 oral.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT3 group presentations, groups 1–5** (10:00 am – 1:00 pm) | In person, 30 minutes per group. Everyone attends as the audience. |
-| 2 | [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md): species distribution modelling | Activities 12.1–12.2, self-paced: recorded walkthrough in Learnline and a drop-in help session. |
-| 3 | Article review 3: species–landscape relationships ([article review notes](../reference/article-review-notes.md) 3.1–3.3) | Online: post your summary of your assigned article and reply to two classmates in the Learnline discussion by Fri 8 Oct. |
+| 1 | **AT2 group presentations** (remaining groups), in a separate room | 30 minutes per group. Outside your slot, take part in the lab. |
+| 2 | [Prac 12](../pracs/prac12-species-distribution-modelling-gouldian-finch.md): species distribution modelling | Activities 12.1–12.2. |
 
-**Assessment this week:** **AT3 group presentations, groups 1–5, Wed 6 Oct (40 %).** See the [assessment details](../assessments/README.md).
+**Assessment this week:** **AT2 group presentations (remaining groups), Wed 6 Oct. AT2 slides and AT3 report due Fri 8 Oct, 11:59 pm (20 % + 20 %).** See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
-- [ ] AT3 presented (groups 1–5; feedback by Fri 8 Oct), or your group's slides ready (groups 6–9).
-- [ ] Article review 3 posts made.
-- [ ] Optional: Prac 12 records uploaded; RF and Maxent fitted; spatial-block AUC recorded.
+- [ ] AT2 slides and contribution statement submitted (one per group).
+- [ ] AT3 report submitted (Word, 1500 words maximum).
+- [ ] AT4 slides drafted (up to 8); you know your AT4 slot.
 
 **Get ready for next week:**
 
-- **Week 12 lab: AT3 presentations, groups 6–9.**
-- [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) and [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) are self-paced: recorded walkthrough in Learnline and a drop-in help session. For Prac 09, download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: never post them; share only with markers).
+- **No more classes.** AT4 orals run on Wed 13 Oct (Week 12) and Wed 20 Oct (Week 13), in your booked slot. Upload your slides by 9:00 am on your oral day. AT2 and AT3 feedback is returned by Fri 15 Oct.
 
 ---
 

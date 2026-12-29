@@ -2,7 +2,7 @@
 
 # Prac 10: Urban sprawl detection with Sentinel-1
 
-**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep; Activities 10.1–10.2) · **Script:** [`prac10_urban_sprawl_sentinel1.js`](../scripts/prac10_urban_sprawl_sentinel1.js) · **ULOs:** 1, 2, 3, 4
+**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`prac10_urban_sprawl_sentinel1.js`](../scripts/prac10_urban_sprawl_sentinel1.js) · **ULOs:** 1, 2, 3, 4
 
 > **Before you start.**
 >
@@ -83,7 +83,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional extension.
 
 **Core**
 
@@ -102,7 +102,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (radar):** the Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example for cloud-free clearing detection. Your assigned urban site is for practice.
+- **Optional extension:** not required for any task. The Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example as radar evidence in your AT4 oral.
 
 ## 5. Reading
 
@@ -158,7 +158,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).
  *
  * LINKS: pracs/prac10-urban-sprawl-detection-with-sentinel-1.md
- *   Feeds Prac 10, AT3 topic C and AT4 (radar).
+ *   Feeds Prac 10 (optional extension) and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.

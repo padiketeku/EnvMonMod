@@ -11,44 +11,14 @@ def box(ax, x, y, w, h, c, txt, fs=21):
 
 # 1 Six elements, one argument (1720 x 680 px)
 fig = plt.figure(figsize=(17.2, 6.8), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 17.2); ax.set_ylim(0, 6.8); ax.axis('off')
-labs = ['1 Land cover\nand change', '2 Your AT3\ntopic', '3 Drivers', '4 Radar or\nlidar', '5 Method\ncomparison', '6 Recommend-\nation']
-cols = [G, T, O, K, S, R]
+labs = ['1 Land cover\nand change', '2 Your group\ntopic', '3 Drivers', '4 Radar or\nlidar', '5 Recommend-\nation']
+cols = [G, T, O, K, R]
 for i, (l, c) in enumerate(zip(labs, cols)):
-    x = 0.37 + i * 2.69
-    box(ax, x, 3.66, 2.69 if i == 5 else 2.68, 2.04, c, l)
-    if i < 5:
-        ax.add_patch(FancyArrowPatch((x + 1.34, 3.6), (7.4 + i * 0.45, 2.5), arrowstyle='-|>', mutation_scale=28, color=S, lw=2.5))
-ax.add_patch(FancyArrowPatch((15.3, 3.6), (12.1, 1.75), arrowstyle='-|>', mutation_scale=28, color=R, lw=3))
-box(ax, 5.07, 0.65, 7.06, 1.78, R, 'One scientific report on your tile:\nadvice for land managers (with uncertainty)', fs=22)
+    x = 0.6 + i * 3.22
+    box(ax, x, 3.66, 3.0, 2.04, c, l)
+    ax.add_patch(FancyArrowPatch((x + 1.5, 3.6), (7.4 + i * 0.6, 2.5), arrowstyle='-|>', mutation_scale=28, color=S, lw=2.5))
+box(ax, 4.57, 0.65, 8.06, 1.78, R, 'Your AT4 oral: 15 minutes on your tile\n(10 presenting, 5 questions)', fs=22)
 fig.savefig('elements_2027.png', dpi=100, transparent=False, facecolor='white'); plt.close(fig)
-
-# 2 Numbers must agree (1639 x 604 px)
-fig = plt.figure(figsize=(16.39, 6.04), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 16.39); ax.set_ylim(0, 6.04); ax.axis('off')
-box(ax, 0.36, 2.14, 4.48, 1.9, G, 'AT2: woodland\n12,400 ha (2024)')
-box(ax, 5.96, 2.14, 4.48, 1.9, T, 'AT3: cleared\n860 ha (2019–23)')
-box(ax, 11.56, 2.14, 4.48, 1.9, R, 'AT4: 6.9 %\nof woodland lost')
-for x0, x1 in ((4.88, 5.9), (10.48, 11.5)):
-    ax.add_patch(FancyArrowPatch((x0, 3.1), (x1, 3.1), arrowstyle='-|>', mutation_scale=26, color=S, lw=4))
-ax.text(8.2, 0.88, 'Same numbers in AT2, AT3 and your AT4 report (or explain the change)', ha='center', va='center', fontsize=20, color='black')
-ax.text(16.03, 0.3, 'Illustrative numbers', ha='right', va='center', fontsize=16, color=S, style='italic')
-fig.savefig('numbers_2027.png', dpi=100, facecolor='white'); plt.close(fig)
-
-# 3 Word budget for the 3000-word ENV506 report (1386 x 680 px)
-secs = ['Abstract', 'Introduction', 'Methods', 'Results', 'Discussion', 'Conclusion and\nrecommendation']
-words = [200, 450, 650, 700, 700, 300]
-assert sum(words) == 3000
-fig, ax = plt.subplots(figsize=(13.86, 6.8), dpi=100)
-ax.barh(range(len(secs))[::-1], words, color=O, height=0.62)
-for i, w in zip(range(len(secs))[::-1], words):
-    ax.text(w + 12, i, str(w), va='center', fontsize=17, color=K)
-ax.set_yticks(range(len(secs))[::-1]); ax.set_yticklabels(secs, fontsize=19, color=K)
-ax.set_xlabel('Suggested words (ENV506 AT4, 3000 words ± 10 %)', fontsize=19, color=K); ax.tick_params(axis='x', labelsize=17)
-ax.set_xlim(0, 850)
-for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
-for sp in ('left', 'bottom'): ax.spines[sp].set_color(S)
-fig.text(0.985, 0.02, 'Suggested split only; references and the appendix are outside the limit', ha='right', fontsize=13, color=S, style='italic')
-fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig('budget_2027.png', dpi=100, facecolor='white'); plt.close(fig)
-print('ok')
 
 # 4 Week 4: from pracs to Element 3 (1560 x 560 px)
 fig = plt.figure(figsize=(15.6, 5.6), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 15.6); ax.set_ylim(0, 5.6); ax.axis('off')
@@ -59,17 +29,6 @@ for i, (l, c) in enumerate(zip(labs, [G, T, O, K, R])):
     if i < 4:
         ax.add_patch(FancyArrowPatch((x + 2.36, 2.8), (x + 2.88, 2.8), arrowstyle='-|>', mutation_scale=24, color=S, lw=4))
 fig.savefig('w4_element3_2027.png', dpi=100, facecolor='white'); plt.close(fig)
-
-# 6 Week 12: a week to submission (1720 x 560 px)
-fig = plt.figure(figsize=(17.2, 5.6), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 17.2); ax.set_ylim(0, 5.6); ax.axis('off')
-labs = ['Finish results\nand figures', 'Methods and\nResults', 'Intro, Discussion,\nrecommendation', 'Check and\nsubmit 11:59 pm']
-days = ['Sat–Sun\n16–17 Oct', 'Mon–Tue\n18–19 Oct', 'Wed–Thu\n20–21 Oct', 'Fri 22 Oct']
-for i, (l, dd, c) in enumerate(zip(labs, days, [G, T, O, R])):
-    x = 0.37 + i * 4.12
-    box(ax, x, 2.23, 4.03, 2.18, c, l, fs=21)
-    ax.text(x + 2.0, 1.4, dd, ha='center', va='center', fontsize=19, color='black')
-fig.savefig('w2s_2027.png', dpi=100, facecolor='white'); plt.close(fig)
-print('ok2')
 
 # 7 Week 12: carry uncertainty through (1212 x 620 px); illustrative numbers as in the 2026 figure
 fig, ax = plt.subplots(figsize=(12.12, 6.2), dpi=100)
@@ -85,7 +44,7 @@ fig.tight_layout(); fig.savefig('uncertainty_2027.png', dpi=100, facecolor='whit
 
 # 8 Week 12: from evidence to recommendation (1679 x 560 px)
 fig = plt.figure(figsize=(16.79, 5.6), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 16.79); ax.set_ylim(0, 5.6); ax.axis('off')
-labs = ['Evidence from\nparts 1–5', 'How certain?\n(accuracy, CIs,\nlimitations)', 'Options for the\ndecision-maker', 'Recommendation\n(named decision)', 'What to monitor\nnext']
+labs = ['Evidence from\nparts 1–4', 'How certain?\n(accuracy, CIs,\nlimitations)', 'Options for the\ndecision-maker', 'Recommendation\n(named decision)', 'What to monitor\nnext']
 for i, (l, c) in enumerate(zip(labs, [G, T, O, K, R])):
     x = 0.5 + i * 3.2
     box(ax, x, 1.55, 2.75, 2.5, c, l, fs=18)

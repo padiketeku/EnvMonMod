@@ -132,7 +132,7 @@ var flood = ratio.lt(dbToLin(DIFF_T_DB)).and(after.lt(dbToLin(WATER_T_DB)));   /
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT2, AT3 and AT4.
 
 **Core**
 
@@ -150,8 +150,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT3 topic C (surface water and floods):** wet-season inundation in your tile and its change between years (Activity 8.2 step 8).
-- **AT4 (radar):** Sentinel-1, in linear units, is one way to add radar evidence to your report.
+- **AT2 and AT3, topic C (surface water and floods):** wet-season inundation in your tile and its change between years (Activity 8.2 step 8); Landsat surface water (JRC) against Sentinel-1 is the comparison for AT3.
+- **AT4 (oral, radar):** Sentinel-1, in linear units, is one way to add radar evidence.
 
 ## 5. Reading
 
@@ -204,7 +204,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08, AT3 topic C and AT4 (radar).
+ *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Using a ready-made global product (JRC) and its band meanings and class codes.
@@ -385,7 +385,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_a
  *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08, AT3 topic C and AT4 (radar); also supports Prac 09.
+ *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar); also supports Prac 09.
  *
  * KEY GEE IDEAS:
  *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.
@@ -625,7 +625,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  *     30 m, 2013–present (used here for 2014–2024).
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   Feeds Prac 08, AT3 topic C and AT4 (radar).
+ *   Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.

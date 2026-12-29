@@ -174,7 +174,7 @@ print('Most recent fire year in AREA (last_fire_year)', lastFireInArea.get('year
 // the number of years (END − START + 1); mean_LDS_share is between 0 and 1.
 
 // ---------- 4b Product comparison: MCD64A1 vs ESA FireCCI51 (START to the earlier of END and 2020) ----------
-// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). AT3 topic B and AT4 use this check for your tile.
+// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). Group topic B (AT2, AT3) and AT4 use this check for your tile.
 // ESA FireCCI51 covers 2001–2020 only, so the comparison stops at 2020.
 var cci = ee.ImageCollection('ESA/CCI/FireCCI/5_1');
 // One feature per year with km² burned by each product, and km² where BOTH say burned (their overlap).

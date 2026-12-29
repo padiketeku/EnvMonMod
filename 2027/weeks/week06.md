@@ -2,7 +2,7 @@
 
 # Week 6 · Wednesday 1 September 2027: Change detection
 
-**Theme.** You measure change between two dates in your own tile with a transition matrix, and learn where the uncertainty of change maps comes from. Your transition matrix completes your AT2 material, and you join your AT3 group.
+**Theme.** You measure change between two dates in your own tile with a transition matrix, and learn where the uncertainty of change maps comes from. Your transition matrix is the change part of your AT4 oral. You also join your group for AT2 and AT3.
 
 **This week you will:**
 
@@ -19,16 +19,15 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): bi-temporal change and **your transition matrix** | Activity 5.1. Export the matrix: it is part of AT2. |
-| 2 | AT3 groups | Meet your group of 2–3 (formed in this lab) and choose your topic: land clearing, fire, water or canopy structure. See AT3 in the [assessment details](../assessments/README.md). |
+| 1 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): bi-temporal change and **your transition matrix** | Activity 5.1. Export the matrix: you present it in AT4. |
+| 2 | AT2/AT3 groups | Meet your group of 2–3 (formed in this lab) and choose your topic: land clearing, fire or water. See AT2 and AT3 in the [assessment details](../assessments/README.md). |
 
-**Assessment this week:** No deadline this week. **AT2 presentations start next week** (booked slots in the Week 7, 8 and 9 labs). AT3 groups and slots are posted in Learnline by Fri 3 Sep.
+**Assessment this week:** No deadline this week. Groups and AT2 presentation slots are posted in Learnline by Fri 3 Sep.
 
 **End-of-week checklist:**
 
 - [ ] Transition matrix exported (hectares, 7 classes: Tree cover, Shrub/grass, Cropland, Built-up, Bare, Water, Mangrove).
-- [ ] AT2 slides drafted: map, accuracy, classifier comparison, landscape metrics, transition matrix.
-- [ ] AT3 group joined and topic chosen.
+- [ ] Group joined and topic chosen (AT2/AT3).
 
 **Get ready for next week:**
 

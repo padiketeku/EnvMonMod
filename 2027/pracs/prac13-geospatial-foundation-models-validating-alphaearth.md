@@ -2,7 +2,7 @@
 
 # Prac 13: Geospatial foundation models: validating AlphaEarth
 
-**When:** [Week 12](../weeks/week12.md): recorded lecture (introduction to geospatial foundation models; watch before the lab) and lab (Wed 13 Oct; Activities 13.1–13.2; Activity 13.3 can be finished after class); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js) · **ULOs:** 2, 3, 4
+**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js) · **ULOs:** 2, 3, 4
 
 **Also available in:** Python [`prac13_alphaearth_foundation_model.py`](../alternatives/python/prac13_alphaearth_foundation_model.py) · R [`prac13_alphaearth_foundation_model.R`](../alternatives/r/prac13_alphaearth_foundation_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -105,7 +105,7 @@ var change = eA.multiply(e).reduce('sum').rename('dot_' + YEAR_A + '_' + YEAR_B)
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for optional extra evidence in your AT4 oral.
 
 **Core**
 
@@ -123,7 +123,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Self-paced (Week 12):** not required. You may use AlphaEarth embeddings in AT4 as an additional analysis, tested against your land cover map with a conventional baseline.
+- **Optional extension:** not required for any task. You may use AlphaEarth embeddings as extra evidence in your AT4 oral, tested against your land cover map.
 
 ## 5. Reading
 
@@ -191,7 +191,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World 'built' probability, 10 m, May–Oct of YEAR_A and YEAR_B (change check).
  *
  * LINKS: pracs/prac13-geospatial-foundation-models-validating-alphaearth.md
- *   Feeds Prac 13 (self-paced; optional extra analysis in AT4).
+ *   Feeds Prac 13 (optional extension; extra evidence for AT4).
  *
  * KEY GEE IDEAS:
  *   - Image band maths across all 64 bands (multiply then reduce('sum') = dot product per pixel).

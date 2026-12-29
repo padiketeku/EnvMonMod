@@ -298,7 +298,7 @@ WEEK_ULO_506 = {
     'Explain why remote sensing is central to landscape ecology': '1', 'Apply the main image processing steps': '2',
     'Build an NDVI time series': '2', 'Run `prac00`': '2', 'Discuss how remote sensing supports landscape ecology': '1, 4',
     "Calculate Sen's slope": '2', 'Fit a harmonic seasonality model': '2, 3',
-    'Calculate rainfall anomalies': '2', 'Interpret land surface temperature': '1, 2', 'Plan the figures your project needs': '4, 5',
+    'Calculate rainfall anomalies': '2', 'Interpret land surface temperature': '1, 2', 'Plan the figures your project needs': '4, 5', 'Present how your tile has changed and why': '1, 2, 5', 'Justify your methods and explain your own code': '2, 3',
     'Classify land cover with Random Forest': '2, 3', 'Calculate landscape metrics': '1, 2',
     'Build and interpret a land cover transition matrix': '2', 'Explain sources of uncertainty': '1',
     'Map disturbance history and regrowth': '2, 3', 'Map clearing with Hansen GFC': '2',
@@ -345,8 +345,8 @@ def readme(lvl):
                'not shown here and is not expected of you.')
         extra = ''
     else:
-        who = ('This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **four tasks** on your own '
-               'tile (AT1 report, AT2 individual presentation, AT3 group presentation, AT4 scientific report): the assessment details '
+        who = ('This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **three parts** on your own '
+               'tile (AT1 report; AT2 group presentation and AT3 individual report, submitted together; AT4 individual oral examination): the assessment details '
                'give each task\'s description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this '
                'prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists '
                '**"ENV506 extra this week"**.')
@@ -367,7 +367,7 @@ ENV306 and ENV506 are taught together in the same lectures and labs, use the sam
 
 {ulos}## Start here
 
-- [Weekly guide](weeks/README.md): what to do each week, Week 1 to Week 12.
+- [Weekly guide](weeks/README.md): what to do each week (teaching in Weeks 1–11; AT4 orals in Weeks 12–13).
 - [Assessment details](assessments/README.md) for ENV{lvl}.
 - [Schedule](schedule-2027.md): weeks, topics and due dates.
 - Prac pages: in the weekly guide, or in the [pracs](pracs) folder. Code Editor scripts: [scripts](scripts).

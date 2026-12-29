@@ -2,7 +2,7 @@
 
 # Prac 09: Crocodile biomass modelling with SAR floodplain inundation
 
-**When:** [Week 12](../weeks/week12.md) lab (Wed 13 Oct; Activity 9.0, then the model); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac09_crocodile_biomass.js`](../scripts/prac09_crocodile_biomass.js) · **ULOs:** 1, 2, 3, 4
+**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). The data come from Learnline only (restricted). · **Script:** [`prac09_crocodile_biomass.js`](../scripts/prac09_crocodile_biomass.js) · **ULOs:** 1, 2, 3, 4
 
 > **Before you start.**
 >
@@ -141,7 +141,7 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional additional analysis in AT4 (if you do the optional group poster, its Q&A is practice for AT3).
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for optional extra evidence in your AT4 oral (if you do the optional group poster, its Q&A is practice for AT3).
 
 **Core**
 
@@ -161,7 +161,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Self-paced (Week 12):** not required. You may use the crocodile biomass model in AT4 as an additional analysis, evaluated against a simpler alternative.
+- **Optional extension:** not required for any task. You may use the crocodile biomass model as extra evidence in your AT4 oral.
 
 ## 5. Reading
 
@@ -249,7 +249,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - AU/GA/DEM_1SEC/v10/DEM-H — Geoscience Australia hydrologically enforced DEM, 1 arc-second (~30 m).
  *
  * LINKS: pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md
- *   Feeds Prac 09 (self-paced; optional extra analysis in AT4). Restricted data from Learnline.
+ *   Feeds Prac 09 (optional extension; extra evidence for AT4). Restricted data from Learnline.
  *
  * KEY GEE IDEAS:
  *   - Loading your own uploaded assets (FeatureCollection from an asset path).

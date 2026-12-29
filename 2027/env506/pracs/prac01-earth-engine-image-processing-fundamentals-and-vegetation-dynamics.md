@@ -379,8 +379,8 @@ print('AlphaEarth years (Prac 13)', alphaPair);
 print('Focal river system (Prac 09)', crocRiver);
 print('Urban site and years (Prac 10)', urbanSite, urbanPair);
 // TILE_ID is your tile index written with 3 digits, e.g. tile 7 → "DALY-007".
-// Your AT2 slot (booked by Fri 20 Aug) and your AT3 group and slot (posted by Fri 3 Sep) are in Learnline.
-print('AT2 slot and AT3 group', 'see Learnline (AT2 booking by Fri 20 Aug; AT3 groups by Fri 3 Sep)');
+// Your AT2/AT3 group and AT2 slot (posted by Fri 3 Sep) and your AT4 slot (booked by Fri 1 Oct) are in Learnline.
+print('AT2/AT3 group and AT4 slot', 'see Learnline (groups by Fri 3 Sep; AT4 booking by Fri 1 Oct)');
 var TILE_ID = ee.String('DALY-').cat(tileIndex.int().format('%03d'));
 print('Your TILE_ID (label every figure with it and your student ID)', TILE_ID);
 // Allocation code = tile index × 1000 + (last two digits of focus year) × 10 + change gap. Staff use it to check your allocation.

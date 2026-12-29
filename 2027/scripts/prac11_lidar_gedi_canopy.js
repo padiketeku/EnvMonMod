@@ -43,7 +43,7 @@
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).
  *
  * LINKS: pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
- *   Feeds Prac 11, AT3 topic D and AT4 (lidar).
+ *   Feeds Prac 11 and AT4 (lidar).
  *
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
@@ -362,9 +362,9 @@ Export.image.toDrive({image: heightMap.float(), description: 'Prac11_canopy_heig
 /*
 //--------------------------------------------------
 
-// ---------- 6 GEDI canopy height by land cover class in AREA (AT3 topic D, AT4) ----------
+// ---------- 6 GEDI canopy height by land cover class in AREA (AT4 lidar) ----------
 // Uses only real GEDI measurements (no model): the quality-filtered rh98 footprints (gediH, section 2) inside AREA,
-// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the canopy table for your tile (AT3 topic D, AT4).
+// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the canopy table for your tile (AT4 lidar).
 // WorldCover is a 2021 map, inside the GEDI period (2019–2023) used here.
 var WC_NAMES = ee.Dictionary({'10': 'Tree cover', '20': 'Shrubland', '30': 'Grassland', '40': 'Cropland',
   '50': 'Built-up', '60': 'Bare / sparse vegetation', '70': 'Snow and ice', '80': 'Permanent water bodies',

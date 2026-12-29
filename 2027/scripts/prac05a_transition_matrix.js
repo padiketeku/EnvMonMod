@@ -1,4 +1,4 @@
-/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (AT2)
+/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (AT4)
  * ENV306/506 Environmental Monitoring and Modelling (2027)
  * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your change-detection years (MY_CHANGE_YEAR_A,
  *         MY_CHANGE_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
@@ -6,7 +6,7 @@
  * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →
  *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model
  *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.
- * Your matrix is a learning activity and is part of AT2 (individual presentation).
+ * Your matrix is a learning activity and is part of your AT4 oral.
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?
@@ -40,7 +40,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md
- *   Assessment: Prac 05; AT2 (your transition matrix).
+ *   Assessment: Prac 05; AT4 (your transition matrix).
  *
  * KEY GEE IDEAS:
  *   - Post-classification comparison: classify each date, then compare the maps pixel by pixel.

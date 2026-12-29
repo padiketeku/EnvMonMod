@@ -16,7 +16,7 @@ HEAD = """**{unit} Environmental Monitoring and Modelling**
 
 Summative assessment: task details
 
-Charles Darwin University · Semester 2, 2027 · Wednesday classes 9:00 am – 1:00 pm Darwin time, 21 July – 13 October 2027
+Charles Darwin University · Semester 2, 2027 · Wednesday classes 9:00 am – 1:00 pm Darwin time, 21 July – 6 October 2027 (ENV506 AT4 orals 13 and 20 October)
 
 {aqf}
 

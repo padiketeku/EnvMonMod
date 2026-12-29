@@ -132,7 +132,7 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **AT1 (report, due Week 3):** the trend and significance maps for your tile, with the area greening and browning (Activity 2.1 step 5).
-- **AT4:** trends and seasonality help explain change in your tile; Sen's slope against least squares is a method comparison you can make.
+- **AT4 (oral):** trends and seasonality help explain the drivers of change in your tile.
 
 ## 5. Reading
 

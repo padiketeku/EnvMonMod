@@ -87,7 +87,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | 6 | `3 Training data: sample predictors at GEDI footprints` | Console: `GEDI footprints with predictors: train / test`, `Training rh98 range (m): min, max` |
 | 7 | `3b Model comparison: which sensors predict canopy height best?` | Console: five lines ending `: RMSE (m), R²` (`Optical only`, `C-band SAR only (Sentinel-1)`, `L-band SAR only (PALSAR-2)`, `SAR only (C + L band)`, `Optical + SAR + terrain`), the charts `Observed GEDI rh98 vs predicted (m)` and `B: Hold-out residuals, observed − predicted (m)`. Map (off): `B: Hold-out residuals, observed − predicted (m)` |
 | 8 | `4 Wall-to-wall canopy height map` (and `5 Export`) | Map: `B: Predicted canopy height 10 m (m)`. Tasks tab: `Prac11_canopy_height_example` |
-| 9 | `6 GEDI canopy height by land cover class in AREA (AT3 topic D, AT4)` | Console: `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` with a table, and `6: Total quality-filtered GEDI footprints in AREA` |
+| 9 | `6 GEDI canopy height by land cover class in AREA (AT4 lidar)` | Console: `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` with a table, and `6: Total quality-filtered GEDI footprints in AREA` |
 
 **Activity 11.1 – Explore GEDI.**
 
@@ -113,12 +113,12 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 **Activity 11.3 – Canopy height by land cover in your tile** (assessment work: can be finished after class).
 
-1. Delete marker 9 (above `6 GEDI canopy height by land cover class in AREA (AT3 topic D, AT4)`), and make sure markers 1–8 are deleted too (otherwise section 6 is still switched off). Set `USE_MY_TILE = true` and click **Run**.
+1. Delete marker 9 (above `6 GEDI canopy height by land cover class in AREA (AT4 lidar)`), and make sure markers 1–8 are deleted too (otherwise section 6 is still switched off). Set `USE_MY_TILE = true` and click **Run**.
 2. Read `Running on`: it should show your tile ID (the same as in prac00). The red `AREA outline` is your tile.
-3. Read the table under `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` and `6: Total quality-filtered GEDI footprints in AREA`. Record the table in your results log: it is the canopy summary for AT3 topic D and AT4 of GEDI canopy height by land cover class for your tile. These are measured GEDI heights (no model).
+3. Read the table under `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` and `6: Total quality-filtered GEDI footprints in AREA`. Record the table in your results log: it is the canopy summary for your AT4 oral of GEDI canopy height by land cover class for your tile. These are measured GEDI heights (no model).
    - Check: the `n_footprints` column adds up to about `6: Total quality-filtered GEDI footprints in AREA`. A class with only a few footprints gives an unreliable mean: report `n_footprints` beside every mean.
    - Known limitation: WorldCover is a 2021 map; GEDI footprints are from April 2019 to March 2023.
-4. The model sections also re-run for your tile (the `: RMSE (m), R²` lines and `B: Predicted canopy height 10 m (m)`); you may use them, but the table in step 3 is what AT3 topic D and AT4 use. The export is now `Prac11_canopy_height_mytile`.
+4. The model sections also re-run for your tile (the `: RMSE (m), R²` lines and `B: Predicted canopy height 10 m (m)`); you may use them, but the table in step 3 is what your AT4 oral uses. The export is now `Prac11_canopy_height_mytile`.
 5. Judge what canopy height adds to your analysis, and which GEDI products (rh98 here, or L2B; see the reading link below) would best describe habitat complexity in your tile.
 
 > **Reading link (notes 1.3 and 3.1).** Stobo-Wilson et al. found that habitat complexity, much of it in the ground and shrub layers, shaped feral cat occurrence and native mammal richness. GEDI rh98 describes the top of the canopy; GEDI L2B products (canopy cover, plant area index and foliage height diversity) describe the vertical profile. Use this in Activity 11.3, step 5.
@@ -138,7 +138,7 @@ var best = fitAndTest(bands, 'Optical + SAR + terrain');
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.
 
 **Core**
 
@@ -155,8 +155,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT3 topic D (canopy structure):** GEDI canopy height by land cover in your tile, and its link to clearing or fire (Activity 11.3).
-- **AT4 (lidar):** GEDI is one way to add lidar evidence to your report; the fusion model compared with a simpler model is a method comparison you can make.
+- **AT4 (oral, lidar):** GEDI canopy height by land cover in your tile (Activity 11.3) is one way to add lidar evidence.
 
 ## 5. Reading
 
@@ -223,7 +222,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).
  *
  * LINKS: pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
- *   Feeds Prac 11, AT3 topic D and AT4 (lidar).
+ *   Feeds Prac 11 and AT4 (lidar).
  *
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
@@ -542,9 +541,9 @@ Export.image.toDrive({image: heightMap.float(), description: 'Prac11_canopy_heig
 /*
 //--------------------------------------------------
 
-// ---------- 6 GEDI canopy height by land cover class in AREA (AT3 topic D, AT4) ----------
+// ---------- 6 GEDI canopy height by land cover class in AREA (AT4 lidar) ----------
 // Uses only real GEDI measurements (no model): the quality-filtered rh98 footprints (gediH, section 2) inside AREA,
-// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the canopy table for your tile (AT3 topic D, AT4).
+// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the canopy table for your tile (AT4 lidar).
 // WorldCover is a 2021 map, inside the GEDI period (2019–2023) used here.
 var WC_NAMES = ee.Dictionary({'10': 'Tree cover', '20': 'Shrubland', '30': 'Grassland', '40': 'Cropland',
   '50': 'Built-up', '60': 'Bare / sparse vegetation', '70': 'Snow and ice', '80': 'Permanent water bodies',

@@ -268,7 +268,7 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 - Most clearing in the Northern Territory went through assessment, but assessed clearing was almost always approved, so better compliance alone may not reduce clearing rates. In Queensland, most clearing was exempt from assessment under state law.
 - Agricultural development, especially pasture for beef cattle, was a major driver of clearing.
 
-**Link to the NT and this unit.** Clearing for agriculture in the Daly catchment is the focus of Prac 06 and of AT3 topic A. This paper shows what happens next with clearing maps: they are compared with permits and threatened species habitat to test whether the law is working. Think about how your own clearing estimate could support (or fail to support) a decision by the hypothetical Daly advisory group.
+**Link to the NT and this unit.** Clearing for agriculture in the Daly catchment is the focus of Prac 06 and of group topic A (AT2, AT3). This paper shows what happens next with clearing maps: they are compared with permits and threatened species habitat to test whether the law is working. Think about how your own clearing estimate could support (or fail to support) a decision by the hypothetical Daly advisory group.
 
 **Limitations to think about.** Only clearing larger than 20 ha was assessed, so small or incremental clearing is missed. "Potentially non-compliant" is based on public records, which may be incomplete; it is not a legal finding. Results depend on the accuracy of the satellite clearing maps and on separating clearing from fire or regrowth.
 
