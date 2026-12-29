@@ -249,7 +249,10 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <p><em>Your tile (assessment work: can be finished after class):</em></p>
 <ol start="8" type="1">
-<li><p>Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. Repeat steps 2–6 and record the results for your tile. <strong>Check:</strong> <code>Running on</code> shows your tile ID (<code>DALY-…</code>, the same as in <code>prac00</code>) and <code>Study area (ha)</code> is about 40,000 (a 20 km tile is 400 km²). A class that does not occur in your tile (for example Mangrove inland) has no points in <code>Points per class</code>; its row in the confusion matrix is then all zeros.</p></li>
+<li><p>Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. Repeat steps 2–6 and record the results for your tile.</p>
+<ul>
+<li><strong>Compare with your tile profile</strong> (Week 2, <code>prac00</code> section 4b, Prac 01 Activity 1.0 step 4). Turn each class in <code>Mapped area by class (ha), RF</code> into a % of <code>Study area (ha)</code> and set it beside your WorldCover profile. Add Shrubland, Grassland and Herbaceous wetland together to match class 1 (Shrub/grass). Record any class that differs by more than 5 percentage points, and use the imagery to decide which map is closer. If the dominant surface type of your tile changes, update your tile description in your results log. <strong>Check:</strong> <code>Running on</code> shows your tile ID (<code>DALY-…</code>, the same as in <code>prac00</code>) and <code>Study area (ha)</code> is about 40,000 (a 20 km tile is 400 km²). A class that does not occur in your tile (for example Mangrove inland) has no points in <code>Points per class</code>; its row in the confusion matrix is then all zeros.</li>
+</ul></li>
 <li><p><strong>Required: your own training polygons</strong> (at least 30 in total). With <code>USE_MY_TILE = true</code> and the 'Study area outline' on the Map:</p>
 <ol type="1">
 <li>Hover over <strong>Geometry Imports</strong> at the top left of the Map and click <strong>+ new layer</strong>. (No Geometry Imports box yet? Draw your first polygon as in 3; a layer named <code>geometry</code> appears.)</li>
