@@ -33,7 +33,7 @@
   - **AT2:** your proposal needs a multi-sensor design (optical, SAR and lidar).
   - 3 extension questions in section 3 (practice; not marked on their own).
 - [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md):
-  - **AT4 elective (d), if you choose it:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (section 4 of this page).
+  - **AT4 elective (d), if you choose it:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (AT4 ENV506 item 7).
   - **AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.
   - 3 extension questions in section 3 (practice; not marked on their own).
 

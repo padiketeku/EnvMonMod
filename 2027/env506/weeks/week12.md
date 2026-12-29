@@ -33,7 +33,7 @@
   - **AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.
   - 3 extension questions in section 3 (practice; not marked on their own).
 - [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md):
-  - **AT4 elective (c), if you choose it:** river effects, lags, a zone-design sensitivity test, and an optical vs SAR comparison (section 4 of this page).
+  - **AT4 elective (c), if you choose it:** river effects, lags, a zone-design sensitivity test, and an optical vs SAR comparison (AT4 ENV506 item 7).
   - **AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.
   - 5 extension questions in section 3 (practice; not marked on their own).
 

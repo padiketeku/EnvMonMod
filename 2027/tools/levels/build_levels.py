@@ -106,7 +106,6 @@ def script_title(js, lvl):
 # -------------------------------------------------------------------------------------------- prac pages
 # What ENV506 students must do beyond the core, by prac. Written from the ENV506 requirements in
 # assessments/README.md (AT1 ENV506 bullet; AT2 ENV506 list; AT3 ENV506 items 1-4; AT4 "all six parts" and items 1-6).
-# Pracs 09 and 10 also state ENV506 elective requirements in their section 4 (not in the assessment details).
 # Keep in step with those pages when the requirements change.
 REQ_506 = {
     '01': [],
@@ -125,9 +124,9 @@ REQ_506 = {
     '07': ['**AT4 Part 3:** the fire evidence for your attribution analysis (how much of the change is associated with climate, fire and clearing, with effect sizes).'],
     '08': ['**AT4 Part 4 is required for you** (ENV306 students choose Part 4 or an elective): Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection.',
            '**AT2:** your proposal needs a multi-sensor design (optical, SAR and lidar).'],
-    '09': ['**AT4 elective (c), if you choose it:** river effects, lags, a zone-design sensitivity test, and an optical vs SAR comparison (section 4 of this page).',
+    '09': ['**AT4 elective (c), if you choose it:** river effects, lags, a zone-design sensitivity test, and an optical vs SAR comparison (AT4 ENV506 item 7).',
            '**AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.'],
-    '10': ['**AT4 elective (d), if you choose it:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (section 4 of this page).',
+    '10': ['**AT4 elective (d), if you choose it:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (AT4 ENV506 item 7).',
            '**AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.'],
     '11': ['**AT4 Part 4 is required for you** (ENV306 students choose Part 4 or an elective): GEDI canopy height or biomass by land cover class; with Prac 08 this is where you meet the multi-sensor requirement.',
            '**AT2:** your proposal needs a multi-sensor design (optical, SAR and lidar).'],

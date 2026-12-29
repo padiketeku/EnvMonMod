@@ -8,7 +8,7 @@
 > **ENV506: what is extra for you in this prac.**
 >
 > *Needed for your assessments:*
-> - **AT4 elective (d), if you choose it:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (section 4 of this page).
+> - **AT4 elective (d), if you choose it:** add Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (AT4 ENV506 item 7).
 > - **AT4 Part 5, if this is your elective:** carry your Part 1 area-adjusted accuracy into the elective estimates.
 >
 > *Extension questions:* 3 in section 3 (practice for your assessments; not submitted or marked on their own).

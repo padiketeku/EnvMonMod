@@ -69,7 +69,7 @@ No take-home task can be made completely "AI-proof". This design follows TEQSA's
 
 **Restricted data:** the crocodile survey data and floodplain shapefiles come from Learnline only. Students must not post them publicly, and should share their assets only with markers.
 
-**Grade bands:** HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %.
+**Grade bands:** HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. The marking criteria for each task are in Learnline.
 
 ## AT1 — Critical assessment: short answers (10 %), from Pracs 04–05, supervised
 
@@ -148,6 +148,7 @@ The appendix contains the script link, results log and check values, process evi
   4. a scale analysis (e.g. tile vs catchment, or 30 m vs 250 m) interpreted through landscape-ecology theory;
   5. a policy evaluation of the named NT decision;
   6. advice on the monitoring program: what to measure, how often and at what resolution, and how far the results can be relied on for decisions.
+  7. for elective (c), crocodile biomass: river effects, lags, a zone-design sensitivity test, and an optical vs SAR comparison (Prac 09); for elective (d), urban expansion: Sentinel-1 + Sentinel-2 fusion, LEI analysis and a threshold sensitivity test (Prac 10).
 
 Numbers reused across parts must agree; explain any difference.
 
