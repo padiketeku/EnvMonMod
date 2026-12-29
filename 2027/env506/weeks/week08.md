@@ -12,17 +12,16 @@
 
 **Before class:**
 
-- Watch the recorded Week 8 lecture (Learnline).
 - Read [article review notes](../reference/article-review-notes.md) 2.1–2.4 and 3.3 for Article review 2 and [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md).
-- Groups 4–6: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.
+- Groups 4–6: submit your one-page methods summary in Learnline by 9:00 am, and bring your saved scripts and results log to your AT2 slot.
 
-**Lecture:** Recorded lecture (AT2 session 2 runs during class time): fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.
+**Lecture:** Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT2 oral defence, session 2 (groups 4–6)**, 9:00 am – 1:00 pm, in a separate room | 30-minute booked slots. Outside your slot, take part in the lab. |
+| 1 | **AT2 oral defence, session 2 (groups 4–6)**, 10:00 am – 1:00 pm, in a separate room | 15-minute booked slots (10 minutes presenting, 5 minutes questions). Outside your slot, take part in the lab. |
 | 2 | [Prac 07](../pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md): fire regime | Activities 7.1, 7.1b and 7.2, including Activity 7.1b step 5 and Activity 7.2 step 6 for your tile (`USE_MY_TILE = true`). |
 | 3 | Article review 2: land clearing and fire in northern Australia ([article review notes](../reference/article-review-notes.md) 2.1–2.4) | Small-group discussion, then wrap-up. |
 

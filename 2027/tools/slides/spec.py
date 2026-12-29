@@ -118,7 +118,7 @@ W[5] = dict(name='Land cover and landscape pattern', slides=[
                'Week 5 is about land cover and landscape pattern. The lecture covers machine learning classification, how to test the accuracy of a map, '
                'and how to measure its pattern with landscape metrics. In the lab you classify your own tile, draw your own training polygons and calculate '
                'landscape metrics: this is the baseline, Element 1, of your project. ENV506 students, your proposal feedback comes back this Friday, '
-               'and you book your oral defence slot by then.')),
+               'and you book your oral defence slot by then. Next week is the semester break.')),
  (3, 3, {}), (3, 4, {}), (3, 5, {}), (3, 6, {}), (3, 7, {}),
  (3, 8, {'script_sub': [('In your assessments, report the adjusted area and its interval, not just the pixel count. That interval is the uncertainty you will carry into later parts of AT4.',
                          'In your project, report the adjusted area and its interval, not just the pixel count. That interval is the uncertainty you carry into every later element.')]}), (3, 9, {}), (3, 10, {}),
@@ -126,13 +126,14 @@ W[5] = dict(name='Land cover and landscape pattern', slides=[
  (3, 12, {}), (3, 15, {}), (3, 16, {}),
  (3, 17, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (3, 18, before(['Export your land cover map and error matrix (Element 1)', 'Note two landscape metrics for your tile',
-                 'ENV506: book your AT2 slot by Fri 20 Aug'],
+                 'ENV506: book your AT2 slot by Fri 20 Aug · Break 23–27 Aug'],
                 'Before next week, export your land cover map and error matrix, and note two landscape metrics for your tile: they are Element 1 of your project. '
-                'ENV506 students, read your proposal feedback and book your thirty-minute oral defence slot in Learnline by Friday the twentieth of August.')),
+                'ENV506 students, read your proposal feedback and book your fifteen-minute oral defence slot in Learnline by Friday the twentieth of August. '
+                'Next week is the semester break, twenty-third to twenty-seventh of August: there is no class. We meet again on Wednesday the first of September.')),
 ])
 W[6] = dict(name='Change detection', slides=[
- (4, 1, title(6, '25 August', '25 August', 'Change detection', 'Transitions, uncertainty and your first results', 'Prac 05')),
- (4, 2, glance([('Lecture', 'Change detection: transitions, LandTrendr and CCDC', 'Wed 25 Aug'), ('Lab', 'Bi-temporal change and your transition matrix (Activity 5.1)', 'Prac 05'),
+ (4, 1, title(6, '1 September', '1 September', 'Change detection', 'Transitions, uncertainty and your first results', 'Prac 05')),
+ (4, 2, glance([('Lecture', 'Change detection: transitions, LandTrendr and CCDC', 'Wed 1 Sep'), ('Lab', 'Bi-temporal change and your transition matrix (Activity 5.1)', 'Prac 05'),
                 ('Lab', 'ENV506: your AT2 first results and methods summary', 'AT2'), ('Next', 'LandTrendr and CCDC in the Week 7 lab', 'Prac 05')],
                'Week 6 is change detection. The lecture introduces bi-temporal change and time series methods. In the first part of the lab you compare two years '
                'and build a transition matrix for your tile. ENV506 students then check their first results for the oral defence, which starts next week. '
@@ -140,46 +141,46 @@ W[6] = dict(name='Change detection', slides=[
  (4, 3, {'script_sub': [('You will use both approaches today.', 'You will use both approaches, this week and next.')]}),
  (4, 4, {'script_sub': [("This afternoon's assessment asks you to judge your own matrix critically.", 'Judge your own matrix critically before you use it.')]}),
  (4, 5, {'script_sub': [('For assessment one, think about which transitions you trust and why.', 'Before you report change in your project, decide which transitions you trust, and why.')]}), (4, 9, {}),
- (4, 10, {'text': {'AT1 this afternoon': 'ENV506 AT2: your oral defence', '3:30': '30 min', 'in class today': '10 presenting, 20 questions',
+ (4, 10, {'text': {'AT1 this afternoon': 'ENV506 AT2: your oral defence', '3:30': '15 min', 'in class today': '10 presenting, 5 questions',
                    'Your own transition matrix (export it this morning)': 'Your methods for all six elements, updated after the AT1 feedback',
-                   'Short answers: what changed, which transitions you trust, why': 'First results: your Element 1 map and error matrix, plus one result from Pracs 01–07',
+                   'Short answers: what changed, which transitions you trust, why': 'First results: your Element 1 map and error matrix, plus one result from Pracs 01–04 or Activity 5.1',
                    'ENV306 400–500 words · ENV506 500–700 words': 'Questions: justify a method, open your script and explain one step',
-                   'No generative AI · lockdown Learnline or paper': 'Wed 1, 15 or 22 Sep · methods summary in Learnline by 9:00 am'},
-          'script': 'ENV506 students: your oral defence, assessment two, runs in Weeks 7, 8 and 9, in a thirty-minute booked slot on your group\'s day. '
-                    'For ten minutes you present your question, your methods for all six elements, updated after your proposal feedback, and your first results: '
-                    'your Element 1 map and its error matrix, and at least one other result from Pracs 01 to 07. Your transition matrix from this week can be that result. '
-                    'For twenty minutes the examiners question you: they ask you to justify a method against an alternative, to open your saved script and explain one step, '
-                    'and what you would change. Submit your one-page methods summary in Learnline by nine on the morning of your defence.'}),
+                   'No generative AI · lockdown Learnline or paper': 'Wed 8, 15 or 22 Sep, 10 am – 1 pm · methods summary by 9:00 am'},
+          'script': 'ENV506 students: your oral defence, assessment two, runs during the lab in Weeks 7, 8 and 9, in a fifteen-minute booked slot on your group\'s day. '
+                    'For ten minutes you present your question, your methods for all six elements, updated after your proposal feedback, your first results, and what you will do next. '
+                    'Your first results are your Element 1 map and its error matrix, and one other result made with a method taught by this week: Pracs 01 to 04, or Activity 5.1 of Prac 05. '
+                    'Your transition matrix from this week can be that result. For five minutes the examiner questions you: you justify one method against an alternative, '
+                    'and you open your saved script and explain one step. Submit your one-page methods summary in Learnline by nine on the morning of your defence.'}),
  (4, 11, {}), (4, 12, {}),
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
- (4, 14, before(['ENV506 groups 1–3: AT2 next Wed 1 Sep', 'Read article review notes 2.3–2.4 for Week 7',
+ (4, 14, before(['ENV506 groups 1–3: AT2 next Wed 8 Sep', 'Read article review notes 2.3–2.4 for Week 7',
                  'Week 7 lab: LandTrendr, CCDC and land clearing'],
                 'Before next week: ENV506 groups 1 to 3, your oral defence is next Wednesday, so bring your saved scripts and results log, and submit your methods summary by nine that morning. '
-                'Everyone, read the article review notes 2.3 and 2.4. Next week you map disturbance history with LandTrendr and CCDC, and land clearing. The Week 7 lecture is recorded.')),
+                'Everyone, read the article review notes 2.3 and 2.4. Next week you map disturbance history with LandTrendr and CCDC, and land clearing.')),
 ])
 W[7] = dict(name='Disturbance history and land clearing', slides=[
- (5, 1, title(7, '1 September', '1 September', 'Disturbance history and land clearing', 'LandTrendr, CCDC and clearing in the Daly catchment', 'Prac 05 · Prac 06 · ENV506 AT2, groups 1–3')),
- (5, 2, glance([('Lecture', 'Recorded: land clearing in northern Australia; time series change', 'Wed 1 Sep'), ('ENV506', 'AT2 oral defences, groups 1–3 (booked slots, separate room)', 'AT2'),
+ (5, 1, title(7, '8 September', '8 September', 'Disturbance history and land clearing', 'LandTrendr, CCDC and clearing in the Daly catchment', 'Prac 05 · Prac 06 · ENV506 AT2, groups 1–3')),
+ (5, 2, glance([('Lecture', 'Land clearing in northern Australia; time series change', 'Wed 8 Sep'), ('ENV506', 'AT2 oral defences, groups 1–3 (15-min slots during the lab)', 'AT2'),
                 ('Lab', 'LandTrendr and CCDC, including regrowth (Activity 5.2)', 'Prac 05'), ('Lab', 'Land clearing: a known clearing at Claravale, then your tile', 'Prac 06')],
-               'Week 7 is about disturbance history and land clearing. This lecture is recorded, because the ENV506 oral defences for groups 1 to 3 run during class time. The lecture covers time series change detection and land clearing in northern Australia. '
+               'Week 7 is about disturbance history and land clearing. During the lab, ENV506 groups 1 to 3 give their oral defences, one at a time, in a separate room. The lecture covers time series change detection and land clearing in northern Australia. '
                'In the lab you map disturbance and regrowth over decades with LandTrendr and CCDC, then, in Prac 06, test clearing maps against a known, permitted clearing at Claravale on the Daly River, and map clearing in your own tile. '
-               'Next week is the semester break: use it to keep your project analysis moving.')),
+               '')),
  (4, 6, {}), (4, 7, {'script_sub': [("like yesterday's seasonal curve", 'like the seasonal curve from Prac 02')]}),
  (4, 8, {'script_sub': [('Global products such as Hansen\'s forest loss map can confuse the two, which you explore tomorrow.',
                          'Global products such as Hansen\'s forest loss map can confuse the two, which you explore in Prac 06.')]}),
  (5, 7, {}), (5, 8, {}), (5, 9, {}),
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
- (5, 20, before(['Over the break (6–10 Sep): keep your project analysis moving', 'Finish Prac 05 Activity 5.2 and Prac 06 for your tile',
+ (5, 20, before(['ENV506 groups 4–6: AT2 next Wed 15 Sep', 'Finish Prac 05 Activity 5.2 and Prac 06 for your tile',
                  'Read article review notes 2.1–2.4 and 3.3 for Week 8'],
-                'Over the semester break, keep your project analysis moving, and finish Activity 5.2 and Prac 06 for your own tile. ENV506 groups 4 to 6, prepare for your '
-                'oral defence on Wednesday the fifteenth of September. And read the article review notes 2.1 to 2.4 and 3.3 for Week 8, on fire and clearing.')),
+                'Before next week, finish Activity 5.2 and Prac 06 for your own tile. ENV506 groups 4 to 6, your oral defence is next Wednesday, the fifteenth of September: '
+                'submit your methods summary by nine that morning. And read the article review notes 2.1 to 2.4 and 3.3 for Week 8, on fire and clearing.')),
 ])
 W[8] = dict(name='Fire regime', slides=[
  (5, 1, title(8, '15 September', '15 September', 'Fire regime', 'Burn severity, frequency and seasonality', 'Prac 07 · Article review 2 · ENV506 AT2, groups 4–6')),
- (5, 2, glance([('Lecture', 'Recorded: fire regimes of north Australian savannas', 'Wed 15 Sep'), ('ENV506', 'AT2 oral defences, groups 4–6 (booked slots, separate room)', 'AT2'),
+ (5, 2, glance([('Lecture', 'Fire regimes of north Australian savannas', 'Wed 15 Sep'), ('ENV506', 'AT2 oral defences, groups 4–6 (15-min slots during the lab)', 'AT2'),
                 ('Lab', 'Fire regime: severity, frequency, seasonality', 'Prac 07'), ('Lab', 'Article review 2: land clearing and fire', 'Notes 2.1–2.4')],
-               'Week 8 is about fire. This lecture is recorded, because the ENV506 oral defences for groups 4 to 6 run during class time. The lecture covers fire seasonality, burn severity and fire management in north Australian savannas. In the lab, Prac 07 '
+               'Week 8 is about fire. During the lab, ENV506 groups 4 to 6 give their oral defences in a separate room. The lecture covers fire seasonality, burn severity and fire management in north Australian savannas. In the lab, Prac 07 '
                'describes the fire regime of your tile, and article review two connects fire and clearing to policy and management.')),
  (5, 10, {}), (5, 11, {}),
  (5, 12, {'script_sub': [('In AT4 Part 3, you compare NT season classes with Key and Benson.', 'If fire is part of your project, say which severity classes you used and why: NT classes or Key and Benson.')]}),
@@ -195,10 +196,9 @@ W[8] = dict(name='Fire regime', slides=[
 ])
 W[9] = dict(name='SAR: water, floods, wetlands and mangroves', slides=[
  (6, 1, title(9, '22 September', '22 September', 'SAR and water', 'Surface water, Sentinel-1 floods, wetlands and mangroves', 'Prac 08 · ENV506 AT2, groups 7–9')),
- (6, 2, glance([('Lecture', 'Recorded: synthetic aperture radar and how it sees water and land', 'Wed 22 Sep'), ('ENV506', 'AT2 oral defences, groups 7–9 (booked slots, separate room)', 'AT2'),
+ (6, 2, glance([('Lecture', 'Synthetic aperture radar: how radar sees water and land', 'Wed 22 Sep'), ('ENV506', 'AT2 oral defences, groups 7–9 (15-min slots during the lab)', 'AT2'),
                 ('Lab', 'Surface water and Sentinel-1 flood mapping (Activities 8.1–8.2)', 'Prac 08'), ('Lab', 'Wetlands and mangroves (Activity 8.3)', 'Prac 08')],
-               'Week 9 moves from optical data to radar. This lecture is recorded, because the ENV506 oral defences for groups 7 to 9 run during class time. It introduces '
-               'synthetic aperture radar and how it sees water. In the lab, Prac 08 maps surface water and floods with Sentinel-1 and then tracks wetlands and mangroves.')),
+               'Week 9 moves from optical data to radar. The lecture introduces synthetic aperture radar and how it sees water. During the lab, ENV506 groups 7 to 9 give their oral defences in a separate room. In the lab, Prac 08 maps surface water and floods with Sentinel-1 and then tracks wetlands and mangroves.')),
  (5, 3, {}),
  (5, 4, {'script_sub': [('These four mechanisms explain most of what you see next week.', 'These four mechanisms explain most of what you see in the radar pracs.')]}),
  (5, 5, {}), (6, 4, {}), (6, 5, {}), (6, 6, {}), (6, 7, {}), (6, 8, {}), (7, 6, {}), (6, 12, {}), (6, 13, {}),
@@ -247,8 +247,8 @@ W[11] = dict(name='Species distribution modelling', slides=[
 W[12] = dict(name='Foundation models, floodplains and AT4 (recorded lecture)', slides=[
  (9, 1, dict(title(12, '13 October', '13 October', 'Foundation models, floodplains and AT4', 'Recorded lecture (the live lecture slot is the guest lecture)', 'Prac 13 · Prac 09 · ENV506 AT3, groups 6–9'),
    script='Week 12, Wednesday 13 October. This is the recorded lecture for Week 12: foundation models, floodplains and writing your report, assessment four. The live lecture slot this week is a guest lecture, so watch this recording in your own time. Each slide has a short voice-over like this one. Press play on the speaker icon in the bottom right corner to listen.')),
- (9, 2, glance([('Lecture', 'Guest lecture (live, 9:00 am). This recording: foundation models, crocodiles, AT4', 'Wed 13 Oct'),
-                ('ENV506', 'AT3 group presentations, groups 6–9 (10:00 am – 1:00 pm)', 'AT3'),
+ (9, 2, glance([('Lecture', 'Guest lecture (live, 9:00–9:45 am). This recording: foundation models, crocodiles, AT4', 'Wed 13 Oct'),
+                ('ENV506', 'AT3 group presentations, groups 6–9 (9:50 am – 1:00 pm)', 'AT3'),
                 ('Self-paced', 'Validating the AlphaEarth foundation model (Activities 13.1–13.3)', 'Prac 13'), ('Self-paced', 'Crocodile biomass modelling (Activity 9.0, then the model)', 'Prac 09')],
                'Week 12 is the last teaching week. The live lecture slot is a guest lecture, so this recorded lecture covers the week\'s content: geospatial foundation '
                'models, the crocodile floodplain hypothesis, and how to write your report. After the guest lecture, ENV506 groups 6 to 9 give their group presentations. '
@@ -280,13 +280,13 @@ W[12] = dict(name='Foundation models, floodplains and AT4 (recorded lecture)', s
                      'confidence intervals and limitations. Compare your tile with your group\'s tiles from the presentation. Lay out the options for a named decision-maker. '
                      'Make a clear recommendation. And say what should be monitored next to reduce the biggest uncertainty.' + FIGNOTE}),
  (10, 9, {'text': {'Check-ins are your verification': 'ENV506: the viva secures your report', '2': '15 min', 'ungraded check-ins (the viva)': 'in-person viva, Mon 25 – Fri 29 Oct',
-                     '4–5 min': 'No marks', 'each: ENV306 4, ENV506 5': 'AT4 is graded on the report only', '50 %': '50 %',
-                     'cap if you cannot explain your work': 'cap if you cannot show you understand it',
+                     '4–5 min': 'No marks', 'each: ENV306 4, ENV506 5': 'AT4 is graded on the report only', '50 %': 'Halved',
+                     'cap if you cannot explain your work': 'AT4 mark, if you cannot show you understand your report',
                      'Keep your scripts and checkpoint record: they show the work is yours.': 'Bring your laptop, saved scripts, results log and report. Book by Fri 15 Oct.'},
            'script': 'ENV506 students: after you submit, you have a fifteen-minute viva on your report, in person, between Monday the twenty-fifth and Friday the twenty-ninth of October. '
                      'Your mark comes from the report alone; the viva adds no marks. The examiner picks two or three items from your report for you to explain, asks you to open your '
                      'saved script and reproduce one value, and asks about limitations and your recommendation. If you cannot show that you understand the report you submitted, '
-                     'your AT4 mark is capped at fifty percent of the mark awarded. Book your slot by Friday the fifteenth of October. If you can explain your own work, there is nothing to worry about.'}),
+                     'your AT4 mark is halved: a report marked eighty becomes forty. Book your slot by Friday the fifteenth of October, at a time that does not clash with your exams. If you can explain your own work, there is nothing to worry about.'}),
  (10, 10, {'images': {'image-10-1.png': os.path.join(FIG, 'w2s_2027.png')}, 'text': {'AT4 due Fri 20 Nov, 11:59 pm.': 'AT4 due Fri 22 Oct, 11:59 pm.'},
            'script': 'Here is one way to plan the week after Week 12. Over the weekend, finish your results and figures. Early in the week, write the methods and results. '
                      'Midweek, write the introduction, discussion and recommendation, using your group presentation feedback. On Friday the twenty-second of October, check the word count, '

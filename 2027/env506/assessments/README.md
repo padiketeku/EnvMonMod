@@ -14,14 +14,14 @@ All four assessment tasks are steps in **one project** on the Daly River Catchme
 3. your group presents its results (AT3);
 4. you write the final scientific report (AT4).
 
-Each task builds on the one before, and you use the feedback from each task in the next. **AT3 and AT4 are the major tasks (70 %) and are secured:** they are assessed in person (AT3), or confirmed in person (AT4), so that the marks show your own learning.
+Each task builds on the one before, and you use the feedback from each task in the next. **AT3 and AT4 are the major tasks (70 %) and are secured**, so that the marks show your own learning: you present and answer questions on AT3 in person, and an in-person viva checks that you understand your AT4 report.
 
 | Task | Description | Weight | ULOs | Length | Due |
 | ------------- | ---------------------- | ------- | ------- | -------- | ------------ |
 | AT1 Project proposal report | Individual. Your question, data, methods, validation and timeline for your tile within your group's project | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
-| AT2 Oral defence of project methodology | Individual. You present your methods and first results, then defend your choices in questions | 20 % | 2, 3 | 30 minutes | Your booked slot on Wed 1, 15 or 22 Sep 2027 (Week 7, 8 or 9), 9:00 am – 1:00 pm |
-| AT3 Group oral presentation of project results (secured) | Group of 2–3, in person. Each member presents their own-tile results; the group compares its tiles and makes a joint recommendation; each member is questioned individually | 40 % | 2, 4, 5 | 45 minutes per group | Your group's booked slot, Wed 6 Oct (Week 11) or Wed 13 Oct 2027 (Week 12) |
-| AT4 Scientific report for the final project (secured) | Individual. A scientific article on your tile, graded on the report; a 15-minute in-person viva checks that you understand it (no marks; a penalty applies if you cannot show your understanding) | 30 % | 1, 2, 3, 5 | 3000 words (± 10 %); viva 15 minutes | Report Fri 22 Oct 2027, 11:59 pm (Week 13); viva in your booked slot, 25–29 Oct 2027 |
+| AT2 Oral defence of project methodology | Individual. You present your methods and first results, then defend your choices in questions | 20 % | 2, 3 | 15 minutes (10 presenting, 5 questions) | Your booked slot on Wed 8, 15 or 22 Sep 2027 (Week 7, 8 or 9), between 10:00 am and 1:00 pm |
+| AT3 Group oral presentation of project results (secured) | Group of 2–3, in person. Each member presents their own-tile results; the group compares its tiles and makes a joint recommendation; each member is questioned individually | 40 % | 2, 4, 5 | 45 minutes per group | Your group's booked slot: Wed 6 Oct (Week 11), 9:00 am – 1:00 pm, or Wed 13 Oct 2027 (Week 12), 9:50 am – 1:00 pm |
+| AT4 Scientific report for the final project (secured) | Individual. A scientific article on your tile, graded on the report; a 15-minute in-person viva checks that you understand it (the viva has no marks, but if you cannot show your understanding, your AT4 mark is halved) | 30 % | 1, 2, 3, 5 | 3000 words (± 10 %); viva 15 minutes | Report Fri 22 Oct 2027, 11:59 pm; viva in your booked slot, Mon 25 – Fri 29 Oct 2027 (both in the CDU exam period, after teaching ends) |
 
 **Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
 
@@ -76,7 +76,7 @@ The Daly River Catchment is under growing pressure from land clearing for agricu
 
 Pracs 12, 13 and 09 are self-paced: the Week 11 and 12 classes are used for AT3, so you work through these pracs on your own, with their recorded walkthroughs in Learnline and a drop-in help session. They are not required for the project, but you may use one of them in AT4 as an additional analysis.
 
-**Justify every key method.** For each method, write one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: *I used [method] because [reason] (Author, year); its main limitation here is [limitation].* Each [prac page](../weeks/README.md)'s **Why these methods** table is a starting point, but read and cite the original source.
+**Justify every key method.** For each method, write one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: *I used [method] because [reason] (Author, year); its main limitation here is [limitation].* Each prac page's **Why these methods** table is a starting point, but read and cite the original source.
 
 ### Timeline
 
@@ -85,15 +85,17 @@ Pracs 12, 13 and 09 are self-paced: the Week 11 and 12 classes are used for AT3,
 | 1 | Wed 21 Jul | Project briefing (lecture); Earth Engine set-up |
 | 2 | Wed 28 Jul | `prac00`: your tile and values; groups formed; group chooses its question |
 | 3 | Fri 6 Aug | **AT1 due** (11:59 pm) |
-| 5 | Fri 20 Aug | AT1 feedback returned |
-| 7 | Wed 1 Sep | **AT2**, session 1 (groups 1–3, booked slots, 9:00 am – 1:00 pm) |
-| 8 | Wed 15 Sep | **AT2**, session 2 (groups 4–6, booked slots, 9:00 am – 1:00 pm) |
-| 9 | Wed 22 Sep | **AT2**, session 3 (groups 7–9, booked slots, 9:00 am – 1:00 pm) |
+| 5 | Fri 20 Aug | AT1 feedback returned; book your AT2 slot by today |
+| — | 23–27 Aug | Semester break (no class) |
+| 7 | Wed 8 Sep | **AT2**, session 1 (groups 1–3; 15-minute booked slots during the lab, 10:00 am – 1:00 pm) |
+| 8 | Wed 15 Sep | **AT2**, session 2 (groups 4–6; booked slots, 10:00 am – 1:00 pm) |
+| 9 | Wed 22 Sep | **AT2**, session 3 (groups 7–9; booked slots, 10:00 am – 1:00 pm) |
+| 10 | Wed 29 Sep | AT2 make-ups (approved absences only) |
 | 10 | Fri 1 Oct | AT2 feedback returned |
-| 11 | Wed 6 Oct | **AT3**, groups 1–5 (9:00 am – 1:00 pm); Week 11 lecture recorded; Prac 12 self-paced |
-| 12 | Wed 13 Oct | Guest lecture (9:00 am); **AT3**, groups 6–9 (10:00 am – 1:00 pm); Pracs 13 and 09 self-paced |
-| 13 | Fri 22 Oct | **AT4 report due** (11:59 pm) |
-| 14 | Mon 25 – Fri 29 Oct | **AT4 vivas** (booked slots) |
+| 11 | Wed 6 Oct | **AT3**, groups 1–5 (9:00 am – 1:00 pm); Week 11 lecture recorded; Prac 12 self-paced; AT3 feedback for groups 1–5 by Fri 8 Oct |
+| 12 | Wed 13 Oct | Guest lecture (9:00–9:45 am); **AT3**, groups 6–9 (9:50 am – 1:00 pm); Pracs 13 and 09 self-paced; AT3 feedback for groups 6–9 by Fri 15 Oct; book your AT4 viva by Fri 15 Oct |
+| Exam period | Fri 22 Oct | **AT4 report due** (11:59 pm) |
+| Exam period | Mon 25 – Fri 29 Oct | **AT4 vivas** (15-minute booked slots) |
 
 Groups and session times are posted in Learnline by Fri 30 Jul 2027 (Week 2).
 
@@ -169,22 +171,22 @@ The planning table counts towards the word limit; the map, its caption and the r
 
 ## 4. AT2 — Oral defence of project methodology (20 %)
 
-**ULOs 2, 3 · 30 minutes · Individual · Your booked slot on Wed 1 Sep (Week 7), Wed 15 Sep (Week 8) or Wed 22 Sep 2027 (Week 9), between 9:00 am and 1:00 pm · In person (online only for an approved reason, camera on)**
+**ULOs 2, 3 · 15 minutes (10 minutes presenting, 5 minutes questions) · Individual · Your booked slot on Wed 8 Sep (Week 7), Wed 15 Sep (Week 8) or Wed 22 Sep 2027 (Week 9), between 10:00 am and 1:00 pm · In person (online only for an approved reason, camera on)**
 
 **Purpose.** To show that your methods are sound and that you can justify them, while there is still time to change them.
 
-**On your session day.** The defences run in a separate room while the lab runs as usual. The lectures in Weeks 7, 8 and 9 are recorded: watch them in Learnline. Your session is set by your group (posted in Learnline by Fri 30 Jul); book your 30-minute slot in Learnline by Fri 20 Aug 2027. Outside your slot, take part in the lab.
+**On your session day.** The lecture runs as usual. During the lab, one examiner runs the defences in a separate room. Your session (Week 7, 8 or 9) is set by your group and posted in Learnline by Fri 30 Jul; book your 15-minute slot within it in Learnline by Fri 20 Aug 2027. Outside your slot, take part in the lab.
 
 **Format:**
 
 - **10 minutes, you present** (up to 6 slides, or your Code Editor):
   - your question;
   - your methods for all six elements, updated after the AT1 feedback;
-  - your **first results**: Element 1 (your baseline map and its error matrix) and at least one other element done with a method from Pracs 01–07 (the same for all three sessions). For example, a first change estimate (Q1, Q2), the climate or fire record of your tile (Element 3), or the vegetation condition trend (Q2).
-- **20 minutes, questions.** The examiners ask you:
-  - to justify each method against an alternative they propose;
-  - to open your saved script and explain one step;
-  - what you would change, and why.
+  - your **first results**: Element 1 (your baseline map and its error matrix) and one other result made with a method taught by Week 6, that is from Pracs 01–04 or Prac 05 Activity 5.1. For example: the vegetation condition trend of your tile (Prac 02), its rainfall and drought record (Prac 03, Element 3), or your transition matrix as a first change estimate (Prac 05, Element 2). The requirement is the same in all three sessions;
+  - what you will do next, up to AT3.
+- **5 minutes, questions.** The examiner asks you:
+  - to justify one of your methods against an alternative the examiner proposes;
+  - to open your saved script and explain one step.
 
 **Bring:**
 
@@ -192,9 +194,9 @@ The planning table counts towards the word limit; the map, its caption and the r
 - your results log;
 - a one-page methods summary (submitted in Learnline by 9:00 am on the day of your defence).
 
-**Checkpoint record.** The examiners record your key values (for example woodland area and its 95 % confidence interval, cleared or burned hectares). Your AT3 and AT4 numbers must match these, or you must explain the change.
+**Checkpoint record.** The examiner records your key values (for example your woodland area and its 95 % confidence interval, and the value of your other first result). Your AT3 and AT4 numbers must match these, or you must explain the change.
 
-**Missed defence.** With an approved reason (for example, illness), you defend in a make-up slot (Wed 29 Sep 2027, Week 10) or online within one week.
+**Missed defence.** With an approved reason (for example, illness), you defend in a make-up slot in the Week 10 lab (Wed 29 Sep 2027) or, if that is not possible, online within one week of your session.
 
 ### AT2 rubric
 
@@ -218,37 +220,37 @@ The planning table counts towards the word limit; the map, its caption and the r
 | P | Justification limited to "it was used in the prac" |
 | F | Choices cannot be justified |
 
-**C3 Understanding of your code and reproducibility (20 %, ULO 2)**
+**C3 Understanding of your code (20 %, ULO 2)**
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Explains the chosen step line by line, links it to the method, and reproduces a recorded value; version history shows steady work |
-| D | Explains the step clearly and reproduces a value |
-| C | Explains the step in general terms; reproduces a value with help |
-| P | Partial explanation; cannot reproduce a value |
+| HD | Explains the chosen step accurately, links it to the method, and shows where a reported value comes from in the script; version history shows steady work |
+| D | Explains the step clearly and shows where a value comes from |
+| C | Explains the step in general terms |
+| P | Partial or partly incorrect explanation |
 | F | Cannot explain the code |
 
 **C4 Response to questions and plan (20 %, ULO 3)**
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Answers are accurate and reflective; recognises the limitations of the method and proposes specific, feasible improvements |
-| D | Answers accurate; sensible improvements proposed |
-| C | Answers mostly accurate; improvements general |
-| P | Answers partly accurate; few improvements |
-| F | Cannot answer core questions |
+| HD | Answers are accurate and reflective; recognises the limitations of the method; the plan to AT3 is specific and feasible |
+| D | Answers accurate; a sensible plan |
+| C | Answers mostly accurate; the plan is general |
+| P | Answers partly accurate; little planning |
+| F | Cannot answer core questions; no plan |
 
 ## 5. AT3 — Group oral presentation of project results (40 %, secured)
 
-**ULOs 2, 4, 5 · 45 minutes per group (about 30 minutes presenting, 15 minutes questions) · Groups of 2–3 · Your group's booked slot, Wed 6 Oct (Week 11) or Wed 13 Oct 2027 (Week 12) · In person**
+**ULOs 2, 4, 5 · 45 minutes per group (up to 30 minutes presenting, then 15 minutes of questions) · Groups of 2–3 · Your group's booked slot: Wed 6 Oct (Week 11, 9:00 am – 1:00 pm) or Wed 13 Oct 2027 (Week 12, 9:50 am – 1:00 pm) · In person**
 
 **Purpose.** To present your project's results to the advisory group, which includes specialist reviewers and non-specialist managers. The presentation must work for both.
 
 **Format:**
 
 1. **Group introduction (about 4 minutes):** the question and why it matters, the group's tiles on one map, and who did what.
-2. **Each member's results (about 7–8 minutes each):** your own tile, Elements 1–5, with the uncertainty of each result; presented by you.
-3. **Group comparison and recommendation (about 6 minutes):**
+2. **Each member's results (about 7 minutes each):** your own tile, Elements 1–5, with the uncertainty of each result; presented by you.
+3. **Group comparison and recommendation (about 5 minutes):**
    - what is similar and different across the group's tiles, and why;
    - the joint recommendation for a named NT decision (Element 6), and how far it can be relied on.
 4. **Questions (15 minutes):** the examiners question each member individually on their own tile's analysis, and may ask any member about any part.
@@ -263,6 +265,8 @@ The planning table counts towards the word limit; the map, its caption and the r
 
 - the slides (one file per group);
 - a one-page **contribution statement**, signed by every member, saying who did what.
+
+**Feedback.** Your AT3 marks and feedback are returned in Learnline by the Friday of your presentation week (Fri 8 Oct or Fri 15 Oct 2027), so you can use them in AT4.
 
 **Marks.** 40 % of the AT3 mark is shared by the group (G1–G3) and 60 % is individual (I1–I3). If the contribution statement or the examiners' observation shows that a member did not contribute to the shared parts, staff may adjust that member's share of the group mark, after discussing it with the group.
 
@@ -332,7 +336,7 @@ The planning table counts towards the word limit; the map, its caption and the r
 
 ## 6. AT4 — Scientific report for the final project (30 %, secured)
 
-**ULOs 1, 2, 3, 5 · 3000 words (± 10 %, 2700–3300) · Individual · Report due Fri 22 Oct 2027, 11:59 pm (Week 13) · Viva 15 minutes, in person, in your booked slot, Mon 25 – Fri 29 Oct 2027 · Submit in Learnline**
+**ULOs 1, 2, 3, 5 · 3000 words (± 10 %, 2700–3300) · Individual · Report due Fri 22 Oct 2027, 11:59 pm · Viva 15 minutes, in person, in your booked slot, Mon 25 – Fri 29 Oct 2027 (both in the CDU exam period, after teaching ends) · Submit in Learnline**
 
 **Purpose.** To report your project for your tile as a submission-ready scientific article for the advisory group's scientific reviewers, using what you learned from the AT1–AT3 feedback.
 
@@ -353,9 +357,9 @@ The planning table counts towards the word limit; the map, its caption and the r
 
 **Numbers must agree.** Numbers that appear in more than one place must agree with each other, with your AT2 checkpoint record and with your AT3 results, or you must explain the difference.
 
-**Secured by a viva.** AT4 is graded on your report only. After you submit, you have a 15-minute in-person viva on it. The viva carries no marks: it checks that you understand the report you submitted. If you cannot show that, a penalty applies to your AT4 mark (see below).
+**Secured by a viva.** AT4 is graded on your report only. After you submit, you have a 15-minute in-person viva on it. The viva carries no marks: it checks that you understand the report you submitted. If you cannot show that, your AT4 mark is halved (see below).
 
-**When and where.** Book a 15-minute slot in Learnline by Fri 15 Oct 2027. Vivas run Mon 25 – Fri 29 Oct 2027, in person. An online viva, with your camera on, is possible only for an approved reason.
+**When and where.** Book a 15-minute slot in Learnline by Fri 15 Oct 2027; choose a time that does not clash with your exams in other units. Vivas run Mon 25 – Fri 29 Oct 2027, in person. An online viva, with your camera on, is possible only for an approved reason.
 
 **Bring:** your laptop, signed in to the Earth Engine Code Editor with your saved scripts; your results log; and a copy of your report (on screen or printed).
 
@@ -375,8 +379,8 @@ The examiner is checking understanding, not presentation. Nervousness, accent an
 | Viva outcome | What it means | Effect on your AT4 mark |
 | ------------- | ---------------------------------------- | ------------------------- |
 | Satisfactory | You show that you understand your report | Your report mark stands |
-| Not satisfactory | You cannot explain the chosen items or reproduce the value, or your numbers do not match your checkpoint record and you cannot account for it | Your AT4 mark is capped at 50 % of the mark awarded for the report (for example, a report marked 80/100 becomes 40/100) |
-| Concern about authorship | The viva suggests the work may not be your own | The cap applies, and the matter is referred under CDU's academic integrity policy |
+| Not satisfactory | You cannot explain the chosen items or reproduce the value, or your numbers do not match your checkpoint record and you cannot account for it | Your AT4 mark is halved (for example, a report marked 80/100 becomes 40/100) |
+| Concern about authorship | The viva suggests the work may not be your own | Your AT4 mark is halved, and the matter is referred under CDU's academic integrity policy |
 | Did not attend | No viva without an approved reason | Treated as not satisfactory |
 
 The examiner tells you the outcome at the end of the viva and records it, with the reasons, in Learnline. If you are unwell or have another approved reason, you do the viva in a make-up slot within one week.

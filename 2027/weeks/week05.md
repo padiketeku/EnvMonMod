@@ -23,7 +23,7 @@
 | 1 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): land cover mapping of your Daly tile (RF, CART, SVM) | Activity 4.1 steps 1–8 (teaching example, then your tile). |
 | 2 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): your own polygons, accuracy assessment and landscape metrics | Activity 4.1 steps 9–12, then Activity 4.2. |
 
-**Assessment this week:** No deadline this week. **AT1 feedback returned by Fri 20 Aug.** Book your 30-minute AT2 slot in Learnline by Fri 20 Aug.
+**Assessment this week:** No deadline this week. **AT1 feedback returned by Fri 20 Aug.** Book your 15-minute AT2 slot in Learnline by Fri 20 Aug.
 
 **End-of-week checklist:**
 
@@ -35,7 +35,8 @@
 
 **Get ready for next week:**
 
-- The Week 6 lab builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1): a first result for Element 2 of your project.
+- **Semester break, 23 Aug – 27 Aug: no class.** Keep your project analysis moving.
+- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1): a first result for Element 2 of your project.
 - Optional preview: [article review notes](../reference/article-review-notes.md) 2.3 and 2.4, which explain the LandTrendr reading link.
 
 ---

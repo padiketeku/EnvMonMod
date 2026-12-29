@@ -122,7 +122,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 2 (change), questions 1 and 2:** the trend and significance maps of your tile over your period.
+- **Element 2 (change), question 2 (fire and vegetation condition):** the trend and significance maps of your tile over your fire window.
 - **Element 3 (drivers):** the same trend methods over your clearing period and fire window help separate climate-driven change from clearing and fire.
 - **Element 5 (model evaluation):** Sen's slope against least squares, or one against several harmonics, is a comparison you can make.
 

@@ -359,7 +359,7 @@ def readme(lvl):
     return f"""{GEN_NOTE}
 # ENV{lvl} Environmental Monitoring and Modelling · Semester 2, 2027
 
-**Charles Darwin University · 12 teaching weeks, Mon 19 Jul – Fri 15 Oct 2027 (semester break 6–10 Sep) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
+**Charles Darwin University · 12 teaching weeks, Mon 19 Jul – Fri 15 Oct 2027 (semester break 23–27 Aug) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
 {who}
 

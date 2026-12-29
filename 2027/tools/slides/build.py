@@ -9,7 +9,7 @@ import tts
 D = lambda i: f'/tmp/decks/D{i:02d}'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 os.makedirs(OUT, exist_ok=True)
-WEEK_DATE = {1: '21 Jul', 2: '28 Jul', 3: '4 Aug', 4: '11 Aug', 5: '18 Aug', 6: '25 Aug', 7: '1 Sep', 8: '15 Sep', 9: '22 Sep', 10: '29 Sep', 11: '6 Oct', 12: '13 Oct'}
+WEEK_DATE = {1: '21 Jul', 2: '28 Jul', 3: '4 Aug', 4: '11 Aug', 5: '18 Aug', 6: '1 Sep', 7: '8 Sep', 8: '15 Sep', 9: '22 Sep', 10: '29 Sep', 11: '6 Oct', 12: '13 Oct'}
 problems = []
 
 def set_par(par, text):

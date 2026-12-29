@@ -158,7 +158,7 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **Element 4 (multi-source):** Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection in your tile (Activity 8.2 step 8).
-- **Element 2 (change), question 3:** inundation and wetland or mangrove change.
+- **Element 2 (change), question 3 (water and wetlands):** inundation and wetland or mangrove change.
 
 ## 5. Reading
 

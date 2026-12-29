@@ -14,13 +14,13 @@ Classes run on **Wednesdays, 9:00 am – 1:00 pm Darwin time (ACST)**: a 1-hour 
 | [Week 3](week03.md) | Wed 4 Aug | Vegetation condition: trends and seasonality | AT1 proposal due Fri 6 Aug, 11:59 pm |
 | [Week 4](week04.md) | Wed 11 Aug | Climate and hydrology drivers |  |
 | [Week 5](week05.md) | Wed 18 Aug | Land cover and landscape pattern |  |
-| [Week 6](week06.md) | Wed 25 Aug | Change detection |  |
-| [Week 7](week07.md) | Wed 1 Sep | Disturbance history and land clearing | AT2 oral defence, session 1 (groups 1–3) |
-| Break | (Wed 8 Sep) | Semester break (6–10 Sep): no classes |  |
+| Break | (Wed 25 Aug) | Semester break (23–27 Aug): no classes |  |
+| [Week 6](week06.md) | Wed 1 Sep | Change detection |  |
+| [Week 7](week07.md) | Wed 8 Sep | Disturbance history and land clearing | AT2 oral defence, session 1 (groups 1–3) |
 | [Week 8](week08.md) | Wed 15 Sep | Fire regime | AT2 session 2 (groups 4–6) |
 | [Week 9](week09.md) | Wed 22 Sep | SAR: water, floods, wetlands and mangroves | AT2 session 3 (groups 7–9) |
 | [Week 10](week10.md) | Wed 29 Sep | Canopy structure and cities |  |
 | [Week 11](week11.md) | Wed 6 Oct | Species distribution modelling | AT3 group presentations (groups 1–5) |
 | [Week 12](week12.md) | Wed 13 Oct | Foundation models, floodplains and AT4 | AT3 group presentations (groups 6–9) |
 
-AT4 (scientific report) is due **Fri 22 Oct 2027, 11:59 pm**, one week after Week 12; the AT4 vivas run 25 Oct – 29 Oct. Details: [assessments](../assessments/README.md).
+ENV506: AT4 (scientific report) is due **Fri 22 Oct 2027, 11:59 pm**, one week after Week 12, in the CDU exam period; the 15-minute AT4 vivas run 25 Oct – 29 Oct. Details: [assessments](../assessments/README.md).

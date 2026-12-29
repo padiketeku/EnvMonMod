@@ -178,7 +178,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 2 (change), question 2:** fire frequency and seasonality over your fire window (MCD64A1 checked against ESA FireCCI51).
+- **Element 2 (change), questions 2 and 4:** fire frequency and seasonality over your fire window (MCD64A1 checked against ESA FireCCI51).
 - **Element 3 (drivers):** fire as a driver of change, and burn severity for one fire year (Activity 7.1b).
 
 ## 5. Reading

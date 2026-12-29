@@ -1,5 +1,5 @@
-# Source of truth for the 2027 Semester 2 weekly plan. Dates from CDU (teaching starts Mon 19 Jul 2027; semester
-# break 6-10 Sep 2027) and NT Government (Picnic Day Mon 2 Aug 2027; Darwin Show Day, regional, Fri 23 Jul 2027).
+# Source of truth for the 2027 Semester 2 weekly plan. Dates from CDU (teaching Mon 19 Jul - Fri 15 Oct 2027; semester
+# break 23-27 Aug 2027; revision 18-19 Oct; exam period 20-29 Oct) and NT Government (Picnic Day Mon 2 Aug 2027; Darwin Show Day, regional, Fri 23 Jul 2027).
 import datetime as dt
 P = {n: f'../pracs/{f}' for n, f in [
  ('01','prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md'),
@@ -18,13 +18,13 @@ P = {n: f'../pracs/{f}' for n, f in [
 def pr(n, txt=None): return f'[{txt or "Prac " + n}]({P[n]})'
 ARN = '[article review notes](../reference/article-review-notes.md)'
 ASS = '[assessment details](../assessments/README.md)'
-START = dt.date(2027, 7, 19); BREAK = dt.date(2027, 9, 6)
-def monday(w):  # teaching week w (1-12); the break week sits between Weeks 7 and 8
-    return START + dt.timedelta(weeks=(w - 1) + (1 if w >= 8 else 0))
+START = dt.date(2027, 7, 19); BREAK = dt.date(2027, 8, 23)
+def monday(w):  # teaching week w (1-12); the break week sits between Weeks 5 and 6
+    return START + dt.timedelta(weeks=(w - 1) + (1 if w >= 6 else 0))
 def d(x, wd=True): return (x.strftime('%a ') if wd else '') + str(x.day) + x.strftime(' %b')
 def fri(w): return monday(w) + dt.timedelta(days=4)
 def wed(w): return monday(w) + dt.timedelta(days=2)   # classes run on Wednesdays
-AT4_DUE = monday(12) + dt.timedelta(days=11)   # Fri of the week after Week 12 = Fri 22 Oct 2027
+AT4_DUE = monday(12) + dt.timedelta(days=11)   # Fri of the week after Week 12 = Fri 22 Oct 2027 (CDU exam period 20-29 Oct)
 
 VIVA_FIRST = AT4_DUE + dt.timedelta(days=3)    # Mon 25 Oct 2027
 VIVA_LAST = AT4_DUE + dt.timedelta(days=7)     # Fri 29 Oct 2027
@@ -100,12 +100,13 @@ W[5] = dict(title='Land cover and landscape pattern',
  before=[f'Re-read the "Read first" box in {pr("04")} and {ARN} 1.1 and 1.2 (about 10 minutes).', 'Read your AT1 feedback.'],
  lab=[(f'{pr("04")}: land cover mapping of your Daly tile (RF, CART, SVM)', 'Activity 4.1 steps 1–8 (teaching example, then your tile).'),
       (f'{pr("04")}: your own polygons, accuracy assessment and landscape metrics', 'Activity 4.1 steps 9–12, then Activity 4.2.')],
- due=f'No deadline this week. **AT1 feedback returned by Fri {d(fri(5),False)}.** Book your 30-minute AT2 slot in Learnline by Fri {d(fri(5),False)}.',
+ due=f'No deadline this week. **AT1 feedback returned by Fri {d(fri(5),False)}.** Book your 15-minute AT2 slot in Learnline by Fri {d(fri(5),False)}.',
  check=['At least 30 of your own training polygons drawn in `prac04a` for your tile (Activity 4.1 step 9); keep your saved script for project Element 1.',
         'Optional (only if you want your Prac 05a matrix trained on your own polygons): `prac04_my_polygons` exported (Activity 4.1 step 12), its Table ID pasted into `prac05a`, and the script shown running to a tutor **before the Week 6 lab**. Otherwise Prac 05a uses WorldCover points and needs no asset.',
         'Random Forest map of your tile with error matrix, producer\'s and user\'s accuracy and area per class (Element 1).',
         'Landscape metrics for your tile for 2017 and 2024 (Element 1).', 'AT2 slot booked.'],
- nxt=[f'The Week 6 lab builds your transition matrix ({pr("05")} Activity 5.1): a first result for Element 2 of your project.',
+ nxt=[f'**Semester break, {d(BREAK,False)} – {d(BREAK + dt.timedelta(days=4),False)}: no class.** Keep your project analysis moving.',
+      f'The Week 6 lab (after the break) builds your transition matrix ({pr("05")} Activity 5.1): a first result for Element 2 of your project.',
       f'Optional preview: {ARN} 2.3 and 2.4, which explain the LandTrendr reading link.'],
  note='')
 W[6] = dict(title='Change detection',
@@ -114,45 +115,45 @@ W[6] = dict(title='Change detection',
  learn=['Build and interpret a land cover transition matrix for your tile (ULO 2, 4).', 'Explain sources of uncertainty in remotely sensed change (ULO 2, 3).'],
  before=['Have your `STUDENT_NUMBER` ready: `prac05a` takes your tile and change-detection years from MY ALLOCATION automatically. By default it needs no asset. If you chose to train on your own Prac 04a polygons, have the Table ID of `prac04_my_polygons` ready and make sure a tutor has seen it run.'],
  lab=[(f'{pr("05")}: bi-temporal change and **your transition matrix**', 'Activity 5.1. Export the matrix: it can be one of your AT2 first results.'),
-      ('Project work: your AT2 first results', f'Check your Element 1 map and accuracy and one more first result (from Pracs 01–07). Draft your one-page methods summary. See AT2 in the {ASS}.')],
- due=f'No deadline this week. **AT2 starts next week:** session 1 (groups 1–3), Wed {d(wed(7),False)}, 9:00 am – 1:00 pm.',
+      ('Project work: your AT2 first results', f'Check your Element 1 map and accuracy and one more first result from a method taught by Week 6 (Pracs 01–04, or Prac 05 Activity 5.1). Draft your one-page methods summary. See AT2 in the {ASS}.')],
+ due=f'No deadline this week. **AT2 starts next week:** session 1 (groups 1–3), Wed {d(wed(7),False)}, 10:00 am – 1:00 pm, during the lab.',
  check=['Transition matrix exported (hectares, 7 classes: Tree cover, Shrub/grass, Cropland, Built-up, Bare, Water, Mangrove).', 'AT1 feedback applied to your methods.', 'AT2 methods summary drafted; slot booked.'],
- nxt=[f'{pr("05")} Activity 5.2 (LandTrendr and CCDC) and {pr("06")} (land clearing): read {ARN} 2.3–2.4 (about 20 minutes). The Week 7 lecture is recorded (AT2 session 1 runs that morning).'],
+ nxt=[f'{pr("05")} Activity 5.2 (LandTrendr and CCDC) and {pr("06")} (land clearing): read {ARN} 2.3–2.4 (about 20 minutes).'],
  note='')
 W[7] = dict(title='Disturbance history and land clearing',
- lecture='Recorded lecture (AT2 session 1 runs during class time): monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire.',
+ lecture='Monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire.',
  theme='You map disturbance and regrowth over decades with LandTrendr and CCDC, then map land clearing in the Daly catchment. These methods serve Element 2 of your project.',
  learn=['Map disturbance history and regrowth with LandTrendr and CCDC (ULO 4).', 'Map clearing with Hansen GFC and annual Sentinel-2 rules, and separate it from fire (ULO 3, 4).'],
- before=['Watch the recorded Week 7 lecture (Learnline).', f'Read {ARN} 2.3 (the Prac 05 reading link) and 2.4 (the "Read first" for {pr("06")}); 2.1–2.2 are for Week 8.',
-         'Groups 1–3: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.'],
- lab=[('**AT2 oral defence, session 1 (groups 1–3)**, 9:00 am – 1:00 pm, in a separate room', '30-minute booked slots. Outside your slot, take part in the lab.'),
+ before=[f'Read {ARN} 2.3 (the Prac 05 reading link) and 2.4 (the "Read first" for {pr("06")}); 2.1–2.2 are for Week 8.',
+         'Groups 1–3: submit your one-page methods summary in Learnline by 9:00 am, and bring your saved scripts and results log to your AT2 slot.'],
+ lab=[('**AT2 oral defence, session 1 (groups 1–3)**, 10:00 am – 1:00 pm, in a separate room', '15-minute booked slots (10 minutes presenting, 5 minutes questions). Outside your slot, take part in the lab.'),
       (f'{pr("05")}: LandTrendr and CCDC', 'Activity 5.2 (including step 4, regrowth), and the reading link on separating clearing from fire.'),
       (f'{pr("06")}: monitoring land clearing', 'Parts A–C on the teaching example (a known, permitted clearing at Claravale), then Part D for your tile (`USE_MY_TILE = true`).')],
  due=f'**AT2 oral defence, session 1 (groups 1–3), Wed {d(wed(7),False)} (20 %).** See the {ASS}.',
  check=['LandTrendr or CCDC disturbance map and the regrowth table for your tile (Element 2).', 'Clearing patches for your clearing period exported (shapefile and asset).'],
- nxt=['Over the semester break (6–10 Sep): keep your project analysis moving. Groups 4–6: prepare for AT2 (Wed 15 Sep).',
+ nxt=[f'**AT2 session 2 (groups 4–6)** is next week, Wed {d(wed(8),False)}.',
       f'{pr("07")} (fire regime): read {ARN} 3.3 and re-read 2.1–2.4 for Article review 2.'],
  note='')
 W[8] = dict(title='Fire regime',
- lecture='Recorded lecture (AT2 session 2 runs during class time): fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.',
+ lecture='Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.',
  theme='You describe the fire regime of your tile: severity, frequency and season (Element 3 of your project), and discuss land clearing and fire in northern Australia.',
  learn=['Map burn severity with dNBR and compare it with the NT early and late dry season classes (ULO 2, 3).', 'Describe fire frequency, seasonality and time since fire in your tile (ULO 1, 4).'],
- before=['Watch the recorded Week 8 lecture (Learnline).', f'Read {ARN} 2.1–2.4 and 3.3 for Article review 2 and {pr("07")}.',
-         'Groups 4–6: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.'],
- lab=[('**AT2 oral defence, session 2 (groups 4–6)**, 9:00 am – 1:00 pm, in a separate room', '30-minute booked slots. Outside your slot, take part in the lab.'),
+ before=[f'Read {ARN} 2.1–2.4 and 3.3 for Article review 2 and {pr("07")}.',
+         'Groups 4–6: submit your one-page methods summary in Learnline by 9:00 am, and bring your saved scripts and results log to your AT2 slot.'],
+ lab=[('**AT2 oral defence, session 2 (groups 4–6)**, 10:00 am – 1:00 pm, in a separate room', '15-minute booked slots (10 minutes presenting, 5 minutes questions). Outside your slot, take part in the lab.'),
       (f'{pr("07")}: fire regime', 'Activities 7.1, 7.1b and 7.2, including Activity 7.1b step 5 and Activity 7.2 step 6 for your tile (`USE_MY_TILE = true`).'),
       (f'Article review 2: land clearing and fire in northern Australia ({ARN} 2.1–2.4)', 'Small-group discussion, then wrap-up.')],
  due=f'**AT2 oral defence, session 2 (groups 4–6), Wed {d(wed(8),False)} (20 %).** See the {ASS}.',
  check=['Fire regime summary for your tile and fire window: frequency, late dry season share, years since last fire.', 'MCD64A1 and FireCCI51 burned area compared for your tile.',
         'Key numbers in your results log (woodland area, cleared or burned hectares): they go on your checkpoint record.'],
- nxt=['**AT2 session 3 (groups 7–9)** is next week, Wed 22 Sep.', f'{pr("08")} (surface water, floods, wetlands and mangroves).'],
+ nxt=[f'**AT2 session 3 (groups 7–9)** is next week, Wed {d(wed(9),False)}.', f'{pr("08")} (surface water, floods, wetlands and mangroves).'],
  note='')
 W[9] = dict(title='SAR: water, floods, wetlands and mangroves',
- lecture='Recorded lecture (AT2 session 3 runs during class time): synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.',
+ lecture='Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.',
  theme='You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves: SAR for Element 4 of your project.',
  learn=['Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 2).', 'Map wet-season flooding with Sentinel-1 (ULO 3, 4).', 'Track wetland and mangrove change (ULO 3, 4).'],
- before=['Watch the recorded Week 9 lecture (Learnline).', 'Groups 7–9: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.', f'Read the "Read first" box in {pr("08")}.'],
- lab=[('**AT2 oral defence, session 3 (groups 7–9)**, 9:00 am – 1:00 pm, in a separate room', '30-minute booked slots. Outside your slot, take part in the lab.'),
+ before=['Groups 7–9: submit your one-page methods summary in Learnline by 9:00 am, and bring your saved scripts and results log to your AT2 slot.', f'Read the "Read first" box in {pr("08")}.'],
+ lab=[('**AT2 oral defence, session 3 (groups 7–9)**, 10:00 am – 1:00 pm, in a separate room', '15-minute booked slots (10 minutes presenting, 5 minutes questions). Outside your slot, take part in the lab.'),
       (f'{pr("08")}: surface water and Sentinel-1 flood mapping', 'Activities 8.1–8.2.'),
       (f'{pr("08")}: wetlands and mangroves', 'Activity 8.3.')],
  due=f'**AT2 oral defence, session 3 (groups 7–9), Wed {d(wed(9),False)} (20 %).** See the {ASS}.',
@@ -173,29 +174,29 @@ W[10] = dict(title='Canopy structure and cities',
  nxt=[f'**Week 11: AT3 presentations, groups 1–5** (9:00 am – 1:00 pm). The Week 11 lecture is recorded; {pr("12")} and Article review 3 are {SELF}.'],
  note='')
 W[11] = dict(title='Species distribution modelling',
- lecture='Recorded lecture (AT3 presentations run during class time): species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation.',
+ lecture='Recorded lecture (watch in Learnline; AT3 presentations take the whole class): species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation.',
  theme='AT3 presentations (groups 1–5) take the whole class. Prac 12 (species distribution modelling) and Article review 3 are self-paced this week.',
  learn=['Explain how habitat condition, fire pattern and predators shape species occurrence (ULO 1).', 'Fit Random Forest and Maxent species distribution models with justified predictors (ULO 3, 4).', 'Evaluate models with spatial-block cross-validation (ULO 4).'],
  before=['Groups 1–5: submit your slides and contribution statement in Learnline by 9:00 am.', 'Watch the recorded Week 11 lecture (Learnline).',
          f'For the self-paced {pr("12")}: download the Gouldian finch records from ala.org.au as set out in Activity 12.1, and read {ARN} 3.1–3.3.'],
  lab=[('**AT3 group presentations, groups 1–5** (9:00 am – 1:00 pm)', 'In person, 45 minutes per group. Groups 6–9: work on your presentation or the self-paced pracs.'),
       (f'{pr("12")}: species distribution modelling', f'Activities 12.1–12.2, {SELF}.'),
-      (f'Article review 3: species–landscape relationships ({ARN} 3.1–3.3)', 'Online: post your expert-group summary and reply to two others in the Learnline discussion by Fri 8 Oct.')],
+      (f'Article review 3: species–landscape relationships ({ARN} 3.1–3.3)', f'Online: post your summary of your assigned article and reply to two classmates in the Learnline discussion by Fri {d(fri(11),False)}.')],
  due=f'**AT3 group presentations, groups 1–5, Wed {d(wed(11),False)} (40 %).** See the {ASS}.',
- check=['AT3 presented (groups 1–5), or your group\'s slides ready (groups 6–9).', 'Article review 3 posts made.', 'Optional: Prac 12 records uploaded; RF and Maxent fitted; spatial-block AUC recorded.'],
- nxt=['**Week 12: guest lecture (9:00 am), then AT3 presentations, groups 6–9** (10:00 am – 1:00 pm).', f'{pr("13")} and {pr("09")} are {SELF}. For Prac 09, download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: never post them; share only with markers).'],
+ check=[f'AT3 presented (groups 1–5; feedback by Fri {d(fri(11),False)}), or your group\'s slides ready (groups 6–9).', 'Article review 3 posts made.', 'Optional: Prac 12 records uploaded; RF and Maxent fitted; spatial-block AUC recorded.'],
+ nxt=['**Week 12: guest lecture (9:00–9:45 am), then AT3 presentations, groups 6–9** (9:50 am – 1:00 pm).', f'{pr("13")} and {pr("09")} are {SELF}. For Prac 09, download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: never post them; share only with markers).'],
  note='')
 W[12] = dict(title='Foundation models, floodplains and AT4',
- lecture='**Guest lecture** (speaker and topic TBC), 9:00–10:00 am. Recorded lecture (Learnline): geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and writing your AT4 report.',
+ lecture='**Guest lecture** (speaker and topic TBC), 9:00–9:45 am. Recorded lecture (watch in Learnline): geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and writing your AT4 report.',
  theme='The guest lecture, then AT3 presentations (groups 6–9). Prac 13 (AlphaEarth) and Prac 09 (crocodiles) are self-paced; you may use one of them in AT4 as an additional analysis.',
  learn=['Explain what a geospatial foundation model is and how embeddings work (ULO 2).', 'Compare embeddings with Sentinel-2 Random Forest classification and change detection (ULO 3, 4).', 'Test a species–habitat relationship with a multi-river model (ULO 1, 3).'],
  before=['Groups 6–9: submit your slides and contribution statement in Learnline by 9:00 am.', 'Watch the recorded Week 12 lecture (Learnline).', f'For the self-paced {pr("13")}: read {ARN} 3.2 and 1.1 (about 15 minutes).'],
- lab=[('Guest lecture (9:00–10:00 am)', 'Speaker and topic TBC.'),
-      ('**AT3 group presentations, groups 6–9** (10:00 am – 1:00 pm)', 'In person, 45 minutes per group.'),
+ lab=[('Guest lecture (9:00–9:45 am)', 'Speaker and topic TBC.'),
+      ('**AT3 group presentations, groups 6–9** (9:50 am – 1:00 pm)', 'In person, 45 minutes per group.'),
       (f'{pr("13")}: validating the AlphaEarth foundation model', f'Activities 13.1–13.3, {SELF}.'),
       (f'{pr("09")}: crocodile biomass modelling', f'Activity 9.0 (upload the Learnline data to your own assets), then the model, {SELF}.')],
- due=f'**AT3 group presentations, groups 6–9, Wed {d(wed(12),False)} (40 %).** **AT4 report due Fri {d(AT4_DUE,False)}, 11:59 pm (30 %); viva {d(VIVA_FIRST,False)} – {d(VIVA_LAST,False)}** (book your slot by Fri {d(fri(12),False)}). See the {ASS}.',
- check=['AT3 presented.', 'AT4 viva slot booked.', 'Every element of your report has its numbers, figures and uncertainty; numbers match your checkpoint record.', 'Script links, results log and check values ready for the appendix.'],
+ due=f'**AT3 group presentations, groups 6–9, Wed {d(wed(12),False)} (40 %).** **AT4 report due Fri {d(AT4_DUE,False)}, 11:59 pm (30 %); 15-minute viva {d(VIVA_FIRST,False)} – {d(VIVA_LAST,False)}** (book your slot by Fri {d(fri(12),False)}; choose a slot that does not clash with your exams). See the {ASS}.',
+ check=[f'AT3 presented (groups 6–9; feedback by Fri {d(fri(12),False)}).', 'AT4 viva slot booked.', 'Every element of your report has its numbers, figures and uncertainty; numbers match your checkpoint record.', 'Script links, results log and check values ready for the appendix.'],
  nxt=[f'**Your week to AT4 (due Fri {d(AT4_DUE,False)}, 11:59 pm), a suggested plan:** finish results and figures for every element; write Methods and Results; write the Introduction, Discussion and recommendation, using your AT3 feedback; then check word count, references and the appendix (script links, results log, check values, version history, response-to-feedback table, GenAI declaration) and submit.',
       f'**AT4 viva** ({d(VIVA_FIRST,False)} – {d(VIVA_LAST,False)}, 15 minutes, in person): bring your laptop with your saved scripts, your results log and your report. See the {ASS} for what happens and how it affects your mark.'],
  note='')

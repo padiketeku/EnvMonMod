@@ -12,17 +12,16 @@
 
 **Before class:**
 
-- Watch the recorded Week 9 lecture (Learnline).
-- Groups 7–9: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.
+- Groups 7–9: submit your one-page methods summary in Learnline by 9:00 am, and bring your saved scripts and results log to your AT2 slot.
 - Read the "Read first" box in [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md).
 
-**Lecture:** Recorded lecture (AT2 session 3 runs during class time): synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.
+**Lecture:** Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT2 oral defence, session 3 (groups 7–9)**, 9:00 am – 1:00 pm, in a separate room | 30-minute booked slots. Outside your slot, take part in the lab. |
+| 1 | **AT2 oral defence, session 3 (groups 7–9)**, 10:00 am – 1:00 pm, in a separate room | 15-minute booked slots (10 minutes presenting, 5 minutes questions). Outside your slot, take part in the lab. |
 | 2 | [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md): surface water and Sentinel-1 flood mapping | Activities 8.1–8.2. |
 | 3 | [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md): wetlands and mangroves | Activity 8.3. |
 

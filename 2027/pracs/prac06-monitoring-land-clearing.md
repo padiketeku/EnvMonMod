@@ -2,7 +2,7 @@
 
 # Prac 06: Monitoring land clearing
 
-**When:** [Week 7](../weeks/week07.md) lab (Wed 1 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 7](../weeks/week07.md) lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs:** 1, 2, 3, 4
 
 **Also available in:** Python [`prac06_land_clearing.py`](../alternatives/python/prac06_land_clearing.py) · R [`prac06_land_clearing.R`](../alternatives/r/prac06_land_clearing.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -144,7 +144,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 2 (change), question 1:** clearing in your tile over your clearing period (Part D); regrowth over the same period comes from Prac 05.
+- **Element 2 (change), questions 1 and 4:** clearing in your tile over your clearing period (Part D); regrowth over the same period comes from Prac 05.
 - **Element 3 (drivers):** clearing is one of the drivers in your attribution.
 - **Element 5:** a sensitivity test of one clearing threshold (for example `NDVI_DROP` or `PERSIST`).
 

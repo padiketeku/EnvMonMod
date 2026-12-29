@@ -1,12 +1,12 @@
 # ENV306/506 Environmental Monitoring and Modelling
 
-**Charles Darwin University · Semester 2, 2027 · 12 teaching weeks, Monday 19 July – Friday 15 October 2027 (semester break 6–10 September) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
+**Charles Darwin University · Semester 2, 2027 · 12 teaching weeks, Monday 19 July – Friday 15 October 2027 (semester break 23–27 August) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
 > **Students: use the version for your unit.** [ENV306 (undergraduate)](env306/README.md) shows only the core work and the ENV306 assessment requirements. [ENV506 (postgraduate)](env506/README.md) shows everything, with an "ENV506: what is extra for you" box on every prac page and one complete requirement list per assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run `python3 tools/levels/build_levels.py`).
 
 > **Start here each week: the [Weekly guide](weeks/README.md).** Twelve week pages (Week 1 to Week 12) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
 
-ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (12 teaching weeks; semester break 6–10 Sep). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of every prac are in [`alternatives/`](alternatives).**
+ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (12 teaching weeks; semester break 23–27 Aug). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of every prac are in [`alternatives/`](alternatives).**
 
 | Data family | Sensors | Pracs |
 | --- | --- | --- |

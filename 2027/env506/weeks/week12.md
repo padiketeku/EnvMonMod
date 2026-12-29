@@ -17,14 +17,14 @@
 - Watch the recorded Week 12 lecture (Learnline).
 - For the self-paced [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): read [article review notes](../reference/article-review-notes.md) 3.2 and 1.1 (about 15 minutes).
 
-**Lecture:** **Guest lecture** (speaker and topic TBC), 9:00–10:00 am. Recorded lecture (Learnline): geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and writing your AT4 report.
+**Lecture:** **Guest lecture** (speaker and topic TBC), 9:00–9:45 am. Recorded lecture (watch in Learnline): geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and writing your AT4 report.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | Guest lecture (9:00–10:00 am) | Speaker and topic TBC. |
-| 2 | **AT3 group presentations, groups 6–9** (10:00 am – 1:00 pm) | In person, 45 minutes per group. |
+| 1 | Guest lecture (9:00–9:45 am) | Speaker and topic TBC. |
+| 2 | **AT3 group presentations, groups 6–9** (9:50 am – 1:00 pm) | In person, 45 minutes per group. |
 | 3 | [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): validating the AlphaEarth foundation model | Activities 13.1–13.3, self-paced: recorded walkthrough in Learnline and a drop-in help session. |
 | 4 | [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md): crocodile biomass modelling | Activity 9.0 (upload the Learnline data to your own assets), then the model, self-paced: recorded walkthrough in Learnline and a drop-in help session. |
 
@@ -35,11 +35,11 @@
 - [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md):
   - 5 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** **AT3 group presentations, groups 6–9, Wed 13 Oct (40 %).** **AT4 report due Fri 22 Oct, 11:59 pm (30 %); viva 25 Oct – 29 Oct** (book your slot by Fri 15 Oct). See the [assessment details](../assessments/README.md).
+**Assessment this week:** **AT3 group presentations, groups 6–9, Wed 13 Oct (40 %).** **AT4 report due Fri 22 Oct, 11:59 pm (30 %); 15-minute viva 25 Oct – 29 Oct** (book your slot by Fri 15 Oct; choose a slot that does not clash with your exams). See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
-- [ ] AT3 presented.
+- [ ] AT3 presented (groups 6–9; feedback by Fri 15 Oct).
 - [ ] AT4 viva slot booked.
 - [ ] Every element of your report has its numbers, figures and uncertainty; numbers match your checkpoint record.
 - [ ] Script links, results log and check values ready for the appendix.

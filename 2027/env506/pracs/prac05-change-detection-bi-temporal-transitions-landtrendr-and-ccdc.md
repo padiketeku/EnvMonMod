@@ -3,7 +3,7 @@
 
 # Prac 05: Change detection: bi-temporal transitions, LandTrendr and CCDC
 
-**When:** [Week 6](../weeks/week06.md) lab (Wed 25 Aug; transition matrix, Activity 5.1; your first Element 2 result) and [Week 7](../weeks/week07.md) lab (Wed 1 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs (ENV506):** 1, 2, 3
+**When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1; your first Element 2 result) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs (ENV506):** 1, 2, 3
 
 > **ENV506: what this prac gives you.**
 >
@@ -151,9 +151,9 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Element 2 (change):** your transition matrix (Activity 5.1), and LandTrendr or CCDC disturbance history and regrowth per year over your clearing period (Activity 5.2 steps 4 and 7–8, `USE_MY_TILE = true`).
+- **Element 2 (change), questions 1 and 4:** your transition matrix (Activity 5.1), and LandTrendr or CCDC disturbance history and regrowth per year over your clearing period (Activity 5.2 steps 4 and 7–8, `USE_MY_TILE = true`).
 - **Element 5 (model evaluation):** LandTrendr against CCDC is a ready-made comparison.
-- **AT2:** the transition matrix can be your second first result.
+- **AT2:** the transition matrix can be the second of your two first results (Element 1 is the other).
 
 ## 5. Reading
 
