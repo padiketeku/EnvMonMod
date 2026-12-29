@@ -2,7 +2,7 @@
 
 # Prac 05: Change detection: bi-temporal transitions, LandTrendr and CCDC
 
-**When:** [Week 6](../weeks/week06.md) lab (Wed 25 Aug; transition matrix, Activity 5.1; **AT1 in class, last hour of the lab**) and [Week 7](../weeks/week07.md) lab (Wed 1 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 6](../weeks/week06.md) lab (Wed 25 Aug; transition matrix, Activity 5.1; **AT1 in class, last hour of the lab, 12–1 pm**) and [Week 7](../weeks/week07.md) lab (Wed 1 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs:** 1, 2, 3, 4
 
 **Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix for AT1 is Code Editor only.
 
@@ -144,7 +144,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT1 (supervised, last hour of the Week 6 lab, Wed 25 Aug 2027):** answer unseen questions about **your own** transition matrix from Activity 5.1.
+- **AT1 (supervised, last hour of the Week 6 lab, 12–1 pm, Wed 25 Aug 2027):** answer unseen questions about **your own** transition matrix from Activity 5.1.
     - **ENV306:** 400–500 words.
     - **ENV506:** 500–700 words, including quantified error impact.
 - **AT4 Part 2:** LandTrendr or CCDC dates the disturbance history of your tile, and LandTrendr measures regrowth per year of your clearing period (Activity 5.2 steps 7–8, `USE_MY_TILE = true`). The same table gives the year-to-year regrowth tested against climate in AT4 Part 3.

@@ -1,6 +1,6 @@
 # ENV306/506 Environmental Monitoring and Modelling
 
-**Charles Darwin University · Semester 2, 2027 · 12 teaching weeks, Monday 19 July – Friday 15 October 2027 (semester break 6–10 September) · Wednesdays: 1-hour lecture and 3-hour hands-on laboratory (4 hours in class each week)**
+**Charles Darwin University · Semester 2, 2027 · 12 teaching weeks, Monday 19 July – Friday 15 October 2027 (semester break 6–10 September) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
 > **Start here each week: the [Weekly guide](weeks/README.md).** Twelve week pages (Week 1 to Week 12) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
 

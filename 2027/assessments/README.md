@@ -6,7 +6,7 @@ All four tasks use each student's own 20 km tile in the Daly River Catchment. AT
 
 | Task | Weight | Linked pracs | ENV306 length | ENV506 length | Due |
 | --- | --- | --- | --- | --- | --- |
-| AT1 Critical assessment: short answers on land cover change | 10 % | 04, 05 | 400–500 words | 500–700 words | In class, last hour of the Week 6 lab, Wed 25 Aug 2027 |
+| AT1 Critical assessment: short answers on land cover change | 10 % | 04, 05 | 400–500 words | 500–700 words | In class, last hour of the Week 6 lab (12–1 pm), Wed 25 Aug 2027 |
 | AT2 Project proposal: the plan for your AT4 | 10 % | 01, plus the AT4 design | 700 words ± 10 % (630–770) | 1000 words ± 10 % (900–1100) | Fri 13 Aug 2027, 11:59 pm (Week 4) |
 | AT3 Magazine article: vegetation condition and climate drivers | 30 % | 02, 03 | 700–1000 words | 1000–1500 words | Fri 17 Sep 2027, 11:59 pm (Week 8) |
 | AT4 Integrated landscape assessment: scientific article + ungraded verification check (viva) | 50 % | All (core 02–08 and 11; one elective from 09, 10, 12 or 13) | 2000 words ± 10 % (1800–2200) | 3000 words ± 10 % (2700–3300) | Fri 22 Oct 2027, 11:59 pm; check-ins in the Week 9–12 labs |
@@ -71,7 +71,7 @@ No take-home task can be made completely "AI-proof". This design follows TEQSA's
 
 **Before (Prac 05, first part of the Week 6 lab):** run [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js) for your tile and AT1 year pair, and export your transition matrix. By default the script builds its training points from WorldCover 2021 in the same way as Prac 04a (no assets needed); optionally it trains on your own Prac 04a polygons (`USE_MY_TRAINING = true`, checked by a tutor before the Week 6 lab). Either is acceptable; state which you used. (In your matrix: woodland = Tree cover, agriculture = Cropland, bare soil = Bare.)
 
-**In class (last hour of the Week 6 lab, no generative AI, lockdown Learnline or paper):** answer the program manager's unseen questions about **your own** matrix, such as:
+**In class (last hour of the Week 6 lab, 12–1 pm, no generative AI, lockdown Learnline or paper):** answer the program manager's unseen questions about **your own** matrix, such as:
 
 1. Report and explain the transition matrix.
 2. Explain the relationship between woodland and agriculture.

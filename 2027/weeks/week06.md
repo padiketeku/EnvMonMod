@@ -20,9 +20,9 @@
 | Part | Activity | What to do |
 | --- | --- | --- |
 | 1 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): bi-temporal change and **your transition matrix** (for AT1) | Activity 5.1. Export the matrix and bring it to AT1. |
-| 2 | **AT1 (in class): critical assessment of your own transition matrix** (last hour of the lab) | No generative AI; lockdown Learnline or paper. |
+| 2 | **AT1 (in class): critical assessment of your own transition matrix** (last hour of the lab, 12–1 pm) | No generative AI; lockdown Learnline or paper. |
 
-**Assessment this week:** **AT1 critical assessment, in class, in the last hour of the Week 6 lab, Wed 25 Aug (10 %).** See the [assessment details](../assessments/README.md). Your AT2 feedback is returned by Fri 27 Aug: read it and apply it to AT4.
+**Assessment this week:** **AT1 critical assessment, in class, in the last hour of the Week 6 lab (12–1 pm), Wed 25 Aug (10 %).** See the [assessment details](../assessments/README.md). Your AT2 feedback is returned by Fri 27 Aug: read it and apply it to AT4.
 
 **End-of-week checklist:**
 

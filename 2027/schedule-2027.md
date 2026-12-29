@@ -4,7 +4,7 @@
 
 Semester 2, 2027: teaching **Monday 19 July – Friday 15 October 2027** (12 teaching weeks), with the semester break **6–10 September 2027**. AT4 is due Friday 22 October 2027.
 
-For what to do each week, start with the [Weekly guide](weeks/README.md) (Week 1 to Week 12). Classes run on **Wednesdays**: one 4-hour in-class session each week (a 1-hour lecture, then a 3-hour hands-on laboratory); times and rooms are in the CDU timetable and Learnline.
+For what to do each week, start with the [Weekly guide](weeks/README.md) (Week 1 to Week 12). Classes run on **Wednesdays, 9:00 am – 1:00 pm Darwin time (ACST)**: a 1-hour lecture (9–10 am), then a 3-hour hands-on laboratory (10 am – 1 pm); times and rooms are in the CDU timetable and Learnline.
 
 ## The learning sequence
 
@@ -28,7 +28,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | [Week 3](weeks/week03.md) Wed 4 Aug | Vegetation condition: non-parametric trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression). | Prac 02: vegetation condition trends (Sen's slope, Mann–Kendall); Prac 02: seasonality (harmonic regression) |  |
 | [Week 4](weeks/week04.md) Wed 11 Aug | Climate and hydrology drivers of vegetation: rainfall anomalies, drought indices, land surface temperature and evapotranspiration. | Prac 03: rainfall anomalies and drought indices; Prac 03: land surface temperature and evapotranspiration; Assignment 3 workshop: magazine article (vegetation condition and climate drivers) | **AT2** due Fri 13 Aug, 11:59 pm |
 | [Week 5](weeks/week05.md) Wed 18 Aug | Land cover mapping (Random Forest, CART, SVM), accuracy assessment and landscape metrics. | ENV506: AT2 pitch (3 minutes plus 2 minutes of questions); Prac 04: land cover mapping of your Daly tile (RF, CART, SVM); Prac 04: your own polygons, accuracy assessment and landscape metrics |  |
-| [Week 6](weeks/week06.md) Wed 25 Aug | Change detection: post-classification comparison and transition matrices, LandTrendr and CCDC, and the uncertainty of change maps. | Prac 05: bi-temporal change and your transition matrix (for AT1); AT1 (in class): critical assessment of your own transition matrix (last hour of the lab) | **AT1** in class, Wed 25 Aug (last hour of the lab) |
+| [Week 6](weeks/week06.md) Wed 25 Aug | Change detection: post-classification comparison and transition matrices, LandTrendr and CCDC, and the uncertainty of change maps. | Prac 05: bi-temporal change and your transition matrix (for AT1); AT1 (in class): critical assessment of your own transition matrix (last hour of the lab, 12–1 pm) | **AT1** in class, Wed 25 Aug (12–1 pm, last hour of the lab) |
 | [Week 7](weeks/week07.md) Wed 1 Sep | Monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire. | Prac 05: LandTrendr and CCDC; Prac 06: monitoring land clearing |  |
 | **Semester break** 6–10 Sep (no class Wed 8 Sep) | | | |
 | [Week 8](weeks/week08.md) Wed 15 Sep | Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management. | Prac 07: fire regime; Article review 2: land clearing and fire in northern Australia (article review notes 2.1–2.4) | **AT3** due Fri 17 Sep, 11:59 pm |
@@ -42,7 +42,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 
 | Task | Weight | Linked pracs | Due |
 | --- | --- | --- | --- |
-| AT1 Critical assessment: short answers on land cover change (ENV306 400–500 words; ENV506 500–700 words) | 10 % | 04, 05 | In class, last hour of the Week 6 lab, Wed 25 Aug 2027 |
+| AT1 Critical assessment: short answers on land cover change (ENV306 400–500 words; ENV506 500–700 words) | 10 % | 04, 05 | In class, last hour of the Week 6 lab (12–1 pm), Wed 25 Aug 2027 |
 | AT2 Project proposal: the plan for your AT4 (ENV306 700 words ± 10 %; ENV506 1000 words ± 10 %) | 10 % | 01, plus the AT4 design | Fri 13 Aug 2027, 11:59 pm (Week 4) |
 | AT3 Magazine article: vegetation condition and climate drivers (ENV306 700–1000 words; ENV506 1000–1500 words) | 30 % | 02, 03 | Fri 17 Sep 2027, 11:59 pm (Week 8) |
 | AT4 Integrated landscape assessment: scientific article (ENV306 2000 words ± 10 %; ENV506 3000 words ± 10 %) + two ungraded check-ins (ENV306 4 min; ENV506 5 min; 50 % cap if the student cannot explain their work) | 50 % | All (core 02–08 and 11; one elective from 09, 10, 12 or 13) | Article Fri 22 Oct 2027, 11:59 pm; check-ins in the Week 9–12 labs |
@@ -51,7 +51,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 
 - Week dates follow the CDU Higher Education Semester 2 2027 dates (teaching from 19 Jul; semester break 6–10 Sep; the CDU teaching period ends 29 Oct). This unit's classes end in Week 12 (Wed 13 Oct); Week 13 has no classes so students can finish AT4 (due Fri 22 Oct).
 - Classes run on Wednesdays. No 2027 NT public holiday falls on a teaching Wednesday (Picnic Day is Mon 2 Aug; Darwin Show Day, Darwin region only, is Fri 23 Jul).
-- Each Wednesday is a 4-hour in-class session: a 1-hour lecture, then a 3-hour hands-on laboratory (prac). In Week 6, AT1 takes the last hour of the laboratory.
+- Each Wednesday is a 4-hour in-class session, 9:00 am – 1:00 pm Darwin time (ACST): lecture 9–10 am, hands-on laboratory (prac) 10 am – 1 pm. In Week 6, AT1 takes the last hour of the laboratory (12–1 pm).
 - AT1 follows its prac in the same lab: the matrix is made in the first part of the Week 6 lab and the supervised answers in its last hour. Students who choose to train Prac 05a on their own polygons must show a tutor that it runs in the Week 5 lab.
 - AT4 check-ins: split the class into Groups A and B (balance size and ENV306/ENV506 numbers) and post the groups in Learnline by Fri 3 Sep (Week 7). One examiner checks one group (about 15 students × 4–5 min) during the lab while the other group works on the prac. Check-in 1 (Parts 1–2 and the fire analysis in Part 3) is in Weeks 9–10; check-in 2 (Parts 3–4, the elective (results if its prac has been taught, otherwise the choice and plan) and the synthesis plan) is in Weeks 11–12. Make-up check-ins: Week 12 lab, or online within a week (online for Group B students who miss check-in 2). Run check-ins in a separate quiet room.
 - Return AT2 proposal feedback by Fri 27 Aug (Week 6) so students can use it in AT4. Keep a checkpoint record of each student's key values for marking.
