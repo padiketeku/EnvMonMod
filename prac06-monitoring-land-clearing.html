@@ -51,6 +51,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <pre class="math"><code>\mathrm{BSI}=\frac{(\rho_{SWIR1}+\rho_{Red})-(\rho_{NIR}+\rho_{Blue})}{(\rho_{SWIR1}+\rho_{Red})+(\rho_{NIR}+\rho_{Blue})}</code></pre>
 <p><strong>Defining forest in a savanna.</strong> Hansen Global Forest Change defines trees as vegetation taller than 5 m. The canopy-cover threshold is the user's choice, and in open woodland (10–30 % cover) that choice decides the answer.</p>
 <p><strong>Minimum mapping unit (MMU).</strong> Patches below the MMU (here 1 ha) are dropped, which reduces noise but omits small clearing.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Historic loss</td>
+<td>Hansen Global Forest Change v1.12 loss year</td>
+<td>Consistent global annual tree-cover loss from 2001; the canopy threshold must be chosen</td>
+<td>National mapping (e.g. SLATS)</td>
+<td>Hansen et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Recent clearing</td>
+<td>Sentinel-2 dry-season NDVI drop + bare-soil rise + still low next year</td>
+<td>Clearing removes canopy permanently; the persistence rule separates it from fire scars that recover</td>
+<td>A single-date threshold (confuses fire and clearing)</td>
+<td>Singh (1989); Tucker (1979)</td>
+</tr>
+<tr class="odd">
+<td>Where clearing can occur</td>
+<td>Woody baseline from Dynamic World</td>
+<td>Restricts detection to pixels that were woody before</td>
+<td>Hansen tree cover 2000</td>
+<td>Brown et al. (2022)</td>
+</tr>
+<tr class="even">
+<td>Minimum mapping unit</td>
+<td>connectedPixelCount, patches ≥ 100 pixels (1 ha)</td>
+<td>Removes isolated noisy pixels; the MMU changes the patch statistics, so state it</td>
+<td>No MMU; morphological filters</td>
+<td>Saura (2002)</td>
+</tr>
+<tr class="odd">
+<td>Reporting</td>
+<td>Patch polygons with area and year; area per patch-size class</td>
+<td>Evidence that can be checked against approvals and the 20 ha cut-off used in compliance studies</td>
+<td>Pixel counts only</td>
+<td>Thomas et al. (2024); Olofsson et al. (2014)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Part A – Historic loss (Hansen, 2001–2024; your tile: your clearing period only).</strong></p>
 <ol type="1">
@@ -145,6 +196,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
 <li>Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 <li>Thomas, H., Ward, M., Simmonds, J., Taylor, M., &amp; Maron, M. (2024). Poor compliance and exemptions facilitate ongoing deforestation. <em>Conservation Biology</em>, e14354. <a href="https://doi.org/10.1111/cobi.14354">https://doi.org/10.1111/cobi.14354</a> (article review notes)</li>
+<li>Singh, A. (1989). Digital change detection techniques using remotely-sensed data. <em>International Journal of Remote Sensing, 10</em>(6), 989–1003. <a href="https://doi.org/10.1080/01431168908903939">https://doi.org/10.1080/01431168908903939</a></li>
+<li>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. <em>Remote Sensing of Environment, 8</em>(2), 127–150. <a href="https://doi.org/10.1016/0034-4257(79)90013-0">https://doi.org/10.1016/0034-4257(79)90013-0</a></li>
+<li>Saura, S. (2002). Effects of minimum mapping unit on land cover data spatial configuration and composition. <em>International Journal of Remote Sensing, 23</em>(22), 4853–4880. <a href="https://doi.org/10.1080/01431160110114493">https://doi.org/10.1080/01431160110114493</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

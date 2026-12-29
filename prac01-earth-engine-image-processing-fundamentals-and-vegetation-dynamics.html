@@ -186,6 +186,64 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h3 id="15-vegetation-indices-and-nt-phenology">1.5 Vegetation indices and NT phenology</h3>
 <pre class="math"><code>\mathrm{NDVI}=\frac{\rho_{NIR}-\rho_{Red}}{\rho_{NIR}+\rho_{Red}} \qquad \mathrm{EVI}=2.5\,\frac{\rho_{NIR}-\rho_{Red}}{\rho_{NIR}+6\rho_{Red}-7.5\rho_{Blue}+1}</code></pre>
 <p>NDVI saturates over dense canopy and is affected by the soil background. EVI reduces both effects. In Top End savanna, the grass layer greens up with the first monsoon rains (Dec–Jan), peaks in Feb–Mar and cures through the dry season (May–Oct). The eucalypt overstorey stays largely evergreen.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data access and processing</td>
+<td>Google Earth Engine: server-side processing of public archives</td>
+<td>Runs whole Landsat/Sentinel archives without downloading them</td>
+<td>Desktop GIS or Python on downloaded scenes</td>
+<td>Gorelick et al. (2017)</td>
+</tr>
+<tr class="even">
+<td>Cloud masking</td>
+<td>Landsat: QA_PIXEL cloud and shadow bits; Sentinel-2: Cloud Score+ <code>cs_cdf</code> ≥ 0.6</td>
+<td>Per-pixel quality flags supplied with each product; Cloud Score+ gives a continuous clear-sky score so the threshold can be tuned</td>
+<td>Sentinel-2 QA60 or SCL masks (often miss thin cloud and shadow)</td>
+<td>Crawford et al. (2023); Pasquarella et al. (2023)</td>
+</tr>
+<tr class="odd">
+<td>Compositing</td>
+<td>Per-pixel median of all clear images in a window</td>
+<td>Robust to leftover cloud, shadow and single odd dates</td>
+<td>Medoid or greenest-pixel composites</td>
+<td>Flood (2013)</td>
+</tr>
+<tr class="even">
+<td>Vegetation index</td>
+<td>NDVI and EVI</td>
+<td>NDVI is the long-standing greenness index; EVI saturates less in dense canopy and reduces soil and atmosphere effects</td>
+<td>SAVI, NIRv</td>
+<td>Tucker (1979); Huete et al. (2002)</td>
+</tr>
+<tr class="odd">
+<td>Band reduction</td>
+<td>Principal component analysis (eigen-decomposition of the band covariance)</td>
+<td>Packs correlated bands into a few uncorrelated components</td>
+<td>Pick bands by hand; tasselled cap</td>
+<td>Byrne et al. (1980); Richards (2022)</td>
+</tr>
+<tr class="even">
+<td>Edge detection</td>
+<td>Laplacian, Sobel and Canny edge detectors</td>
+<td>Compares simple gradient filters with Canny, which adds smoothing and gives thin, connected edges</td>
+<td>Digitising boundaries by hand</td>
+<td>Canny (1986); Richards (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 1.0 – Your study tile (<code>prac00</code>). Do this in Session 4 (3:30), straight after the Assignment 2 briefing.</strong> It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.</p>
@@ -285,6 +343,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Hutley, L. B., et al. (2011). A sub-continental scale living laboratory: Spatial patterns of savanna vegetation over a rainfall gradient in northern Australia. <em>Agricultural and Forest Meteorology, 151</em>, 1417–1428. <a href="https://doi.org/10.1016/j.agrformet.2011.03.002">https://doi.org/10.1016/j.agrformet.2011.03.002</a></li>
 <li>Foody, G. M. (2023). Remote sensing in landscape ecology. <em>Landscape Ecology, 38</em>(11), 2711–2716. <a href="https://doi.org/10.1007/s10980-023-01753-4">https://doi.org/10.1007/s10980-023-01753-4</a> (article review notes)</li>
 <li>Skidmore, A. K., et al. (2021). Priority list of biodiversity metrics to observe from space. <em>Nature Ecology &amp; Evolution, 5</em>, 896–906. <a href="https://doi.org/10.1038/s41559-021-01451-x">https://doi.org/10.1038/s41559-021-01451-x</a> (article review notes)</li>
+<li>Crawford, C. J., Roy, D. P., Arab, S., et al. (2023). The 50-year Landsat collection 2 archive. <em>Science of Remote Sensing, 8</em>, 100103. <a href="https://doi.org/10.1016/j.srs.2023.100103">https://doi.org/10.1016/j.srs.2023.100103</a></li>
+<li>Flood, N. (2013). Seasonal composite Landsat TM/ETM+ images using the medoid (a multi-dimensional median). <em>Remote Sensing, 5</em>(12), 6481–6500. <a href="https://doi.org/10.3390/rs5126481">https://doi.org/10.3390/rs5126481</a></li>
+<li>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. <em>Remote Sensing of Environment, 8</em>(2), 127–150. <a href="https://doi.org/10.1016/0034-4257(79)90013-0">https://doi.org/10.1016/0034-4257(79)90013-0</a></li>
+<li>Byrne, G. F., Crapper, P. F., &amp; Mayo, K. K. (1980). Monitoring land-cover change by principal component analysis of multitemporal Landsat data. <em>Remote Sensing of Environment, 10</em>(3), 175–184. <a href="https://doi.org/10.1016/0034-4257(80)90021-8">https://doi.org/10.1016/0034-4257(80)90021-8</a></li>
+<li>Canny, J. (1986). A computational approach to edge detection. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-8</em>(6), 679–698. <a href="https://doi.org/10.1109/TPAMI.1986.4767851">https://doi.org/10.1109/TPAMI.1986.4767851</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

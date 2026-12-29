@@ -77,6 +77,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Landscape Expansion Index (LEI).</strong> For each new urban patch, the LEI is the share of a buffer around it that was already urban (Liu et al., 2010): infilling (&gt; 50 %), edge-expansion (0–50 %), or outlying/leapfrog (0 %). Leapfrog growth is the signature of sprawl. The script uses a pixel version: the share of old urban land within 100 m of each new urban pixel.</p>
 <pre class="math"><code>\text{Annual growth rate}=\frac{\ln(A_{t_2}/A_{t_1})}{t_2-t_1}\times 100\%</code></pre>
 <p><strong>Years and sites in the script.</strong> <code>YEAR_A</code> and <code>YEAR_B</code> are the first and last years: 2016 and 2024 in the class example, your <code>MY_URBAN_PAIR</code> with <code>USE_MY_TILE = true</code>. The study years <code>YEARS</code> are every second year from <code>YEAR_A</code>, plus <code>YEAR_B</code> and 2020 (the validation year: GHSL, the Global Human Settlement Layer, is published for 5-yearly epochs, and the script uses the 2020 epoch). The site rectangles are in <code>SITES</code> (section <code>1 Study area and years</code>); Katherine, Alice Springs and Nhulunbuy are drawn around <strong>approximate</strong> town centres.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Built-up detection</td>
+<td>Sentinel-1 VV dry-season median above a threshold (−8 dB) plus a majority filter</td>
+<td>Buildings give strong double-bounce returns; a median and majority filter suppress speckle</td>
+<td>Optical indices (NDBI), which confuse bare soil</td>
+<td>Ban et al. (2015)</td>
+</tr>
+<tr class="even">
+<td>Change between years</td>
+<td>Log-ratio of VV backscatter, one orbit</td>
+<td>Ratios cancel multiplicative speckle and calibration effects</td>
+<td>Image difference</td>
+<td>Bazi et al. (2005)</td>
+</tr>
+<tr class="odd">
+<td>SAR preparation</td>
+<td>Analysis-ready GRD, same orbit and season every year</td>
+<td>Keeps geometry and moisture comparable</td>
+<td>Mixed orbits</td>
+<td>Mullissa et al. (2021)</td>
+</tr>
+<tr class="even">
+<td>Validation</td>
+<td>Agreement with GHSL built-up (2020) on its 100 m grid</td>
+<td>Independent global reference; agreement is measured at the coarser grid</td>
+<td>Photo-interpreted points</td>
+<td>Schiavina et al. (2023); Pontius &amp; Millones (2011)</td>
+</tr>
+<tr class="odd">
+<td>Growth form</td>
+<td>Infill, edge-expansion and outlying growth</td>
+<td>Standard landscape index of urban expansion type</td>
+<td>Area growth only</td>
+<td>Liu et al. (2010)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 10.1 – Log-ratio warm-up (15 min).</strong></p>
@@ -130,6 +181,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Bazi, Y., Bruzzone, L., &amp; Melgani, F. (2005). An unsupervised approach based on the generalized Gaussian model to automatic change detection in multitemporal SAR images. <em>IEEE Transactions on Geoscience and Remote Sensing, 43</em>(4), 874–887. <a href="https://doi.org/10.1109/TGRS.2004.842441">https://doi.org/10.1109/TGRS.2004.842441</a></li>
 <li>Schiavina, M., et al. (2023). <em>GHSL Data Package 2023</em>. Publications Office of the European Union. <a href="https://doi.org/10.2760/098587">https://doi.org/10.2760/098587</a></li>
 <li>Mullissa, A., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. <em>Remote Sensing, 13</em>(10), 1954. <a href="https://doi.org/10.3390/rs13101954">https://doi.org/10.3390/rs13101954</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

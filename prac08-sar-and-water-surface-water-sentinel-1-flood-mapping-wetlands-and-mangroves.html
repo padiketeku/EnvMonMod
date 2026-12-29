@@ -95,6 +95,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>SAR flood mapping.</strong> Calm water reflects radar away from the sensor (specular reflection) and appears dark. Flood mapping uses change detection: compare a dry reference with the flood period (from the <em>same relative orbit</em>), threshold the backscatter drop and low values, and then mask permanent water and steep slopes. Flooded vegetation can instead appear <em>brighter</em> through double-bounce scattering.</p>
 <p><strong>Case: Victoria River, Kalkarindji, Feb–Mar 2023.</strong> A monsoonal low dropped 200–300 mm in a week. The river at Kalkarindji was forecast to reach about 17.5 m, matching the 2001 record, and about 700 residents of Kalkarindji, Daguragu, Pigeon Hole and nearby communities were evacuated around 1 March 2023 (<a href="https://www.abc.net.au/news/2023-03-01/nt-kalkaringi-flooding-victoria-daly/102038966">ABC News</a>).</p>
 <p><strong>Mangroves.</strong> Mangroves are intertidal forests that store blue carbon and protect coasts. In summer 2015–16, about 7,400 ha died along about 1,000 km of Gulf of Carpentaria coast from the Roper River (NT) to Karumba (Qld), with about 5,500 ha of that loss in the NT. The likely causes were drought, extreme heat and a temporary sea-level drop of up to 20 cm during a strong El Niño (Duke et al., 2017).</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Long-term water</td>
+<td>JRC Global Surface Water (1984–2021)</td>
+<td>Validated monthly water history from the whole Landsat archive</td>
+<td>Your own Landsat water classification</td>
+<td>Pekel et al. (2016)</td>
+</tr>
+<tr class="even">
+<td>Optical water index</td>
+<td>MNDWI with an Otsu threshold</td>
+<td>MNDWI separates water from built-up and soil better than NDWI; Otsu picks the threshold from the image histogram</td>
+<td>A fixed threshold (0)</td>
+<td>Xu (2006); Otsu (1979)</td>
+</tr>
+<tr class="odd">
+<td>Flood mapping</td>
+<td>Sentinel-1 VV change, after/before ratio, one relative orbit</td>
+<td>Radar sees through cloud; open water is dark; one orbit keeps the viewing geometry the same</td>
+<td>Single-image thresholding</td>
+<td>Twele et al. (2016); Tiwari et al. (2020); Torres et al. (2012)</td>
+</tr>
+<tr class="even">
+<td>Speckle and units</td>
+<td>Boxcar (focal mean) in linear power; dB only for display</td>
+<td>Speckle averages out in linear units; averaging dB values is biased</td>
+<td>Lee or refined Lee filter</td>
+<td>Lee (1980); Mullissa et al. (2021)</td>
+</tr>
+<tr class="odd">
+<td>Mangroves</td>
+<td>Mangrove extent c. 2000 (Giri) vs WorldCover 2021 mangrove class, and Landsat NDVI change</td>
+<td>Two independent extent maps give area change; an NDVI drop shows dieback like the 2015–16 Gulf event</td>
+<td>Global Mangrove Watch time series</td>
+<td>Giri et al. (2011); Zanaga et al. (2022); Duke et al. (2017)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 8.1 – Surface water and wetlands (<code>prac08a</code>).</strong></p>
 <ol type="1">
@@ -179,6 +230,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Tiwari, V., et al. (2020). Flood inundation mapping — Kerala 2018; Harnessing the power of SAR, automatic threshold detection method and Google Earth Engine. <em>PLoS ONE, 15</em>(8), e0237324. <a href="https://doi.org/10.1371/journal.pone.0237324">https://doi.org/10.1371/journal.pone.0237324</a></li>
 <li>Duke, N. C., et al. (2017). Large-scale dieback of mangroves in Australia's Gulf of Carpentaria: A severe ecosystem response, coincidental with an unusually extreme weather event. <em>Marine and Freshwater Research, 68</em>, 1816–1829. <a href="https://doi.org/10.1071/MF16322">https://doi.org/10.1071/MF16322</a></li>
 <li>Bunting, P., et al. (2022). Global mangrove extent change 1996–2020: Global Mangrove Watch version 3.0. <em>Remote Sensing, 14</em>(15), 3657. <a href="https://doi.org/10.3390/rs14153657">https://doi.org/10.3390/rs14153657</a></li>
+<li>Otsu, N. (1979). A threshold selection method from gray-level histograms. <em>IEEE Transactions on Systems, Man, and Cybernetics, 9</em>(1), 62–66. <a href="https://doi.org/10.1109/TSMC.1979.4310076">https://doi.org/10.1109/TSMC.1979.4310076</a></li>
+<li>Twele, A., Cao, W., Plank, S., &amp; Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. <em>International Journal of Remote Sensing, 37</em>(13), 2990–3004. <a href="https://doi.org/10.1080/01431161.2016.1192304">https://doi.org/10.1080/01431161.2016.1192304</a></li>
+<li>Torres, R., Snoeij, P., Geudtner, D., et al. (2012). GMES Sentinel-1 mission. <em>Remote Sensing of Environment, 120</em>, 9–24. <a href="https://doi.org/10.1016/j.rse.2011.05.028">https://doi.org/10.1016/j.rse.2011.05.028</a></li>
+<li>Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of local statistics. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-2</em>(2), 165–168. <a href="https://doi.org/10.1109/TPAMI.1980.4766994">https://doi.org/10.1109/TPAMI.1980.4766994</a></li>
+<li>Mullissa, A., Vollrath, A., Odongo-Braun, C., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. <em>Remote Sensing, 13</em>(10), 1954. <a href="https://doi.org/10.3390/rs13101954">https://doi.org/10.3390/rs13101954</a></li>
+<li>Giri, C., Ochieng, E., Tieszen, L. L., Zhu, Z., Singh, A., Loveland, T., Masek, J., &amp; Duke, N. (2011). Status and distribution of mangrove forests of the world using earth observation satellite data. <em>Global Ecology and Biogeography, 20</em>(1), 154–159. <a href="https://doi.org/10.1111/j.1466-8238.2010.00584.x">https://doi.org/10.1111/j.1466-8238.2010.00584.x</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

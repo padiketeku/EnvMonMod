@@ -62,6 +62,64 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Rainfall variability can masquerade as trend. RESTREND (residual trend analysis) separates the climate-driven part of the signal from other drivers, and Prac 03 provides the rainfall data.</li>
 <li>Annual fires cause short-lived NDVI drops, which affect means but rarely long-term trends.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Annual values</td>
+<td>One dry-season (or annual) value per year before testing for trend</td>
+<td>Removes the seasonal cycle, which would otherwise swamp a slow trend</td>
+<td>Test the full time series with a seasonal model (Prac 02b)</td>
+<td>Forkel et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Trend size</td>
+<td>Sen's slope (median of all pairwise slopes)</td>
+<td>Robust to outliers and does not assume normal residuals</td>
+<td>Ordinary least-squares slope</td>
+<td>Sen (1968)</td>
+</tr>
+<tr class="odd">
+<td>Trend significance</td>
+<td>Mann–Kendall test</td>
+<td>Non-parametric: tests for a monotonic trend from ranks only</td>
+<td>t-test on the OLS slope</td>
+<td>Mann (1945); Kendall (1975)</td>
+</tr>
+<tr class="even">
+<td>Many pixels tested (ENV506)</td>
+<td>Benjamini–Hochberg false discovery rate</td>
+<td>With millions of pixels, p &lt; 0.05 alone gives many false 'trends'</td>
+<td>Bonferroni (far stricter)</td>
+<td>Benjamini &amp; Hochberg (1995)</td>
+</tr>
+<tr class="odd">
+<td>Seasonality</td>
+<td>Harmonic (sine and cosine) regression</td>
+<td>Describes the seasonal cycle with a few interpretable terms: amplitude and timing</td>
+<td>Phenology metrics from smoothed curves (e.g. TIMESAT)</td>
+<td>Roerink et al. (2000); Zhu &amp; Woodcock (2014)</td>
+</tr>
+<tr class="even">
+<td>Rainfall-driven change (ENV506)</td>
+<td>RESTREND: trend in NDVI residuals after regressing on rainfall</td>
+<td>Separates change explained by rainfall from change due to other causes</td>
+<td>Rain-use efficiency</td>
+<td>Evans &amp; Geerken (2004); Wessels et al. (2007)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 2.1 – Trends (<code>prac02a</code>, Session 2).</strong></p>
@@ -125,6 +183,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B, 57</em>(1), 289–300. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">https://doi.org/10.1111/j.2517-6161.1995.tb02031.x</a> (ENV506 challenge A)</li>
 <li>Evans, J., &amp; Geerken, R. (2004). Discrimination between climate and human-induced dryland degradation. <em>Journal of Arid Environments, 57</em>(4), 535–554. <a href="https://doi.org/10.1016/S0140-1963(03)00121-6">https://doi.org/10.1016/S0140-1963(03)00121-6</a> (ENV506 challenge B, RESTREND)</li>
 <li>Wessels, K. J., Prince, S. D., Malherbe, J., Small, J., Frost, P. E., &amp; VanZyl, D. (2007). Can human-induced land degradation be distinguished from the effects of rainfall variability? A case study in South Africa. <em>Journal of Arid Environments, 68</em>(2), 271–297. <a href="https://doi.org/10.1016/j.jaridenv.2006.05.015">https://doi.org/10.1016/j.jaridenv.2006.05.015</a> (ENV506 challenge B, RESTREND)</li>
+<li>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. <em>Journal of the American Statistical Association, 63</em>(324), 1379–1389. <a href="https://doi.org/10.1080/01621459.1968.10480934">https://doi.org/10.1080/01621459.1968.10480934</a></li>
+<li>Mann, H. B. (1945). Nonparametric tests against trend. <em>Econometrica, 13</em>(3), 245–259. <a href="https://doi.org/10.2307/1907187">https://doi.org/10.2307/1907187</a></li>
+<li>Kendall, M. G. (1975). <em>Rank correlation methods</em> (4th ed.). Charles Griffin.</li>
+<li>Roerink, G. J., Menenti, M., &amp; Verhoef, W. (2000). Reconstructing cloudfree NDVI composites using Fourier analysis of time series. <em>International Journal of Remote Sensing, 21</em>(9), 1911–1917. <a href="https://doi.org/10.1080/014311600209814">https://doi.org/10.1080/014311600209814</a></li>
+<li>Zhu, Z., &amp; Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. <em>Remote Sensing of Environment, 144</em>, 152–171. <a href="https://doi.org/10.1016/j.rse.2014.01.011">https://doi.org/10.1016/j.rse.2014.01.011</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

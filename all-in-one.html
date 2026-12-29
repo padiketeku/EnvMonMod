@@ -1456,6 +1456,64 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h3 id="15-vegetation-indices-and-nt-phenology">1.5 Vegetation indices and NT phenology</h3>
 <pre class="math"><code>\mathrm{NDVI}=\frac{\rho_{NIR}-\rho_{Red}}{\rho_{NIR}+\rho_{Red}} \qquad \mathrm{EVI}=2.5\,\frac{\rho_{NIR}-\rho_{Red}}{\rho_{NIR}+6\rho_{Red}-7.5\rho_{Blue}+1}</code></pre>
 <p>NDVI saturates over dense canopy and is affected by the soil background. EVI reduces both effects. In Top End savanna, the grass layer greens up with the first monsoon rains (Dec–Jan), peaks in Feb–Mar and cures through the dry season (May–Oct). The eucalypt overstorey stays largely evergreen.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data access and processing</td>
+<td>Google Earth Engine: server-side processing of public archives</td>
+<td>Runs whole Landsat/Sentinel archives without downloading them</td>
+<td>Desktop GIS or Python on downloaded scenes</td>
+<td>Gorelick et al. (2017)</td>
+</tr>
+<tr class="even">
+<td>Cloud masking</td>
+<td>Landsat: QA_PIXEL cloud and shadow bits; Sentinel-2: Cloud Score+ <code>cs_cdf</code> ≥ 0.6</td>
+<td>Per-pixel quality flags supplied with each product; Cloud Score+ gives a continuous clear-sky score so the threshold can be tuned</td>
+<td>Sentinel-2 QA60 or SCL masks (often miss thin cloud and shadow)</td>
+<td>Crawford et al. (2023); Pasquarella et al. (2023)</td>
+</tr>
+<tr class="odd">
+<td>Compositing</td>
+<td>Per-pixel median of all clear images in a window</td>
+<td>Robust to leftover cloud, shadow and single odd dates</td>
+<td>Medoid or greenest-pixel composites</td>
+<td>Flood (2013)</td>
+</tr>
+<tr class="even">
+<td>Vegetation index</td>
+<td>NDVI and EVI</td>
+<td>NDVI is the long-standing greenness index; EVI saturates less in dense canopy and reduces soil and atmosphere effects</td>
+<td>SAVI, NIRv</td>
+<td>Tucker (1979); Huete et al. (2002)</td>
+</tr>
+<tr class="odd">
+<td>Band reduction</td>
+<td>Principal component analysis (eigen-decomposition of the band covariance)</td>
+<td>Packs correlated bands into a few uncorrelated components</td>
+<td>Pick bands by hand; tasselled cap</td>
+<td>Byrne et al. (1980); Richards (2022)</td>
+</tr>
+<tr class="even">
+<td>Edge detection</td>
+<td>Laplacian, Sobel and Canny edge detectors</td>
+<td>Compares simple gradient filters with Canny, which adds smoothing and gives thin, connected edges</td>
+<td>Digitising boundaries by hand</td>
+<td>Canny (1986); Richards (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 1.0 – Your study tile (<code>prac00</code>). Do this in Session 4 (3:30), straight after the Assignment 2 briefing.</strong> It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.</p>
@@ -1555,6 +1613,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Hutley, L. B., et al. (2011). A sub-continental scale living laboratory: Spatial patterns of savanna vegetation over a rainfall gradient in northern Australia. <em>Agricultural and Forest Meteorology, 151</em>, 1417–1428. <a href="https://doi.org/10.1016/j.agrformet.2011.03.002">https://doi.org/10.1016/j.agrformet.2011.03.002</a></li>
 <li>Foody, G. M. (2023). Remote sensing in landscape ecology. <em>Landscape Ecology, 38</em>(11), 2711–2716. <a href="https://doi.org/10.1007/s10980-023-01753-4">https://doi.org/10.1007/s10980-023-01753-4</a> (article review notes)</li>
 <li>Skidmore, A. K., et al. (2021). Priority list of biodiversity metrics to observe from space. <em>Nature Ecology &amp; Evolution, 5</em>, 896–906. <a href="https://doi.org/10.1038/s41559-021-01451-x">https://doi.org/10.1038/s41559-021-01451-x</a> (article review notes)</li>
+<li>Crawford, C. J., Roy, D. P., Arab, S., et al. (2023). The 50-year Landsat collection 2 archive. <em>Science of Remote Sensing, 8</em>, 100103. <a href="https://doi.org/10.1016/j.srs.2023.100103">https://doi.org/10.1016/j.srs.2023.100103</a></li>
+<li>Flood, N. (2013). Seasonal composite Landsat TM/ETM+ images using the medoid (a multi-dimensional median). <em>Remote Sensing, 5</em>(12), 6481–6500. <a href="https://doi.org/10.3390/rs5126481">https://doi.org/10.3390/rs5126481</a></li>
+<li>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. <em>Remote Sensing of Environment, 8</em>(2), 127–150. <a href="https://doi.org/10.1016/0034-4257(79)90013-0">https://doi.org/10.1016/0034-4257(79)90013-0</a></li>
+<li>Byrne, G. F., Crapper, P. F., &amp; Mayo, K. K. (1980). Monitoring land-cover change by principal component analysis of multitemporal Landsat data. <em>Remote Sensing of Environment, 10</em>(3), 175–184. <a href="https://doi.org/10.1016/0034-4257(80)90021-8">https://doi.org/10.1016/0034-4257(80)90021-8</a></li>
+<li>Canny, J. (1986). A computational approach to edge detection. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-8</em>(6), 679–698. <a href="https://doi.org/10.1109/TPAMI.1986.4767851">https://doi.org/10.1109/TPAMI.1986.4767851</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -2545,6 +2608,64 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Rainfall variability can masquerade as trend. RESTREND (residual trend analysis) separates the climate-driven part of the signal from other drivers, and Prac 03 provides the rainfall data.</li>
 <li>Annual fires cause short-lived NDVI drops, which affect means but rarely long-term trends.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Annual values</td>
+<td>One dry-season (or annual) value per year before testing for trend</td>
+<td>Removes the seasonal cycle, which would otherwise swamp a slow trend</td>
+<td>Test the full time series with a seasonal model (Prac 02b)</td>
+<td>Forkel et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Trend size</td>
+<td>Sen's slope (median of all pairwise slopes)</td>
+<td>Robust to outliers and does not assume normal residuals</td>
+<td>Ordinary least-squares slope</td>
+<td>Sen (1968)</td>
+</tr>
+<tr class="odd">
+<td>Trend significance</td>
+<td>Mann–Kendall test</td>
+<td>Non-parametric: tests for a monotonic trend from ranks only</td>
+<td>t-test on the OLS slope</td>
+<td>Mann (1945); Kendall (1975)</td>
+</tr>
+<tr class="even">
+<td>Many pixels tested (ENV506)</td>
+<td>Benjamini–Hochberg false discovery rate</td>
+<td>With millions of pixels, p &lt; 0.05 alone gives many false 'trends'</td>
+<td>Bonferroni (far stricter)</td>
+<td>Benjamini &amp; Hochberg (1995)</td>
+</tr>
+<tr class="odd">
+<td>Seasonality</td>
+<td>Harmonic (sine and cosine) regression</td>
+<td>Describes the seasonal cycle with a few interpretable terms: amplitude and timing</td>
+<td>Phenology metrics from smoothed curves (e.g. TIMESAT)</td>
+<td>Roerink et al. (2000); Zhu &amp; Woodcock (2014)</td>
+</tr>
+<tr class="even">
+<td>Rainfall-driven change (ENV506)</td>
+<td>RESTREND: trend in NDVI residuals after regressing on rainfall</td>
+<td>Separates change explained by rainfall from change due to other causes</td>
+<td>Rain-use efficiency</td>
+<td>Evans &amp; Geerken (2004); Wessels et al. (2007)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 2.1 – Trends (<code>prac02a</code>, Session 2).</strong></p>
@@ -2608,6 +2729,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B, 57</em>(1), 289–300. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">https://doi.org/10.1111/j.2517-6161.1995.tb02031.x</a> (ENV506 challenge A)</li>
 <li>Evans, J., &amp; Geerken, R. (2004). Discrimination between climate and human-induced dryland degradation. <em>Journal of Arid Environments, 57</em>(4), 535–554. <a href="https://doi.org/10.1016/S0140-1963(03)00121-6">https://doi.org/10.1016/S0140-1963(03)00121-6</a> (ENV506 challenge B, RESTREND)</li>
 <li>Wessels, K. J., Prince, S. D., Malherbe, J., Small, J., Frost, P. E., &amp; VanZyl, D. (2007). Can human-induced land degradation be distinguished from the effects of rainfall variability? A case study in South Africa. <em>Journal of Arid Environments, 68</em>(2), 271–297. <a href="https://doi.org/10.1016/j.jaridenv.2006.05.015">https://doi.org/10.1016/j.jaridenv.2006.05.015</a> (ENV506 challenge B, RESTREND)</li>
+<li>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. <em>Journal of the American Statistical Association, 63</em>(324), 1379–1389. <a href="https://doi.org/10.1080/01621459.1968.10480934">https://doi.org/10.1080/01621459.1968.10480934</a></li>
+<li>Mann, H. B. (1945). Nonparametric tests against trend. <em>Econometrica, 13</em>(3), 245–259. <a href="https://doi.org/10.2307/1907187">https://doi.org/10.2307/1907187</a></li>
+<li>Kendall, M. G. (1975). <em>Rank correlation methods</em> (4th ed.). Charles Griffin.</li>
+<li>Roerink, G. J., Menenti, M., &amp; Verhoef, W. (2000). Reconstructing cloudfree NDVI composites using Fourier analysis of time series. <em>International Journal of Remote Sensing, 21</em>(9), 1911–1917. <a href="https://doi.org/10.1080/014311600209814">https://doi.org/10.1080/014311600209814</a></li>
+<li>Zhu, Z., &amp; Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. <em>Remote Sensing of Environment, 144</em>, 152–171. <a href="https://doi.org/10.1016/j.rse.2014.01.011">https://doi.org/10.1016/j.rse.2014.01.011</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -3229,6 +3355,64 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>ET links the water and energy balances. The evaporative stress index is ESI = 1 − ET/PET, where PET (potential ET) is the evaporative demand of the air.</li>
 <li>In the Daly River, dry-season flow is sustained by groundwater from limestone aquifers, which makes ET relevant to water allocation.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rainfall data</td>
+<td>CHIRPS daily rainfall (0.05°)</td>
+<td>Satellite estimates blended with gauges; long record (1981–) needed for a 30-year baseline</td>
+<td>Gauge interpolation (AGCD/SILO); ERA5</td>
+<td>Funk et al. (2015)</td>
+</tr>
+<tr class="even">
+<td>Rainfall anomaly</td>
+<td>Percent of mean and standardised anomaly (z) against 1991–2020</td>
+<td>A z-score makes wet and dry regions comparable, as standardised drought indices do</td>
+<td>Deciles; true SPI with a gamma fit (ENV506)</td>
+<td>McKee et al. (1993); Guttman (1999)</td>
+</tr>
+<tr class="odd">
+<td>Soil-moisture drought</td>
+<td>Palmer Drought Severity Index from TerraClimate</td>
+<td>Uses temperature as well as rainfall, so it reflects water demand</td>
+<td>SPEI</td>
+<td>Abatzoglou et al. (2018)</td>
+</tr>
+<tr class="even">
+<td>Vegetation stress</td>
+<td>VCI, TCI and VHI</td>
+<td>Scale NDVI and temperature between each pixel's own historical extremes</td>
+<td>NDVI anomaly (z)</td>
+<td>Kogan (1995)</td>
+</tr>
+<tr class="odd">
+<td>Land surface temperature</td>
+<td>MODIS MOD11A2 LST (8-day, 1 km)</td>
+<td>Validated, consistent daily-overpass product</td>
+<td>Landsat LST (30 m, sparser in time)</td>
+<td>Wan (2008); Ermida et al. (2020)</td>
+</tr>
+<tr class="even">
+<td>Evapotranspiration</td>
+<td>MODIS MOD16A2GF ET and the ratio ET/PET (ESI)</td>
+<td>Gap-filled ET with a long record; ESI shows water stress relative to demand</td>
+<td>SSEBop, water-balance models</td>
+<td>Mu et al. (2011); Anderson et al. (2011)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> open while you work. Every "Record" step says what to copy into it. In Session 4 (Tue) do steps 1–3 of Activities 3.1 and 3.2.</p>
 <p><strong>Activity 3.1 – Rainfall anomalies (<code>prac03a</code>).</strong></p>
@@ -3302,6 +3486,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Ermida, S. L., et al. (2020). Google Earth Engine open-source code for land surface temperature estimation from the Landsat series. <em>Remote Sensing, 12</em>(9), 1471. <a href="https://doi.org/10.3390/rs12091471">https://doi.org/10.3390/rs12091471</a></li>
 <li>Mu, Q., Zhao, M., &amp; Running, S. W. (2011). Improvements to a MODIS global terrestrial evapotranspiration algorithm. <em>Remote Sensing of Environment, 115</em>, 1781–1800. <a href="https://doi.org/10.1016/j.rse.2011.02.019">https://doi.org/10.1016/j.rse.2011.02.019</a></li>
 <li>McKee, T. B., Doesken, N. J., &amp; Kleist, J. (1993). The relationship of drought frequency and duration to time scales. <em>Proceedings of the 8th Conference on Applied Climatology</em>, 179–184. American Meteorological Society. (ENV506 gamma SPI)</li>
+<li>Guttman, N. B. (1999). Accepting the standardized precipitation index: A calculation algorithm. <em>Journal of the American Water Resources Association, 35</em>(2), 311–322. <a href="https://doi.org/10.1111/j.1752-1688.1999.tb03592.x">https://doi.org/10.1111/j.1752-1688.1999.tb03592.x</a></li>
+<li>Wan, Z. (2008). New refinements and validation of the MODIS land-surface temperature/emissivity products. <em>Remote Sensing of Environment, 112</em>(1), 59–74. <a href="https://doi.org/10.1016/j.rse.2006.06.026">https://doi.org/10.1016/j.rse.2006.06.026</a></li>
+<li>Anderson, M. C., Hain, C., Wardlow, B., Pimstein, A., Mecikalski, J. R., &amp; Kustas, W. P. (2011). Evaluation of drought indices based on thermal remote sensing of evapotranspiration over the continental United States. <em>Journal of Climate, 24</em>(8), 2025–2044. <a href="https://doi.org/10.1175/2010JCLI3812.1">https://doi.org/10.1175/2010JCLI3812.1</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -4317,6 +4504,64 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tbody>
 </table>
 <p><em>Habitat loss</em> reduces PLAND. <em>Fragmentation per se</em> breaks habitat into more, smaller and more isolated patches: NP and ED rise while MPS, LPI and core area fall. Metrics depend on grain, extent, the classification and the neighbour rule. This is why landscape ecologists report the scale of analysis.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Training labels</td>
+<td>Stratified sample of ESA WorldCover 2021 (or your own polygons)</td>
+<td>Many labels per class at no field cost; your polygons let you check them</td>
+<td>Field or photo-interpreted points only</td>
+<td>Zanaga et al. (2022); Zhang &amp; Roy (2017)</td>
+</tr>
+<tr class="even">
+<td>Classifier</td>
+<td>Random Forest (compared with CART and SVM)</td>
+<td>Accurate, handles many correlated predictors, little tuning</td>
+<td>SVM, CART, deep learning</td>
+<td>Breiman (2001); Belgiu &amp; Drăguţ (2016); Maxwell et al. (2018)</td>
+</tr>
+<tr class="odd">
+<td>Train/test split</td>
+<td>70/30 hold-out, split by polygon when you draw your own</td>
+<td>Pixels in one polygon are near-identical; splitting them would inflate accuracy</td>
+<td>Spatial block cross-validation</td>
+<td>Roberts et al. (2017)</td>
+</tr>
+<tr class="even">
+<td>Accuracy</td>
+<td>Error matrix, overall, producer's and user's accuracy</td>
+<td>Shows which classes are confused, not just one number</td>
+<td>Kappa alone (not recommended)</td>
+<td>Foody (2002); Olofsson et al. (2014); Pontius &amp; Millones (2011)</td>
+</tr>
+<tr class="odd">
+<td>Landscape pattern</td>
+<td>Patch counts, core area and Shannon diversity</td>
+<td>Standard fragmentation and composition metrics, comparable with other studies</td>
+<td>FRAGSTATS full metric set</td>
+<td>Hesselbarth et al. (2019); Shannon (1948)</td>
+</tr>
+<tr class="even">
+<td>Default land cover in 04b</td>
+<td>Dynamic World (10 m, from 2015)</td>
+<td>Annual maps for any year, so two years can be compared</td>
+<td>Your own Prac 04a map</td>
+<td>Brown et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 4.1 – Classification (<code>prac04a</code>), Darwin–Litchfield and then your tile.</strong></p>
 <p>The script has two settings in its RUN ON block, just below MY ALLOCATION: <code>USE_MY_TILE</code> (false = the Darwin–Litchfield teaching example, true = your own 20 km Daly tile) and <code>USE_MY_POLYGONS</code> (false = training labels sampled from WorldCover, true = your own drawn polygons). Nothing else needs editing. The predictors are always from 2021, the year of the WorldCover labels.</p>
@@ -4458,13 +4703,18 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Belgiu, M., &amp; Drăguţ, L. (2016). Random forest in remote sensing: A review of applications and future directions. <em>ISPRS Journal of Photogrammetry and Remote Sensing, 114</em>, 24–31. <a href="https://doi.org/10.1016/j.isprsjprs.2016.01.011">https://doi.org/10.1016/j.isprsjprs.2016.01.011</a></li>
 <li>Maxwell, A. E., Warner, T. A., &amp; Fang, F. (2018). Implementation of machine-learning classification in remote sensing: An applied review. <em>International Journal of Remote Sensing, 39</em>(9), 2784–2817. <a href="https://doi.org/10.1080/01431161.2018.1433343">https://doi.org/10.1080/01431161.2018.1433343</a></li>
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
-<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 <li>Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 <li>Zanaga, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 <li>Hesselbarth, M. H. K., et al. (2019). landscapemetrics: An open-source R tool to calculate landscape metrics. <em>Ecography, 42</em>, 1648–1657. <a href="https://doi.org/10.1111/ecog.04617">https://doi.org/10.1111/ecog.04617</a> (concepts and metric definitions)</li>
 <li>Ma, J., Li, J., Wu, W., &amp; Liu, J. (2023). Global forest fragmentation change from 2000 to 2020. <em>Nature Communications, 14</em>, 3752. <a href="https://doi.org/10.1038/s41467-023-39221-x">https://doi.org/10.1038/s41467-023-39221-x</a> (article review notes)</li>
 <li>Foody, G. M. (2023). Remote sensing in landscape ecology. <em>Landscape Ecology, 38</em>(11), 2711–2716. <a href="https://doi.org/10.1007/s10980-023-01753-4">https://doi.org/10.1007/s10980-023-01753-4</a> (article review notes)</li>
 <li>Zou, Y., et al. (2025). Fragmentation increased in over half of global forests from 2000 to 2020. <em>Science</em>. <a href="https://doi.org/10.1126/science.adr6450">https://doi.org/10.1126/science.adr6450</a> (read with Ma et al., 2023: same period, different metrics, opposite headline; listed in the Further reading of the article review notes)</li>
+<li>Zhang, H. K., &amp; Roy, D. P. (2017). Using the 500 m MODIS land cover product to derive a consistent continental scale 30 m Landsat land cover classification. <em>Remote Sensing of Environment, 197</em>, 15–34. <a href="https://doi.org/10.1016/j.rse.2017.05.024">https://doi.org/10.1016/j.rse.2017.05.024</a></li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Foody, G. M. (2002). Status of land cover classification accuracy assessment. <em>Remote Sensing of Environment, 80</em>(1), 185–201. <a href="https://doi.org/10.1016/S0034-4257(01)00295-4">https://doi.org/10.1016/S0034-4257(01)00295-4</a></li>
+<li>Shannon, C. E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal, 27</em>(3), 379–423. <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -5177,6 +5427,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Annual fire lowers NBR every dry season. LandTrendr therefore uses a spike filter and a fixed dry-season window.</li>
 <li>Wet/dry contrasts mean the two dates of a bi-temporal comparison must come from the same season.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>From–to change</td>
+<td>Post-classification comparison and a transition matrix</td>
+<td>Says which class became which, not just that something changed</td>
+<td>Image differencing of one index</td>
+<td>Singh (1989); Pontius et al. (2004)</td>
+</tr>
+<tr class="even">
+<td>One model for both years</td>
+<td>Random Forest trained on 2021 and applied to YEAR_A and YEAR_B</td>
+<td>Same class definitions in both years; errors still compound, so report them</td>
+<td>A separate model per year</td>
+<td>Olofsson et al. (2014)</td>
+</tr>
+<tr class="odd">
+<td>Two-date change</td>
+<td>dNBR (NBR before − after)</td>
+<td>Simple, widely used measure of vegetation loss</td>
+<td>dNDVI</td>
+<td>Key &amp; Benson (2006)</td>
+</tr>
+<tr class="even">
+<td>Disturbance and regrowth history</td>
+<td>LandTrendr temporal segmentation of annual NBR</td>
+<td>Fits straight-line segments, so each drop (disturbance) and rise (recovery) gets a year, size and duration</td>
+<td>CCDC; BFAST</td>
+<td>Kennedy et al. (2010, 2018); White et al. (2017)</td>
+</tr>
+<tr class="odd">
+<td>Breaks in all observations</td>
+<td>CCDC (harmonic models with breaks)</td>
+<td>Uses every clear image, so it can date change within a year</td>
+<td>LandTrendr (annual only)</td>
+<td>Zhu &amp; Woodcock (2014); Arévalo et al. (2020)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 5.1 – Bi-temporal change and the transition matrix (<code>prac05a</code>, Session 1), needed for AT1.</strong></p>
 <p><code>prac05a</code> always runs on <strong>your tile</strong> with <strong>your AT1 years</strong> (<code>MY_AT1_YEAR_A</code>, <code>MY_AT1_YEAR_B</code> from the MY ALLOCATION block): there is no teaching-example switch.</p>
@@ -5262,7 +5563,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Zhu, Z., &amp; Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. <em>Remote Sensing of Environment, 144</em>, 152–171. <a href="https://doi.org/10.1016/j.rse.2014.01.011">https://doi.org/10.1016/j.rse.2014.01.011</a></li>
 <li>Arévalo, P., Bullock, E. L., Woodcock, C. E., &amp; Olofsson, P. (2020). A suite of tools for continuous land change monitoring in Google Earth Engine. <em>Frontiers in Climate, 2</em>, 576740. <a href="https://doi.org/10.3389/fclim.2020.576740">https://doi.org/10.3389/fclim.2020.576740</a></li>
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
-<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Singh, A. (1989). Digital change detection techniques using remotely-sensed data. <em>International Journal of Remote Sensing, 10</em>(6), 989–1003. <a href="https://doi.org/10.1080/01431168908903939">https://doi.org/10.1080/01431168908903939</a></li>
+<li>Pontius, R. G., Shusas, E., &amp; McEachern, M. (2004). Detecting important categorical land changes while accounting for persistence. <em>Agriculture, Ecosystems &amp; Environment, 101</em>(2–3), 251–268. <a href="https://doi.org/10.1016/j.agee.2003.09.008">https://doi.org/10.1016/j.agee.2003.09.008</a></li>
+<li>Key, C. H., &amp; Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., <em>FIREMON: Fire effects monitoring and inventory system</em> (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. <a href="https://research.fs.usda.gov/treesearch/24066">https://research.fs.usda.gov/treesearch/24066</a></li>
+<li>White, J. C., Wulder, M. A., Hermosilla, T., Coops, N. C., &amp; Hobart, G. W. (2017). A nationwide annual characterization of 25 years of forest disturbance and recovery for Canada using Landsat time series. <em>Remote Sensing of Environment, 194</em>, 303–321. <a href="https://doi.org/10.1016/j.rse.2017.03.035">https://doi.org/10.1016/j.rse.2017.03.035</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -5957,6 +6262,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <pre class="math"><code>\mathrm{BSI}=\frac{(\rho_{SWIR1}+\rho_{Red})-(\rho_{NIR}+\rho_{Blue})}{(\rho_{SWIR1}+\rho_{Red})+(\rho_{NIR}+\rho_{Blue})}</code></pre>
 <p><strong>Defining forest in a savanna.</strong> Hansen Global Forest Change defines trees as vegetation taller than 5 m. The canopy-cover threshold is the user's choice, and in open woodland (10–30 % cover) that choice decides the answer.</p>
 <p><strong>Minimum mapping unit (MMU).</strong> Patches below the MMU (here 1 ha) are dropped, which reduces noise but omits small clearing.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Historic loss</td>
+<td>Hansen Global Forest Change v1.12 loss year</td>
+<td>Consistent global annual tree-cover loss from 2001; the canopy threshold must be chosen</td>
+<td>National mapping (e.g. SLATS)</td>
+<td>Hansen et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Recent clearing</td>
+<td>Sentinel-2 dry-season NDVI drop + bare-soil rise + still low next year</td>
+<td>Clearing removes canopy permanently; the persistence rule separates it from fire scars that recover</td>
+<td>A single-date threshold (confuses fire and clearing)</td>
+<td>Singh (1989); Tucker (1979)</td>
+</tr>
+<tr class="odd">
+<td>Where clearing can occur</td>
+<td>Woody baseline from Dynamic World</td>
+<td>Restricts detection to pixels that were woody before</td>
+<td>Hansen tree cover 2000</td>
+<td>Brown et al. (2022)</td>
+</tr>
+<tr class="even">
+<td>Minimum mapping unit</td>
+<td>connectedPixelCount, patches ≥ 100 pixels (1 ha)</td>
+<td>Removes isolated noisy pixels; the MMU changes the patch statistics, so state it</td>
+<td>No MMU; morphological filters</td>
+<td>Saura (2002)</td>
+</tr>
+<tr class="odd">
+<td>Reporting</td>
+<td>Patch polygons with area and year; area per patch-size class</td>
+<td>Evidence that can be checked against approvals and the 20 ha cut-off used in compliance studies</td>
+<td>Pixel counts only</td>
+<td>Thomas et al. (2024); Olofsson et al. (2014)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Part A – Historic loss (Hansen, 2001–2024; your tile: your clearing period only).</strong></p>
 <ol type="1">
@@ -6051,6 +6407,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
 <li>Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 <li>Thomas, H., Ward, M., Simmonds, J., Taylor, M., &amp; Maron, M. (2024). Poor compliance and exemptions facilitate ongoing deforestation. <em>Conservation Biology</em>, e14354. <a href="https://doi.org/10.1111/cobi.14354">https://doi.org/10.1111/cobi.14354</a> (article review notes)</li>
+<li>Singh, A. (1989). Digital change detection techniques using remotely-sensed data. <em>International Journal of Remote Sensing, 10</em>(6), 989–1003. <a href="https://doi.org/10.1080/01431168908903939">https://doi.org/10.1080/01431168908903939</a></li>
+<li>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. <em>Remote Sensing of Environment, 8</em>(2), 127–150. <a href="https://doi.org/10.1016/0034-4257(79)90013-0">https://doi.org/10.1016/0034-4257(79)90013-0</a></li>
+<li>Saura, S. (2002). Effects of minimum mapping unit on land cover data spatial configuration and composition. <em>International Journal of Remote Sensing, 23</em>(22), 4853–4880. <a href="https://doi.org/10.1080/01431160110114493">https://doi.org/10.1080/01431160110114493</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -6482,6 +6841,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul>
 <p>Expect only partial agreement. Grass-layer surface fires give low dNBR in any season, and EDS fires in heavy, long-unburnt fuel can be severe. In NT savanna, the pre–post difference in shortwave infrared near 1.6 µm separated severity better than dNBR (Edwards et al., 2013).</p>
 <p><strong>Burned-area products.</strong> MODIS MCD64A1 (500 m, monthly) records the day of burning, which supports frequency, seasonality and time-since-fire mapping. Northern Australia's operational product is NAFI fire scars (<a href="https://firenorth.org.au">firenorth.org.au</a>).</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Burn severity</td>
+<td>dNBR and RdNBR from Sentinel-2</td>
+<td>NBR responds to char and canopy loss; RdNBR corrects for low pre-fire cover</td>
+<td>dNDVI; field CBI plots</td>
+<td>Key &amp; Benson (2006); Miller &amp; Thode (2007); Edwards et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Fire season</td>
+<td>Early (before 1 Aug) vs late dry season</td>
+<td>Late fires are more severe; the split is used in NT fire management and reporting</td>
+<td>Monthly classes</td>
+<td>Russell-Smith &amp; Edwards (2006); Russell-Smith et al. (2013)</td>
+</tr>
+<tr class="odd">
+<td>Burned area</td>
+<td>MODIS MCD64A1 (500 m) and ESA FireCCI51 (250 m)</td>
+<td>Long consistent records; comparing two products shows their uncertainty</td>
+<td>Landsat-derived fire scars (NAFI)</td>
+<td>Giglio et al. (2018); Lizundia-Loiola et al. (2020)</td>
+</tr>
+<tr class="even">
+<td>Product agreement</td>
+<td>Cohen's kappa and percentage agreement</td>
+<td>Measures agreement beyond chance between two maps</td>
+<td>Quantity and allocation disagreement</td>
+<td>Cohen (1960); Pontius &amp; Millones (2011)</td>
+</tr>
+<tr class="odd">
+<td>Fire regime</td>
+<td>Fire frequency, share of late fires, years since last fire</td>
+<td>The regime attributes linked to biodiversity outcomes</td>
+<td>Fire-return interval models</td>
+<td>Evans &amp; Russell-Smith (2020); Einoder et al. (2023)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 7.1 – Burn severity (<code>prac07a</code>).</strong></p>
 <ol type="1">
@@ -6587,12 +6997,15 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Edwards, A., et al. (2021). Transforming fire management in northern Australia through successful implementation of savanna burning emissions reductions projects. <em>Journal of Environmental Management, 290</em>, 112568. <a href="https://doi.org/10.1016/j.jenvman.2021.112568">https://doi.org/10.1016/j.jenvman.2021.112568</a></li>
 <li>Giglio, L., Boschetti, L., Roy, D. P., Humber, M. L., &amp; Justice, C. O. (2018). The Collection 6 MODIS burned area mapping algorithm and product. <em>Remote Sensing of Environment, 217</em>, 72–85. <a href="https://doi.org/10.1016/j.rse.2018.08.005">https://doi.org/10.1016/j.rse.2018.08.005</a></li>
 <li>Miller, J. D., &amp; Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative version of the delta Normalized Burn Ratio (dNBR). <em>Remote Sensing of Environment, 109</em>, 66–80. <a href="https://doi.org/10.1016/j.rse.2006.12.006">https://doi.org/10.1016/j.rse.2006.12.006</a></li>
-<li>Key, C. H., &amp; Benson, N. C. (2006). <em>Landscape assessment: Ground measure of severity and remote sensing of fire severity</em> (RMRS-GTR-164-CD). USDA Forest Service.</li>
+<li>Key, C. H., &amp; Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., <em>FIREMON: Fire effects monitoring and inventory system</em> (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. <a href="https://research.fs.usda.gov/treesearch/24066">https://research.fs.usda.gov/treesearch/24066</a></li>
 <li>Russell-Smith, J., &amp; Edwards, A. C. (2006). Seasonality and fire severity in savanna landscapes of monsoonal northern Australia. <em>International Journal of Wildland Fire, 15</em>(4), 541–550. <a href="https://doi.org/10.1071/WF05111">https://doi.org/10.1071/WF05111</a></li>
 <li>Edwards, A. C., Maier, S. W., Hutley, L. B., Williams, R. J., &amp; Russell-Smith, J. (2013). Spectral analysis of fire severity in north Australian tropical savannas. <em>Remote Sensing of Environment, 136</em>, 56–65. <a href="https://doi.org/10.1016/j.rse.2013.04.013">https://doi.org/10.1016/j.rse.2013.04.013</a></li>
 <li>Edwards, A. C., Russell-Smith, J., &amp; Maier, S. W. (2018). A comparison and validation of satellite-derived fire severity mapping techniques in fire prone north Australian savannas: Extreme fires and tree stem mortality. <em>Remote Sensing of Environment, 206</em>, 287–299. <a href="https://doi.org/10.1016/j.rse.2017.12.038">https://doi.org/10.1016/j.rse.2017.12.038</a></li>
 <li>Evans, J., &amp; Russell-Smith, J. (2020). Delivering effective savanna fire management for defined biodiversity conservation outcomes: An Arnhem Land case study. <em>International Journal of Wildland Fire, 29</em>(5), 386–400. <a href="https://doi.org/10.1071/WF18126">https://doi.org/10.1071/WF18126</a> (article review notes)</li>
 <li>Einoder, L. D., et al. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. <em>Journal of Applied Ecology</em>. <a href="https://doi.org/10.1111/1365-2664.14482">https://doi.org/10.1111/1365-2664.14482</a> (article review notes)</li>
+<li>Lizundia-Loiola, J., Otón, G., Ramo, R., &amp; Chuvieco, E. (2020). A spatio-temporal active-fire clustering approach for global burned area mapping at 250 m from MODIS data. <em>Remote Sensing of Environment, 236</em>, 111493. <a href="https://doi.org/10.1016/j.rse.2019.111493">https://doi.org/10.1016/j.rse.2019.111493</a></li>
+<li>Cohen, J. (1960). A coefficient of agreement for nominal scales. <em>Educational and Psychological Measurement, 20</em>(1), 37–46. <a href="https://doi.org/10.1177/001316446002000104">https://doi.org/10.1177/001316446002000104</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -7232,6 +7645,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>SAR flood mapping.</strong> Calm water reflects radar away from the sensor (specular reflection) and appears dark. Flood mapping uses change detection: compare a dry reference with the flood period (from the <em>same relative orbit</em>), threshold the backscatter drop and low values, and then mask permanent water and steep slopes. Flooded vegetation can instead appear <em>brighter</em> through double-bounce scattering.</p>
 <p><strong>Case: Victoria River, Kalkarindji, Feb–Mar 2023.</strong> A monsoonal low dropped 200–300 mm in a week. The river at Kalkarindji was forecast to reach about 17.5 m, matching the 2001 record, and about 700 residents of Kalkarindji, Daguragu, Pigeon Hole and nearby communities were evacuated around 1 March 2023 (<a href="https://www.abc.net.au/news/2023-03-01/nt-kalkaringi-flooding-victoria-daly/102038966">ABC News</a>).</p>
 <p><strong>Mangroves.</strong> Mangroves are intertidal forests that store blue carbon and protect coasts. In summer 2015–16, about 7,400 ha died along about 1,000 km of Gulf of Carpentaria coast from the Roper River (NT) to Karumba (Qld), with about 5,500 ha of that loss in the NT. The likely causes were drought, extreme heat and a temporary sea-level drop of up to 20 cm during a strong El Niño (Duke et al., 2017).</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Long-term water</td>
+<td>JRC Global Surface Water (1984–2021)</td>
+<td>Validated monthly water history from the whole Landsat archive</td>
+<td>Your own Landsat water classification</td>
+<td>Pekel et al. (2016)</td>
+</tr>
+<tr class="even">
+<td>Optical water index</td>
+<td>MNDWI with an Otsu threshold</td>
+<td>MNDWI separates water from built-up and soil better than NDWI; Otsu picks the threshold from the image histogram</td>
+<td>A fixed threshold (0)</td>
+<td>Xu (2006); Otsu (1979)</td>
+</tr>
+<tr class="odd">
+<td>Flood mapping</td>
+<td>Sentinel-1 VV change, after/before ratio, one relative orbit</td>
+<td>Radar sees through cloud; open water is dark; one orbit keeps the viewing geometry the same</td>
+<td>Single-image thresholding</td>
+<td>Twele et al. (2016); Tiwari et al. (2020); Torres et al. (2012)</td>
+</tr>
+<tr class="even">
+<td>Speckle and units</td>
+<td>Boxcar (focal mean) in linear power; dB only for display</td>
+<td>Speckle averages out in linear units; averaging dB values is biased</td>
+<td>Lee or refined Lee filter</td>
+<td>Lee (1980); Mullissa et al. (2021)</td>
+</tr>
+<tr class="odd">
+<td>Mangroves</td>
+<td>Mangrove extent c. 2000 (Giri) vs WorldCover 2021 mangrove class, and Landsat NDVI change</td>
+<td>Two independent extent maps give area change; an NDVI drop shows dieback like the 2015–16 Gulf event</td>
+<td>Global Mangrove Watch time series</td>
+<td>Giri et al. (2011); Zanaga et al. (2022); Duke et al. (2017)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 8.1 – Surface water and wetlands (<code>prac08a</code>).</strong></p>
 <ol type="1">
@@ -7316,6 +7780,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Tiwari, V., et al. (2020). Flood inundation mapping — Kerala 2018; Harnessing the power of SAR, automatic threshold detection method and Google Earth Engine. <em>PLoS ONE, 15</em>(8), e0237324. <a href="https://doi.org/10.1371/journal.pone.0237324">https://doi.org/10.1371/journal.pone.0237324</a></li>
 <li>Duke, N. C., et al. (2017). Large-scale dieback of mangroves in Australia's Gulf of Carpentaria: A severe ecosystem response, coincidental with an unusually extreme weather event. <em>Marine and Freshwater Research, 68</em>, 1816–1829. <a href="https://doi.org/10.1071/MF16322">https://doi.org/10.1071/MF16322</a></li>
 <li>Bunting, P., et al. (2022). Global mangrove extent change 1996–2020: Global Mangrove Watch version 3.0. <em>Remote Sensing, 14</em>(15), 3657. <a href="https://doi.org/10.3390/rs14153657">https://doi.org/10.3390/rs14153657</a></li>
+<li>Otsu, N. (1979). A threshold selection method from gray-level histograms. <em>IEEE Transactions on Systems, Man, and Cybernetics, 9</em>(1), 62–66. <a href="https://doi.org/10.1109/TSMC.1979.4310076">https://doi.org/10.1109/TSMC.1979.4310076</a></li>
+<li>Twele, A., Cao, W., Plank, S., &amp; Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. <em>International Journal of Remote Sensing, 37</em>(13), 2990–3004. <a href="https://doi.org/10.1080/01431161.2016.1192304">https://doi.org/10.1080/01431161.2016.1192304</a></li>
+<li>Torres, R., Snoeij, P., Geudtner, D., et al. (2012). GMES Sentinel-1 mission. <em>Remote Sensing of Environment, 120</em>, 9–24. <a href="https://doi.org/10.1016/j.rse.2011.05.028">https://doi.org/10.1016/j.rse.2011.05.028</a></li>
+<li>Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of local statistics. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-2</em>(2), 165–168. <a href="https://doi.org/10.1109/TPAMI.1980.4766994">https://doi.org/10.1109/TPAMI.1980.4766994</a></li>
+<li>Mullissa, A., Vollrath, A., Odongo-Braun, C., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. <em>Remote Sensing, 13</em>(10), 1954. <a href="https://doi.org/10.3390/rs13101954">https://doi.org/10.3390/rs13101954</a></li>
+<li>Giri, C., Ochieng, E., Tieszen, L. L., Zhu, Z., Singh, A., Loveland, T., Masek, J., &amp; Duke, N. (2011). Status and distribution of mangrove forests of the world using earth observation satellite data. <em>Global Ecology and Biogeography, 20</em>(1), 154–159. <a href="https://doi.org/10.1111/j.1466-8238.2010.00584.x">https://doi.org/10.1111/j.1466-8238.2010.00584.x</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -8002,6 +8473,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>JRC seasonal water</strong> (Landsat-based, optical, 1984–2021): the area of seasonal water within each river's floodplain zone. Empty (null) for metric years after 2021.</li>
 <li><strong>Sentinel-1 peak inundation</strong> (SAR, from 2016): the darkest VH from January–April of the metric year against a September–October baseline of the year before, using the Part A method. Empty (null) before 2016 or when either period has no scenes.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inundation</td>
+<td>Sentinel-1 VH wet-season vs dry-season baseline change</td>
+<td>Dark radar returns mark open water through cloud; a baseline removes permanently dark surfaces</td>
+<td>Optical water indices (cloud-limited in the wet season)</td>
+<td>Twele et al. (2016); UN-SPIDER (n.d.)</td>
+</tr>
+<tr class="even">
+<td>Comparator</td>
+<td>JRC Global Surface Water seasonal water</td>
+<td>Independent long-term water record to check the radar results</td>
+<td>None</td>
+<td>Pekel et al. (2016)</td>
+</tr>
+<tr class="odd">
+<td>Response data</td>
+<td>Spotlight survey biomass per river and year</td>
+<td>Standardised NT survey method, so years and rivers are comparable</td>
+<td>Counts not converted to biomass</td>
+<td>Fukuda et al. (2011); Fukuda, Saalfeld, et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Statistics</td>
+<td>Linear regression (pooled and per river); river fixed effects or mixed models in R/Python</td>
+<td>Pooling increases n; river terms stop differences between rivers posing as a flood effect</td>
+<td>Correlation only</td>
+<td>Bolker et al. (2009)</td>
+</tr>
+<tr class="odd">
+<td>SAR processing</td>
+<td>Linear power for averaging, 3 × 3 boxcar, minimum patch size</td>
+<td>Unbiased averages, less speckle, fewer one-pixel false floods</td>
+<td>Speckle filters (Lee)</td>
+<td>Flores-Anderson et al. (2019)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 9.0 – Upload the data yourself (20 min).</strong></p>
@@ -8134,6 +8656,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Fukuda, Y., &amp; Cuff, N. (2013). Vegetation communities as nesting habitat for the saltwater crocodile in the Northern Territory of Australia. <em>Herpetological Conservation and Biology, 8</em>(3). <a href="https://www.herpconbio.org/Volume">https://www.herpconbio.org/Volume</a>_8/Issue_3/Fukuda_Cuff_2013.pdf</li>
 <li>Fukuda, Y., Saalfeld, K., et al. (2013). Standardised method of spotlight surveys for crocodiles in the tidal rivers of the Northern Territory, Australia. <em>Northern Territory Naturalist, 24</em>, 14–32. <a href="https://ntfieldnaturalists.org.au/site/assets/files/1331/ntn24">https://ntfieldnaturalists.org.au/site/assets/files/1331/ntn24</a>_14-32_fukuda_et_al_crocodile_survey_methods.pdf</li>
 <li>Crabbe, R. (2024). <em>Habitat mapping and crocodile biomass, Northern Territory, Australia</em> [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.13910706">https://doi.org/10.5281/zenodo.13910706</a></li>
+<li>Twele, A., Cao, W., Plank, S., &amp; Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. <em>International Journal of Remote Sensing, 37</em>(13), 2990–3004. <a href="https://doi.org/10.1080/01431161.2016.1192304">https://doi.org/10.1080/01431161.2016.1192304</a></li>
+<li>Bolker, B. M., Brooks, M. E., Clark, C. J., et al. (2009). Generalized linear mixed models: A practical guide for ecology and evolution. <em>Trends in Ecology &amp; Evolution, 24</em>(3), 127–135. <a href="https://doi.org/10.1016/j.tree.2008.10.008">https://doi.org/10.1016/j.tree.2008.10.008</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -8629,6 +9153,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Landscape Expansion Index (LEI).</strong> For each new urban patch, the LEI is the share of a buffer around it that was already urban (Liu et al., 2010): infilling (&gt; 50 %), edge-expansion (0–50 %), or outlying/leapfrog (0 %). Leapfrog growth is the signature of sprawl. The script uses a pixel version: the share of old urban land within 100 m of each new urban pixel.</p>
 <pre class="math"><code>\text{Annual growth rate}=\frac{\ln(A_{t_2}/A_{t_1})}{t_2-t_1}\times 100\%</code></pre>
 <p><strong>Years and sites in the script.</strong> <code>YEAR_A</code> and <code>YEAR_B</code> are the first and last years: 2016 and 2024 in the class example, your <code>MY_URBAN_PAIR</code> with <code>USE_MY_TILE = true</code>. The study years <code>YEARS</code> are every second year from <code>YEAR_A</code>, plus <code>YEAR_B</code> and 2020 (the validation year: GHSL, the Global Human Settlement Layer, is published for 5-yearly epochs, and the script uses the 2020 epoch). The site rectangles are in <code>SITES</code> (section <code>1 Study area and years</code>); Katherine, Alice Springs and Nhulunbuy are drawn around <strong>approximate</strong> town centres.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Built-up detection</td>
+<td>Sentinel-1 VV dry-season median above a threshold (−8 dB) plus a majority filter</td>
+<td>Buildings give strong double-bounce returns; a median and majority filter suppress speckle</td>
+<td>Optical indices (NDBI), which confuse bare soil</td>
+<td>Ban et al. (2015)</td>
+</tr>
+<tr class="even">
+<td>Change between years</td>
+<td>Log-ratio of VV backscatter, one orbit</td>
+<td>Ratios cancel multiplicative speckle and calibration effects</td>
+<td>Image difference</td>
+<td>Bazi et al. (2005)</td>
+</tr>
+<tr class="odd">
+<td>SAR preparation</td>
+<td>Analysis-ready GRD, same orbit and season every year</td>
+<td>Keeps geometry and moisture comparable</td>
+<td>Mixed orbits</td>
+<td>Mullissa et al. (2021)</td>
+</tr>
+<tr class="even">
+<td>Validation</td>
+<td>Agreement with GHSL built-up (2020) on its 100 m grid</td>
+<td>Independent global reference; agreement is measured at the coarser grid</td>
+<td>Photo-interpreted points</td>
+<td>Schiavina et al. (2023); Pontius &amp; Millones (2011)</td>
+</tr>
+<tr class="odd">
+<td>Growth form</td>
+<td>Infill, edge-expansion and outlying growth</td>
+<td>Standard landscape index of urban expansion type</td>
+<td>Area growth only</td>
+<td>Liu et al. (2010)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 10.1 – Log-ratio warm-up (15 min).</strong></p>
@@ -8682,6 +9257,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Bazi, Y., Bruzzone, L., &amp; Melgani, F. (2005). An unsupervised approach based on the generalized Gaussian model to automatic change detection in multitemporal SAR images. <em>IEEE Transactions on Geoscience and Remote Sensing, 43</em>(4), 874–887. <a href="https://doi.org/10.1109/TGRS.2004.842441">https://doi.org/10.1109/TGRS.2004.842441</a></li>
 <li>Schiavina, M., et al. (2023). <em>GHSL Data Package 2023</em>. Publications Office of the European Union. <a href="https://doi.org/10.2760/098587">https://doi.org/10.2760/098587</a></li>
 <li>Mullissa, A., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. <em>Remote Sensing, 13</em>(10), 1954. <a href="https://doi.org/10.3390/rs13101954">https://doi.org/10.3390/rs13101954</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -9067,6 +9643,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul>
 <p>This is the logic behind global canopy height products (Potapov et al., 2021; Lang et al., 2023), and it reuses the Random Forest workflow from Prac 04, now in regression mode.</p>
 <p><strong>Landscape relevance.</strong> Savanna structure varies along the NT rainfall gradient (Prac 03). It shapes fire behaviour (Prac 07), habitat such as hollow-bearing trees (Prac 12), and the carbon stocks used in savanna-burning accounting.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canopy height samples</td>
+<td>GEDI L2A rh98, quality-filtered</td>
+<td>Lidar footprints measure height directly; rh98 approximates top-of-canopy height</td>
+<td>Airborne lidar (sparse coverage)</td>
+<td>Dubayah et al. (2020)</td>
+</tr>
+<tr class="even">
+<td>Wall-to-wall height</td>
+<td>Random Forest regression from optical, SAR and terrain predictors</td>
+<td>The approach of global height maps; RF captures non-linear relations</td>
+<td>Linear regression; deep learning</td>
+<td>Potapov et al. (2021); Lang et al. (2023); Breiman (2001)</td>
+</tr>
+<tr class="odd">
+<td>Woody structure</td>
+<td>ALOS PALSAR L-band HH/HV</td>
+<td>Longer wavelength penetrates the canopy and responds to woody biomass</td>
+<td>C-band only (Sentinel-1)</td>
+<td>Shimada et al. (2014)</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>Hold-out RMSE and R², residual map, comparison of predictor sets</td>
+<td>Shows accuracy and where the model fails; RF cannot predict outside the training range</td>
+<td>Spatial block cross-validation</td>
+<td>Roberts et al. (2017)</td>
+</tr>
+<tr class="odd">
+<td>Summaries</td>
+<td>Height by ESA WorldCover class</td>
+<td>Links structure to mapped land cover</td>
+<td>Your own classification</td>
+<td>Zanaga et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Study area.</strong> <code>USE_MY_TILE</code> (in the <code>RUN ON</code> section) chooses it: <code>false</code> = the teaching rectangle over the <strong>Adelaide River (west) and Mary River (east) floodplains</strong> and the woodland and riparian forest around them; <code>true</code> = your own 20 km Daly tile. Floodplains carry much low vegetation (grassland, sedgeland, wetland), so many GEDI footprints are short and the height model must separate "no trees" from "short trees" as well as predict tree height. Keep this in mind when you read the accuracy numbers and the residual map.</p>
 <p><strong>How the script is paused (mute markers).</strong> The script contains nine marker lines that hold only <code>/*</code>, each between two lines of dashes. Everything below the first remaining <code>/*</code> is switched off (treated as a comment), so a plain <strong>Run</strong> shows only the first part. Delete the markers <strong>one at a time, from the top down</strong>, and click <strong>Run</strong> after each. In class your demonstrator will tell you when to delete the next one; working alone, follow the table. Do <strong>not</strong> delete the last marker, <code>/* */</code> (just above the <code>Q:</code> questions): it closes the comment.</p>
@@ -9219,6 +9846,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Tolan, J., et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. <em>Remote Sensing of Environment, 300</em>, 113888. <a href="https://doi.org/10.1016/j.rse.2023.113888">https://doi.org/10.1016/j.rse.2023.113888</a></li>
 <li>Shimada, M., et al. (2014). New global forest/non-forest maps from ALOS PALSAR data (2007–2010). <em>Remote Sensing of Environment, 155</em>, 13–31. <a href="https://doi.org/10.1016/j.rse.2014.04.014">https://doi.org/10.1016/j.rse.2014.04.014</a></li>
 <li>Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. <em>Biological Conservation, 247</em>, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a> (article review notes)</li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -9689,6 +10319,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>Equilibrium:</strong> the model assumes the species occupies all suitable habitat.</li>
 <li><strong>Transferability:</strong> predictions to new times or places are risky.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model</td>
+<td>Maxent (presence–background)</td>
+<td>Designed for presence-only records such as ALA data</td>
+<td>GLM/GAM with pseudo-absences</td>
+<td>Phillips et al. (2006); Elith et al. (2011)</td>
+</tr>
+<tr class="even">
+<td>Comparison model</td>
+<td>Random Forest on presences and background</td>
+<td>Strong performer in presence-only benchmarks</td>
+<td>Boosted regression trees</td>
+<td>Valavi et al. (2022)</td>
+</tr>
+<tr class="odd">
+<td>Sampling bias</td>
+<td>Spatial thinning and a defined background region (or target-group background)</td>
+<td>Clustered records near roads and towns otherwise dominate the model</td>
+<td>No correction</td>
+<td>Aiello-Lammens et al. (2015); Phillips et al. (2009)</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>AUC on test data and on spatial blocks</td>
+<td>Random splits overstate accuracy when records are clustered</td>
+<td>Random k-fold only</td>
+<td>Fielding &amp; Bell (1997); Roberts et al. (2017)</td>
+</tr>
+<tr class="odd">
+<td>Platform</td>
+<td>SDM in Earth Engine</td>
+<td>Predictors and model in one place, for the whole NT</td>
+<td>R (dismo, maxnet)</td>
+<td>Crego et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 12.1 – Get the records and fit the model.</strong></p>
 <p><em>Download the records from the Atlas of Living Australia</em> (steps from the ALA help pages <a href="https://support.ala.org.au/support/solutions/articles/6000196714-how-to-download-occurrence-records">How to download occurrence records</a> and <a href="https://support.ala.org.au/support/solutions/articles/6000249564-how-to-use-facets-to-filter-ala-data">How to use facets to filter ALA data</a>; the website layout can change slightly).</p>
@@ -9829,6 +10510,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. <em>Biological Conservation, 247</em>, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a> (article review notes)</li>
 <li>Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. <em>Remote Sensing of Environment, 239</em>, 111626. <a href="https://doi.org/10.1016/j.rse.2019.111626">https://doi.org/10.1016/j.rse.2019.111626</a> (article review notes)</li>
 <li>Einoder, L. D., et al. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. <em>Journal of Applied Ecology</em>. <a href="https://doi.org/10.1111/1365-2664.14482">https://doi.org/10.1111/1365-2664.14482</a> (article review notes)</li>
+<li>Aiello-Lammens, M. E., Boria, R. A., Radosavljevic, A., Vilela, B., &amp; Anderson, R. P. (2015). spThin: An R package for spatial thinning of species occurrence records for use in ecological niche models. <em>Ecography, 38</em>(5), 541–545. <a href="https://doi.org/10.1111/ecog.01132">https://doi.org/10.1111/ecog.01132</a></li>
+<li>Phillips, S. J., Dudík, M., Elith, J., et al. (2009). Sample selection bias and presence-only distribution models: Implications for background and pseudo-absence data. <em>Ecological Applications, 19</em>(1), 181–197. <a href="https://doi.org/10.1890/07-2153.1">https://doi.org/10.1890/07-2153.1</a></li>
+<li>Fielding, A. H., &amp; Bell, J. F. (1997). A review of methods for the assessment of prediction errors in conservation presence/absence models. <em>Environmental Conservation, 24</em>(1), 38–49. <a href="https://doi.org/10.1017/S0376892997000088">https://doi.org/10.1017/S0376892997000088</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -10314,6 +10998,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <pre class="math"><code>\cos\theta=\mathbf{e}_a\cdot\mathbf{e}_b=\sum_{i=0}^{63}e_{a,i}\,e_{b,i}\qquad (1=\text{identical},\ 0=\text{unrelated})</code></pre>
 <p>Typical uses are clustering, few-shot classification, similarity search, change detection (low similarity between years) and regression.</p>
 <p><strong>Why validate?</strong> A land manager needs evidence for <em>their</em> landscape. NT savannas, floodplains and fire dynamics may be under-represented in training data. Embeddings are also opaque, which raises questions of transparency, reproducibility and accountability when they inform regulatory decisions. Validation means testing against independent references, comparing with a conventional baseline, and checking for failure modes.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Representation</td>
+<td>AlphaEarth annual embeddings (64 dimensions, 10 m)</td>
+<td>One learned summary of many sensors per pixel and year</td>
+<td>Raw Sentinel-2 bands and indices</td>
+<td>Brown et al. (2025)</td>
+</tr>
+<tr class="even">
+<td>Unsupervised structure</td>
+<td>k-means clustering</td>
+<td>Shows what the embedding separates without any labels</td>
+<td>Other clusterers (e.g. cascade k-means)</td>
+<td>Lloyd (1982)</td>
+</tr>
+<tr class="odd">
+<td>Few labels</td>
+<td>k-nearest-neighbour classifier on embeddings vs Random Forest on Sentinel-2</td>
+<td>Tests the claim that embeddings work with very few labels, against a standard baseline</td>
+<td>Many-label supervised classification</td>
+<td>Cover &amp; Hart (1967); Breiman (2001)</td>
+</tr>
+<tr class="even">
+<td>Similarity and change</td>
+<td>Dot product of unit-length embeddings (cosine similarity)</td>
+<td>Similar places point the same way; a low value between years flags change</td>
+<td>Spectral distance</td>
+<td>Brown et al. (2025)</td>
+</tr>
+<tr class="odd">
+<td>Validation</td>
+<td>Accuracy against WorldCover, Dynamic World and your own points</td>
+<td>An embedding map is only useful if checked against independent references</td>
+<td>Visual inspection only</td>
+<td>Olofsson et al. (2014); Zanaga et al. (2022); Brown et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Settings.</strong> In the <code>RUN ON</code> section, <code>USE_MY_TILE = false</code> runs the teaching example (a rectangle over Darwin–Palmerston–Howard Springs) with <code>TEACH_YEAR_A = 2018</code> and <code>TEACH_YEAR_B = 2024</code>; <code>true</code> runs on your 20 km Daly tile with your AlphaEarth years (<code>MY_ALPHA_PAIR</code>). <code>YEAR_A</code> is the earlier year and <code>YEAR_B</code> the later one; the embeddings, the Sentinel-2 baseline (section 4, <code>YEAR_B</code>, which must be 2019–2024; all AlphaEarth year pairs satisfy this) and the change map follow these years.</p>
 <p><strong>Known limitation.</strong> The labels and the cluster check use ESA WorldCover v200, which is a single 2021 map. It is used whatever <code>YEAR_A</code> and <code>YEAR_B</code> are, so where land cover changed between 2021 and <code>YEAR_B</code> the reference itself is out of date. Say so when you report accuracies.</p>
@@ -10400,6 +11135,12 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Jakubik, J., et al. (2023). Foundation models for generalist geospatial artificial intelligence. <em>arXiv:2310.18660</em>. <a href="https://arxiv.org/abs/2310.18660">https://arxiv.org/abs/2310.18660</a></li>
 <li>Bommasani, R., et al. (2021). On the opportunities and risks of foundation models. <em>arXiv:2108.07258</em>. <a href="https://arxiv.org/abs/2108.07258">https://arxiv.org/abs/2108.07258</a></li>
 <li>Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. <em>Remote Sensing of Environment, 239</em>, 111626. <a href="https://doi.org/10.1016/j.rse.2019.111626">https://doi.org/10.1016/j.rse.2019.111626</a> (article review notes)</li>
+<li>Lloyd, S. (1982). Least squares quantization in PCM. <em>IEEE Transactions on Information Theory, 28</em>(2), 129–137. <a href="https://doi.org/10.1109/TIT.1982.1056489">https://doi.org/10.1109/TIT.1982.1056489</a></li>
+<li>Cover, T., &amp; Hart, P. (1967). Nearest neighbor pattern classification. <em>IEEE Transactions on Information Theory, 13</em>(1), 21–27. <a href="https://doi.org/10.1109/TIT.1967.1053964">https://doi.org/10.1109/TIT.1967.1053964</a></li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., &amp; Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
+<li>Brown, C. F., Brumby, S. P., Guzder-Williams, B., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
@@ -10878,6 +11619,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tbody>
 </table>
 <p><strong>Viva gate (AT4):</strong> the check-ins are ungraded: they add no marks. If the student still cannot reproduce or explain their workflow after the second check-in, or the article does not match the checkpoint record, the AT4 mark is capped at 50 % of the awarded mark, with a possible integrity referral.</p>
+<p><strong>Justifying your methods (AT2–AT4):</strong> for each key method in your methods section, give one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: <em>I used [method] because [reason] (Author, year); its main limitation here is [limitation].</em> Each prac page has a <strong>Why these methods</strong> table (end of section 1) to start from, but read and cite the original source, not the table.</p>
 <p><strong>Restricted data:</strong> the crocodile survey data and floodplain shapefiles come from Learnline only. Students must not post them publicly, and should share their assets only with markers.</p>
 <p><strong>Grade bands:</strong> HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. Each criterion is marked against its descriptors and weighted as shown; for ENV506, the descriptors also cover the extra elements named in brackets.</p>
 <h2 id="at1--critical-assessment-short-answers-10--from-pracs-0405-supervised">AT1 — Critical assessment: short answers (10 %), from Pracs 04–05, supervised</h2>
@@ -11053,6 +11795,12 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Hutley, L. B., et al. (2011). A sub-continental scale living laboratory: Spatial patterns of savanna vegetation over a rainfall gradient in northern Australia. <em>Agricultural and Forest Meteorology, 151</em>, 1417–1428. <a href="https://doi.org/10.1016/j.agrformet.2011.03.002">https://doi.org/10.1016/j.agrformet.2011.03.002</a></li>
 <li>Foody, G. M. (2023). Remote sensing in landscape ecology. <em>Landscape Ecology, 38</em>(11), 2711–2716. <a href="https://doi.org/10.1007/s10980-023-01753-4">https://doi.org/10.1007/s10980-023-01753-4</a> (article review notes)</li>
 <li>Skidmore, A. K., et al. (2021). Priority list of biodiversity metrics to observe from space. <em>Nature Ecology &amp; Evolution, 5</em>, 896–906. <a href="https://doi.org/10.1038/s41559-021-01451-x">https://doi.org/10.1038/s41559-021-01451-x</a> (article review notes)</li>
+<li>Richards, J. A. (2022). <em>Remote sensing digital image analysis</em> (6th ed.). Springer. <a href="https://doi.org/10.1007/978-3-030-82327-6">https://doi.org/10.1007/978-3-030-82327-6</a></li>
+<li>Crawford, C. J., Roy, D. P., Arab, S., et al. (2023). The 50-year Landsat collection 2 archive. <em>Science of Remote Sensing, 8</em>, 100103. <a href="https://doi.org/10.1016/j.srs.2023.100103">https://doi.org/10.1016/j.srs.2023.100103</a></li>
+<li>Flood, N. (2013). Seasonal composite Landsat TM/ETM+ images using the medoid (a multi-dimensional median). <em>Remote Sensing, 5</em>(12), 6481–6500. <a href="https://doi.org/10.3390/rs5126481">https://doi.org/10.3390/rs5126481</a></li>
+<li>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. <em>Remote Sensing of Environment, 8</em>(2), 127–150. <a href="https://doi.org/10.1016/0034-4257(79)90013-0">https://doi.org/10.1016/0034-4257(79)90013-0</a></li>
+<li>Byrne, G. F., Crapper, P. F., &amp; Mayo, K. K. (1980). Monitoring land-cover change by principal component analysis of multitemporal Landsat data. <em>Remote Sensing of Environment, 10</em>(3), 175–184. <a href="https://doi.org/10.1016/0034-4257(80)90021-8">https://doi.org/10.1016/0034-4257(80)90021-8</a></li>
+<li>Canny, J. (1986). A computational approach to edge detection. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-8</em>(6), 679–698. <a href="https://doi.org/10.1109/TPAMI.1986.4767851">https://doi.org/10.1109/TPAMI.1986.4767851</a></li>
 </ul>
 <h2 id="prac-02-monitoring-vegetation-condition-trends-and-seasonality">Prac 02: Monitoring vegetation condition: trends and seasonality</h2>
 <p>Page: <a href="#page-prac02-monitoring-vegetation-condition-trends-and-seasonality">prac02-monitoring-vegetation-condition-trends-and-seasonality.md</a></p>
@@ -11066,6 +11814,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B, 57</em>(1), 289–300. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">https://doi.org/10.1111/j.2517-6161.1995.tb02031.x</a> (ENV506 challenge A)</li>
 <li>Evans, J., &amp; Geerken, R. (2004). Discrimination between climate and human-induced dryland degradation. <em>Journal of Arid Environments, 57</em>(4), 535–554. <a href="https://doi.org/10.1016/S0140-1963(03)00121-6">https://doi.org/10.1016/S0140-1963(03)00121-6</a> (ENV506 challenge B, RESTREND)</li>
 <li>Wessels, K. J., Prince, S. D., Malherbe, J., Small, J., Frost, P. E., &amp; VanZyl, D. (2007). Can human-induced land degradation be distinguished from the effects of rainfall variability? A case study in South Africa. <em>Journal of Arid Environments, 68</em>(2), 271–297. <a href="https://doi.org/10.1016/j.jaridenv.2006.05.015">https://doi.org/10.1016/j.jaridenv.2006.05.015</a> (ENV506 challenge B, RESTREND)</li>
+<li>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. <em>Journal of the American Statistical Association, 63</em>(324), 1379–1389. <a href="https://doi.org/10.1080/01621459.1968.10480934">https://doi.org/10.1080/01621459.1968.10480934</a></li>
+<li>Mann, H. B. (1945). Nonparametric tests against trend. <em>Econometrica, 13</em>(3), 245–259. <a href="https://doi.org/10.2307/1907187">https://doi.org/10.2307/1907187</a></li>
+<li>Kendall, M. G. (1975). <em>Rank correlation methods</em> (4th ed.). Charles Griffin.</li>
+<li>Roerink, G. J., Menenti, M., &amp; Verhoef, W. (2000). Reconstructing cloudfree NDVI composites using Fourier analysis of time series. <em>International Journal of Remote Sensing, 21</em>(9), 1911–1917. <a href="https://doi.org/10.1080/014311600209814">https://doi.org/10.1080/014311600209814</a></li>
+<li>Zhu, Z., &amp; Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. <em>Remote Sensing of Environment, 144</em>, 152–171. <a href="https://doi.org/10.1016/j.rse.2014.01.011">https://doi.org/10.1016/j.rse.2014.01.011</a></li>
 </ul>
 <h2 id="prac-03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et">Prac 03: Climate and hydrology drivers: rainfall anomalies, drought indices, LST and ET</h2>
 <p>Page: <a href="#page-prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et">prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md</a></p>
@@ -11077,6 +11830,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Ermida, S. L., et al. (2020). Google Earth Engine open-source code for land surface temperature estimation from the Landsat series. <em>Remote Sensing, 12</em>(9), 1471. <a href="https://doi.org/10.3390/rs12091471">https://doi.org/10.3390/rs12091471</a></li>
 <li>Mu, Q., Zhao, M., &amp; Running, S. W. (2011). Improvements to a MODIS global terrestrial evapotranspiration algorithm. <em>Remote Sensing of Environment, 115</em>, 1781–1800. <a href="https://doi.org/10.1016/j.rse.2011.02.019">https://doi.org/10.1016/j.rse.2011.02.019</a></li>
 <li>McKee, T. B., Doesken, N. J., &amp; Kleist, J. (1993). The relationship of drought frequency and duration to time scales. <em>Proceedings of the 8th Conference on Applied Climatology</em>, 179–184. American Meteorological Society. (ENV506 gamma SPI)</li>
+<li>Guttman, N. B. (1999). Accepting the standardized precipitation index: A calculation algorithm. <em>Journal of the American Water Resources Association, 35</em>(2), 311–322. <a href="https://doi.org/10.1111/j.1752-1688.1999.tb03592.x">https://doi.org/10.1111/j.1752-1688.1999.tb03592.x</a></li>
+<li>Wan, Z. (2008). New refinements and validation of the MODIS land-surface temperature/emissivity products. <em>Remote Sensing of Environment, 112</em>(1), 59–74. <a href="https://doi.org/10.1016/j.rse.2006.06.026">https://doi.org/10.1016/j.rse.2006.06.026</a></li>
+<li>Anderson, M. C., Hain, C., Wardlow, B., Pimstein, A., Mecikalski, J. R., &amp; Kustas, W. P. (2011). Evaluation of drought indices based on thermal remote sensing of evapotranspiration over the continental United States. <em>Journal of Climate, 24</em>(8), 2025–2044. <a href="https://doi.org/10.1175/2010JCLI3812.1">https://doi.org/10.1175/2010JCLI3812.1</a></li>
 </ul>
 <h2 id="prac-04-land-cover-mapping-and-landscape-metrics">Prac 04: Land cover mapping and landscape metrics</h2>
 <p>Page: <a href="#page-prac04-land-cover-mapping-and-landscape-metrics">prac04-land-cover-mapping-and-landscape-metrics.md</a></p>
@@ -11084,12 +11840,18 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Belgiu, M., &amp; Drăguţ, L. (2016). Random forest in remote sensing: A review of applications and future directions. <em>ISPRS Journal of Photogrammetry and Remote Sensing, 114</em>, 24–31. <a href="https://doi.org/10.1016/j.isprsjprs.2016.01.011">https://doi.org/10.1016/j.isprsjprs.2016.01.011</a></li>
 <li>Maxwell, A. E., Warner, T. A., &amp; Fang, F. (2018). Implementation of machine-learning classification in remote sensing: An applied review. <em>International Journal of Remote Sensing, 39</em>(9), 2784–2817. <a href="https://doi.org/10.1080/01431161.2018.1433343">https://doi.org/10.1080/01431161.2018.1433343</a></li>
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
-<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 <li>Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 <li>Zanaga, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 <li>Hesselbarth, M. H. K., et al. (2019). landscapemetrics: An open-source R tool to calculate landscape metrics. <em>Ecography, 42</em>, 1648–1657. <a href="https://doi.org/10.1111/ecog.04617">https://doi.org/10.1111/ecog.04617</a> (concepts and metric definitions)</li>
 <li>Ma, J., Li, J., Wu, W., &amp; Liu, J. (2023). Global forest fragmentation change from 2000 to 2020. <em>Nature Communications, 14</em>, 3752. <a href="https://doi.org/10.1038/s41467-023-39221-x">https://doi.org/10.1038/s41467-023-39221-x</a> (article review notes)</li>
 <li>Foody, G. M. (2023). Remote sensing in landscape ecology. <em>Landscape Ecology, 38</em>(11), 2711–2716. <a href="https://doi.org/10.1007/s10980-023-01753-4">https://doi.org/10.1007/s10980-023-01753-4</a> (article review notes)</li>
+<li>Zou, Y., et al. (2025). Fragmentation increased in over half of global forests from 2000 to 2020. <em>Science</em>. <a href="https://doi.org/10.1126/science.adr6450">https://doi.org/10.1126/science.adr6450</a> (read with Ma et al., 2023: same period, different metrics, opposite headline; listed in the Further reading of the article review notes)</li>
+<li>Zhang, H. K., &amp; Roy, D. P. (2017). Using the 500 m MODIS land cover product to derive a consistent continental scale 30 m Landsat land cover classification. <em>Remote Sensing of Environment, 197</em>, 15–34. <a href="https://doi.org/10.1016/j.rse.2017.05.024">https://doi.org/10.1016/j.rse.2017.05.024</a></li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Foody, G. M. (2002). Status of land cover classification accuracy assessment. <em>Remote Sensing of Environment, 80</em>(1), 185–201. <a href="https://doi.org/10.1016/S0034-4257(01)00295-4">https://doi.org/10.1016/S0034-4257(01)00295-4</a></li>
+<li>Shannon, C. E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal, 27</em>(3), 379–423. <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a></li>
 </ul>
 <h2 id="prac-05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc">Prac 05: Change detection: bi-temporal transitions, LandTrendr and CCDC</h2>
 <p>Page: <a href="#page-prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc">prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md</a></p>
@@ -11099,7 +11861,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Zhu, Z., &amp; Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. <em>Remote Sensing of Environment, 144</em>, 152–171. <a href="https://doi.org/10.1016/j.rse.2014.01.011">https://doi.org/10.1016/j.rse.2014.01.011</a></li>
 <li>Arévalo, P., Bullock, E. L., Woodcock, C. E., &amp; Olofsson, P. (2020). A suite of tools for continuous land change monitoring in Google Earth Engine. <em>Frontiers in Climate, 2</em>, 576740. <a href="https://doi.org/10.3389/fclim.2020.576740">https://doi.org/10.3389/fclim.2020.576740</a></li>
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
-<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Singh, A. (1989). Digital change detection techniques using remotely-sensed data. <em>International Journal of Remote Sensing, 10</em>(6), 989–1003. <a href="https://doi.org/10.1080/01431168908903939">https://doi.org/10.1080/01431168908903939</a></li>
+<li>Pontius, R. G., Shusas, E., &amp; McEachern, M. (2004). Detecting important categorical land changes while accounting for persistence. <em>Agriculture, Ecosystems &amp; Environment, 101</em>(2–3), 251–268. <a href="https://doi.org/10.1016/j.agee.2003.09.008">https://doi.org/10.1016/j.agee.2003.09.008</a></li>
+<li>Key, C. H., &amp; Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., <em>FIREMON: Fire effects monitoring and inventory system</em> (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. <a href="https://research.fs.usda.gov/treesearch/24066">https://research.fs.usda.gov/treesearch/24066</a></li>
+<li>White, J. C., Wulder, M. A., Hermosilla, T., Coops, N. C., &amp; Hobart, G. W. (2017). A nationwide annual characterization of 25 years of forest disturbance and recovery for Canada using Landsat time series. <em>Remote Sensing of Environment, 194</em>, 303–321. <a href="https://doi.org/10.1016/j.rse.2017.03.035">https://doi.org/10.1016/j.rse.2017.03.035</a></li>
 </ul>
 <h2 id="prac-06-monitoring-land-clearing">Prac 06: Monitoring land clearing</h2>
 <p>Page: <a href="#page-prac06-monitoring-land-clearing">prac06-monitoring-land-clearing.md</a></p>
@@ -11110,6 +11876,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
 <li>Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 <li>Thomas, H., Ward, M., Simmonds, J., Taylor, M., &amp; Maron, M. (2024). Poor compliance and exemptions facilitate ongoing deforestation. <em>Conservation Biology</em>, e14354. <a href="https://doi.org/10.1111/cobi.14354">https://doi.org/10.1111/cobi.14354</a> (article review notes)</li>
+<li>Singh, A. (1989). Digital change detection techniques using remotely-sensed data. <em>International Journal of Remote Sensing, 10</em>(6), 989–1003. <a href="https://doi.org/10.1080/01431168908903939">https://doi.org/10.1080/01431168908903939</a></li>
+<li>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. <em>Remote Sensing of Environment, 8</em>(2), 127–150. <a href="https://doi.org/10.1016/0034-4257(79)90013-0">https://doi.org/10.1016/0034-4257(79)90013-0</a></li>
+<li>Saura, S. (2002). Effects of minimum mapping unit on land cover data spatial configuration and composition. <em>International Journal of Remote Sensing, 23</em>(22), 4853–4880. <a href="https://doi.org/10.1080/01431160110114493">https://doi.org/10.1080/01431160110114493</a></li>
 </ul>
 <h2 id="prac-07-fire-regime-burn-severity-frequency-and-seasonality">Prac 07: Fire regime: burn severity, frequency and seasonality</h2>
 <p>Page: <a href="#page-prac07-fire-regime-burn-severity-frequency-and-seasonality">prac07-fire-regime-burn-severity-frequency-and-seasonality.md</a></p>
@@ -11118,12 +11887,15 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Edwards, A., et al. (2021). Transforming fire management in northern Australia through successful implementation of savanna burning emissions reductions projects. <em>Journal of Environmental Management, 290</em>, 112568. <a href="https://doi.org/10.1016/j.jenvman.2021.112568">https://doi.org/10.1016/j.jenvman.2021.112568</a></li>
 <li>Giglio, L., Boschetti, L., Roy, D. P., Humber, M. L., &amp; Justice, C. O. (2018). The Collection 6 MODIS burned area mapping algorithm and product. <em>Remote Sensing of Environment, 217</em>, 72–85. <a href="https://doi.org/10.1016/j.rse.2018.08.005">https://doi.org/10.1016/j.rse.2018.08.005</a></li>
 <li>Miller, J. D., &amp; Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative version of the delta Normalized Burn Ratio (dNBR). <em>Remote Sensing of Environment, 109</em>, 66–80. <a href="https://doi.org/10.1016/j.rse.2006.12.006">https://doi.org/10.1016/j.rse.2006.12.006</a></li>
-<li>Key, C. H., &amp; Benson, N. C. (2006). <em>Landscape assessment: Ground measure of severity and remote sensing of fire severity</em> (RMRS-GTR-164-CD). USDA Forest Service.</li>
+<li>Key, C. H., &amp; Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., <em>FIREMON: Fire effects monitoring and inventory system</em> (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. <a href="https://research.fs.usda.gov/treesearch/24066">https://research.fs.usda.gov/treesearch/24066</a></li>
 <li>Russell-Smith, J., &amp; Edwards, A. C. (2006). Seasonality and fire severity in savanna landscapes of monsoonal northern Australia. <em>International Journal of Wildland Fire, 15</em>(4), 541–550. <a href="https://doi.org/10.1071/WF05111">https://doi.org/10.1071/WF05111</a></li>
 <li>Edwards, A. C., Maier, S. W., Hutley, L. B., Williams, R. J., &amp; Russell-Smith, J. (2013). Spectral analysis of fire severity in north Australian tropical savannas. <em>Remote Sensing of Environment, 136</em>, 56–65. <a href="https://doi.org/10.1016/j.rse.2013.04.013">https://doi.org/10.1016/j.rse.2013.04.013</a></li>
 <li>Edwards, A. C., Russell-Smith, J., &amp; Maier, S. W. (2018). A comparison and validation of satellite-derived fire severity mapping techniques in fire prone north Australian savannas: Extreme fires and tree stem mortality. <em>Remote Sensing of Environment, 206</em>, 287–299. <a href="https://doi.org/10.1016/j.rse.2017.12.038">https://doi.org/10.1016/j.rse.2017.12.038</a></li>
 <li>Evans, J., &amp; Russell-Smith, J. (2020). Delivering effective savanna fire management for defined biodiversity conservation outcomes: An Arnhem Land case study. <em>International Journal of Wildland Fire, 29</em>(5), 386–400. <a href="https://doi.org/10.1071/WF18126">https://doi.org/10.1071/WF18126</a> (article review notes)</li>
 <li>Einoder, L. D., et al. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. <em>Journal of Applied Ecology</em>. <a href="https://doi.org/10.1111/1365-2664.14482">https://doi.org/10.1111/1365-2664.14482</a> (article review notes)</li>
+<li>Lizundia-Loiola, J., Otón, G., Ramo, R., &amp; Chuvieco, E. (2020). A spatio-temporal active-fire clustering approach for global burned area mapping at 250 m from MODIS data. <em>Remote Sensing of Environment, 236</em>, 111493. <a href="https://doi.org/10.1016/j.rse.2019.111493">https://doi.org/10.1016/j.rse.2019.111493</a></li>
+<li>Cohen, J. (1960). A coefficient of agreement for nominal scales. <em>Educational and Psychological Measurement, 20</em>(1), 37–46. <a href="https://doi.org/10.1177/001316446002000104">https://doi.org/10.1177/001316446002000104</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 </ul>
 <h2 id="prac-08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves">Prac 08: SAR and water: surface water, Sentinel-1 flood mapping, wetlands and mangroves</h2>
 <p>Page: <a href="#page-prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves">prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md</a></p>
@@ -11133,6 +11905,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Tiwari, V., et al. (2020). Flood inundation mapping — Kerala 2018; Harnessing the power of SAR, automatic threshold detection method and Google Earth Engine. <em>PLoS ONE, 15</em>(8), e0237324. <a href="https://doi.org/10.1371/journal.pone.0237324">https://doi.org/10.1371/journal.pone.0237324</a></li>
 <li>Duke, N. C., et al. (2017). Large-scale dieback of mangroves in Australia's Gulf of Carpentaria: A severe ecosystem response, coincidental with an unusually extreme weather event. <em>Marine and Freshwater Research, 68</em>, 1816–1829. <a href="https://doi.org/10.1071/MF16322">https://doi.org/10.1071/MF16322</a></li>
 <li>Bunting, P., et al. (2022). Global mangrove extent change 1996–2020: Global Mangrove Watch version 3.0. <em>Remote Sensing, 14</em>(15), 3657. <a href="https://doi.org/10.3390/rs14153657">https://doi.org/10.3390/rs14153657</a></li>
+<li>Otsu, N. (1979). A threshold selection method from gray-level histograms. <em>IEEE Transactions on Systems, Man, and Cybernetics, 9</em>(1), 62–66. <a href="https://doi.org/10.1109/TSMC.1979.4310076">https://doi.org/10.1109/TSMC.1979.4310076</a></li>
+<li>Twele, A., Cao, W., Plank, S., &amp; Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. <em>International Journal of Remote Sensing, 37</em>(13), 2990–3004. <a href="https://doi.org/10.1080/01431161.2016.1192304">https://doi.org/10.1080/01431161.2016.1192304</a></li>
+<li>Torres, R., Snoeij, P., Geudtner, D., et al. (2012). GMES Sentinel-1 mission. <em>Remote Sensing of Environment, 120</em>, 9–24. <a href="https://doi.org/10.1016/j.rse.2011.05.028">https://doi.org/10.1016/j.rse.2011.05.028</a></li>
+<li>Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of local statistics. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-2</em>(2), 165–168. <a href="https://doi.org/10.1109/TPAMI.1980.4766994">https://doi.org/10.1109/TPAMI.1980.4766994</a></li>
+<li>Mullissa, A., Vollrath, A., Odongo-Braun, C., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. <em>Remote Sensing, 13</em>(10), 1954. <a href="https://doi.org/10.3390/rs13101954">https://doi.org/10.3390/rs13101954</a></li>
+<li>Giri, C., Ochieng, E., Tieszen, L. L., Zhu, Z., Singh, A., Loveland, T., Masek, J., &amp; Duke, N. (2011). Status and distribution of mangrove forests of the world using earth observation satellite data. <em>Global Ecology and Biogeography, 20</em>(1), 154–159. <a href="https://doi.org/10.1111/j.1466-8238.2010.00584.x">https://doi.org/10.1111/j.1466-8238.2010.00584.x</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 </ul>
 <h2 id="prac-09-crocodile-biomass-modelling-with-sar-floodplain-inundation">Prac 09: Crocodile biomass modelling with SAR floodplain inundation</h2>
 <p>Page: <a href="#page-prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation">prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md</a></p>
@@ -11144,6 +11923,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Fukuda, Y., &amp; Cuff, N. (2013). Vegetation communities as nesting habitat for the saltwater crocodile in the Northern Territory of Australia. <em>Herpetological Conservation and Biology, 8</em>(3). <a href="https://www.herpconbio.org/Volume">https://www.herpconbio.org/Volume</a>_8/Issue_3/Fukuda_Cuff_2013.pdf</li>
 <li>Fukuda, Y., Saalfeld, K., et al. (2013). Standardised method of spotlight surveys for crocodiles in the tidal rivers of the Northern Territory, Australia. <em>Northern Territory Naturalist, 24</em>, 14–32. <a href="https://ntfieldnaturalists.org.au/site/assets/files/1331/ntn24">https://ntfieldnaturalists.org.au/site/assets/files/1331/ntn24</a>_14-32_fukuda_et_al_crocodile_survey_methods.pdf</li>
 <li>Crabbe, R. (2024). <em>Habitat mapping and crocodile biomass, Northern Territory, Australia</em> [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.13910706">https://doi.org/10.5281/zenodo.13910706</a></li>
+<li>Twele, A., Cao, W., Plank, S., &amp; Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. <em>International Journal of Remote Sensing, 37</em>(13), 2990–3004. <a href="https://doi.org/10.1080/01431161.2016.1192304">https://doi.org/10.1080/01431161.2016.1192304</a></li>
+<li>Bolker, B. M., Brooks, M. E., Clark, C. J., et al. (2009). Generalized linear mixed models: A practical guide for ecology and evolution. <em>Trends in Ecology &amp; Evolution, 24</em>(3), 127–135. <a href="https://doi.org/10.1016/j.tree.2008.10.008">https://doi.org/10.1016/j.tree.2008.10.008</a></li>
 </ul>
 <h2 id="prac-10-urban-sprawl-detection-with-sentinel-1">Prac 10: Urban sprawl detection with Sentinel-1</h2>
 <p>Page: <a href="#page-prac10-urban-sprawl-detection-with-sentinel-1">prac10-urban-sprawl-detection-with-sentinel-1.md</a></p>
@@ -11153,6 +11934,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Bazi, Y., Bruzzone, L., &amp; Melgani, F. (2005). An unsupervised approach based on the generalized Gaussian model to automatic change detection in multitemporal SAR images. <em>IEEE Transactions on Geoscience and Remote Sensing, 43</em>(4), 874–887. <a href="https://doi.org/10.1109/TGRS.2004.842441">https://doi.org/10.1109/TGRS.2004.842441</a></li>
 <li>Schiavina, M., et al. (2023). <em>GHSL Data Package 2023</em>. Publications Office of the European Union. <a href="https://doi.org/10.2760/098587">https://doi.org/10.2760/098587</a></li>
 <li>Mullissa, A., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. <em>Remote Sensing, 13</em>(10), 1954. <a href="https://doi.org/10.3390/rs13101954">https://doi.org/10.3390/rs13101954</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 </ul>
 <h2 id="prac-11-lidar-gedi-canopy-structure-and-opticalsarlidar-fusion">Prac 11: Lidar: GEDI canopy structure and optical–SAR–lidar fusion</h2>
 <p>Page: <a href="#page-prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion">prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md</a></p>
@@ -11163,6 +11945,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Tolan, J., et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. <em>Remote Sensing of Environment, 300</em>, 113888. <a href="https://doi.org/10.1016/j.rse.2023.113888">https://doi.org/10.1016/j.rse.2023.113888</a></li>
 <li>Shimada, M., et al. (2014). New global forest/non-forest maps from ALOS PALSAR data (2007–2010). <em>Remote Sensing of Environment, 155</em>, 13–31. <a href="https://doi.org/10.1016/j.rse.2014.04.014">https://doi.org/10.1016/j.rse.2014.04.014</a></li>
 <li>Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. <em>Biological Conservation, 247</em>, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a> (article review notes)</li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 </ul>
 <h2 id="prac-12-species-distribution-modelling-gouldian-finch">Prac 12: Species distribution modelling: Gouldian finch</h2>
 <p>Page: <a href="#page-prac12-species-distribution-modelling-gouldian-finch">prac12-species-distribution-modelling-gouldian-finch.md</a></p>
@@ -11175,6 +11960,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. <em>Biological Conservation, 247</em>, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a> (article review notes)</li>
 <li>Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. <em>Remote Sensing of Environment, 239</em>, 111626. <a href="https://doi.org/10.1016/j.rse.2019.111626">https://doi.org/10.1016/j.rse.2019.111626</a> (article review notes)</li>
 <li>Einoder, L. D., et al. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. <em>Journal of Applied Ecology</em>. <a href="https://doi.org/10.1111/1365-2664.14482">https://doi.org/10.1111/1365-2664.14482</a> (article review notes)</li>
+<li>Aiello-Lammens, M. E., Boria, R. A., Radosavljevic, A., Vilela, B., &amp; Anderson, R. P. (2015). spThin: An R package for spatial thinning of species occurrence records for use in ecological niche models. <em>Ecography, 38</em>(5), 541–545. <a href="https://doi.org/10.1111/ecog.01132">https://doi.org/10.1111/ecog.01132</a></li>
+<li>Phillips, S. J., Dudík, M., Elith, J., et al. (2009). Sample selection bias and presence-only distribution models: Implications for background and pseudo-absence data. <em>Ecological Applications, 19</em>(1), 181–197. <a href="https://doi.org/10.1890/07-2153.1">https://doi.org/10.1890/07-2153.1</a></li>
+<li>Fielding, A. H., &amp; Bell, J. F. (1997). A review of methods for the assessment of prediction errors in conservation presence/absence models. <em>Environmental Conservation, 24</em>(1), 38–49. <a href="https://doi.org/10.1017/S0376892997000088">https://doi.org/10.1017/S0376892997000088</a></li>
 </ul>
 <h2 id="prac-13-geospatial-foundation-models-validating-alphaearth">Prac 13: Geospatial foundation models: validating AlphaEarth</h2>
 <p>Page: <a href="#page-prac13-geospatial-foundation-models-validating-alphaearth">prac13-geospatial-foundation-models-validating-alphaearth.md</a></p>
@@ -11185,6 +11973,12 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Jakubik, J., et al. (2023). Foundation models for generalist geospatial artificial intelligence. <em>arXiv:2310.18660</em>. <a href="https://arxiv.org/abs/2310.18660">https://arxiv.org/abs/2310.18660</a></li>
 <li>Bommasani, R., et al. (2021). On the opportunities and risks of foundation models. <em>arXiv:2108.07258</em>. <a href="https://arxiv.org/abs/2108.07258">https://arxiv.org/abs/2108.07258</a></li>
 <li>Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. <em>Remote Sensing of Environment, 239</em>, 111626. <a href="https://doi.org/10.1016/j.rse.2019.111626">https://doi.org/10.1016/j.rse.2019.111626</a> (article review notes)</li>
+<li>Lloyd, S. (1982). Least squares quantization in PCM. <em>IEEE Transactions on Information Theory, 28</em>(2), 129–137. <a href="https://doi.org/10.1109/TIT.1982.1056489">https://doi.org/10.1109/TIT.1982.1056489</a></li>
+<li>Cover, T., &amp; Hart, P. (1967). Nearest neighbor pattern classification. <em>IEEE Transactions on Information Theory, 13</em>(1), 21–27. <a href="https://doi.org/10.1109/TIT.1967.1053964">https://doi.org/10.1109/TIT.1967.1053964</a></li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., &amp; Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
+<li>Brown, C. F., Brumby, S. P., Guzder-Williams, B., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 </ul>
 </section><hr style="margin:50px 0;border:0;border-top:3px solid #1f4e79"><section id="page-article-review-notes">
 <h1 id="article-review-reading-list-and-summary-notes">Article review reading list and summary notes</h1>

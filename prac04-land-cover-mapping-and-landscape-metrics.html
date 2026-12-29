@@ -126,6 +126,64 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tbody>
 </table>
 <p><em>Habitat loss</em> reduces PLAND. <em>Fragmentation per se</em> breaks habitat into more, smaller and more isolated patches: NP and ED rise while MPS, LPI and core area fall. Metrics depend on grain, extent, the classification and the neighbour rule. This is why landscape ecologists report the scale of analysis.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Training labels</td>
+<td>Stratified sample of ESA WorldCover 2021 (or your own polygons)</td>
+<td>Many labels per class at no field cost; your polygons let you check them</td>
+<td>Field or photo-interpreted points only</td>
+<td>Zanaga et al. (2022); Zhang &amp; Roy (2017)</td>
+</tr>
+<tr class="even">
+<td>Classifier</td>
+<td>Random Forest (compared with CART and SVM)</td>
+<td>Accurate, handles many correlated predictors, little tuning</td>
+<td>SVM, CART, deep learning</td>
+<td>Breiman (2001); Belgiu &amp; Drăguţ (2016); Maxwell et al. (2018)</td>
+</tr>
+<tr class="odd">
+<td>Train/test split</td>
+<td>70/30 hold-out, split by polygon when you draw your own</td>
+<td>Pixels in one polygon are near-identical; splitting them would inflate accuracy</td>
+<td>Spatial block cross-validation</td>
+<td>Roberts et al. (2017)</td>
+</tr>
+<tr class="even">
+<td>Accuracy</td>
+<td>Error matrix, overall, producer's and user's accuracy</td>
+<td>Shows which classes are confused, not just one number</td>
+<td>Kappa alone (not recommended)</td>
+<td>Foody (2002); Olofsson et al. (2014); Pontius &amp; Millones (2011)</td>
+</tr>
+<tr class="odd">
+<td>Landscape pattern</td>
+<td>Patch counts, core area and Shannon diversity</td>
+<td>Standard fragmentation and composition metrics, comparable with other studies</td>
+<td>FRAGSTATS full metric set</td>
+<td>Hesselbarth et al. (2019); Shannon (1948)</td>
+</tr>
+<tr class="even">
+<td>Default land cover in 04b</td>
+<td>Dynamic World (10 m, from 2015)</td>
+<td>Annual maps for any year, so two years can be compared</td>
+<td>Your own Prac 04a map</td>
+<td>Brown et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 4.1 – Classification (<code>prac04a</code>), Darwin–Litchfield and then your tile.</strong></p>
 <p>The script has two settings in its RUN ON block, just below MY ALLOCATION: <code>USE_MY_TILE</code> (false = the Darwin–Litchfield teaching example, true = your own 20 km Daly tile) and <code>USE_MY_POLYGONS</code> (false = training labels sampled from WorldCover, true = your own drawn polygons). Nothing else needs editing. The predictors are always from 2021, the year of the WorldCover labels.</p>
@@ -267,13 +325,18 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Belgiu, M., &amp; Drăguţ, L. (2016). Random forest in remote sensing: A review of applications and future directions. <em>ISPRS Journal of Photogrammetry and Remote Sensing, 114</em>, 24–31. <a href="https://doi.org/10.1016/j.isprsjprs.2016.01.011">https://doi.org/10.1016/j.isprsjprs.2016.01.011</a></li>
 <li>Maxwell, A. E., Warner, T. A., &amp; Fang, F. (2018). Implementation of machine-learning classification in remote sensing: An applied review. <em>International Journal of Remote Sensing, 39</em>(9), 2784–2817. <a href="https://doi.org/10.1080/01431161.2018.1433343">https://doi.org/10.1080/01431161.2018.1433343</a></li>
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
-<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
 <li>Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 <li>Zanaga, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 <li>Hesselbarth, M. H. K., et al. (2019). landscapemetrics: An open-source R tool to calculate landscape metrics. <em>Ecography, 42</em>, 1648–1657. <a href="https://doi.org/10.1111/ecog.04617">https://doi.org/10.1111/ecog.04617</a> (concepts and metric definitions)</li>
 <li>Ma, J., Li, J., Wu, W., &amp; Liu, J. (2023). Global forest fragmentation change from 2000 to 2020. <em>Nature Communications, 14</em>, 3752. <a href="https://doi.org/10.1038/s41467-023-39221-x">https://doi.org/10.1038/s41467-023-39221-x</a> (article review notes)</li>
 <li>Foody, G. M. (2023). Remote sensing in landscape ecology. <em>Landscape Ecology, 38</em>(11), 2711–2716. <a href="https://doi.org/10.1007/s10980-023-01753-4">https://doi.org/10.1007/s10980-023-01753-4</a> (article review notes)</li>
 <li>Zou, Y., et al. (2025). Fragmentation increased in over half of global forests from 2000 to 2020. <em>Science</em>. <a href="https://doi.org/10.1126/science.adr6450">https://doi.org/10.1126/science.adr6450</a> (read with Ma et al., 2023: same period, different metrics, opposite headline; listed in the Further reading of the article review notes)</li>
+<li>Zhang, H. K., &amp; Roy, D. P. (2017). Using the 500 m MODIS land cover product to derive a consistent continental scale 30 m Landsat land cover classification. <em>Remote Sensing of Environment, 197</em>, 15–34. <a href="https://doi.org/10.1016/j.rse.2017.05.024">https://doi.org/10.1016/j.rse.2017.05.024</a></li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Foody, G. M. (2002). Status of land cover classification accuracy assessment. <em>Remote Sensing of Environment, 80</em>(1), 185–201. <a href="https://doi.org/10.1016/S0034-4257(01)00295-4">https://doi.org/10.1016/S0034-4257(01)00295-4</a></li>
+<li>Shannon, C. E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal, 27</em>(3), 379–423. <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

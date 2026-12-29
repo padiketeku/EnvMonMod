@@ -91,6 +91,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Annual fire lowers NBR every dry season. LandTrendr therefore uses a spike filter and a fixed dry-season window.</li>
 <li>Wet/dry contrasts mean the two dates of a bi-temporal comparison must come from the same season.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>From–to change</td>
+<td>Post-classification comparison and a transition matrix</td>
+<td>Says which class became which, not just that something changed</td>
+<td>Image differencing of one index</td>
+<td>Singh (1989); Pontius et al. (2004)</td>
+</tr>
+<tr class="even">
+<td>One model for both years</td>
+<td>Random Forest trained on 2021 and applied to YEAR_A and YEAR_B</td>
+<td>Same class definitions in both years; errors still compound, so report them</td>
+<td>A separate model per year</td>
+<td>Olofsson et al. (2014)</td>
+</tr>
+<tr class="odd">
+<td>Two-date change</td>
+<td>dNBR (NBR before − after)</td>
+<td>Simple, widely used measure of vegetation loss</td>
+<td>dNDVI</td>
+<td>Key &amp; Benson (2006)</td>
+</tr>
+<tr class="even">
+<td>Disturbance and regrowth history</td>
+<td>LandTrendr temporal segmentation of annual NBR</td>
+<td>Fits straight-line segments, so each drop (disturbance) and rise (recovery) gets a year, size and duration</td>
+<td>CCDC; BFAST</td>
+<td>Kennedy et al. (2010, 2018); White et al. (2017)</td>
+</tr>
+<tr class="odd">
+<td>Breaks in all observations</td>
+<td>CCDC (harmonic models with breaks)</td>
+<td>Uses every clear image, so it can date change within a year</td>
+<td>LandTrendr (annual only)</td>
+<td>Zhu &amp; Woodcock (2014); Arévalo et al. (2020)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Activity 5.1 – Bi-temporal change and the transition matrix (<code>prac05a</code>, Session 1), needed for AT1.</strong></p>
 <p><code>prac05a</code> always runs on <strong>your tile</strong> with <strong>your AT1 years</strong> (<code>MY_AT1_YEAR_A</code>, <code>MY_AT1_YEAR_B</code> from the MY ALLOCATION block): there is no teaching-example switch.</p>
@@ -176,7 +227,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Zhu, Z., &amp; Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. <em>Remote Sensing of Environment, 144</em>, 152–171. <a href="https://doi.org/10.1016/j.rse.2014.01.011">https://doi.org/10.1016/j.rse.2014.01.011</a></li>
 <li>Arévalo, P., Bullock, E. L., Woodcock, C. E., &amp; Olofsson, P. (2020). A suite of tools for continuous land change monitoring in Google Earth Engine. <em>Frontiers in Climate, 2</em>, 576740. <a href="https://doi.org/10.3389/fclim.2020.576740">https://doi.org/10.3389/fclim.2020.576740</a></li>
 <li>Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
-<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. <em>International Journal of Remote Sensing, 32</em>(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923">https://doi.org/10.1080/01431161.2011.552923</a></li>
+<li>Singh, A. (1989). Digital change detection techniques using remotely-sensed data. <em>International Journal of Remote Sensing, 10</em>(6), 989–1003. <a href="https://doi.org/10.1080/01431168908903939">https://doi.org/10.1080/01431168908903939</a></li>
+<li>Pontius, R. G., Shusas, E., &amp; McEachern, M. (2004). Detecting important categorical land changes while accounting for persistence. <em>Agriculture, Ecosystems &amp; Environment, 101</em>(2–3), 251–268. <a href="https://doi.org/10.1016/j.agee.2003.09.008">https://doi.org/10.1016/j.agee.2003.09.008</a></li>
+<li>Key, C. H., &amp; Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., <em>FIREMON: Fire effects monitoring and inventory system</em> (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. <a href="https://research.fs.usda.gov/treesearch/24066">https://research.fs.usda.gov/treesearch/24066</a></li>
+<li>White, J. C., Wulder, M. A., Hermosilla, T., Coops, N. C., &amp; Hobart, G. W. (2017). A nationwide annual characterization of 25 years of forest disturbance and recovery for Canada using Landsat time series. <em>Remote Sensing of Environment, 194</em>, 303–321. <a href="https://doi.org/10.1016/j.rse.2017.03.035">https://doi.org/10.1016/j.rse.2017.03.035</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

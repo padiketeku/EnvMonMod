@@ -88,6 +88,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul>
 <p>This is the logic behind global canopy height products (Potapov et al., 2021; Lang et al., 2023), and it reuses the Random Forest workflow from Prac 04, now in regression mode.</p>
 <p><strong>Landscape relevance.</strong> Savanna structure varies along the NT rainfall gradient (Prac 03). It shapes fire behaviour (Prac 07), habitat such as hollow-bearing trees (Prac 12), and the carbon stocks used in savanna-burning accounting.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canopy height samples</td>
+<td>GEDI L2A rh98, quality-filtered</td>
+<td>Lidar footprints measure height directly; rh98 approximates top-of-canopy height</td>
+<td>Airborne lidar (sparse coverage)</td>
+<td>Dubayah et al. (2020)</td>
+</tr>
+<tr class="even">
+<td>Wall-to-wall height</td>
+<td>Random Forest regression from optical, SAR and terrain predictors</td>
+<td>The approach of global height maps; RF captures non-linear relations</td>
+<td>Linear regression; deep learning</td>
+<td>Potapov et al. (2021); Lang et al. (2023); Breiman (2001)</td>
+</tr>
+<tr class="odd">
+<td>Woody structure</td>
+<td>ALOS PALSAR L-band HH/HV</td>
+<td>Longer wavelength penetrates the canopy and responds to woody biomass</td>
+<td>C-band only (Sentinel-1)</td>
+<td>Shimada et al. (2014)</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>Hold-out RMSE and R², residual map, comparison of predictor sets</td>
+<td>Shows accuracy and where the model fails; RF cannot predict outside the training range</td>
+<td>Spatial block cross-validation</td>
+<td>Roberts et al. (2017)</td>
+</tr>
+<tr class="odd">
+<td>Summaries</td>
+<td>Height by ESA WorldCover class</td>
+<td>Links structure to mapped land cover</td>
+<td>Your own classification</td>
+<td>Zanaga et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Study area.</strong> <code>USE_MY_TILE</code> (in the <code>RUN ON</code> section) chooses it: <code>false</code> = the teaching rectangle over the <strong>Adelaide River (west) and Mary River (east) floodplains</strong> and the woodland and riparian forest around them; <code>true</code> = your own 20 km Daly tile. Floodplains carry much low vegetation (grassland, sedgeland, wetland), so many GEDI footprints are short and the height model must separate "no trees" from "short trees" as well as predict tree height. Keep this in mind when you read the accuracy numbers and the residual map.</p>
 <p><strong>How the script is paused (mute markers).</strong> The script contains nine marker lines that hold only <code>/*</code>, each between two lines of dashes. Everything below the first remaining <code>/*</code> is switched off (treated as a comment), so a plain <strong>Run</strong> shows only the first part. Delete the markers <strong>one at a time, from the top down</strong>, and click <strong>Run</strong> after each. In class your demonstrator will tell you when to delete the next one; working alone, follow the table. Do <strong>not</strong> delete the last marker, <code>/* */</code> (just above the <code>Q:</code> questions): it closes the comment.</p>
@@ -240,6 +291,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Tolan, J., et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. <em>Remote Sensing of Environment, 300</em>, 113888. <a href="https://doi.org/10.1016/j.rse.2023.113888">https://doi.org/10.1016/j.rse.2023.113888</a></li>
 <li>Shimada, M., et al. (2014). New global forest/non-forest maps from ALOS PALSAR data (2007–2010). <em>Remote Sensing of Environment, 155</em>, 13–31. <a href="https://doi.org/10.1016/j.rse.2014.04.014">https://doi.org/10.1016/j.rse.2014.04.014</a></li>
 <li>Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. <em>Biological Conservation, 247</em>, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a> (article review notes)</li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

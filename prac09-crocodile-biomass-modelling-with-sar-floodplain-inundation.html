@@ -92,6 +92,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>JRC seasonal water</strong> (Landsat-based, optical, 1984–2021): the area of seasonal water within each river's floodplain zone. Empty (null) for metric years after 2021.</li>
 <li><strong>Sentinel-1 peak inundation</strong> (SAR, from 2016): the darkest VH from January–April of the metric year against a September–October baseline of the year before, using the Part A method. Empty (null) before 2016 or when either period has no scenes.</li>
 </ul>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inundation</td>
+<td>Sentinel-1 VH wet-season vs dry-season baseline change</td>
+<td>Dark radar returns mark open water through cloud; a baseline removes permanently dark surfaces</td>
+<td>Optical water indices (cloud-limited in the wet season)</td>
+<td>Twele et al. (2016); UN-SPIDER (n.d.)</td>
+</tr>
+<tr class="even">
+<td>Comparator</td>
+<td>JRC Global Surface Water seasonal water</td>
+<td>Independent long-term water record to check the radar results</td>
+<td>None</td>
+<td>Pekel et al. (2016)</td>
+</tr>
+<tr class="odd">
+<td>Response data</td>
+<td>Spotlight survey biomass per river and year</td>
+<td>Standardised NT survey method, so years and rivers are comparable</td>
+<td>Counts not converted to biomass</td>
+<td>Fukuda et al. (2011); Fukuda, Saalfeld, et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Statistics</td>
+<td>Linear regression (pooled and per river); river fixed effects or mixed models in R/Python</td>
+<td>Pooling increases n; river terms stop differences between rivers posing as a flood effect</td>
+<td>Correlation only</td>
+<td>Bolker et al. (2009)</td>
+</tr>
+<tr class="odd">
+<td>SAR processing</td>
+<td>Linear power for averaging, 3 × 3 boxcar, minimum patch size</td>
+<td>Unbiased averages, less speckle, fewer one-pixel false floods</td>
+<td>Speckle filters (Lee)</td>
+<td>Flores-Anderson et al. (2019)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.</p>
 <p><strong>Activity 9.0 – Upload the data yourself (20 min).</strong></p>
@@ -224,6 +275,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Fukuda, Y., &amp; Cuff, N. (2013). Vegetation communities as nesting habitat for the saltwater crocodile in the Northern Territory of Australia. <em>Herpetological Conservation and Biology, 8</em>(3). <a href="https://www.herpconbio.org/Volume">https://www.herpconbio.org/Volume</a>_8/Issue_3/Fukuda_Cuff_2013.pdf</li>
 <li>Fukuda, Y., Saalfeld, K., et al. (2013). Standardised method of spotlight surveys for crocodiles in the tidal rivers of the Northern Territory, Australia. <em>Northern Territory Naturalist, 24</em>, 14–32. <a href="https://ntfieldnaturalists.org.au/site/assets/files/1331/ntn24">https://ntfieldnaturalists.org.au/site/assets/files/1331/ntn24</a>_14-32_fukuda_et_al_crocodile_survey_methods.pdf</li>
 <li>Crabbe, R. (2024). <em>Habitat mapping and crocodile biomass, Northern Territory, Australia</em> [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.13910706">https://doi.org/10.5281/zenodo.13910706</a></li>
+<li>Twele, A., Cao, W., Plank, S., &amp; Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. <em>International Journal of Remote Sensing, 37</em>(13), 2990–3004. <a href="https://doi.org/10.1080/01431161.2016.1192304">https://doi.org/10.1080/01431161.2016.1192304</a></li>
+<li>Bolker, B. M., Brooks, M. E., Clark, C. J., et al. (2009). Generalized linear mixed models: A practical guide for ecology and evolution. <em>Trends in Ecology &amp; Evolution, 24</em>(3), 127–135. <a href="https://doi.org/10.1016/j.tree.2008.10.008">https://doi.org/10.1016/j.tree.2008.10.008</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>

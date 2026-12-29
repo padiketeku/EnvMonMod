@@ -69,6 +69,57 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <pre class="math"><code>\cos\theta=\mathbf{e}_a\cdot\mathbf{e}_b=\sum_{i=0}^{63}e_{a,i}\,e_{b,i}\qquad (1=\text{identical},\ 0=\text{unrelated})</code></pre>
 <p>Typical uses are clustering, few-shot classification, similarity search, change detection (low similarity between years) and regression.</p>
 <p><strong>Why validate?</strong> A land manager needs evidence for <em>their</em> landscape. NT savannas, floodplains and fire dynamics may be under-represented in training data. Embeddings are also opaque, which raises questions of transparency, reproducibility and accountability when they inform regulatory decisions. Validation means testing against independent references, comparing with a conventional baseline, and checking for failure modes.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Representation</td>
+<td>AlphaEarth annual embeddings (64 dimensions, 10 m)</td>
+<td>One learned summary of many sensors per pixel and year</td>
+<td>Raw Sentinel-2 bands and indices</td>
+<td>Brown et al. (2025)</td>
+</tr>
+<tr class="even">
+<td>Unsupervised structure</td>
+<td>k-means clustering</td>
+<td>Shows what the embedding separates without any labels</td>
+<td>Other clusterers (e.g. cascade k-means)</td>
+<td>Lloyd (1982)</td>
+</tr>
+<tr class="odd">
+<td>Few labels</td>
+<td>k-nearest-neighbour classifier on embeddings vs Random Forest on Sentinel-2</td>
+<td>Tests the claim that embeddings work with very few labels, against a standard baseline</td>
+<td>Many-label supervised classification</td>
+<td>Cover &amp; Hart (1967); Breiman (2001)</td>
+</tr>
+<tr class="even">
+<td>Similarity and change</td>
+<td>Dot product of unit-length embeddings (cosine similarity)</td>
+<td>Similar places point the same way; a low value between years flags change</td>
+<td>Spectral distance</td>
+<td>Brown et al. (2025)</td>
+</tr>
+<tr class="odd">
+<td>Validation</td>
+<td>Accuracy against WorldCover, Dynamic World and your own points</td>
+<td>An embedding map is only useful if checked against independent references</td>
+<td>Visual inspection only</td>
+<td>Olofsson et al. (2014); Zanaga et al. (2022); Brown et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p><strong>Settings.</strong> In the <code>RUN ON</code> section, <code>USE_MY_TILE = false</code> runs the teaching example (a rectangle over Darwin–Palmerston–Howard Springs) with <code>TEACH_YEAR_A = 2018</code> and <code>TEACH_YEAR_B = 2024</code>; <code>true</code> runs on your 20 km Daly tile with your AlphaEarth years (<code>MY_ALPHA_PAIR</code>). <code>YEAR_A</code> is the earlier year and <code>YEAR_B</code> the later one; the embeddings, the Sentinel-2 baseline (section 4, <code>YEAR_B</code>, which must be 2019–2024; all AlphaEarth year pairs satisfy this) and the change map follow these years.</p>
 <p><strong>Known limitation.</strong> The labels and the cluster check use ESA WorldCover v200, which is a single 2021 map. It is used whatever <code>YEAR_A</code> and <code>YEAR_B</code> are, so where land cover changed between 2021 and <code>YEAR_B</code> the reference itself is out of date. Say so when you report accuracies.</p>
@@ -155,6 +206,12 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Jakubik, J., et al. (2023). Foundation models for generalist geospatial artificial intelligence. <em>arXiv:2310.18660</em>. <a href="https://arxiv.org/abs/2310.18660">https://arxiv.org/abs/2310.18660</a></li>
 <li>Bommasani, R., et al. (2021). On the opportunities and risks of foundation models. <em>arXiv:2108.07258</em>. <a href="https://arxiv.org/abs/2108.07258">https://arxiv.org/abs/2108.07258</a></li>
 <li>Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. <em>Remote Sensing of Environment, 239</em>, 111626. <a href="https://doi.org/10.1016/j.rse.2019.111626">https://doi.org/10.1016/j.rse.2019.111626</a> (article review notes)</li>
+<li>Lloyd, S. (1982). Least squares quantization in PCM. <em>IEEE Transactions on Information Theory, 28</em>(2), 129–137. <a href="https://doi.org/10.1109/TIT.1982.1056489">https://doi.org/10.1109/TIT.1982.1056489</a></li>
+<li>Cover, T., &amp; Hart, P. (1967). Nearest neighbor pattern classification. <em>IEEE Transactions on Information Theory, 13</em>(1), 21–27. <a href="https://doi.org/10.1109/TIT.1967.1053964">https://doi.org/10.1109/TIT.1967.1053964</a></li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., &amp; Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. <em>Remote Sensing of Environment, 148</em>, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">https://doi.org/10.1016/j.rse.2014.02.015</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
+<li>Brown, C. F., Brumby, S. P., Guzder-Williams, B., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. <em>Scientific Data, 9</em>, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4">https://doi.org/10.1038/s41597-022-01307-4</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2026/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
