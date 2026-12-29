@@ -97,34 +97,34 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Print Layout, Raster calculator</td>
 </tr>
 <tr class="odd">
-<td>09 Crocodile biomass</td>
-<td>Run the Extension E1 script; export the river × year table (CSV) (task <code>PracE1_croc_floodplain_table_…</code>); the script does not export a flood raster, so for a flood map add <code>Export.image.toDrive({image: floodA.unmask(0).byte(), description: 'PracE1_partA_flood', folder: 'GEE_NT', region: AREA, scale: 10})</code> at the end of the script and run that task</td>
-<td>Unzip <code>flooded_areas_shapefiles.zip</code> (Learnline, restricted); <em>Convex hull</em> of each river's polygons to make the floodplain zones; <em>Add delimited text layer</em> for <code>croc-biomass-data.csv</code> and the exported table; <em>Join attributes by field value</em> (River, Year); DataPlotly scatter of Biomass_km vs floodplain area, coloured by river; Print Layout of the zones</td>
-<td>Convex hull, Join attributes, DataPlotly</td>
-</tr>
-<tr class="even">
-<td>10 Urban sprawl</td>
-<td>Export the built-up rasters (2016–2024)</td>
-<td><em>Polygonize</em>; buffer old urban by 100 m; <em>Overlap analysis</em> between new patches and the buffer to classify infill/edge/outlying (LEI); Print Layout of growth</td>
-<td>Polygonize, Overlap analysis</td>
-</tr>
-<tr class="odd">
-<td>11 Lidar</td>
+<td>09 Lidar</td>
 <td>Export GEDI rh98 footprints as points (<code>sample(..., geometries=True)</code> → SHP) and the predicted height raster</td>
 <td>Graduated symbology of footprints; <em>Sample raster values</em> to compare predicted vs GEDI height; DataPlotly scatter; profile with the <em>Profile tool</em> plugin</td>
 <td>Sample raster values, Profile tool</td>
 </tr>
 <tr class="even">
-<td>12 Species distribution</td>
-<td>Export the 12-band predictor stack and suitability maps</td>
-<td>Import the ALA CSV (<em>Add delimited text layer</em>); remove duplicates within 1 km (<em>Snap points to grid</em> + <em>Delete duplicate geometries</em>); map suitability; <em>Zonal statistics</em> per land tenure</td>
-<td>Delimited text, Snap to grid</td>
+<td>E1 Crocodile biomass</td>
+<td>Run the Extension E1 script; export the river × year table (CSV) (task <code>PracE1_croc_floodplain_table_…</code>); the script does not export a flood raster, so for a flood map add <code>Export.image.toDrive({image: floodA.unmask(0).byte(), description: 'PracE1_partA_flood', folder: 'GEE_NT', region: AREA, scale: 10})</code> at the end of the script and run that task</td>
+<td>Unzip <code>flooded_areas_shapefiles.zip</code> (Learnline, restricted); <em>Convex hull</em> of each river's polygons to make the floodplain zones; <em>Add delimited text layer</em> for <code>croc-biomass-data.csv</code> and the exported table; <em>Join attributes by field value</em> (River, Year); DataPlotly scatter of Biomass_km vs floodplain area, coloured by river; Print Layout of the zones</td>
+<td>Convex hull, Join attributes, DataPlotly</td>
 </tr>
 <tr class="odd">
-<td>13 AlphaEarth</td>
+<td>E2 Urban sprawl</td>
+<td>Export the built-up rasters (2016–2024)</td>
+<td><em>Polygonize</em>; buffer old urban by 100 m; <em>Overlap analysis</em> between new patches and the buffer to classify infill/edge/outlying (LEI); Print Layout of growth</td>
+<td>Polygonize, Overlap analysis</td>
+</tr>
+<tr class="even">
+<td>E3 AlphaEarth</td>
 <td>Export 2018 and 2024 embeddings, or your MY_ALPHA_PAIR years (64 bands, small AOI; AlphaEarth covers 2017–2024)</td>
 <td>SAGA <em>K-Means clustering for grids</em> or GRASS <code>i.cluster</code> + <code>i.maxlik</code>; compare clusters with WorldCover via <em>Raster layer zonal statistics</em></td>
 <td>SAGA, GRASS imagery</td>
+</tr>
+<tr class="odd">
+<td>E4 Species distribution</td>
+<td>Export the 12-band predictor stack and suitability maps</td>
+<td>Import the ALA CSV (<em>Add delimited text layer</em>); remove duplicates within 1 km (<em>Snap points to grid</em> + <em>Delete duplicate geometries</em>); map suitability; <em>Zonal statistics</em> per land tenure</td>
+<td>Delimited text, Snap to grid</td>
 </tr>
 </tbody>
 </table>
