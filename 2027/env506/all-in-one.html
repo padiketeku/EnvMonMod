@@ -620,9 +620,14 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>At least five, with DOIs or stable URLs; at least three published since 2020</td>
 <td>—</td>
 </tr>
+<tr class="odd">
+<td>Appendix (not counted)</td>
+<td>Links to your scripts; GenAI declaration</td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
-<p>The figures, captions and references do not count towards the word limit.</p>
+<p>The figures, captions, references and the appendix do not count towards the word limit.</p>
 <h3 id="at1-rubric">AT1 rubric</h3>
 <p><strong>C1 Introduction and study area (20 %, ULO 5)</strong></p>
 <table>
@@ -3701,7 +3706,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>Annual values</td>
-<td>One dry-season (or annual) value per year before testing for trend</td>
+<td>One value per year (here the annual mean NDVI) before testing for trend</td>
 <td>Removes the seasonal cycle, which would otherwise swamp a slow trend</td>
 <td>Test the full time series with a seasonal model (Prac 02b)</td>
 <td>Forkel et al. (2013)</td>
@@ -3788,7 +3793,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ol type="1">
 <li>The NT has about 1.4 million 1 km pixels. Even if no pixel had a real trend, about 5 % of them (about 70,000) would test "significant" at p &lt; 0.05 by chance. Run <strong>ENV506 challenge A</strong> in <code>prac02a</code> (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.</li>
 <li>Run <strong>ENV506 challenge B</strong> in <code>prac02a</code> (RESTREND: the trend in NDVI residuals after removing rainfall) and compare it with the NDVI trend map. Where does a trend disappear, and where does it remain?</li>
-<li>Fit the harmonic model in <code>prac02b</code> twice, for 2014–2018 and for 2020–2024 (edit the two dates in the line <code>.filterDate('2014-01-01', '2025-01-01')</code> and the date <code>'2014-01-01'</code> in the line that sets <code>t</code>), then map the shift in <code>'Day of year of peak NDVI'</code> between the two periods.</li>
+<li>Fit the harmonic model in <code>prac02b</code> twice, for 2014–2018 and for 2020–2024. For 2014–2018, change the end date in the line <code>.filterDate('2014-01-01', '2025-01-01')</code> to <code>'2019-01-01'</code>; for 2020–2024, change its start date and the date <code>'2014-01-01'</code> in the line that sets <code>t</code> both to <code>'2020-01-01'</code>. Then map the shift in <code>'Day of year of peak NDVI'</code> between the two periods.</li>
 <li>Test for serial autocorrelation, apply pre-whitening, and discuss its effect on significance.</li>
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
@@ -5732,7 +5737,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <p><strong>Check:</strong> <code>Training labels from</code> shows <code>your drawn polygons (split 70/30 by polygon)</code>, and <code>Your polygons per class (class number: count)</code> matches the number of polygons you drew in each layer. If the Console instead says <code>⚠ USE_MY_POLYGONS is true but no layer named …</code>, a layer name is misspelt (names are case-sensitive).</p></li>
 <li><p>Compare the two training sources and record both in your results log: <code>RF overall accuracy</code> (trained and tested on your polygons) against <code>RF-WorldCover (your polygon test points) overall accuracy</code> (the WorldCover-trained RF tested on the same test points). <code>RF-WorldCover (WorldCover test points) overall accuracy</code> repeats the accuracy you had with <code>USE_MY_POLYGONS = false</code>. <strong>Check:</strong> the testing count in <code>Training / testing points</code> counts 10 m pixels inside your test polygons (not polygons), so it changes when you add or resize polygons. The split is by polygon, so a class needs several polygons to appear in both training and testing.</p></li>
-<li><p>In the <strong>Tasks</strong> tab start <code>Prac04a_RF_landcover_2021_mytile</code> (GeoTIFF to Drive) and <code>Prac04a_RF_landcover_asset_mytile</code> (an Earth Engine asset named <code>prac04_landcover_mytile</code>). The asset is an optional input to Prac 04b (step 6 of Activity 4.2). These two tasks map whichever training source was active when you clicked Run. <strong>Check:</strong> when the asset task has finished, <code>prac04_landcover_mytile</code> appears in the <strong>Assets</strong> tab.</p></li>
+<li><p>In the <strong>Tasks</strong> tab start <code>Prac04a_RF_landcover_2021_mytile</code> (GeoTIFF to Drive) and <code>Prac04a_RF_landcover_asset_mytile</code> (an Earth Engine asset named <code>prac04_landcover_mytile</code>). The asset is an optional input to Prac 04b (step 7 of Activity 4.2). These two tasks map whichever training source was active when you clicked Run. <strong>Check:</strong> when the asset task has finished, <code>prac04_landcover_mytile</code> appears in the <strong>Assets</strong> tab.</p></li>
 <li><p><strong>Optional: save your polygons for Prac 05a.</strong> By default Prac 05a trains on WorldCover points and needs nothing from Prac 04; this step is only if you want your Prac 05a matrix trained on your own polygons. With <code>USE_MY_TILE = true</code> and <code>USE_MY_POLYGONS = true</code>, the <strong>Tasks</strong> tab also lists <code>Prac04a_my_polygons_asset</code>. Click <strong>RUN</strong> to save your polygons as the table asset <code>prac04_my_polygons</code>. When it has finished, click it in the <strong>Assets</strong> tab and copy its <strong>Table ID</strong> (it starts with <code>projects/</code>) into your results log. An existing asset cannot be overwritten: to export again after redrawing, delete it in the Assets tab first. <strong>Check:</strong> <code>prac04_my_polygons</code> appears in the <strong>Assets</strong> tab, and in Prac 05a (Activity 5.1 step 2) its polygons per class match <code>Your polygons per class</code>. If you will use your own polygons in Prac 05a, check that Prac 05a runs with your asset before the Week 6 lab: ask a tutor at the end of the Week 5 lab, or at the start of the Week 6 lab (see the <a href="#page-week05">Week 5</a> checklist).</p></li>
 </ol>
 <blockquote>
@@ -5780,7 +5785,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Validating against WorldCover measures <em>agreement</em>, not accuracy. Design a stratified random sample, interpret it in the Code Editor, and report area-adjusted accuracy with 95 % CIs.</li>
 <li>Compare a random train/test split with spatially blocked splits (5 km blocks), and explain the difference using spatial autocorrelation.</li>
 <li>Tune RF and SVM by grid search, and report the validation curve.</li>
-<li>Test how sensitive the metrics are to the Dynamic World probability threshold (0.4, 0.5, 0.6), and write a 300-word briefing for an NT clearing-assessment officer on which metrics to report.</li>
+<li>The script defines habitat from the most common Dynamic World label. Instead, define it from the dry-season mean of the Dynamic World <code>trees</code> probability band, thresholded at 0.4, 0.5 and 0.6, and test how sensitive the metrics are to that choice. Then write a 300-word briefing for an NT clearing-assessment officer on which metrics to report.</li>
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
@@ -7329,7 +7334,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><em>Extension questions:</em> 3 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac06_land_clearing.py"><code>prac06_land_clearing.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac06_land_clearing.R"><code>prac06_land_clearing.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
-<p><strong>Purpose.</strong> Map historic and recent land clearing in the Daly River Catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.</p>
+<p><strong>Purpose.</strong> Map historic and recent land clearing in the Daly River catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.</p>
 <blockquote>
 <p><strong>Before you start.</strong> Open <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac06_land_clearing.js"><code>prac06_land_clearing.js</code></a> in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <code>scripts/</code>) into a new script, then <strong>Save as</strong> in your Owner repository. Set <code>STUDENT_NUMBER</code> in the <code>MY ALLOCATION</code> block near the top (the same number as in <code>prac00</code>). Keep a results log (a document or spreadsheet) open for every number you record.</p>
 </blockquote>
@@ -8072,9 +8077,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Giglio et al. (2018); Lizundia-Loiola et al. (2020)</td>
 </tr>
 <tr class="even">
-<td>Product agreement</td>
+<td>Agreement of severity classes (Activity 7.1b)</td>
 <td>Cohen's kappa and percentage agreement</td>
-<td>Measures agreement beyond chance between two maps</td>
+<td>Measures agreement beyond chance between two classifications of the same pixels (NT season classes vs Key &amp; Benson)</td>
 <td>Quantity and allocation disagreement</td>
 <td>Cohen (1960); Pontius &amp; Millones (2011)</td>
 </tr>
@@ -9240,7 +9245,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ul>
 <li>Check: the <code>nodata_km2</code> values in the table match the bar heights in the no-data chart.</li>
 </ul></li>
-<li>Turn on <code>Water (MNDWI&gt;0) Mar–Apr 2024</code> and <code>Water (MNDWI&gt;0) Sep–Oct 2024</code>. Read <code>Open water km², late wet vs late dry 2024</code> (two values, each printed as <code>area</code> in km²) and record both.</li>
+<li>Turn on <code>Water (MNDWI&gt;0) 1 Mar–14 Apr 2024</code> (late wet season) and <code>Water (MNDWI&gt;0) 15 Sep–31 Oct 2024</code> (late dry season). Read <code>Open water km², late wet vs late dry 2024</code> (two values, each printed as <code>area</code> in km²) and record both.</li>
 <li>Explain why the optical water map misses water under vegetation, and what Sentinel-1 (Activity 8.1) would add.</li>
 <li><strong>Your tile</strong> (after class; the surface-water option (c) in your AT4 oral). Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. Repeat steps 3–6 for your tile and record every number. Start the export <code>Prac08c_JRC_water_area_mytile</code> in the <strong>Tasks</strong> tab.
 <ul>
@@ -9984,14 +9989,14 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT YOU WILL SEE:</span></span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Map: JRC water occurrence (%), seasonality (months/year), transition class 1984→2021,</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co"> *     and Sentinel-2 water (MNDWI &gt; 0) for Mar–Apr and Sep–Oct 2024.</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co"> *     and Sentinel-2 water (MNDWI &gt; 0) for 1 Mar – 14 Apr and 15 Sep – 31 Oct 2024.</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Console: stacked column chart of seasonal and permanent water area (km²) per year, a chart and table of the</span></span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co"> *     no-data area (km²) per year, and open-water area (km²) for late wet vs late dry 2024.</span></span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co"> * DATA:</span></span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - JRC Global Surface Water v1.4, JRC/GSW1_4/GlobalSurfaceWater, 30 m, 1984–2021 summary layers.</span></span>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - JRC Yearly Water Classification History v1.4, JRC/GSW1_4/YearlyHistory, 30 m, one image per year 1984–2021.</span></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Sentinel-2 surface reflectance, COPERNICUS/S2_SR_HARMONIZED, B3 (10 m) and B11 (20 m), Mar–Apr and Sep–Oct 2024.</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Sentinel-2 surface reflectance, COPERNICUS/S2_SR_HARMONIZED, B3 (10 m) and B11 (20 m), 1 Mar – 14 Apr and 15 Sep – 31 Oct 2024.</span></span>
 <span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.</span></span>
 <span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md</span></span>
@@ -10126,9 +10131,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">&#39;COPERNICUS/S2_SR_HARMONIZED&#39;</span>)<span class="op">.</span><span class="fu">filterBounds</span>(aoi)<span class="op">.</span><span class="fu">filterDate</span>(start<span class="op">,</span> end)</span>
 <span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">linkCollection</span>(csPlus<span class="op">,</span> [<span class="st">&#39;cs_cdf&#39;</span>])   <span class="co">// attach the matching Cloud Score+ band to each S2 image</span></span>
 <span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">map</span>(<span class="kw">function</span>(img) {</span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Keep pixels with cs_cdf ≥ 0.5 (0 = cloudy, 1 = clear; a starting value — test others). B3 = green, B11 = SWIR1.</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Keep pixels with cs_cdf ≥ 0.6 (0 = cloudy, 1 = clear; the threshold used in every prac — test others). B3 = green, B11 = SWIR1.</span></span>
 <span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>      <span class="co">// No ÷ 10000 needed: a normalised difference is the same in digital numbers or reflectance.</span></span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> img<span class="op">.</span><span class="fu">updateMask</span>(img<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;cs_cdf&#39;</span>)<span class="op">.</span><span class="fu">gte</span>(<span class="fl">0.5</span>))<span class="op">.</span><span class="fu">normalizedDifference</span>([<span class="st">&#39;B3&#39;</span><span class="op">,</span> <span class="st">&#39;B11&#39;</span>])<span class="op">.</span><span class="fu">rename</span>(<span class="st">&#39;MNDWI&#39;</span>)<span class="op">;</span></span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> img<span class="op">.</span><span class="fu">updateMask</span>(img<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;cs_cdf&#39;</span>)<span class="op">.</span><span class="fu">gte</span>(<span class="fl">0.6</span>))<span class="op">.</span><span class="fu">normalizedDifference</span>([<span class="st">&#39;B3&#39;</span><span class="op">,</span> <span class="st">&#39;B11&#39;</span>])<span class="op">.</span><span class="fu">rename</span>(<span class="st">&#39;MNDWI&#39;</span>)<span class="op">;</span></span>
 <span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>    })<span class="op">.</span><span class="fu">median</span>()<span class="op">.</span><span class="fu">clip</span>(aoi)<span class="op">;</span>   <span class="co">// median of the window: robust to leftover cloud and shadow</span></span>
 <span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> wetMNDWI <span class="op">=</span> <span class="fu">mndwi</span>(<span class="st">&#39;2024-03-01&#39;</span><span class="op">,</span> <span class="st">&#39;2024-04-15&#39;</span>)<span class="op">;</span>   <span class="co">// late wet season, 1 Mar – 14 Apr (end date exclusive; cloud permitting)</span></span>
@@ -10136,8 +10141,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="co">// Threshold 0 is a common starting value — test others (see the Otsu EXT below). selfMask hides non-water.</span></span>
 <span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> wetWater <span class="op">=</span> wetMNDWI<span class="op">.</span><span class="fu">gt</span>(<span class="dv">0</span>)<span class="op">.</span><span class="fu">selfMask</span>()<span class="op">;</span></span>
 <span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> dryWater <span class="op">=</span> dryMNDWI<span class="op">.</span><span class="fu">gt</span>(<span class="dv">0</span>)<span class="op">.</span><span class="fu">selfMask</span>()<span class="op">;</span></span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(wetWater<span class="op">,</span> {<span class="dt">palette</span><span class="op">:</span> <span class="st">&#39;#6baed6&#39;</span>}<span class="op">,</span> <span class="st">&#39;Water (MNDWI&gt;0) Mar–Apr 2024&#39;</span>)<span class="op">;</span></span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(dryWater<span class="op">,</span> {<span class="dt">palette</span><span class="op">:</span> <span class="st">&#39;#08306b&#39;</span>}<span class="op">,</span> <span class="st">&#39;Water (MNDWI&gt;0) Sep–Oct 2024&#39;</span>)<span class="op">;</span></span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(wetWater<span class="op">,</span> {<span class="dt">palette</span><span class="op">:</span> <span class="st">&#39;#6baed6&#39;</span>}<span class="op">,</span> <span class="st">&#39;Water (MNDWI&gt;0) 1 Mar–14 Apr 2024&#39;</span>)<span class="op">;</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(dryWater<span class="op">,</span> {<span class="dt">palette</span><span class="op">:</span> <span class="st">&#39;#08306b&#39;</span>}<span class="op">,</span> <span class="st">&#39;Water (MNDWI&gt;0) 15 Sep–31 Oct 2024&#39;</span>)<span class="op">;</span></span>
 <span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="co">// reduceRegion arguments given by position: reducer, geometry, scale (20 m = B11 pixel size), crs (null = default),</span></span>
 <span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="co">// crsTransform (null), bestEffort (false), maxPixels (1e11), tileScale (4).</span></span>
@@ -10382,7 +10387,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><em>Extension questions:</em> 3 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac09_species_distribution_model.py"><code>prac09_species_distribution_model.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac09_species_distribution_model.R"><code>prac09_species_distribution_model.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
-<p><strong>Purpose.</strong> Model habitat suitability with predictors of the kinds you met in earlier pracs (climate as in Prac 03, NDVI as in Pracs 01–02, tree cover as in Prac 04, fire as in Prac 07, permanent water as in Prac 08; the script loads its own copies, at 1 km), then test it with spatial cross-validation and model comparison. Habitat suitability for your assigned species in your tile is option (e) for part 4 of your AT4 oral; unlike the radar, water and mangrove options, it suits any tile.</p>
+<p><strong>Purpose.</strong> Model habitat suitability with predictors of the kinds you met in earlier pracs (climate as in Prac 03, NDVI as in Pracs 01–02, tree cover as in Prac 04, fire as in Prac 07, surface water as in Prac 08; the script loads its own copies, at 1 km), then test it with spatial cross-validation and model comparison. Habitat suitability for your assigned species in your tile is option (e) for part 4 of your AT4 oral; unlike the radar, water and mangrove options, it suits any tile.</p>
 <blockquote>
 <p><strong>Before you start.</strong> Open <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac09_species_distribution_model.js"><code>prac09_species_distribution_model.js</code></a> in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <code>scripts/</code>) into a new script, then <strong>Save as</strong> in your Owner repository. Set <code>STUDENT_NUMBER</code> in the <code>MY ALLOCATION</code> block near the top (the same number as in <code>prac00</code>). Keep a results log (a document or spreadsheet) open for every number you record. <strong>Before the Week 11 class</strong>, create a free Atlas of Living Australia (ALA) account and do Activity 9.1 steps 1–13 for the Gouldian finch (about 30 minutes): ALA emails the download link, which can take a while, and the upload to Earth Engine takes a few minutes more. Without the uploaded asset you cannot run the model in class. If you can, download and upload your assigned species at the same time (Activity 9.3).</p>
 </blockquote>
@@ -10416,7 +10421,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="even">
 <td>Predictors</td>
-<td>Climate (WorldClim), terrain, NDVI (mean and dry season), MODIS tree cover, fire frequency, late-fire frequency, distance to permanent water</td>
+<td>Climate (WorldClim), terrain, NDVI (mean and dry season), MODIS tree cover, fire frequency, late-fire frequency, distance to water (pixels that JRC saw as water more than 50 % of the time)</td>
 </tr>
 <tr class="odd">
 <td>Algorithms</td>
@@ -11287,7 +11292,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>Python:</strong> <code>import pandas as pd, statsmodels.formula.api as smf</code>, <code>d = pd.read_csv("PracE1_croc_floodplain_table_hull_lag0_example.csv").dropna(subset=["jrc_seasonal_ha"])</code>, then <code>print(smf.ols("Biomass_km ~ jrc_seasonal_ha", d).fit().summary())</code> (pooled) and <code>print(smf.ols("Biomass_km ~ jrc_seasonal_ha + C(River)", d).fit().summary())</code> (river fixed effects).</li>
 <li><strong>Check:</strong> the pooled slope equals the <code>scale</code> of <code>B3: All rivers, JRC</code> (same records, same least-squares fit).</li>
 </ul></li>
-<li>Alternatively run the full Python or R version (<a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/pracE1_crocodile_biomass.py"><code>pracE1_crocodile_biomass.py</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/pracE1_crocodile_biomass.R"><code>pracE1_crocodile_biomass.R</code></a>) with the CSV and the unzipped <code>flooded_areas_shapefiles</code> folder next to it. It builds its own table (Sentinel-1 summed at 20 m) and fits the pooled model, river fixed effects and river random intercepts on JRC seasonal water in thousand ha (<code>flood_kha</code>), so its slopes are per 1,000 ha. Its Part A uses the same dry-season baseline (Sep–Oct 2018) and wet season (Feb–Mar 2019) as the Code Editor script.</li>
+<li>Alternatively run the full Python or R version (<a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/pracE1_crocodile_biomass.py"><code>pracE1_crocodile_biomass.py</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/pracE1_crocodile_biomass.R"><code>pracE1_crocodile_biomass.R</code></a>) with the CSV and the unzipped <code>flooded_areas_shapefiles</code> folder next to it. It builds its own table (Sentinel-1 summed at 30 m, as in Part B of the Code Editor script) and fits the pooled model, river fixed effects and river random intercepts on JRC seasonal water in thousand ha (<code>flood_kha</code>), so its slopes are per 1,000 ha. Its Part A uses the same dry-season baseline (Sep–Oct 2018) and wet season (Feb–Mar 2019) as the Code Editor script.</li>
 </ol></li>
 <li><strong>P4 – Lags.</strong> Run with <code>LAG_YEARS = 0</code>, <code>1</code> and <code>2</code> (inundation 0, 1 or 2 wet seasons before the survey). For each, <strong>record</strong> the four B3 regression lines. <strong>Check:</strong> in <code>B2: River × year table with floodplain metrics</code>, <code>metric_year</code> = <code>Year</code> − <code>LAG_YEARS</code>.</li>
 </ul>
@@ -11840,7 +11845,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>Built-up detection</td>
-<td>Sentinel-1 VV dry-season median above a threshold (−8 dB) plus a majority filter</td>
+<td>Sentinel-1 dry-season medians: VV above −8 dB and VH above −15 dB, temporally stable (coefficient of variation of VV below 0.5), then a majority filter</td>
 <td>Buildings give strong double-bounce returns; a median and majority filter suppress speckle</td>
 <td>Optical indices (NDBI), which confuse bare soil</td>
 <td>Ban et al. (2015)</td>
@@ -11893,7 +11898,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Read <code>Annual growth rate (%/yr)</code> and <strong>record</strong> it. <strong>Check:</strong> ln(last bar ÷ first bar) ÷ (<code>YEAR_B</code> − <code>YEAR_A</code>) × 100, worked out by hand from the chart, gives the same value.</li>
 <li>Look at <code>Built-up YEAR_A</code> (grey) and <code>New urban YEAR_A→YEAR_B: infill / edge / outlying</code> (orange infill, red edge, purple outlying). Read <code>New urban area by type (1 infill, 2 edge, 3 outlying), km²</code> and <strong>record</strong> the km² of each type (<code>type</code> 1, 2, 3; <code>sum</code> = km²). <strong>Check:</strong> the three types add up to about the last bar minus the first bar of the chart (new urban = built in <code>YEAR_B</code> but not in <code>YEAR_A</code>).</li>
 <li>Optional layers (off by default): <code>S1 YEAR_B (VV-VH-VV, dB)</code>, <code>Change composite: red = brighter in YEAR_B</code> and <code>GHSL built-up 2020 (validation)</code>.</li>
-<li><strong>Validation (2020).</strong> Read the two lines that start <code>Agreement S1 2020 vs</code> (GHSL 2020 and Dynamic World 2020). Each lists <code>code</code> 0 (both say not built), 1 (reference only), 2 (Sentinel-1 only) and 3 (both say built) with its <code>sum</code> in km². <strong>Record</strong> them and the two <code>Overall agreement (%) S1 2020 vs</code> lines. <strong>Worked formula:</strong> overall agreement (%) = (km² of code 0 + km² of code 3) ÷ (km² of codes 0 + 1 + 2 + 3) × 100. <strong>Check:</strong> your hand calculation matches the printed percentage (to rounding). <strong>Important:</strong> agreement is computed on GHSL's 100 m grid (EPSG:3577), so Earth Engine also computes the Sentinel-1 map (majority filter and patch rule included) at 100 m. This is a defensible comparison with a 100 m product, but <strong>not</strong> a 10 m accuracy of the Sentinel-1 map. Codes 1 and 2 show omission and commission relative to each reference, which is not truth either.</li>
+<li><strong>Validation (2020).</strong> Read the two lines that start <code>Agreement S1 2020 vs</code> (GHSL 2020 and Dynamic World 2020). Each lists <code>code</code> 0 (both say not built), 1 (reference only), 2 (Sentinel-1 only) and 3 (both say built) with its <code>sum</code> in km². <strong>Record</strong> them and the two <code>Overall agreement (%) S1 2020 vs</code> lines. <strong>Worked formula:</strong> overall agreement (%) = (km² of code 0 + km² of code 3) ÷ (km² of codes 0 + 1 + 2 + 3) × 100. <strong>Check:</strong> your hand calculation matches the printed percentage (to rounding). <strong>Important:</strong> both agreements (with GHSL and with Dynamic World) are computed on a 100 m grid (EPSG:3577), GHSL's grid, so Earth Engine also computes the Sentinel-1 map (majority filter and patch rule included) at 100 m. This is a defensible comparison with a 100 m product, but <strong>not</strong> a 10 m accuracy of the Sentinel-1 map. Codes 1 and 2 show omission and commission relative to each reference, which is not truth either.</li>
 <li><strong>Sensitivity.</strong> Set <code>VV_T_DB</code> (section <code>3 Built-up classification</code>) to −6, then −10 dB, run each time and <strong>record</strong> the chart values and the growth rate. <strong>Check:</strong> the bars with −10 dB are not lower than with −6 dB (a lower threshold lets more pixels pass the VV test). Set it back to −8.</li>
 <li><strong>Your site and years.</strong> Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. <strong>Check:</strong> <code>Running on</code> shows your <code>MY_URBAN_SITE</code>, and <code>Years: YEAR_A, YEAR_B, study years (YEARS)</code> shows your <code>MY_URBAN_PAIR</code> and the study years. <strong>Check on the satellite basemap that the yellow <code>Study area outline</code> covers the town or suburbs</strong>; if it does not, tell your tutor. Repeat steps 2–4 of E2.1 and steps 1–7 of E2.2 and record everything. In the <strong>Tasks</strong> tab click <strong>RUN</strong> next to <code>PracE2_urban_S1_mytile</code> (GeoTIFF: one <code>built_&lt;year&gt;</code> band per study year plus <code>expansion_type</code>, EPSG:3577, 10 m) and <code>PracE2_built_area_mytile</code> (CSV of km² per year).</li>
 </ol>
@@ -12369,7 +12374,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul></li>
 <li><strong>Similarity search.</strong> Edit <code>refPoint</code> (section <code>5 Similarity search (activity step 4)</code>) to a feature of interest, e.g. a mango orchard, a solar farm or a mangrove stand: find it on the satellite basemap, click it with the Inspector, and copy its longitude and latitude into <code>ee.Geometry.Point([longitude, latitude])</code>. Click <strong>Run</strong> and turn on <code>4: Similarity to reference point</code>, <code>4: Pixels with similarity &gt; 0.9</code> and <code>4: Reference point</code>. Record what it finds and what it misses; try a threshold other than 0.9.
 <ul>
-<li>Check: pixels at the reference point itself are bright (close to 1) in <code>4: Similarity to reference point</code>, because the reference vector is the average of those pixels.</li>
+<li>Check: pixels at the reference point itself are bright (close to 1) in <code>4: Similarity to reference point</code>, because the reference vector is the average of those pixels (rescaled to unit length, so the value is a true cosine similarity).</li>
 </ul></li>
 <li><strong>Change detection.</strong> Turn on <code>5: Embedding similarity 2018 vs 2024</code> and <code>5: Changed (dot &lt; 0.7)</code>. Read <code>5: New built-up 2018→2024 (DW), ha, split by embedding change flag (1 = detected)</code> and <code>5: AREA (ha)</code>. Open <code>groups</code>: record the <code>sum</code> (ha) of the group with <code>embedding_changed</code> = 1 (new built-up land the embedding detected) and of the group with <code>embedding_changed</code> = 0 (missed), and the fraction detected = detected ÷ (detected + missed). The comparison is with Dynamic World new built-up land only.
 <ul>
@@ -12866,7 +12871,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h3 id="13-priority-list-of-biodiversity-metrics-to-observe-from-space">1.3 Priority list of biodiversity metrics to observe from space</h3>
 <p>Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (2021). Priority list of biodiversity metrics to observe from space. Nature Ecology &amp; Evolution, 5, 896–906. <a href="https://doi.org/10.1038/s41559-021-01451-x">https://doi.org/10.1038/s41559-021-01451-x</a></p>
 <p><strong>Type:</strong> Research article (expert review and ranking) <strong>Access:</strong> CDU Library.</p>
-<p><strong>Used in the pracs:</strong> Prac 01 (Read first; Activity 1.3), Prac 02 (Read first; Activities 2.1–2.2) and Prac 08 (Read first; Activities 8.2–8.4).</p>
+<p><strong>Used in the pracs:</strong> Prac 01 (Read first; Activity 1.3), Prac 02 (Read first; Activities 2.1–2.2) and Prac 08 (Read first; Activity 8.4).</p>
 <p><strong>Why we read it.</strong> This paper asks which aspects of biodiversity can actually be monitored from space. It links remote sensing products to the essential biodiversity variable (EBV) framework and helps you judge what your satellite-based results can and cannot say about ecology.</p>
 <p><strong>Aim.</strong> To compile a prioritised list of remote sensing biodiversity products that can improve monitoring of biodiversity patterns, and to align them better with the EBV framework.</p>
 <p><strong>Data and methods.</strong> An expert review process that scored candidate remote sensing products for relevance, feasibility, accuracy and maturity, and then ranked them within the EBV classes.</p>
@@ -13010,7 +13015,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h3 id="31-bottom-up-and-top-down-processes-influence-contemporary-patterns-of-mammal-species-richness-in-australias-monsoonal-tropics">3.1 Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics</h3>
 <p>Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hill, B. M., Mahney, T., Murphy, B. P., Scroggie, M. P., Stevens, A., Woinarski, J. C. Z., Bawinanga Rangers, Warddeken Rangers, &amp; Gillespie, G. R. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. Biological Conservation, 247, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a></p>
 <p><strong>Type:</strong> Research article <strong>Access:</strong> CDU Library.</p>
-<p><strong>Used in the pracs:</strong> Prac 08 (Read first; Activities 8.2–8.4) and Prac 09 (Read first; Activities 9.1–9.3).</p>
+<p><strong>Used in the pracs:</strong> Prac 08 (Read first; Activity 8.4) and Prac 09 (Read first; Activity 9.1 and model test P3).</p>
 <p><strong>Why we read it.</strong> A large NT field study, carried out with Indigenous ranger groups, that links native mammal richness to habitat condition, fire, feral herbivores and predators. It shows the ecological processes behind the landscape patterns you map, in the same savannas as your study tile.</p>
 <p><strong>Aim.</strong> To identify which bottom-up (habitat and resources) and top-down (predators) factors best explain current patterns of native mammal species richness across the tropical savannas of the Top End, a region of severe recent mammal decline.</p>
 <p><strong>Data and methods.</strong> Camera-trapping and live-trapping across about 370,000 km² of the Top End (more than 1,500 camera traps and almost 7,500 live traps at about 300 sites), with richness modelled against fire, feral herbivores, dingoes, feral cats, habitat and rainfall.</p>
@@ -13036,7 +13041,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h3 id="32-monitoring-biodiversity-in-the-anthropocene-using-remote-sensing-in-species-distribution-models">3.2 Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models</h3>
 <p>Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., Dullinger, S., Dirnböck, T., Eckert, S., Ellis, E., Fernández, N., Giuliani, G., Guisan, A., Jetz, W., Joost, S., Karger, D., Lembrechts, J., Lenoir, J., Luoto, M., Morin, X., Price, B., Rocchini, D., Schaepman, M., Schmid, B., Verburg, P., Wilson, A., Woodcock, P., Yoccoz, N., &amp; Payne, D. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. Remote Sensing of Environment, 239, 111626. <a href="https://doi.org/10.1016/j.rse.2019.111626">https://doi.org/10.1016/j.rse.2019.111626</a></p>
 <p><strong>Type:</strong> Review article <strong>Access:</strong> CDU Library (an open access version is also available).</p>
-<p><strong>Used in the pracs:</strong> Prac 09 (Read first; Activities 9.1 and 9.3) and Extension E3 (Read first; few-shot and similarity steps).</p>
+<p><strong>Used in the pracs:</strong> Prac 09 (Read first; Activity 9.1) and Extension E3 (Read first; few-shot and similarity steps).</p>
 <p><strong>Why we read it.</strong> A review of how remote sensing data can improve species distribution models (SDMs). It explains what satellite predictors add beyond climate, which is exactly what you test when you build the Gouldian finch model in Prac 09.</p>
 <p><strong>Aim.</strong> To survey the remote sensing data available to ecological modellers for predicting species distributions and range dynamics, and to discuss how ecological modelling and Earth observation communities can work together to monitor biodiversity.</p>
 <p><strong>Data and methods.</strong> A review by a large international team, covering remotely sensed information on climate variability, land cover change and disturbance, and how each can be used in SDMs.</p>
@@ -13061,7 +13066,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h3 id="33-long-term-monitoring-reveals-the-importance-of-large-long-unburnt-areas-and-smaller-fires-in-moderating-mammal-declines-in-fire-prone-savanna-of-northern-australia">3.3 Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia</h3>
 <p>Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., &amp; Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology. <a href="https://doi.org/10.1111/1365-2664.14482">https://doi.org/10.1111/1365-2664.14482</a></p>
 <p><strong>Type:</strong> Research article <strong>Access:</strong> CDU Library. The data are published in the Dryad repository (<a href="https://doi.org/10.5061/dryad.6m905qg4q">https://doi.org/10.5061/dryad.6m905qg4q</a>).</p>
-<p><strong>Used in the pracs:</strong> Prac 07 (Read first; Activity 7.2) and Prac 09 (Read first; Activities 9.1–9.3).</p>
+<p><strong>Used in the pracs:</strong> Prac 07 (Read first; Activity 7.2) and Prac 09 (Read first; Activity 9.1 and model test P3).</p>
 <p><strong>Why we read it.</strong> A 24-year study in NT national parks that links mammal decline to the spatial pattern of fire: fire size, the amount of long-unburnt vegetation and the distance to large long-unburnt patches. It connects fire mosaics that you can map from satellites (Prac 07) directly to species outcomes, which is the core idea of species–landscape relationships.</p>
 <p><strong>Aim.</strong> To use long-term monitoring to test how fire regime and landscape factors relate to declines in native mammal richness and abundance in fire-prone savanna, and to identify fire management that could slow those declines.</p>
 <p><strong>Data and methods.</strong> Repeated surveys of mammals at monitoring sites in three large national parks in northern Australia over 24 years. Trends in richness and abundance were modelled with generalised linear mixed models against fire metrics (fire size, the extent of vegetation unburnt for at least 5 years, distance to large long-unburnt patches) and environmental gradients such as terrain ruggedness and habitat moisture.</p>
@@ -13112,14 +13117,14 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Landsat 5/7/8/9 SR and ST</td>
 <td><code>LANDSAT/LT05</code>, <code>LE07</code>, <code>LC08</code>, <code>LC09/C02/T1_L2</code></td>
 <td>30 m; 1984–present</td>
-<td>01–06, 08</td>
+<td>00–03, 05, 06, 08</td>
 </tr>
 <tr class="even">
 <td>Optical</td>
 <td>Sentinel-2 SR + Cloud Score+</td>
 <td><code>COPERNICUS/S2_SR_HARMONIZED</code>, <code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code></td>
 <td>10–20 m; 2017–present (the catalogue warns that 2017–2018 surface reflectance is not yet global; a staff test found 6–37 scenes per pixel over the Daly catchment in May–Sep 2018; always print scene counts)</td>
-<td>01, 04, 06–08, E2, E3</td>
+<td>00, 01, 04, 06–08, E3</td>
 </tr>
 <tr class="odd">
 <td>Optical</td>
@@ -13168,7 +13173,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>ESA WorldCover; Dynamic World</td>
 <td><code>ESA/WorldCover/v200</code>; <code>GOOGLE/DYNAMICWORLD/V1</code></td>
 <td>10 m; WorldCover 2021, Dynamic World 2015–present</td>
-<td>00, 04–06, 08, 09, E2, E3</td>
+<td>00, 04–06, 08, E2, E3</td>
 </tr>
 <tr class="even">
 <td>Forest change</td>
@@ -13196,7 +13201,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>CHIRPS; TerraClimate; WorldClim</td>
 <td><code>UCSB-CHG/CHIRPS/PENTAD</code>; <code>IDAHO_EPSCOR/TERRACLIMATE</code>; <code>WORLDCLIM/V1/BIO</code></td>
 <td>0.05°; ~4 km; 1 km</td>
-<td>03, 09</td>
+<td>02 (ENV506 challenge B), 03, 09</td>
 </tr>
 <tr class="even">
 <td>Terrain and hydrology</td>
@@ -13389,7 +13394,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ul>
 <li>Turner, M. G., &amp; Gardner, R. H. (2015). <em>Landscape ecology in theory and practice</em> (2nd ed.). Springer. <a href="https://doi.org/10.1007/978-1-4939-2794-4">https://doi.org/10.1007/978-1-4939-2794-4</a></li>
 <li>Cardille, J. A., et al. (Eds.). (2024). <em>Cloud-based remote sensing with Google Earth Engine</em>. Springer (open access). <a href="https://doi.org/10.1007/978-3-031-26588-4">https://doi.org/10.1007/978-3-031-26588-4</a></li>
-<li>Richards, J. A. (1993). <em>Remote sensing digital image analysis</em> (2nd ed.). Springer. <a href="http://dx.doi.org/10.1007/978-3-642-88087-2">http://dx.doi.org/10.1007/978-3-642-88087-2</a></li>
+<li>Richards, J. A. (2022). <em>Remote sensing digital image analysis</em> (6th ed.). Springer. <a href="https://doi.org/10.1007/978-3-030-82327-6">https://doi.org/10.1007/978-3-030-82327-6</a></li>
 <li>Flores-Anderson, A. I., et al. (Eds.). (2019). <em>The SAR handbook</em>. NASA SERVIR. <a href="https://doi.org/10.25966/nr2c-s697">https://doi.org/10.25966/nr2c-s697</a></li>
 <li>Lodge, J. M., Howard, S., Bearman, M., Dawson, P., &amp; Associates. (2023). <em>Assessment reform for the age of artificial intelligence</em>. TEQSA. <a href="https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf">https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf</a></li>
 </ul>
@@ -13407,7 +13412,6 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Hutley, L. B., et al. (2011). A sub-continental scale living laboratory: Spatial patterns of savanna vegetation over a rainfall gradient in northern Australia. <em>Agricultural and Forest Meteorology, 151</em>, 1417–1428. <a href="https://doi.org/10.1016/j.agrformet.2011.03.002">https://doi.org/10.1016/j.agrformet.2011.03.002</a></li>
 <li>Ma, X., et al. (2013). Spatial patterns and temporal dynamics in savanna vegetation phenology across the North Australian Tropical Transect. <em>Remote Sensing of Environment, 139</em>, 97–115. <a href="https://doi.org/10.1016/j.rse.2013.07.030">https://doi.org/10.1016/j.rse.2013.07.030</a></li>
 <li>Pasquarella, V. J., Brown, C. F., Czerwinski, W., &amp; Rucklidge, W. J. (2023). Comprehensive quality assessment of optical satellite imagery using weakly supervised video learning. In <em>2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)</em> (pp. 2125–2135). <a href="https://doi.org/10.1109/CVPRW59228.2023.00206">https://doi.org/10.1109/CVPRW59228.2023.00206</a> (Cloud Score+)</li>
-<li>Richards, J. A. (1993). <em>Remote sensing digital image analysis</em> (2nd ed.). Springer. <a href="http://dx.doi.org/10.1007/978-3-642-88087-2">http://dx.doi.org/10.1007/978-3-642-88087-2</a></li>
 <li>Richards, J. A. (2022). <em>Remote sensing digital image analysis</em> (6th ed.). Springer. <a href="https://doi.org/10.1007/978-3-030-82327-6">https://doi.org/10.1007/978-3-030-82327-6</a></li>
 <li>Skidmore, A. K., et al. (2021). Priority list of biodiversity metrics to observe from space. <em>Nature Ecology &amp; Evolution, 5</em>, 896–906. <a href="https://doi.org/10.1038/s41559-021-01451-x">https://doi.org/10.1038/s41559-021-01451-x</a> (article review notes)</li>
 <li>Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. <em>Remote Sensing of Environment, 8</em>(2), 127–150. <a href="https://doi.org/10.1016/0034-4257(79)90013-0">https://doi.org/10.1016/0034-4257(79)90013-0</a></li>

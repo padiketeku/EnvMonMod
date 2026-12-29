@@ -78,7 +78,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>Annual values</td>
-<td>One dry-season (or annual) value per year before testing for trend</td>
+<td>One value per year (here the annual mean NDVI) before testing for trend</td>
 <td>Removes the seasonal cycle, which would otherwise swamp a slow trend</td>
 <td>Test the full time series with a seasonal model (Prac 02b)</td>
 <td>Forkel et al. (2013)</td>
@@ -165,7 +165,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ol type="1">
 <li>The NT has about 1.4 million 1 km pixels. Even if no pixel had a real trend, about 5 % of them (about 70,000) would test "significant" at p &lt; 0.05 by chance. Run <strong>ENV506 challenge A</strong> in <code>prac02a</code> (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.</li>
 <li>Run <strong>ENV506 challenge B</strong> in <code>prac02a</code> (RESTREND: the trend in NDVI residuals after removing rainfall) and compare it with the NDVI trend map. Where does a trend disappear, and where does it remain?</li>
-<li>Fit the harmonic model in <code>prac02b</code> twice, for 2014–2018 and for 2020–2024 (edit the two dates in the line <code>.filterDate('2014-01-01', '2025-01-01')</code> and the date <code>'2014-01-01'</code> in the line that sets <code>t</code>), then map the shift in <code>'Day of year of peak NDVI'</code> between the two periods.</li>
+<li>Fit the harmonic model in <code>prac02b</code> twice, for 2014–2018 and for 2020–2024. For 2014–2018, change the end date in the line <code>.filterDate('2014-01-01', '2025-01-01')</code> to <code>'2019-01-01'</code>; for 2020–2024, change its start date and the date <code>'2014-01-01'</code> in the line that sets <code>t</code> both to <code>'2020-01-01'</code>. Then map the shift in <code>'Day of year of peak NDVI'</code> between the two periods.</li>
 <li>Test for serial autocorrelation, apply pre-whitening, and discuss its effect on significance.</li>
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
