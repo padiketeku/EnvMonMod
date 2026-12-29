@@ -365,7 +365,7 @@ def readme(lvl):
 
 {who}
 
-ENV306 and ENV506 are taught together in the same lectures and labs, use the same scripts and study tiles, and have the same assessment dates.
+ENV306 and ENV506 are taught together in the same lectures and labs and use the same scripts and study tiles. Each unit has its own assessment.
 
 {ulos}## Start here
 

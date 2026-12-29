@@ -142,13 +142,13 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **AT2 and AT3, topic A (seasonality and drought):** how far your focus year departed from normal (rainfall anomaly, Activity 3.1 step 4; VCI, TCI and VHI month by month, Activity 3.2 step 4; ESI and annual ET, Activity 3.3 step 3), set against the normal seasonal cycle of your tile (Prac 02, Activity 2.2). VCI vs VHI as the drought indicator is the comparison for AT3.
-- **AT4 (oral, drivers):** the climate evidence for the drivers part. Give a number for the link (for example a correlation or slope).
+- **AT4 (oral), part 3 — drivers:** the climate evidence for the drivers part. Give a number for the link (for example a correlation or slope).
 
 ## 5. Reading
 
 - Funk, C., et al. (2015). The climate hazards infrared precipitation with stations — a new environmental record for monitoring extremes. *Scientific Data, 2*, 150066. https://doi.org/10.1038/sdata.2015.66
 - West, H., Quinn, N., & Horswell, M. (2019). Remote sensing for drought monitoring & impact assessment: Progress, past challenges and future opportunities. *Remote Sensing of Environment, 232*, 111291. https://doi.org/10.1016/j.rse.2019.111291
-- Kogan, F. N. (1995). Application of vegetation index and brightness temperature for drought detection. *Advances in Space Research, 15*(11), 91–100.
+- Kogan, F. N. (1995). Application of vegetation index and brightness temperature for drought detection. *Advances in Space Research, 15*(11), 91–100. https://doi.org/10.1016/0273-1177(95)00079-T
 - Abatzoglou, J. T., et al. (2018). TerraClimate, a high-resolution global dataset of monthly climate and climatic water balance from 1958–2015. *Scientific Data, 5*, 170191. https://doi.org/10.1038/sdata.2017.191
 - Ermida, S. L., et al. (2020). Google Earth Engine open-source code for land surface temperature estimation from the Landsat series. *Remote Sensing, 12*(9), 1471. https://doi.org/10.3390/rs12091471
 - Mu, Q., Zhao, M., & Running, S. W. (2011). Improvements to a MODIS global terrestrial evapotranspiration algorithm. *Remote Sensing of Environment, 115*, 1781–1800. https://doi.org/10.1016/j.rse.2011.02.019

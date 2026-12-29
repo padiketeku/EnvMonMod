@@ -1,5 +1,5 @@
 /**** Prac 08a — Flood mapping with Sentinel-1 SAR: Victoria River, Kalkarindji (NT), Feb–Mar 2023
- * A monsoonal low brought 200–300 mm in a week; Kalkarindji, Daguragu and Pigeon Hole were evacuated (~1 March 2023).
+ * A slow-moving tropical low brought days of heavy rain; Kalkarindji, Daguragu and Pigeon Hole were evacuated (from 1 March 2023).
  * Method: change detection on VV backscatter between a dry reference and the flood period.
  * Units: statistics in linear σ⁰; dB for display only (see the SAR units convention below).
  *

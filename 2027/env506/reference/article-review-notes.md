@@ -50,7 +50,7 @@ Foody, G. M. (2023). Remote sensing in landscape ecology. Landscape Ecology, 38(
 
 **Key findings.**
 
-- Landscape ecology still centres on spatial heterogeneity and scale: how landscape pattern affects ecological process across scales. Remote sensing is the main source of data on pattern.
+- Landscape ecology still centres on spatial heterogeneity and scale: how landscape pattern affects ecological process across scales. Remote sensing is "a foundation of landscape ecology" and a major source of data on pattern.
 - Three reasons for its continued use: (1) far more data are available, from sub-pixel to global scales and at many spatial, temporal and spectral resolutions; (2) it is easier to use, through analysis-ready data, free software and cloud platforms such as Google Earth Engine; (3) much of it is free (Landsat, Sentinel, MODIS) or cheap (archived commercial imagery, drones).
 - The range of sources now includes the 50-year Landsat archive, the Sentinel constellation (optical and radar), lidar and GEDI for 3D structure, hyperspectral sensors, drones and commercial constellations such as Planet.
 - Machine learning (random forests, support vector machines, neural networks), citizen science and cloud computing have expanded what can be analysed.
@@ -59,7 +59,7 @@ Foody, G. M. (2023). Remote sensing in landscape ecology. Landscape Ecology, 38(
 
 **Link to the NT and this unit.** In this unit you work at several grains and extents: 10 m Sentinel-2, 30 m Landsat, 250–500 m MODIS, and GEDI footprints, across a 20 km tile and the whole Daly catchment. Foody's point about choosing an appropriate resolution applies directly to your land cover map (Prac 04) and to the scale questions in your assessment tasks.
 
-**Limitations to think about.** A perspective, not a systematic review: the examples come mainly from one journal, and the article does not test how often the pitfalls it describes actually occur. Australian savanna applications are not discussed.
+**Limitations to think about.** A perspective, not a systematic review: most examples come from papers in *Landscape Ecology* itself, and the article does not test how often the pitfalls it describes actually occur. Australian savanna applications are not discussed.
 
 **Key terms.** spatial heterogeneity; scale (grain and extent); analysis-ready data; data fusion; spatial, temporal, spectral and radiometric resolution
 
@@ -87,7 +87,7 @@ Ma, J., Li, J., Wu, W., & Liu, J. (2023). Global forest fragmentation change fro
 
 **Key findings.**
 
-- About 75 % of the world's forests showed decreasing fragmentation between 2000 and 2020, and about 25 % showed increasing fragmentation.
+- About 75 % (75.1 %) of the world's forests showed decreasing fragmentation between 2000 and 2020; fragmentation increased mainly in the tropics.
 - Tropical forests were the least fragmented in 2000 but had the most severe increases in fragmentation, often together with forest loss (for example in the Amazon, the Congo Basin and South-East Asia).
 - Subtropical forests were the most fragmented, but many showed recovery; temperate and boreal forests often gained cover and became less fragmented.
 - Drivers differed between regions: cropland change and socioeconomic development (night-time lights) in some regions, and wildfire frequency in others, with wildfire reported as a strong influence in tropical Africa and Australia.
@@ -264,13 +264,13 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 
 **Aim.** To assess whether land clearing in northern Australia between 2014 and 2021 complied with the state, territory and federal (EPBC Act) laws that applied to it, and how much clearing was approved, exempt or potentially non-compliant.
 
-**Data and methods.** Satellite-mapped clearing events larger than 20 ha in northern Australia (about 1.5 million ha in total) were matched with the vegetation management, planning and environmental laws that applied to each site, and with public records of permits, exemptions and EPBC Act referrals.
+**Data and methods.** Satellite-mapped clearing events larger than 20 ha in Queensland and the Northern Territory (about 1.5 million ha in total; Western Australia could not be examined) were matched with the vegetation management, planning and environmental laws that applied to each site, and with public records of permits, exemptions and EPBC Act referrals.
 
 **Key findings.**
 
 - About 65 % of the clearing examined was potentially non-compliant with at least one applicable law.
 - Of the clearing that was compliant, only about 19 % had explicit assessment and approval; the rest relied on exemptions.
-- Less than a quarter (about 22 %) of clearing had publicly available evidence of a referral under the EPBC Act.
+- Of the clearing to which the EPBC Act was likely relevant, less than a quarter (about 22 %) had publicly available evidence of a referral under that Act.
 - Most clearing in the Northern Territory went through assessment, but assessed clearing was almost always approved, so better compliance alone may not reduce clearing rates. In Queensland, most clearing was exempt from assessment under state law.
 - Agricultural development, especially pasture for beef cattle, was a major driver of clearing.
 
@@ -313,7 +313,7 @@ Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hil
 
 - Feral herbivore abundance, dingo abundance and feral cat occupancy were the best predictors of small mammal richness; richness declined as each of these pressures increased.
 - Frequent large fires and overgrazing by feral herbivores remove shelter and food for native mammals.
-- Feral cats were less likely to occur where vegetation was more complex, so the impact of cats increases where frequent fire and grazing have degraded habitat.
+- The authors suggest that disturbance (frequent fire, grazing) reduces habitat complexity and productivity, which raises predation pressure. Their companion paper showed that feral cats and dingoes occur more in open, less complex habitat (Stobo-Wilson, A. M., et al. (2020). Habitat structural complexity explains patterns of feral cat and dingo occurrence in monsoonal Australia. *Diversity and Distributions, 26*, 832–842. https://doi.org/10.1111/ddi.13065).
 - The authors conclude that long-term recovery of mammal diversity is unlikely without restoring habitat, especially through better management of fire and feral herbivores.
 
 **Link to the NT and this unit.** Many of the drivers here can be mapped from space: fire frequency and seasonality (Prac 07), vegetation structure (Prac 08, GEDI), and grazing pressure through changes in ground cover and vegetation condition (Prac 02). The species in the Prac 09 list, such as the northern quoll and black-footed tree-rat, belong to this declining fauna.

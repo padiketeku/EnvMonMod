@@ -172,7 +172,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral, fire):** fire frequency, season and severity in your tile over your fire window (MCD64A1 checked against ESA FireCCI51; Activity 7.1b for severity), and fire as a driver of change.
+- **AT4 (oral), part 2 — fire (or clearing, Prac 06):** fire frequency, season and severity in your tile over your fire window (MCD64A1 checked against ESA FireCCI51; Activity 7.1b for severity), and fire as a driver of change.
 
 ## 5. Reading
 

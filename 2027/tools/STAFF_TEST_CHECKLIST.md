@@ -27,7 +27,7 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 ## Prac 04–05
 - [ ] `prac04a` (true): `Study area (ha)` ≈ 40,000; `Total mapped area (ha), RF` close to it; run task `Prac04a_RF_landcover_asset_mytile`.
 - [ ] `prac04a`: draw FeatureCollections `tree` and `water` (property `class`), set `USE_MY_POLYGONS = true`: `Training labels from` says polygons; all four accuracy blocks print 7 × 7 matrices.
-- [ ] Code Editor UI labels used on the Prac 04/13 pages still match: Geometry Imports, + new layer, gear icon, Import as FeatureCollection, + Property, Draw a shape.
+- [ ] Code Editor UI labels used on the Prac 04 and Extension E3 pages still match: Geometry Imports, + new layer, gear icon, Import as FeatureCollection, + Property, Draw a shape.
 - [ ] `prac04b` (defaults): both metric dictionaries include `mean_Shannon_H` (0–1.95), no time-out; then `LC_SOURCE = 'my_prac04_map'` with the asset from the step above.
 - [ ] `prac04a` (true + `USE_MY_POLYGONS = true`): task `Prac04a_my_polygons_asset` appears; run it; the asset `prac04_my_polygons` has one feature per polygon with `class` 0–6.
 - [ ] `prac05a` with `USE_MY_TRAINING = true` and that asset's Table ID: `Training data from` names the asset; polygons-per-class line matches; points per class > 0 for every drawn class; 7 × 7 hold-out matrix prints. With the placeholder ID still containing YOUR_PROJECT: the ⚠ line prints and WorldCover is used.

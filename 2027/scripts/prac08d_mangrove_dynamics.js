@@ -94,10 +94,13 @@ var aoi = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Roper River mouth to Limmen Bight');
 Map.centerObject(aoi, USE_MY_TILE ? 12 : 9);   // zoom 9 shows the whole teaching coastline; 12 shows a 20 km tile
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';
-// Years compared: the 2015–16 Gulf dieback by default. For your tile you may choose another before/after pair
-// (2014–2023 and 2015–2024 are possible; keep YEAR_BEFORE < YEAR_AFTER < RECOVERY_YEAR) and say why.
+// Years compared: the 2015–16 Gulf dieback by default. For your tile you may choose other years and say why.
+// All three must lie in 2014–2024 (the years of the annual composites) with YEAR_BEFORE < YEAR_AFTER < RECOVERY_YEAR.
 var YEAR_BEFORE = 2015, YEAR_AFTER = 2017, RECOVERY_YEAR = 2024;   // <-- EDIT (optional)
 var PERIOD = YEAR_BEFORE + '→' + YEAR_AFTER;
+if (!(2014 <= YEAR_BEFORE && YEAR_BEFORE < YEAR_AFTER && YEAR_AFTER < RECOVERY_YEAR && RECOVERY_YEAR <= 2024)) {
+  print('⚠ Years must satisfy 2014 ≤ YEAR_BEFORE < YEAR_AFTER < RECOVERY_YEAR ≤ 2024. Fix them in section 1.');
+}
 
 // ---------- 2 Data ----------
 // Two independent mangrove maps (before and after the event) plus Landsat 8/9 for yearly NDVI.

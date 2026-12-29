@@ -63,7 +63,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 ## 2. Practical activities
 
-**The teaching example: a known clearing.** Parts A–C run on a 13 × 13 km box on the Daly River around pastoral land clearing permit **PLC21/02, Claravale Station** (NT Portion 1169): 11 areas, **926.85 ha**, lodged 9 July 2021 and approved **13 September 2021** (Northern Territory Government, 2026). The ABC's 7.30 reported in January 2023 that satellite images showed land at Claravale cleared without approval between July and September 2021, and that a permit was then issued for land already cleared (ABC News, 2023). The NT Government took legal action against the owners in November 2023 under the *Planning Act 1999* and settled the case in March 2025 (Beef Central, 2025). More clearing at Claravale was approved in 2025 and began in June 2026 (Northern Land Council, 2026), after the years this prac analyses (Hansen loss to 2024, Sentinel-2 composites to 2024). The permit outline comes from the NT Government's open dataset of permitted clearing areas and is built into the script. A permit shows where clearing is *allowed*; it does not say when, or whether, each part was cleared. Finding that out is the point of Part C.
+**The teaching example: a known clearing.** Parts A–C run on a 13 × 13 km box on the Daly River around pastoral land clearing permit **PLC21/02, Claravale Station** (NT Portion 1169): 11 areas, **926.85 ha**, lodged 9 July 2021 and approved **13 September 2021** (Northern Territory Government, 2026). On the neighbouring Claravale Farm (freehold land, NT Portion 1188), the ABC's 7.30 reported in January 2023 that satellite images showed almost 200 ha cleared without approval between July and September 2021, and that approval was granted on 23 September 2021 for land already cleared (ABC News, 2023; Beef Central, 2025). The NT Government took legal action against the Farm's owners in November 2023 under the *Planning Act 1999* and settled the case in March 2025 (Beef Central, 2025). That case concerns the Farm, not permit PLC21/02 on the Station, which was approved before the clearing it permits. More clearing on Claravale Station and Farm was approved in 2025 and began in June 2026 (Northern Land Council, 2026), after the years this prac analyses (Hansen loss to 2024, Sentinel-2 composites to 2024). The permit outline comes from the NT Government's open dataset of permitted clearing areas and is built into the script. A permit shows where clearing is *allowed*; it does not say when, or whether, each part was cleared. Finding that out is the point of Part C.
 
 **Part A – Historic loss (Hansen, 2001–2024; your tile: your clearing period only).**
 
@@ -154,7 +154,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral, clearing):** clearing and regrowth in your tile over your clearing period (Part D, `USE_MY_TILE = true`), and clearing as a driver of change.
+- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** clearing and regrowth in your tile over your clearing period (Part D, `USE_MY_TILE = true`), and clearing as a driver of change.
 
 ## 5. Reading
 
@@ -177,7 +177,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac06_land_clearing.js</strong> (379 lines)</summary>
+<summary><strong>prac06_land_clearing.js</strong> (380 lines)</summary>
 
 ```javascript
 /**** Prac 06 — Land clearing: historic and recent clearing in the Daly Basin (Northern Territory)
@@ -227,9 +227,10 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - Permit PLC21/02 outline (Part C): from "Areas of pastoral land permitted to clear under the Pastoral Land Act",
  *     Northern Territory Government, data.nt.gov.au (downloaded 29 Dec 2026), CC BY 4.0. Its 11 polygons are copied
  *     into this script (simplified to 5 m; 928.6 ha), so no asset is needed. The permit was lodged 9 Jul 2021 and
- *     approved 13 Sep 2021. The ABC reported (Jan 2023) that land at Claravale was cleared without approval between July
- *     and September 2021; the NT Government took legal action in Nov 2023 and settled the case in Mar 2025. More clearing
- *     at Claravale was approved in 2025 and began in Jun 2026, after the years analysed here (to 2024).
+ *     approved 13 Sep 2021. Separately, on the neighbouring Claravale Farm (freehold, NT Portion 1188), the ABC reported
+ *     (Jan 2023) almost 200 ha cleared without approval between July and September 2021; the NT Government took legal
+ *     action in Nov 2023 and settled the case in Mar 2025. That case concerns the Farm, not permit PLC21/02. More clearing
+ *     on Claravale Station and Farm was approved in 2025 and began in Jun 2026, after the years analysed here (to 2024).
  *
  * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT4 (the clearing option).
  *

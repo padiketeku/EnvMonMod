@@ -22,7 +22,7 @@
 >
 > **Carry these ideas into the prac:**
 >
-> - Remote sensing is the main source of data on landscape **pattern**; the grain (pixel size) and extent you choose should match the question (Foody).
+> - Remote sensing is a foundation of landscape ecology and a major source of data on landscape **pattern**; the grain (pixel size) and extent you choose should match the question (Foody).
 > - Analysis-ready data and Earth Engine make analysis easy, but specialist steps such as scaling, cloud masking and registration still decide whether the data are right (Foody).
 > - Satellites measure **ecosystem structure** and **ecosystem function** well; they do not measure species or genes directly (Skidmore). Keep asking what each image can and cannot tell an ecologist.
 
@@ -206,7 +206,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT1 (report, due Week 3):** your tile map (Activity 1.0, `prac00`) and the NDVI or EVI time series at your tile centre (Activity 1.3 step 5; one 250 m pixel, so state that it is a point record).
+- **AT1 (report, due Week 3):** your tile map and tile profile for the study area (Activity 1.0, steps 3–4, `prac00`) and the NDVI or EVI time series at your tile centre (Activity 1.3 step 5; one 250 m pixel, so state that it is a point record).
 - **All tasks:** run `prac00` for your tile, years and settings, and label every figure with your student ID and tile ID.
 
 ## 5. Reading
@@ -215,7 +215,7 @@ Write your answers, and every number you report, in your results log. These ques
 - Cardille, J. A., Crowley, M. A., Saah, D., & Clinton, N. E. (Eds.). (2024). *Cloud-based remote sensing with Google Earth Engine*. Springer (open access). https://doi.org/10.1007/978-3-031-26588-4
 - Gorelick, N., et al. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment, 202*, 18–27. https://doi.org/10.1016/j.rse.2017.06.031
 - Richards, J. A. (2022). *Remote sensing digital image analysis* (6th ed.). Springer. https://doi.org/10.1007/978-3-030-82327-6
-- Pasquarella, V. J., Brown, C. F., Czerwinski, W., & Rucklidge, W. J. (2023). Comprehensive quality assessment of optical satellite imagery using weakly supervised video learning. *CVPR Workshops* (Cloud Score+).
+- Pasquarella, V. J., Brown, C. F., Czerwinski, W., & Rucklidge, W. J. (2023). Comprehensive quality assessment of optical satellite imagery using weakly supervised video learning. In *2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)* (pp. 2125–2135). https://doi.org/10.1109/CVPRW59228.2023.00206 (Cloud Score+)
 - Huete, A., et al. (2002). Overview of the radiometric and biophysical performance of the MODIS vegetation indices. *Remote Sensing of Environment, 83*, 195–213. https://doi.org/10.1016/S0034-4257(02)00096-2
 - Ma, X., et al. (2013). Spatial patterns and temporal dynamics in savanna vegetation phenology across the North Australian Tropical Transect. *Remote Sensing of Environment, 139*, 97–115. https://doi.org/10.1016/j.rse.2013.07.030
 - Hutley, L. B., et al. (2011). A sub-continental scale living laboratory: Spatial patterns of savanna vegetation over a rainfall gradient in northern Australia. *Agricultural and Forest Meteorology, 151*, 1417–1428. https://doi.org/10.1016/j.agrformet.2011.03.002

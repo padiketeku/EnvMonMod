@@ -45,9 +45,10 @@
  *   - Permit PLC21/02 outline (Part C): from "Areas of pastoral land permitted to clear under the Pastoral Land Act",
  *     Northern Territory Government, data.nt.gov.au (downloaded 29 Dec 2026), CC BY 4.0. Its 11 polygons are copied
  *     into this script (simplified to 5 m; 928.6 ha), so no asset is needed. The permit was lodged 9 Jul 2021 and
- *     approved 13 Sep 2021. The ABC reported (Jan 2023) that land at Claravale was cleared without approval between July
- *     and September 2021; the NT Government took legal action in Nov 2023 and settled the case in Mar 2025. More clearing
- *     at Claravale was approved in 2025 and began in Jun 2026, after the years analysed here (to 2024).
+ *     approved 13 Sep 2021. Separately, on the neighbouring Claravale Farm (freehold, NT Portion 1188), the ABC reported
+ *     (Jan 2023) almost 200 ha cleared without approval between July and September 2021; the NT Government took legal
+ *     action in Nov 2023 and settled the case in Mar 2025. That case concerns the Farm, not permit PLC21/02. More clearing
+ *     on Claravale Station and Farm was approved in 2025 and began in Jun 2026, after the years analysed here (to 2024).
  *
  * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT4 (the clearing option).
  *

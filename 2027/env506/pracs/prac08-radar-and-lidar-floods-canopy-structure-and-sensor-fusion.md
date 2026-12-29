@@ -36,7 +36,7 @@ After class: the own-tile steps for **the one AT4 option your tile permits** (pa
 > **Carry these ideas into the prac:**
 >
 > - Canopy height and biomass are measures of **ecosystem structure**, the Essential Biodiversity Variable (EBV) class Skidmore ranks as most mature for monitoring from space.
-> - Habitat structure matters for fauna: complex vegetation reduced feral cat occurrence and supported native mammals (Stobo-Wilson et al.). Ask which parts of that structure GEDI can and cannot see.
+> - Habitat structure matters for fauna: more native mammal species persisted where habitat was in better condition, and feral cats were less common where vegetation was structurally more complex (Stobo-Wilson et al. and their companion paper). Ask which parts of that structure GEDI can and cannot see.
 
 ## 1. Concept notes
 
@@ -92,7 +92,7 @@ Optical indices detect open water well, but miss water under emergent vegetation
 
 **SAR flood mapping.** Calm water reflects radar away from the sensor (specular reflection) and appears dark. Flood mapping uses change detection: compare a dry reference with the flood period (from the *same relative orbit*), threshold the backscatter drop and low values, and then mask permanent water and steep slopes. Flooded vegetation can instead appear *brighter* through double-bounce scattering.
 
-**Case: Victoria River, Kalkarindji, Feb–Mar 2023.** A monsoonal low dropped 200–300 mm in a week. The river at Kalkarindji was forecast to reach about 17.5 m, matching the 2001 record, and about 700 residents of Kalkarindji, Daguragu, Pigeon Hole and nearby communities were evacuated around 1 March 2023 ([ABC News](https://www.abc.net.au/news/2023-03-01/nt-kalkaringi-flooding-victoria-daly/102038966)).
+**Case: Victoria River, Kalkarindji, Feb–Mar 2023.** A slow-moving tropical low brought days of heavy rain to the upper Victoria River. The river at Kalkarindji was forecast to reach about 17.5 m, matching the 2001 record, and about 700 residents of Kalkarindji, Daguragu, Pigeon Hole and nearby communities were evacuated around 1 March 2023 ([ABC News](https://www.abc.net.au/news/2023-03-01/nt-kalkaringi-flooding-victoria-daly/102038966)).
 
 **Mangroves.** Mangroves are intertidal forests that store blue carbon and protect coasts. In summer 2015–16, about 7,400 ha died along about 1,000 km of Gulf of Carpentaria coast from the Roper River (NT) to Karumba (Qld), with about 5,500 ha of that loss in the NT. The likely causes were drought, extreme heat and a temporary sea-level drop of up to 20 cm during a strong El Niño (Duke et al., 2017).
 
@@ -103,7 +103,7 @@ Optical indices detect open water well, but miss water under emergent vegetation
 | Platform | Example | Coverage | Use |
 | --- | --- | --- | --- |
 | Airborne (ALS) | NT and Geoscience Australia surveys (ELVIS portal) | Full coverage, < 1 m point spacing, small areas | Detailed canopy and terrain models; validation |
-| Spaceborne waveform | GEDI on the International Space Station (2019–2023, resumed 2024) | \~25 m footprints along tracks, 51.6° N–S | Height (rh metrics), cover, biomass |
+| Spaceborne waveform | GEDI on the International Space Station (April 2019 – March 2023, then in storage; back in operation since April 2024) | \~25 m footprints along tracks, 51.6° N–S | Height (rh metrics), cover, biomass |
 | Spaceborne photon-counting | ICESat-2 | Global tracks | Height profiles (not in the GEE catalogue) |
 
 **GEDI in GEE.**
@@ -113,7 +113,7 @@ Optical indices detect open water well, but miss water under emergent vegetation
 - **L4A:** footprint aboveground biomass density (Mg/ha).
 - **L4B:** 1 km gridded mean biomass.
 
-Filter with `quality_flag = 1`, `degrade_flag = 0` and `sensitivity > 0.95`.
+Filter with `quality_flag = 1`, `degrade_flag = 0` and `sensitivity > 0.95`. The script uses the Version 2 monthly GEDI rasters in Earth Engine (April 2019 – March 2023). NASA released Version 3 products in July 2026; check the Earth Engine catalogue for newer GEDI data before you rely on the 2019–2023 window.
 
 **Why fuse sensors?** GEDI samples footprints, not every pixel. Wall-to-wall maps come from training a model on GEDI heights with predictors that cover every pixel:
 
@@ -230,7 +230,7 @@ var flood = ratio.lt(dbToLin(DIFF_T_DB)).and(after.lt(dbToLin(WATER_T_DB)));   /
 4. The model sections also re-run for your tile (the `: RMSE (m), R²` lines and `B: Predicted canopy height 10 m (m)`); you may use them, but the table in step 3 is what your AT4 oral uses. The export is now `Prac08b_canopy_height_mytile`.
 5. Judge what canopy height adds to your analysis, and which GEDI products (rh98 here, or L2B; see the reading link below) would best describe habitat complexity in your tile.
 
-> **Reading link (notes 1.3 and 3.1).** Stobo-Wilson et al. found that habitat complexity, much of it in the ground and shrub layers, shaped feral cat occurrence and native mammal richness. GEDI rh98 describes the top of the canopy; GEDI L2B products (canopy cover, plant area index and foliage height diversity) describe the vertical profile. Use this in Activity 8.4, step 5.
+> **Reading link (notes 1.3 and 3.1).** Stobo-Wilson et al. linked native mammal richness to habitat condition, and their companion paper found feral cats less common where habitat was structurally more complex. Much of that structure is in the ground and shrub layers. GEDI rh98 describes the top of the canopy; GEDI L2B products (canopy cover, plant area index and foliage height diversity) describe the vertical profile. Use this in Activity 8.4, step 5.
 
 **Key code, lidar and fusion** (copied from [`prac08b_lidar_gedi_canopy.js`](../scripts/prac08b_lidar_gedi_canopy.js), section `3b Model comparison: which sensors predict canopy height best?`; run the full script for the complete workflow):
 
@@ -280,7 +280,7 @@ var best = fitAndTest(bands, 'Optical + SAR + terrain');
 4. Turn on `dNDVI 2015→2017`, `Dieback (NDVI rule)` and `Recovered by 2024`. Read `Dieback 2015→2017 (NDVI rule), ha` and `Of which NDVI > 0.45 by 2024, ha` and record both.
    - Check: the recovered area is no larger than the dieback area, and the dieback area is no larger than the 2000 mangrove area (dieback is only mapped inside the 2000 mangroves).
 5. Is dieback concentrated on the seaward fringe or the landward saltpan edge? Record your answer for challenge question 9.
-6. **Your tile** (after class; only if the tile check found at least 50 ha of mangrove). Set `USE_MY_TILE = true` and click **Run**. Read `Mangrove status`: if it says the option does not suit your tile, choose another option. Otherwise record the step 2–4 numbers for your tile. You may change `YEAR_BEFORE`, `YEAR_AFTER` and `RECOVERY_YEAR` (section 1) to a period that matters for your tile (for example your clearing period); the labels follow your years. Say why you chose them. Start the export `Prac08d_mangrove_dieback_mytile`.
+6. **Your tile** (after class; only if the tile check found at least 50 ha of mangrove). Set `USE_MY_TILE = true` and click **Run**. Read `Mangrove status`: if it says the option does not suit your tile, choose another option. Otherwise record the step 2–4 numbers for your tile. You may change `YEAR_BEFORE`, `YEAR_AFTER` and `RECOVERY_YEAR` (section 1) to years that matter for your tile, all within 2014–2024 and in that order; the labels follow your years. Say why you chose them. Start the export `Prac08d_mangrove_dieback_mytile`.
 7. For AT4, report the mangrove area in 2000 and 2021 (and why two different maps limit the comparison), the NDVI trend, and any dieback and recovery in your tile.
 
 ## 3. Challenge questions (knowledge check)
@@ -328,6 +328,7 @@ Write your answers, and every number you report, in your results log. These ques
 - Potapov, P., et al. (2021). Mapping global forest canopy height through integration of GEDI and Landsat data. *Remote Sensing of Environment, 253*, 112165. https://doi.org/10.1016/j.rse.2020.112165
 - Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881
 - Shimada, M., et al. (2014). New global forest/non-forest maps from ALOS PALSAR data (2007–2010). *Remote Sensing of Environment, 155*, 13–31. https://doi.org/10.1016/j.rse.2014.04.014
+- Skidmore, A. K., et al. (2021). Priority list of biodiversity metrics to observe from space. *Nature Ecology & Evolution, 5*, 896–906. https://doi.org/10.1038/s41559-021-01451-x (article review notes)
 - Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. *Biological Conservation, 247*, 108638. https://doi.org/10.1016/j.biocon.2020.108638 (article review notes)
 - Tiwari, V., et al. (2020). Flood inundation mapping — Kerala 2018; Harnessing the power of SAR, automatic threshold detection method and Google Earth Engine. *PLoS ONE, 15*(8), e0237324. https://doi.org/10.1371/journal.pone.0237324
 - Tolan, J., et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. *Remote Sensing of Environment, 300*, 113888. https://doi.org/10.1016/j.rse.2023.113888
@@ -345,7 +346,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 
 ```javascript
 /**** Prac 08a — Flood mapping with Sentinel-1 SAR: Victoria River, Kalkarindji (NT), Feb–Mar 2023
- * A monsoonal low brought 200–300 mm in a week; Kalkarindji, Daguragu and Pigeon Hole were evacuated (~1 March 2023).
+ * A slow-moving tropical low brought days of heavy rain; Kalkarindji, Daguragu and Pigeon Hole were evacuated (from 1 March 2023).
  * Method: change detection on VV backscatter between a dry reference and the flood period.
  * Units: statistics in linear σ⁰; dB for display only (see the SAR units convention below).
  *
@@ -1191,7 +1192,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08c_JRC_water_a
 </details>
 
 <details>
-<summary><strong>prac08d_mangrove_dynamics.js</strong> (207 lines)</summary>
+<summary><strong>prac08d_mangrove_dynamics.js</strong> (210 lines)</summary>
 
 ```javascript
 /**** Prac 08d — Mangrove dynamics: the 2015–16 Gulf of Carpentaria dieback (Limmen Bight, NT)
@@ -1290,10 +1291,13 @@ var aoi = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Roper River mouth to Limmen Bight');
 Map.centerObject(aoi, USE_MY_TILE ? 12 : 9);   // zoom 9 shows the whole teaching coastline; 12 shows a 20 km tile
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';
-// Years compared: the 2015–16 Gulf dieback by default. For your tile you may choose another before/after pair
-// (2014–2023 and 2015–2024 are possible; keep YEAR_BEFORE < YEAR_AFTER < RECOVERY_YEAR) and say why.
+// Years compared: the 2015–16 Gulf dieback by default. For your tile you may choose other years and say why.
+// All three must lie in 2014–2024 (the years of the annual composites) with YEAR_BEFORE < YEAR_AFTER < RECOVERY_YEAR.
 var YEAR_BEFORE = 2015, YEAR_AFTER = 2017, RECOVERY_YEAR = 2024;   // <-- EDIT (optional)
 var PERIOD = YEAR_BEFORE + '→' + YEAR_AFTER;
+if (!(2014 <= YEAR_BEFORE && YEAR_BEFORE < YEAR_AFTER && YEAR_AFTER < RECOVERY_YEAR && RECOVERY_YEAR <= 2024)) {
+  print('⚠ Years must satisfy 2014 ≤ YEAR_BEFORE < YEAR_AFTER < RECOVERY_YEAR ≤ 2024. Fix them in section 1.');
+}
 
 // ---------- 2 Data ----------
 // Two independent mangrove maps (before and after the event) plus Landsat 8/9 for yearly NDVI.

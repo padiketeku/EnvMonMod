@@ -1,12 +1,12 @@
 # ENV306/506 Environmental Monitoring and Modelling
 
-**Charles Darwin University · Semester 2, 2027 · 12 teaching weeks, Monday 19 July – Friday 15 October 2027 (semester break 23–27 August) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
+**Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
 > **Students: use the version for your unit.** [ENV306 (undergraduate)](env306/README.md) shows only the core work and the ENV306 assessment requirements. [ENV506 (postgraduate)](env506/README.md) shows everything, with an "ENV506: what is extra for you" box on every prac page and one complete requirement list per assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run `python3 tools/levels/build_levels.py`).
 
 > **Start here each week: the [Weekly guide](weeks/README.md).** The week pages (teaching in Weeks 1–11; AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
 
-ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of every prac are in [`alternatives/`](alternatives).**
+ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of the pracs are in [`alternatives/`](alternatives); a few steps are Code Editor only.**
 
 | Data family | Sensors | Pracs |
 | --- | --- | --- |
@@ -16,6 +16,8 @@ ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught togeth
 
 ## Unit learning outcomes
 
+**ENV306 (undergraduate)**
+
 | ULO | Statement |
 | --- | --- |
 | 1 | Understand the basic concepts of landscape ecology and its relevance to environmental management. |
@@ -23,7 +25,17 @@ ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught togeth
 | 3 | Apply these techniques to a variety of natural and environmental resource management issues, enabling students to evaluate spatial technologies and their role in assisting policy and decision making. |
 | 4 | Acquire technical competency in the use of digital image processing, GIS and spatial pattern analysis techniques. |
 
-ENV306 students complete the **Core** activities and questions. ENV506 students also complete the **Extension (ENV506)** items, which require critique, independent design, uncertainty quantification and synthesis with the literature. ENV506 students also sit their own, more demanding version of each of the four assessments.
+**ENV506 (postgraduate)**
+
+| ULO | Statement |
+| --- | --- |
+| 1 | Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics. |
+| 2 | Analyse and interpret complex, multi-source geospatial datasets to detect, quantify, and attribute environmental change across spatial and temporal scales. |
+| 3 | Critically evaluate modelling techniques to investigate environmental change in research and applied contexts. |
+| 4 | Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems. |
+| 5 | Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports. |
+
+ENV306 students complete the **Core** activities and questions. ENV506 students also complete the **Extension (ENV506)** items, which require critique, independent design, uncertainty quantification and synthesis with the literature. ENV506 has its own assessment of four tasks (below); the ENV306 assessment is being set.
 
 ## How each prac is organised
 
@@ -53,7 +65,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 
 | Week | Prac | Topic | Scripts |
 | --- | --- | --- | --- |
-| 1–2 | [01](pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Earth Engine, image processing fundamentals, vegetation dynamics | `prac00`, `prac01a`–`c` |
+| 1–2 | [01](pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Earth Engine, image processing fundamentals, vegetation dynamics; your tile profile (AT1) | `prac00`, `prac01a`–`c` |
 | 3 | [02](pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md) | Vegetation condition: trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression) (AT1, AT2, AT3) | `prac02a`, `prac02b` |
 | 4 | [03](pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) | Climate and hydrology drivers: rainfall anomalies, drought indices, LST, ET (AT2, AT3, AT4) | `prac03a`–`c` |
 | 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, SVM) and landscape metrics (AT2, AT3, AT4) | `prac04a`, `prac04b` |
@@ -79,7 +91,7 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 - **A logical sequence:** foundations, then vegetation condition and its climate drivers, then pattern and change, disturbance, SAR and lidar, habitat modelling, and AI in the extensions. SAR flood mapping (Prac 08) is taught before it is applied to crocodiles (Extension E1) and cities (Extension E2). AlphaEarth comes last, so it is judged against methods students already know.
 - **NT throughout:** every prac uses Northern Territory case studies.
 - **Three data families:** optical, SAR and lidar, combined in Prac 08 and used in AT4. The species distribution model (Prac 09) then uses predictors from earlier pracs.
-- **Rigorous science:** significance testing, accuracy assessment, spatial cross-validation and uncertainty run through every prac.
+- **Rigorous science:** significance testing, accuracy assessment, spatial cross-validation and uncertainty run through the pracs.
 - **Four assessment tasks on your own tile (AT2 and AT3 are one group project):** a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on seasonality and drought, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Teaching runs in Weeks 1–11.
 - **Choice of environment:** optional Python, R and QGIS versions; the Code Editor remains the main environment.
 - **Consistent structure:** every prac has concept notes, activities, challenge questions, an assessment link and recent readings.

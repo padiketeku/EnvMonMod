@@ -76,7 +76,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | Section | Content | Words |
 | -------------- | ---------------------------------------- | -------- |
 | Title | Your student ID and tile ID | — |
-| 1 Introduction and study area | Why vegetation condition matters in the Daly catchment; your tile (location, land cover, land use); a map labelled with your student ID and tile ID | 200 |
+| 1 Introduction and study area | Why vegetation condition matters in the Daly catchment; your tile (location, dominant surface type and other land cover from your tile profile, land use); a map labelled with your student ID and tile ID | 200 |
 | 2 Data and methods | The imagery, index and dates you used; how the time series and the trend were calculated; why these methods suit the question | 250 |
 | 3 Results | Your NDVI or EVI time series (figure) and your trend map (figure), with the area greening and browning | 300 |
 | 4 Discussion | What explains the pattern (season, rainfall, fire, clearing, thickening); the main uncertainties (cloud, resolution, length of record) | 250 |
@@ -149,7 +149,7 @@ Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an
 **Format:**
 
 1. **Introduction (about 1 minute):** the topic, why it matters in the Daly, the group's tiles on one map, and who did what.
-2. **Each member's results (about 2–3 minutes each):** your own tile, with your maps, numbers and their uncertainty. Each member presents their own part.
+2. **Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):** your own tile, with your maps, numbers and their uncertainty. Each member presents their own part.
 3. **Comparison and management message (about 2 minutes):** how the tiles differ and why; one clear message for land managers, and how far it can be relied on.
 4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results; other students may ask a question if time allows. Questions from students are not marked.
 

@@ -201,7 +201,7 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **AT2 and AT3, topic B (land cover and landscape pattern):** your Random Forest map of your tile from your own training polygons (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`), its error matrix, accuracy and area per class, and two landscape metrics calculated from that map (Activity 4.2 step 7, `LC_SOURCE = 'my_prac04_map'`). Random Forest against SVM is the comparison for AT3.
-- **AT4 (oral, part 1 land cover and change):** your land cover map of your tile and its accuracy (Activity 4.1 step 8 or 9–11); if your group topic was B, show how you improved it with your AT2/AT3 feedback.
+- **AT4 (oral), part 1 — land cover and change:** your land cover map of your tile and its accuracy (Activity 4.1 step 8 or 9–11); if your group topic was B, show how you improved it with your AT2/AT3 feedback.
 
 ## 5. Reading
 

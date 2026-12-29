@@ -12,7 +12,7 @@
 **Before class:**
 
 - Upload the Gouldian finch records to Earth Engine ([Prac 09](../pracs/prac09-species-distribution-modelling-gouldian-finch.md) Activity 9.1 steps 1–13); bring the asset ID.
-- Complete Article review 3 (self-study): read [article review notes](../reference/article-review-notes.md) 3.1–3.3, the "Read first" box in [Prac 09](../pracs/prac09-species-distribution-modelling-gouldian-finch.md) (about 30 minutes), and write the claim, a strength, a limitation and a question for each article in your results log. Post one question in the Learnline discussion board and bring your questions to the lecture.
+- Complete Article review 3 (self-study): read [article review notes](../reference/article-review-notes.md) 3.1–3.3 (the "Read first" box in [Prac 09](../pracs/prac09-species-distribution-modelling-gouldian-finch.md)) and write the claim, a strength, a limitation and a question for each article in your results log. Post one question in the Learnline discussion board and bring your questions to the lecture.
 - Bring your AT4 slide draft and your AT2/AT3 feedback.
 
 **Lecture:** Species distribution models: presence-only records, background points, Random Forest and Maxent, and spatial validation. Then: preparing your AT4 oral.

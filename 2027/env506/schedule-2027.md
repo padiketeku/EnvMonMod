@@ -3,7 +3,7 @@
 
 # ENV506 Learning Schedule 2027
 
-Semester 2, 2027: teaching **Monday 19 July – Friday 15 October 2027**, with the semester break **23–27 August 2027** (between Weeks 5 and 6). Teaching runs in Weeks 1–11. Weeks 12 and 13 hold only the ENV506 AT4 oral examinations (Wed 13 and Wed 20 October 2027).
+Semester 2, 2027: the CDU teaching period is **Monday 19 July – Friday 15 October 2027**, with the semester break **23–27 August 2027** (between Weeks 5 and 6). Classes run in Weeks 1–11. Weeks 12 and 13 hold only the ENV506 AT4 oral examinations (Wed 13 and Wed 20 October 2027).
 
 For what to do each week, start with the [Weekly guide](weeks/README.md) (Week 1 to Week 12). Classes run on **Wednesdays, 9:00 am – 1:00 pm Darwin time (ACST)**: a 1-hour lecture (9–10 am), then a 3-hour hands-on laboratory (10 am – 1 pm); times and rooms are in the CDU timetable and Learnline.
 
