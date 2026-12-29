@@ -152,7 +152,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><code>USE_MY_TRAINING = false</code> (default, nothing to prepare): the script samples its own training points from ESA WorldCover 2021 as in Prac 04a (up to 300 points per class, seed 42), keeping only points whose 3 × 3 WorldCover neighbourhood (about one 30 m Landsat pixel) is a single class.</li>
 <li><code>USE_MY_TRAINING = true</code>: your own polygons, the table asset <code>prac04_my_polygons</code> from Prac 04, Activity 4.1 step 12. Paste its Table ID (starting <code>projects/</code>) into <code>MY_TRAINING_ASSET</code>. Choose this only if a tutor has seen it run before the Week 6 lab: a missing asset or mistyped ID stops the script with an error that the asset was not found, and there is no time to fix that in the lab. If <code>MY_TRAINING_ASSET</code> still contains <code>YOUR_PROJECT</code>, the script prints a ⚠ warning and uses WorldCover instead.</li>
 </ul>
-<p>Either choice is acceptable. Say in your AT4 oral which one you used, because it changes what your accuracy means (see "Known error sources" below).</p>
+<p>Either choice is acceptable. Say which one you used (in AT2 and AT3 if your group topic is C, and in your AT4 oral), because it changes what your accuracy means (see "Known error sources" below).</p>
 <ol type="1">
 <li>Open <code>prac05a</code> (only if you chose your own polygons: set <code>USE_MY_TRAINING</code> and <code>MY_TRAINING_ASSET</code>) and click <strong>Run</strong>. <strong>Check:</strong> <code>Running on</code> shows your tile ID (<code>DALY-…</code>) and <code>Change-detection years: YEAR_A, YEAR_B</code> shows your two change-detection years, both the same as <code>prac00</code> printed for you. <code>Tile area (ha)</code> is about 40,000 (a 20 km tile is 400 km²). <code>Training data from</code> names the training source you chose. Record all four in your results log.</li>
 <li>Read the table <strong>Training points per class</strong> and record it. <strong>Check (WorldCover):</strong> no class has more than 300 points; a class that does not occur in your tile has 0 points and cannot appear in your maps. <strong>Check (your polygons):</strong> the line <code>Your Prac 04a polygons inside your tile, per class (class number: count)</code> matches <code>Your polygons per class</code> in Prac 04a; a class with polygons but 0 points has polygons too small for 30 m Landsat pixels (redraw them larger in Prac 04a and export again, Activity 4.1 step 12).</li>
@@ -235,7 +235,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <details>
 <summary><strong>prac05a_transition_matrix.js</strong> (306 lines)</summary>
 
-<div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (AT4)</span></span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (topic C and AT4)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * ENV306/506 Environmental Monitoring and Modelling (2027)</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your change-detection years (MY_CHANGE_YEAR_A,</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"> *         MY_CHANGE_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.</span></span>
@@ -243,7 +243,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"> *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"> *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"> * Your matrix is a learning activity and is part of your AT4 oral.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"> * Your matrix is part of group topic C (AT2, AT3) if that is your topic, and of your AT4 oral (part 1).</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT THIS SCRIPT DOES:</span></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?</span></span>
@@ -277,7 +277,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS:</span></span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Prac page: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md</span></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 05; AT4 (your transition matrix).</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 05; AT2 and AT3, group topic C, and AT4 (your transition matrix).</span></span>
 <span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Post-classification comparison: classify each date, then compare the maps pixel by pixel.</span></span>

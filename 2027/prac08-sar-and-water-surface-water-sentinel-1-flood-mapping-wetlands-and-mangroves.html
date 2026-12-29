@@ -118,9 +118,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="even">
 <td>Optical water index</td>
-<td>MNDWI with an Otsu threshold</td>
-<td>MNDWI separates water from built-up and soil better than NDWI; Otsu picks the threshold from the image histogram</td>
-<td>A fixed threshold (0)</td>
+<td>MNDWI with a threshold of 0</td>
+<td>MNDWI separates water from built-up and soil better than NDWI; 0 is the usual starting threshold</td>
+<td>Otsu's threshold from the image histogram (extension)</td>
 <td>Xu (2006); Otsu (1979)</td>
 </tr>
 <tr class="odd">
@@ -221,7 +221,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT4 (oral, radar):</strong> Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection in your tile (Activity 8.2 step 8).</li>
+<li><strong>AT4 (oral, radar option):</strong> Sentinel-1 wet-season change or inundation in your tile, with statistics in linear units (Activity 8.2 step 8).</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>
@@ -271,7 +271,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.</span></span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08 (optical water: context for the radar option in AT4, which uses prac08b).</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Using a ready-made global product (JRC) and its band meanings and class codes.</span></span>
@@ -449,7 +449,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.</span></span>
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md</span></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar); also supports Extension E1.</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (course repository). Feeds Prac 08 and AT4 (the radar option); also supports Extension E1.</span></span>
 <span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.</span></span>
@@ -516,7 +516,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a><span class="co">//   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)</span></span>
 <span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="co">//   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)</span></span>
 <span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="co">// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so the AT4 radar result uses the</span></span>
-<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="co">// same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="co">// same years as your clearing period (Prac 06). You may change it (e.g. to a year with a known big wet season); say why in your results log.</span></span>
 <span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_WET_YEAR <span class="op">=</span> MY_CLEARING_START <span class="op">+</span> <span class="dv">4</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT (optional, only used when USE_MY_TILE = true)</span></span>
 <span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a><span class="co">// filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.</span></span>
 <span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> BEFORE <span class="op">=</span> USE_MY_TILE <span class="op">?</span> [(MY_WET_YEAR <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> <span class="st">&#39;-09-01&#39;</span><span class="op">,</span> (MY_WET_YEAR <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> <span class="st">&#39;-11-01&#39;</span>] <span class="op">:</span> [<span class="st">&#39;2022-10-01&#39;</span><span class="op">,</span> <span class="st">&#39;2022-11-30&#39;</span>]<span class="op">;</span></span>
@@ -686,7 +686,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="co"> *     30 m, 2013–present (used here for 2014–2024).</span></span>
 <span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 08 (optical mangrove change; not part of the AT4 radar option, which uses prac08b).</span></span>
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.</span></span>

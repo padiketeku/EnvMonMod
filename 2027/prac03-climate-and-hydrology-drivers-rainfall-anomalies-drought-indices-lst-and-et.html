@@ -33,7 +33,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 </blockquote>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac03_climate_hydrology_drought.py"><code>prac03_climate_hydrology_drought.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac03_climate_hydrology_drought.R"><code>prac03_climate_hydrology_drought.R</code></a> · QGIS <a href="qgis.html">recipe</a>. The Code Editor remains the main environment.</p>
-<p><strong>Purpose.</strong> Explain the climate drivers behind the vegetation trends of Prac 02, and supply rainfall for RESTREND. With Prac 02, this prac gives the climate evidence for the drivers section of AT4.</p>
+<p><strong>Purpose.</strong> Explain the climate drivers behind the vegetation trends of Prac 02, and supply rainfall for RESTREND. With Prac 02, this prac gives the evidence for group topic A (AT2 and AT3) and the climate evidence for the drivers part of AT4.</p>
 <h2 id="1-concept-notes">1. Concept notes</h2>
 <p>Vegetation condition is the state of vegetation relative to what is expected for that place and season. In the NT, condition is driven by rainfall amount and <em>reliability</em>. Mean rainfall falls from more than 1,500 mm at Darwin to less than 300 mm at Alice Springs, while variability rises southward.</p>
 <p><strong>Rainfall anomalies.</strong> An anomaly can be expressed in mm, as a % of the mean, as a z-score or as a decile. All are measured against a baseline period (WMO standard 1991–2020).</p>
@@ -90,7 +90,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>Rainfall data</td>
-<td>CHIRPS daily rainfall (0.05°)</td>
+<td>CHIRPS pentad (5-day) rainfall (0.05°)</td>
 <td>Satellite estimates blended with gauges; long record (1981–) needed for a 30-year baseline</td>
 <td>Gauge interpolation (AGCD/SILO); ERA5</td>
 <td>Funk et al. (2015)</td>
@@ -134,7 +134,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </table>
 <p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
 <h2 id="2-practical-activities">2. Practical activities</h2>
-<p>Keep a <strong>results log</strong> open while you work. Every "Record" step says what to copy into it. In the Week 4 lab do steps 1–3 of Activities 3.1 and 3.2.</p>
+<p>Keep a <strong>results log</strong> open while you work. Every "Record" step says what to copy into it. In the Week 4 lab do steps 1–3 of Activities 3.1 and 3.2 and steps 1–2 of Activity 3.3; the "Your tile" steps can be finished after class.</p>
 <p><strong>Activity 3.1 – Rainfall anomalies (<code>prac03a</code>).</strong></p>
 <p>The script sums CHIRPS rainfall for each Oct–Apr wet season from 1981/82 to 2024/25 and compares one target season with the 1991–2020 baseline. <code>TARGET</code> is the year the target wet season <strong>starts</strong> (October of <code>TARGET</code> to April of <code>TARGET + 1</code>).</p>
 <ol type="1">
@@ -153,7 +153,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Activity 3.3 – LST and ET (<code>prac03c</code>).</strong></p>
 <ol type="1">
 <li>Open <code>prac03c</code>, set <code>STUDENT_NUMBER</code>, leave <code>USE_MY_TILE = false</code> and click <strong>Run</strong>. <strong>Part A:</strong> the map opens on Darwin with <code>'A: LST (°C) Sep–Nov median'</code>; turn on <code>'A: NDVI'</code>. Console: chart <code>Darwin: LST vs NDVI (build-up season)</code>. Record which land covers are hottest and coolest and the direction of the trend line. <strong>Check:</strong> the scatter plot's x-axis (NDVI) lies between −1 and 1.</li>
-<li><strong>Part B:</strong> zoom out to the south-west to find <code>'B: HydroSHEDS basin (level 5)'</code>. Console: record <code>Basin area (km²)</code>, and read the charts <code>Daly basin: rainfall, actual ET and potential ET (mm/month)</code> and <code>Daly basin: day and night LST (°C)</code>. Record the months when PET is greater than rainfall. Map: view <code>'B: Evaporative stress (1 − ET/PET), Sep–Oct 2023'</code> and <code>'B: Annual ET 2023 (mm)'</code> one at a time. <strong>Check:</strong> each chart has 12 points (months 1–12) per line; <code>Part B focus year</code> is 2023.</li>
+<li><strong>Part B:</strong> zoom out to the south to find <code>'B: HydroSHEDS basin (level 5)'</code>. Console: record <code>Basin area (km²)</code>, and read the charts <code>Daly basin: rainfall, actual ET and potential ET (mm/month)</code> and <code>Daly basin: day and night LST (°C)</code>. Record the months when PET is greater than rainfall. Map: view <code>'B: Evaporative stress (1 − ET/PET), Sep–Oct 2023'</code> and <code>'B: Annual ET 2023 (mm)'</code> one at a time. <strong>Check:</strong> each chart has 12 points (months 1–12) per line; <code>Part B focus year</code> is 2023.</li>
 <li><strong>Your tile and focus year (assessment work: can be finished after class).</strong> Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>. Part B's map layer names now end in your focus year, the red <code>'B: AREA outline'</code> is your tile, and the Console line <code>B: mean over AREA — ESI (Sep–Oct) and annual ET (mm),</code> followed by your year gives the tile means. Record them. <strong>Check:</strong> <code>Part B focus year</code> equals <code>MY_FOCUS_YEAR</code>.</li>
 <li><strong>Optional (ENV506 challenge):</strong> map LST and ESI for your tile in your focus year with ENV506 challenge A at the end of <code>prac03c</code> (with <code>USE_MY_TILE = true</code> it uses your tile and focus year automatically).</li>
 </ol>
@@ -194,7 +194,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT2 and AT3, topic A (seasonality and drought):</strong> rainfall anomalies and drought indices for your focus year, and how they changed the seasonal cycle (Prac 02, Activity 2.2); VCI vs VHI as the drought indicator is the comparison for AT3.</li>
+<li><strong>AT2 and AT3, topic A (seasonality and drought):</strong> how far your focus year departed from normal (rainfall anomaly, Activity 3.1 step 4; VCI, TCI and VHI month by month, Activity 3.2 step 4; ESI and annual ET, Activity 3.3 step 3), set against the normal seasonal cycle of your tile (Prac 02, Activity 2.2). VCI vs VHI as the drought indicator is the comparison for AT3.</li>
 <li><strong>AT4 (oral, drivers):</strong> the climate evidence for the drivers part. Give a number for the link (for example a correlation or slope).</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
@@ -246,7 +246,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS:</span></span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md</span></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 03; AT4 (climate drivers).</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 03; AT2 and AT3, group topic A (rainfall in your focus year); AT4 (climate drivers).</span></span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Building a new ImageCollection by mapping a function over a list of years (ee.List.sequence(...).map()).</span></span>
@@ -543,7 +543,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS:</span></span>
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md</span></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 03; AT4 (climate drivers).</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 03; AT2 and AT3, group topic A (VCI vs VHI in your focus year); AT4 (climate drivers).</span></span>
 <span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Scale factors: MODIS bands are stored as integers and must be multiplied (and offset) to get real units.</span></span>
@@ -831,7 +831,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT YOU WILL SEE:</span></span>
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Map layers: A: LST (°C) and NDVI for Darwin; B: Daly basin outline, AREA outline, evaporative stress</span></span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (1 − ET/PET) Sep–Oct of FOCUS_YEAR, annual ET of FOCUS_YEAR (mm). The map opens on Darwin; zoom out to the</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co"> *   south-west to see the Daly basin.</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co"> *   south to see the Daly basin.</span></span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Console: Darwin LST vs NDVI scatter plot; Daly basin area (km²); monthly P/ET/PET chart; monthly day/night LST</span></span>
 <span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="co"> *   chart; mean ESI and annual ET over AREA.</span></span>
 <span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
@@ -846,7 +846,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS:</span></span>
 <span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 03; AT4 (climate drivers).</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Assessment: Prac 03; AT2 and AT3, group topic A (heat and water use); AT4 (climate drivers).</span></span>
 <span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Cloud masking with bitwiseAnd on a QA band, and scale factors/offsets to convert stored integers to real units.</span></span>

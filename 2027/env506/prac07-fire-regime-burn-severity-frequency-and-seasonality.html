@@ -349,7 +349,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - MODIS burned area, MODIS/061/MCD64A1, 500 m, monthly, band BurnDate (day of year), Jan–Dec of YEAR.</span></span>
 <span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).</span></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and AT4 (drivers).</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and AT4 (the fire option, and fire as a disturbance driver).</span></span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - filterDate/filterBounds + map() to build cloud-masked collections; median() composites.</span></span>
@@ -672,7 +672,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - FAO GAUL 2015 level 1 boundaries, FAO/GAUL/2015/level1 (NT outline).</span></span>
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and AT4 (drivers).</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 07 and AT4 (the fire option, and fire as a disturbance driver).</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Building an annual ImageCollection from a list of years with ee.List.sequence and map().</span></span>
@@ -818,7 +818,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="co">// the number of years (</span><span class="re">END</span><span class="co"> − START + 1); mean_LDS_share is between 0 and 1.</span></span>
 <span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 4b Product comparison: MCD64A1 vs ESA FireCCI51 (START to the earlier of </span><span class="re">END</span><span class="co"> and 2020) ----------</span></span>
-<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="co">// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). Group topic B (AT2, AT3) and AT4 use this check for your tile.</span></span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="co">// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). The fire option in AT4 uses this check for your tile.</span></span>
 <span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a><span class="co">// ESA FireCCI51 covers 2001–2020 only, so the comparison stops at 2020.</span></span>
 <span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> cci <span class="op">=</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">&#39;ESA/CCI/FireCCI/5_1&#39;</span>)<span class="op">;</span></span>
 <span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="co">// One feature per year with km² burned by each product, and km² where BOTH say burned (their overlap).</span></span>
