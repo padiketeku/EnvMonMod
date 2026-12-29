@@ -84,7 +84,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -236,11 +236,11 @@ var sarC = s1.addBands(s1.select('VH').divide(s1.select('VV')).rename('VH_VV'));
 var palsar = ee.ImageCollection('JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH').filterDate('2021-01-01', '2022-01-01').first();
 var sarL = palsar.select(['HH', 'HV']).pow(2).multiply(Math.pow(10, -8.3)).rename(['L_HH', 'L_HV']);   // linear γ⁰
 // False-colour SAR displays: converted to dB for display only; per-band min/max in dB.
-// NOTE: Palsar display will use [HV, HH, HV] and S1 will use [VH, vv, VH]
-//       create duplicate bands for those used twice as done in Prac10
+// NOTE: the PALSAR display uses [HV, HH, HV] and the S1 display uses [VH, VV, VH].
+//       A band cannot be shown in two colours, so duplicate it under a new name (as in Prac 10).
 // select the specific band and rename with a '2' suffix
 var sarL_HV = sarL.select('L_HV').rename('L_HV2');
-// create a seperate display image with the duplicate band
+// create a separate display image with the duplicate band
 var sarL2 = sarL.addBands(sarL_HV);
 // you can check bands have populated as expected by printing both to console and comparing
 print('Palsar img', sarL);

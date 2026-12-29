@@ -2,7 +2,7 @@
 
 # Prac 11: Lidar: GEDI canopy structure and optical–SAR–lidar fusion
 
-**When:** Tue 10 Nov 2026, Session 3 (the tile work in Activity 11.3 is assessment work you can finish after class) · **Script:** [`prac11_lidar_gedi_canopy.js`](../scripts/prac11_lidar_gedi_canopy.js) · **ULOs:** 1, 2, 3, 4
+**When:** Tue 10 Nov 2026, Session 3 · **Script:** [`prac11_lidar_gedi_canopy.js`](../scripts/prac11_lidar_gedi_canopy.js) · **ULOs:** 1, 2, 3, 4
 
 **Also available in:** Python [`prac11_lidar_gedi_canopy.py`](../alternatives/python/prac11_lidar_gedi_canopy.py) · R [`prac11_lidar_gedi_canopy.R`](../alternatives/r/prac11_lidar_gedi_canopy.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -17,7 +17,7 @@
 >
 > **Carry these ideas into the prac:**
 >
-> - Canopy height and biomass are measures of **ecosystem structure**, the EBV class Skidmore ranks as most mature for monitoring from space.
+> - Canopy height and biomass are measures of **ecosystem structure**, the Essential Biodiversity Variable (EBV) class Skidmore ranks as most mature for monitoring from space.
 > - Habitat structure matters for fauna: complex vegetation reduced feral cat occurrence and supported native mammals (Stobo-Wilson et al.). Ask which parts of that structure GEDI can and cannot see.
 
 ## 1. Concept notes
@@ -52,7 +52,7 @@ This is the logic behind global canopy height products (Potapov et al., 2021; La
 
 ## 2. Practical activities
 
-**Study area.** The teaching example is a rectangle over the **Adelaide River (west) and Mary River (east) floodplains** and the woodland around them (`TEACHING_AREA` in the `RUN ON` section). Floodplains carry a lot of low vegetation (grassland, sedgeland and wetland with few trees) as well as woodland and riparian forest, so many GEDI footprints are on short vegetation. The height model therefore has to separate "no trees" from "short trees" as well as predict tree height. Keep this in mind when you read the accuracy numbers and the residual map. With `USE_MY_TILE = true` every section runs on your own 20 km Daly tile (`AREA`) instead.
+**Study area.** `USE_MY_TILE` (in the `RUN ON` section) chooses it: `false` = the teaching rectangle over the **Adelaide River (west) and Mary River (east) floodplains** and the woodland and riparian forest around them; `true` = your own 20 km Daly tile. Floodplains carry much low vegetation (grassland, sedgeland, wetland), so many GEDI footprints are short and the height model must separate "no trees" from "short trees" as well as predict tree height. Keep this in mind when you read the accuracy numbers and the residual map.
 
 **How the script is paused (mute markers).** The script contains nine marker lines that hold only `/*`, each between two lines of dashes. Everything below the first remaining `/*` is switched off (treated as a comment), so a plain **Run** shows only the first part. Delete the markers **one at a time, from the top down**, and click **Run** after each. In class your demonstrator will tell you when to delete the next one; working alone, follow the table. Do **not** delete the last marker, `/* */` (just above the `Q:` questions): it closes the comment.
 
@@ -79,7 +79,7 @@ This is the logic behind global canopy height products (Potapov et al., 2021; La
 
 **Activity 11.2 – Sensor fusion.**
 
-1. Delete markers 2, 3 and 4 (in order) and click **Run**. Turn on `PALSAR-2 L-band (HV-HH-HV, dB)` and `Sentinel-1 C-band (VH-VV-VH, dB)` and compare floodplain, woodland and riparian forest. The predictors are all computed in linear units; dB is used only for these display layers.
+1. Delete markers 2, 3 and 4 (in order) and click **Run**. Turn on `PALSAR-2 L-band (HV-HH-HV, dB)` and `Sentinel-1 C-band (VH-VV-VH, dB)` and compare floodplain, woodland and riparian forest (the predictors are linear; dB is for display only).
 2. Delete marker 5 and click **Run**. Open `Predictor band names (should be 16, ending elevation, slope)`.
    - Check: there are 16 names: `B2 B3 B4 B5 B8 B11 B12 NDVI NDMI`, `VV VH VH_VV`, `L_HH L_HV`, `elevation`, `slope`.
 3. Delete marker 6 and click **Run**. Record `GEDI footprints with predictors: train / test` and `Training rh98 range (m): min, max`.
@@ -99,9 +99,9 @@ This is the logic behind global canopy height products (Potapov et al., 2021; La
    - Check: the `n_footprints` column adds up to about `6: Total quality-filtered GEDI footprints in AREA`. A class with only a few footprints gives an unreliable mean: report `n_footprints` beside every mean.
    - Known limitation: WorldCover is a 2021 map; GEDI footprints are from April 2019 to March 2023.
 4. The model sections also re-run for your tile (the `: RMSE (m), R²` lines and `B: Predicted canopy height 10 m (m)`); you may use them, but the table in step 3 is what AT4 Part 4 asks for. The export is now `Prac11_canopy_height_mytile`.
-5. Judge what canopy height adds to your AT4 assessment, and which GEDI products (rh98 here; L2B cover and plant area index) would best describe habitat complexity in your tile.
+5. Judge what canopy height adds to your AT4 assessment, and which GEDI products (rh98 here, or L2B; see the reading link below) would best describe habitat complexity in your tile.
 
-> **Reading link (notes 1.3 and 3.1, Skidmore et al. 2021 and Stobo-Wilson et al. 2020).** Canopy height (rh98) and biomass in Activities 11.1–11.3 are ecosystem structure variables. Stobo-Wilson et al. found that habitat complexity, much of it in the ground and shrub layers, shaped feral cat occurrence and native mammal richness. GEDI rh98 describes the top of the canopy; GEDI L2B products (canopy cover, plant area index and foliage height diversity) describe the vertical profile. Think about which of these would best describe habitat complexity in your tile (Activity 11.3, step 5).
+> **Reading link (notes 1.3 and 3.1).** Stobo-Wilson et al. found that habitat complexity, much of it in the ground and shrub layers, shaped feral cat occurrence and native mammal richness. GEDI rh98 describes the top of the canopy; GEDI L2B products (canopy cover, plant area index and foliage height diversity) describe the vertical profile. Use this in Activity 11.3, step 5.
 
 **Key code** (copied from [`prac11_lidar_gedi_canopy.js`](../scripts/prac11_lidar_gedi_canopy.js), section `3b Model comparison: which sensors predict canopy height best?`; run the full script for the complete workflow):
 
@@ -241,7 +241,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -393,11 +393,11 @@ var sarC = s1.addBands(s1.select('VH').divide(s1.select('VV')).rename('VH_VV'));
 var palsar = ee.ImageCollection('JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH').filterDate('2021-01-01', '2022-01-01').first();
 var sarL = palsar.select(['HH', 'HV']).pow(2).multiply(Math.pow(10, -8.3)).rename(['L_HH', 'L_HV']);   // linear γ⁰
 // False-colour SAR displays: converted to dB for display only; per-band min/max in dB.
-// NOTE: Palsar display will use [HV, HH, HV] and S1 will use [VH, vv, VH]
-//       create duplicate bands for those used twice as done in Prac10
+// NOTE: the PALSAR display uses [HV, HH, HV] and the S1 display uses [VH, VV, VH].
+//       A band cannot be shown in two colours, so duplicate it under a new name (as in Prac 10).
 // select the specific band and rename with a '2' suffix
 var sarL_HV = sarL.select('L_HV').rename('L_HV2');
-// create a seperate display image with the duplicate band
+// create a separate display image with the duplicate band
 var sarL2 = sarL.addBands(sarL_HV);
 // you can check bands have populated as expected by printing both to console and comparing
 print('Palsar img', sarL);

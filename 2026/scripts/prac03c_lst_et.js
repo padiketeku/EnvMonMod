@@ -64,7 +64,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -193,6 +193,7 @@ print('B: mean over AREA — ESI (Sep–Oct) and annual ET (mm), ' + FOCUS_YEAR,
 // ---------- Export ----------
 // Turns each monthly climatology image into a table row of basin means, then saves the 12 rows as a CSV
 // (the default format) to the GEE_NT folder in Google Drive. Start it in the Tasks tab; use the CSV for your own graphs.
+// The CSV is always the whole Daly basin (USE_MY_TILE does not change it); 'mytile'/'example' in the name only records the switch.
 Export.table.toDrive({collection: clim.map(function(img) {
     // reduceRegion arguments in order: reducer, geometry, scale (1000 m), crs (null = default), crsTransform (null),
     // bestEffort (false), maxPixels (1e10)

@@ -107,7 +107,7 @@ my_allocation <- function(student_number, cohort_salt = 2026) {
   list(
     at3_year = pick(as.list(2005:2024), 31),
     at1_year_a = at1_a, at1_year_b = at1_a + gap,
-    clearing_start = pick(list(2019), 13),
+    clearing_start = pick(list(2019, 2020), 13),
     fire_start = pick(list(2010, 2011), 11),
     croc_river = pick(list("Adelaide", "Mary", "Daly", "Liverpool", "Blyth", "Glyde"), 19),
     urban_site = pick(list("Palmerston", "Darwin northern suburbs", "Litchfield rural fringe", "Katherine",

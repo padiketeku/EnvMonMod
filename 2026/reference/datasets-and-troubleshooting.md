@@ -15,7 +15,7 @@
 | Lidar | GEDI L2A, L4A (monthly), L4B (gridded) | `LARSE/GEDI/GEDI02_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_B_002` | 25 m footprints; 1 km; 2019– | 11 |
 | Foundation model | AlphaEarth satellite embeddings | `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL` | 10 m; 2017–2024 | 13 |
 | Land cover | ESA WorldCover; Dynamic World | `ESA/WorldCover/v200`; `GOOGLE/DYNAMICWORLD/V1` | 10 m | 04, 06, 10, 13 |
-| Forest change | Hansen GFC | `UMD/hansen/global_forest_change_2023_v1_11` (check for newer) | 30 m; 2000–2023 | 06 |
+| Forest change | Hansen GFC | `UMD/hansen/global_forest_change_2024_v1_12` (check for newer) | 30 m; 2000–2024 | 06 |
 | Built-up | GHSL built surface | `JRC/GHSL/P2023A/GHS_BUILT_S` | 100 m | 10 |
 | Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m | 08–10, 12 |
 | Climate | CHIRPS; TerraClimate; WorldClim | `UCSB-CHG/CHIRPS/PENTAD`; `IDAHO_EPSCOR/TERRACLIMATE`; `WORLDCLIM/V1/BIO` | 0.05°; \~4 km; 1 km | 03, 12 |

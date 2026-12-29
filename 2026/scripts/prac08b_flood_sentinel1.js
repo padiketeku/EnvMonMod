@@ -60,7 +60,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -97,7 +97,7 @@ print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Victoria River
 // Your tile: wet-season change between a late-dry reference and the late wet season, with one simple rule:
 //   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)
 //   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)
-// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023), so AT4 Part 4 uses the
+// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so AT4 Part 4 uses the
 // same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.
 var MY_WET_YEAR = MY_CLEARING_START + 4;   // <-- EDIT (optional, only used when USE_MY_TILE = true)
 // filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.
@@ -195,10 +195,10 @@ var pulse = s1.filterBounds(probe).filter(ee.Filter.eq('relativeOrbitNumber_star
   var meanLin = ee.Number(img.reduceRegion(ee.Reducer.mean(), probe, 10).get('VV'));   // mean in linear units
   return ee.Feature(null, {date: img.date().millis(), VV_dB: meanLin.log10().multiply(10)}); // converted for display
 });
-// For pulse we further filter imagery to probe to avoid NoData edges of S1 tiles (i.e. pulse = s1.filterBounds(probe))
-// How does the sample size of observations differ between AREA and probe coverage? What might drive this?
-print('S1 Slices over AOI', s1.size());   // all dates and orbits
-print('S1 Slices over probe', s1.filterBounds(probe).size());
+// pulse uses s1.filterBounds(probe), so images whose footprint misses the probe (no-data edges) are left out.
+// Q: How does the number of images differ between AREA and the probe? What might drive this?
+print('S1 images over AREA', s1.size());   // all dates and orbits
+print('S1 images over the probe', s1.filterBounds(probe).size());
 
 // Look for a sharp dip in VV (flooding): teaching example around late Feb–early Mar 2023. One relative orbit only.
 // If the chart is empty, the probe is outside that orbit's images: move PROBE or set ORBIT.

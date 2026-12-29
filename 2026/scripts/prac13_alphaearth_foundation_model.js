@@ -2,7 +2,7 @@
  * Dataset: GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL — 64-band (A00–A63) unit-length embeddings, 10 m, annual 2017–2024,
  * produced by the AlphaEarth Foundations model from optical, SAR, lidar, climate and other inputs
  * (Brown et al. 2025, arXiv:2507.22291).
- * Activities: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
+ * Steps of Activity 13.1: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
  * (4) similarity search, (5) change detection — each VALIDATED against independent references.
  * Run entirely in the GEE Code Editor.
  *
@@ -70,7 +70,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -127,7 +127,7 @@ Map.centerObject(AREA, USE_MY_TILE ? 12 : 11);
 Map.addLayer(ee.FeatureCollection(AREA).style({color: 'red', fillColor: '00000000', width: 2}), {}, 'AREA outline');
 
 // ---------- 2 Data (activity step 1: explore) ----------
-// Activity 1 (explore): load one year of embeddings. The collection is stored as tiles, one per area per year.
+// Step 1 (explore): load one year of embeddings. The collection is stored as tiles, one per area per year.
 var emb = ee.ImageCollection('GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL');
 // embYear(): all tiles for year y (1 Jan to 1 Jan next year; end date exclusive) over AREA, joined by mosaic().
 function embYear(y) {
@@ -141,7 +141,7 @@ Map.addLayer(e, {bands: ['A01', 'A16', 'A09'], min: -0.3, max: 0.3}, '1: Embeddi
 // Q: The axes have no physical meaning (unlike bands). What does colour similarity mean here?
 
 // ---------- 3 Unsupervised clustering (activity step 2) ----------
-// Activity 2: group pixels with similar embeddings into K clusters WITHOUT any labels (k-means), then check
+// Step 2: group pixels with similar embeddings into K clusters WITHOUT any labels (k-means), then check
 // what the clusters correspond to in an independent land-cover map.
 var K = 8;   // number of clusters — a starting value, test others
 // sample(): 5,000 random pixels at 10 m (seed 1 = repeatable) to train the clusterer.
@@ -166,7 +166,7 @@ print('2: WorldCover class key (code: name)', ee.Dictionary({
   '90': 'Herbaceous wetland', '95': 'Mangroves', '100': 'Moss and lichen'}));
 
 // ---------- 4 Few-shot classification: embeddings vs Sentinel-2 spectral baseline (activity step 3) ----------
-// Activity 3: how many labels does each approach need? Train with 5 to 100 labels per class and compare
+// Step 3: how many labels does each approach need? Train with 5 to 100 labels per class and compare
 // embeddings + k-nearest-neighbour (kNN) against Sentinel-2 bands + Random Forest on the same test set.
 // Labels: WorldCover 2021 merged to 6 classes (teaching labels — section 4b tests against your own points)
 // remap(from, to): WorldCover codes 10 tree, 20 shrub, 30 grass, 40 crop, 50 built, 60 bare, 80 water,
@@ -248,7 +248,7 @@ if (USE_MY_POINTS && MY_POINT_LAYERS.length > 0) {
 }
 
 // ---------- 5 Similarity search (activity step 4) ----------
-// Activity 4: find all pixels whose embedding points in nearly the same direction as a reference location's.
+// Step 4: find all pixels whose embedding points in nearly the same direction as a reference location's.
 // Click-free version: a reference pixel (edit the point — e.g. a mango orchard, a solar farm, a mangrove stand).
 // With USE_MY_TILE = true the default reference is the centre of your tile; replace it with
 // ee.Geometry.Point([longitude, latitude]) inside your tile to search for a feature of your choice.
@@ -266,7 +266,7 @@ Map.addLayer(similarity.gt(0.9).selfMask(), {palette: 'magenta'}, '4: Pixels wit
 Map.addLayer(refPoint, {color: 'cyan'}, '4: Reference point', false);
 
 // ---------- 6 Change detection: dot product between years (activity step 5) ----------
-// Activity 5: the same pixel in two years. A dot product near 1 = the embedding barely changed; low = something changed.
+// Step 5: the same pixel in two years. A dot product near 1 = the embedding barely changed; low = something changed.
 var eA = embYear(YEAR_A);
 var change = eA.multiply(e).reduce('sum').rename('dot_' + YEAR_A + '_' + YEAR_B);   // 1 = unchanged, low = changed
 Map.addLayer(change, {min: 0.3, max: 1, palette: ['red', 'orange', 'white']}, '5: Embedding similarity ' + YEAR_A + ' vs ' + YEAR_B);

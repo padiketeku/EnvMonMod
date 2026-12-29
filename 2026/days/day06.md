@@ -13,7 +13,7 @@
 **Before class:**
 
 - Group A: bring your Parts 1–2 and fire results for the check-in. Group B: re-read [article review notes](../reference/article-review-notes.md) 2.1–2.4.
-- Download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: do not share or post them).
+- Download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: never post them; share only with markers).
 
 **Today's sessions:**
 

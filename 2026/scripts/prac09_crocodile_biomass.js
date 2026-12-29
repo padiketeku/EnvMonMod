@@ -48,7 +48,7 @@
  *   (4) Read the Console (tables, charts and regression results), turn layers on/off in the Map's Layers list,
  *       and start the table exports in the Tasks tab.
  *   (5) Faster re-runs: run the Prac09_table_... export to an asset once (Tasks tab), then set
- *       TABLE_SOURCE = 'asset' in section 0. B3 and B4 then load that table instead of recomputing it.
+ *       TABLE_SOURCE = 'asset' in POSTER SETTINGS. B3 and B4 then load that table instead of recomputing it.
  *
  * WHAT YOU WILL SEE:
  *   Map (Part A): flooded-area polygons and floodplain zone of the Part A river; VH baseline, wet season and change
@@ -95,7 +95,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -131,7 +131,7 @@ var FOCAL = USE_MY_TILE ? MY_CROC_RIVER : 'Adelaide';
 // Part A year Y: dry-season baseline = Sep–Oct of Y − 1; wet season = Feb–Mar of Y. 2019 is a survey year in the
 // table. You may change it to another survey year from 2016 to 2022 (Sentinel-1 is used from 2016).
 var PART_A_YEAR = 2019;
-print('Running on', USE_MY_TILE ? 'my focal river system: ' + FOCAL : 'teaching example: Adelaide River');
+print('Running on', USE_MY_TILE ? 'my focal river system: ' + FOCAL : 'teaching example: ' + FOCAL + ' River');
 
 // ---------- 0 Parameters: EDIT ROOT ----------
 // The ONLY line you must edit is ROOT. Every asset path below is built as ROOT + asset name, so if ROOT is wrong

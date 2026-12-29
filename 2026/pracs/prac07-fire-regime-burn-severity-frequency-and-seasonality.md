@@ -10,7 +10,7 @@
 
 > **Before you start.** Open [`prac07a_dnbr_burn_severity.js`](../scripts/prac07a_dnbr_burn_severity.js) and [`prac07b_fire_frequency.js`](../scripts/prac07b_fire_frequency.js) in the Code Editor: paste each from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top of each (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
 
-> **Read first (about 30 min).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
+> **Read first (about 30 min).** Read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
 > - **2.1 Evans & Russell-Smith (2020)**, savanna fire management in western Arnhem Land
 > - **2.2 Edwards et al. (2021)**, savanna burning emissions reduction projects
@@ -52,7 +52,7 @@ Fire removes green leaves, so NIR falls, and exposes char and soil, so SWIR rise
 
 These thresholds were calibrated in US forests. Savanna grass fires fall mostly in the low classes.
 
-**NT season classes vs Key & Benson.** NT fire management uses season as a proxy for severity: early dry season (EDS, before 1 August) fires count as low severity and late dry season (LDS) fires as high severity. Field data back the proxy: in 719 monitored fires, most EDS fires were of very low intensity, while LDS fires were typically much more severe (Russell-Smith & Edwards, 2006). LDS fires can kill 24–55 % of tree stems (Edwards et al., 2018).
+**NT season classes vs Key & Benson.** NT fire management uses season as a proxy for severity: EDS fires count as low severity and LDS fires as high severity. Field data back the proxy: in 719 monitored fires, most EDS fires were of very low intensity, while LDS fires were typically much more severe (Russell-Smith & Edwards, 2006). LDS fires can kill 24–55 % of tree stems (Edwards et al., 2018).
 
 The two systems can be compared, but they classify different things:
 
@@ -82,12 +82,12 @@ Expect only partial agreement. Grass-layer surface fires give low dNBR in any se
    - Check: `Pre / post check` says `both windows have Sentinel-2 scenes: OK`. If it prints a WARNING, dNBR cannot be computed for that year and area: record this and ask staff.
 3. Turn on `Pre-fire S2 (SWIR false colour)` and `Post-fire S2 (SWIR false colour)` (fresh burn scars look dark red to black), then `dNBR` and `Severity (Key & Benson)` (the legend is in the bottom-left of the Map).
 4. Read `Area (ha) by severity class 1–7` and record the area of each class (1 = enhanced regrowth, high … 7 = high severity; see the table in section 1).
-   - Check: the class areas add up to no more than the area of the study area (less where either composite has no clear pixels).
+   - Check: the class areas add up to no more than the study area: about 760,000 ha for the teaching box (less where either composite has no clear pixels).
 5. Turn on `MODIS: early (green) vs late (red) fire`. Read `Mean dNBR: season 1 = early dry, 2 = late dry` and record both means.
 
-> **Reading link (notes 2.3, Edwards et al. 2018).** Edwards et al. compared NBR, dNBR and RdNBR (step 4 of Activity 7.1) against tree stem mortality in the field, and found that Landsat and MODIS agreed on severe versus non-severe fire more than 80 % of the time. Your mean dNBR for early versus late fires (step 5) tests the same idea with Sentinel-2.
+> **Reading link (notes 2.3, Edwards et al. 2018).** Edwards et al. compared NBR, dNBR and RdNBR against tree stem mortality in the field, and found that Landsat and MODIS agreed on severe versus non-severe fire more than 80 % of the time. Your mean dNBR for early versus late fires (step 5) tests the same idea with Sentinel-2.
 
-**Activity 7.1b – NT season classes vs Key & Benson (`prac07a`, section 4b).** Section 4b takes each pixel's first MCD64A1 burn date in `YEAR` and keeps EDS fires that burned 11 May–14 July and LDS fires that burned 1 August–15 October. It computes dNBR with event-matched windows (EDS: pre 1 April–10 May, post 15–31 July; LDS: pre July, post 15 October–20 November), classifies it with the Key & Benson thresholds, and compares it with the season classes. Section 4b runs several 20 m calculations over the whole study area: over the large teaching box it is slow (the Console lines can take minutes), and it is much quicker on your tile (`USE_MY_TILE = true`).
+**Activity 7.1b – NT season classes vs Key & Benson (`prac07a`, section 4b).** Section 4b takes each pixel's first MCD64A1 burn date in `YEAR` and keeps EDS fires that burned 11 May–14 July and LDS fires that burned 1 August–15 October. It computes dNBR with event-matched windows (EDS: pre 1 April–10 May, post 15–31 July; LDS: pre July, post 15 October–20 November), classifies it with the Key & Benson thresholds, and compares it with the season classes. Section 4b is slow over the large teaching box (its Console lines can take minutes) and much quicker on your tile.
 
 1. Read `4b: Sentinel-2 scenes per window` and record the four counts (`EDS_PRE`, `EDS_POST`, `LDS_PRE`, `LDS_POST`).
    - Check: each count is at least 1. The EDS post-fire window (15–31 July) is short and can be empty or cloudy; if a window has 0 scenes, the 4b statistics print `not computed (null)` instead of numbers.
@@ -95,10 +95,10 @@ Expect only partial agreement. Grass-layer surface fires give low dNBR in any se
 3. With `SEVERE_T = 0.44` (section 4b), read `4b: 2 × 2 (ha) [LDS&severe, LDS&not, EDS&severe, EDS&not]`, `4b: Agreement (proportion) and Cohen's kappa` and `4b: Share of EDS area that Key & Benson calls severe; share of LDS area that it calls severe`. Record them.
    - Check: the four cells of the 2 × 2 table add up (within rounding) to the sum of all cells of the 4b table in step 2; the agreement is between 0 and 1, and kappa is between −1 and 1.
 4. Set `SEVERE_T` to 0.27, click **Run**, and record step 3 again. Repeat with 0.66, then set it back to 0.44.
-5. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. `Running on` shows your tile ID and the fire year, which is the latest year of your fire window that Sentinel-2 surface reflectance covers: `YEAR = min(MY_FIRE_START + 9, 2020)`, i.e. 2019 or 2020. Repeat Activity 7.1 steps 2–5 and Activity 7.1b steps 1–4, and record every number. Start the export `Prac07a_dNBR_<year>_mytile` in the **Tasks** tab.
-   - Check: the scene counts are above 0. The Earth Engine catalogue warns that 2017–2018 Sentinel-2 surface reflectance is not yet global; a staff test found 6–37 scenes for every pixel of the Daly catchment in May–September 2018, but other windows and years were not tested, so always read the printed counts. `Area (ha) by severity class 1–7` adds up to no more than about 40,000 ha (a 20 km tile).
+5. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. `Running on` shows your tile ID and the fire year: the last year of your fire window, `YEAR = min(MY_FIRE_START + 9, 2020)`, i.e. 2019 or 2020. Repeat Activity 7.1 steps 2–5 and Activity 7.1b steps 1–4, and record every number. Start the export `Prac07a_dNBR_<year>_mytile` in the **Tasks** tab.
+   - Check: the scene counts are above 0, and `Area (ha) by severity class 1–7` adds up to no more than about 40,000 ha (a 20 km tile).
 
-> **Reading link (notes 2.3, Edwards et al. 2018).** Step 3 reduces severity to severe versus not severe, the same binary classification Edwards et al. validated. Late dry season wildfires in their study killed about 24–55 % of tree stems, which is the evidence behind the NT convention. Where your 2 × 2 table disagrees (for example, a severe EDS fire on a hot day, or a patchy LDS fire), explain why using the notes.
+> **Reading link (notes 2.3, Edwards et al. 2018).** Step 3 of Activity 7.1b reduces severity to severe versus not severe, the same binary classification Edwards et al. validated; their tree stem mortality in LDS wildfires is the evidence behind the NT convention. Where your 2 × 2 table disagrees (for example, a severe EDS fire on a hot day, or a patchy LDS fire), explain why using the notes.
 
 **Activity 7.2 – Fire regime (`prac07b`).**
 
@@ -109,7 +109,7 @@ Expect only partial agreement. Grass-layer surface fires give low dNBR in any se
    - Check: the two percentages are between 0 and 100; `mean_fire_frequency` is between 0 and the number of years analysed; `mean_LDS_share` is between 0 and 1 (it is averaged over pixels that burned at least once); `last_fire_year` is between `START` and `END`.
 5. Read the chart `Burned area in AREA: MCD64A1 vs FireCCI51` (FireCCI51 ends in 2020, so the chart stops at 2020 or at `END`, whichever is earlier). Record the years where the two products differ most.
    - Check: in every year `both_km2` is no larger than either `MCD64A1_km2` or `FireCCI51_km2`.
-6. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. `Years analysed (START–END)` now shows your 10-year fire window (`MY_FIRE_START` to `MY_FIRE_START + 9`, ending in 2019 or 2020, so FireCCI51 covers all of it), and "years since last fire" is measured from the window's last year. Repeat steps 4–5, record every number, and start the exports ending in `_mytile` in the **Tasks** tab.
+6. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. `Years analysed (START–END)` now shows your 10-year fire window (`MY_FIRE_START` to `MY_FIRE_START + 9`; it ends by 2020, so FireCCI51 covers all of it). Repeat steps 4–5, record every number, and start the exports ending in `_mytile` in the **Tasks** tab.
    - Check: `Running on` shows your tile ID (the same as in prac00).
 
 > **Reading link (notes 2.1, 2.2 and 3.3, Evans & Russell-Smith 2020, Edwards et al. 2021 and Einoder et al. 2023).** The LDS share and the stacked EDS/LDS chart (steps 2–3 of Activity 7.2) show the regime shift Evans & Russell-Smith documented for western Arnhem Land and the post-2013 change at savanna burning project sites (Edwards et al., 2021). "Years since the last fire" is the basis of long-unburnt habitat (at least 5 years, `pct_unburnt_5yr_plus`) in Einoder et al. In step 5, remember that coarse products such as MCD64A1 (500 m) can miss small, patchy EDS burns, which affects every patchiness and long-unburnt metric.
@@ -178,7 +178,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac07a_dnbr_burn_severity.js</strong> (330 lines)</summary>
+<summary><strong>prac07a_dnbr_burn_severity.js</strong> (328 lines)</summary>
 
 ```javascript
 /**** Prac 07a — Burned area and severity with dNBR (Arnhem Land / Kakadu, NT)
@@ -250,7 +250,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -283,10 +283,8 @@ var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 var TEACHING_AREA = ee.Geometry.Rectangle([132.70, -13.00, 133.60, -12.30]);   // eastern Kakadu / western Arnhem Land
 var TEACHING_YEAR = 2023;   // EDIT (teaching example only): fire year to analyse
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
-// Your tile: YEAR = the latest year of your fire window (MY_FIRE_START to MY_FIRE_START + 9) that Sentinel-2 surface
-// reflectance covers. The window ends in 2019 or 2020, so YEAR = min(MY_FIRE_START + 9, 2020).
-// The Earth Engine catalogue warns that 2017–2018 Sentinel-2 SR is not yet global; a staff test found 6–37 scenes for
-// every pixel of the Daly catchment in May–Sep 2018. Always check the scene counts printed below.
+// Your tile: YEAR = the last year of your fire window (MY_FIRE_START to MY_FIRE_START + 9), capped at 2020.
+// The window ends in 2019 or 2020, so YEAR is 2019 or 2020. Always check the scene counts printed below.
 var YEAR = USE_MY_TILE ? Math.min(MY_FIRE_START + 9, 2020) : TEACHING_YEAR;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: eastern Kakadu / western Arnhem Land', 'fire year', YEAR);
 
@@ -578,7 +576,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',

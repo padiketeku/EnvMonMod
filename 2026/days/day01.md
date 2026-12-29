@@ -20,13 +20,13 @@
 
 | Time | Session | What to do |
 | --- | --- | --- |
-| 9:00–10:30 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): sign up for Earth Engine; landscape ecology; optical, SAR and lidar data | Sign up and choose a Cloud project, then Activity 1.0: run `prac00` and record your TILE_ID, years and AT4 settings. Concept notes 1.1–1.2. |
+| 9:00–10:30 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): sign up for Earth Engine; landscape ecology; optical, SAR and lidar data | Concept notes 1.1–1.2. Sign up and choose a Cloud project. |
 | 10:30–11:00 | Tea break | |
 | 11:00–12:30 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): the Earth Engine interface; image management, rectification and registration | Activity 1.1, then Activity 1.2 steps 1–2. |
 | 12:30–1:30 | Lunch | |
 | 1:30–3:00 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): enhancement and transformation; vegetation dynamics (NDVI/EVI) | Activity 1.2 steps 3–5, then Activity 1.3. |
 | 3:00–3:30 | Tea break | |
-| 3:30–4:30 | Assignment 2 briefing (the Daly monitoring scenario) | Use the TILE_ID, years and AT4 settings you recorded in Activity 1.0 ([Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md)). |
+| 3:30–4:30 | Assignment 2 briefing (the Daly monitoring scenario); run `prac00` | Activity 1.0 in [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): run `prac00` and record your TILE_ID, years and AT4 settings. |
 
 **Assessment today:** No deadline today. The AT2 briefing introduces the Daly monitoring scenario that frames all four assessments.
 
@@ -34,7 +34,7 @@
 
 - [ ] Earth Engine account and Cloud project working.
 - [ ] Prac 01 scripts saved in your **Owner** repository (version history is assessment evidence).
-- [ ] `prac00` outputs copied into your notes: TILE_ID, AT1 year pair, AT3 focus year, AT4 clearing period, fire window and elective settings.
+- [ ] `prac00` outputs in your results log: TILE_ID, AT1 year pair, AT3 focus year, AT4 clearing period, fire window and elective settings.
 - [ ] Optional: the `Prac00_my_tile` export started in the Tasks tab.
 - [ ] A Google Drive folder called `GEE_NT` for your exports.
 

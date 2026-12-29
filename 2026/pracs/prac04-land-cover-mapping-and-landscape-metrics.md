@@ -99,19 +99,19 @@ The 7 classes (the same in Prac 04a, Prac 04b's own-map option and Prac 05a):
 8. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–6 and record the results for your tile.
    **Check:** `Running on` shows your tile ID (`DALY-…`, the same as in `prac00`) and `Study area (ha)` is about 40,000 (a 20 km tile is 400 km²). A class that does not occur in your tile (for example Mangrove inland) has no points in `Points per class`; its row in the confusion matrix is then all zeros.
 9. **Required: your own training polygons** (at least 30 in total). With `USE_MY_TILE = true` and the 'Study area outline' on the Map:
-    1. Hover over **Geometry Imports** at the top left of the Map and click **+ new layer**.
-    2. Click the **gear icon** next to the new layer. Set the name to exactly one of the layer names in the class table above (for example `tree`), set **Import as** to **FeatureCollection**, click **+ Property** and add the property `class` with that class's number (for example `0`). Click **OK**.
-    3. With that layer selected, click the **Draw a shape** (polygon) tool and click around an area that is clearly that class, **inside the 'Study area outline'**; click the first point again to close the polygon. Each polygon is one training polygon. Keep each polygon inside one class (small polygons of about 1 ha, roughly 100 Sentinel-2 pixels, are enough).
+    1. Hover over **Geometry Imports** at the top left of the Map and click **+ new layer**. (No Geometry Imports box yet? Draw your first polygon as in 3; a layer named `geometry` appears.)
+    2. Click the **gear icon** next to the new layer. Set the name to exactly one of the layer names in the class table above (for example `tree`) and set **Import as** to **FeatureCollection**. Click **OK**. No `class` property is needed: the script takes the class from the layer name.
+    3. With that layer selected, click the **Draw a shape** (polygon) tool and click around an area that is clearly that class, **inside the 'Study area outline'**; click the first point again to close it. Keep each polygon inside one class and at least about 1 ha (100 m × 100 m): smaller polygons may give no 30 m Landsat samples if you use them in Prac 05a.
     4. Repeat 1–3 for each class you can find in your tile, with several polygons per class. Use `S2 dry season 2021` and the Satellite basemap to decide the class.
-    5. Set `USE_MY_POLYGONS = true` and click **Run**. You do not comment anything out: the script finds the layers by name and skips class names you have not drawn. The script also sets `class` from the layer name, so a mistyped `class` value cannot break it.
+    5. Set `USE_MY_POLYGONS = true` and click **Run**. The script finds the layers by name and skips class names you have not drawn.
 
     **Check:** `Training labels from` shows `your drawn polygons (split 70/30 by polygon)`, and `Your polygons per class (class number: count)` matches the number of polygons you drew in each layer. If the Console instead says `⚠ USE_MY_POLYGONS is true but no layer named …`, a layer name is misspelt (names are case-sensitive).
 10. Compare the two training sources and record both in your results log: `RF overall accuracy` (trained and tested on your polygons) against `RF-WorldCover (your polygon test points) overall accuracy` (the WorldCover-trained RF tested on the same test points). `RF-WorldCover (WorldCover test points) overall accuracy` repeats the accuracy you had with `USE_MY_POLYGONS = false`.
     **Check:** the testing count in `Training / testing points` counts 10 m pixels inside your test polygons (not polygons), so it changes when you add or resize polygons. The split is by polygon, so a class needs several polygons to appear in both training and testing.
 11. In the **Tasks** tab start `Prac04a_RF_landcover_2021_mytile` (GeoTIFF to Drive) and `Prac04a_RF_landcover_asset_mytile` (an Earth Engine asset named `prac04_landcover_mytile`). The asset is an optional input to Prac 04b (step 6 of Activity 4.2). These two tasks map whichever training source was active when you clicked Run.
     **Check:** when the asset task has finished, `prac04_landcover_mytile` appears in the **Assets** tab.
-
-Nothing from Prac 04 needs to be saved for Prac 05a: Prac 05a builds its own training points from WorldCover 2021 in the same way as step 1 (same 7 classes).
+12. **Optional, for AT1: save your polygons for Prac 05a.** By default Prac 05a trains on WorldCover points and needs nothing from Prac 04; this step is only if you want your AT1 matrix trained on your own polygons. With `USE_MY_TILE = true` and `USE_MY_POLYGONS = true`, the **Tasks** tab also lists `Prac04a_my_polygons_asset`. Click **RUN** to save your polygons as the table asset `prac04_my_polygons`. When it has finished, click it in the **Assets** tab and copy its **Table ID** (it starts with `projects/`) into your results log. An existing asset cannot be overwritten: to export again after redrawing, delete it in the Assets tab first.
+    **Check:** `prac04_my_polygons` appears in the **Assets** tab, and in Prac 05a (Activity 5.1 step 2) its polygons per class match `Your polygons per class`. **Before the AT1 session, show a tutor that Prac 05a runs with your asset** (see the Day 3 checklist).
 
 > **Reading link (notes 1.2, Ma et al. 2023).** Ma et al. calculated their metrics from a global forest map. Your metrics in Activity 4.2 will inherit every error in your map, so the accuracy from step 3 (and the effect of your own polygons in steps 9–10) sets how far you can trust them.
 
@@ -179,7 +179,7 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **AT4 Part 1:** classify **your Daly tile** with your own training and validation points (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`); report the error matrix, producer's and user's accuracy, area per class and at least two landscape metrics (Activity 4.2 steps 6–7) (ENV506: area-adjusted accuracy with 95 % confidence intervals).
-- **AT1:** Prac 05a classifies your tile with the same 7 classes and the same kind of WorldCover training points as Activity 4.1, and reports the same accuracy measures. Nothing needs to be saved from Prac 04 for it.
+- **AT1:** Prac 05a classifies your tile with the same 7 classes and accuracy measures as Activity 4.1. By default it trains on WorldCover points and needs nothing from Prac 04; optionally it trains on your own polygons (Activity 4.1 step 12).
 
 ## 5. Reading
 
@@ -199,7 +199,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac04a_landcover_classification.js</strong> (337 lines)</summary>
+<summary><strong>prac04a_landcover_classification.js</strong> (347 lines)</summary>
 
 ```javascript
 /**** Prac 04a — Land cover classification: Random Forest, CART and SVM (Darwin–Litchfield, NT, or your Daly tile)
@@ -237,8 +237,9 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 Part 1 (run with USE_MY_TILE = true). Prac 05a builds its own training points in the
- *   same way, so nothing from this script needs to be saved for AT1.
+ *   Assessment: Prac 04; AT4 Part 1 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   so nothing from this script is needed for AT1, unless you choose to train Prac 05a on your own polygons
+ *   (optional export (c) in section 6).
  *
  * KEY GEE IDEAS:
  *   - Supervised classification: sample predictors at labelled points, train(), then classify() the image.
@@ -267,7 +268,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -531,6 +532,15 @@ if (USE_MY_TILE) {
     assetId: 'prac04_landcover_mytile', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11,
     pyramidingPolicy: {'.default': 'mode'}});
 }
+// (c) Your tile AND your own polygons (USE_MY_TILE = true and USE_MY_POLYGONS = true): your drawn polygons, each with
+// its 'class' number 0–6, as an Earth Engine table asset named prac04_my_polygons. Optional input to Prac 05a
+// (setting USE_MY_TRAINING = true) if you want your AT1 matrix trained on your own labels. Draw them on the
+// 'S2 dry season 2021' layer: Prac 05a trains on 2021 imagery too. An existing asset is not overwritten:
+// delete the old prac04_my_polygons in the Assets tab before exporting again.
+if (USE_MY_TILE && USING_MY_POLYGONS) {
+  Export.table.toAsset({collection: myPolygons.select(['class']), description: 'Prac04a_my_polygons_asset',
+    assetId: 'prac04_my_polygons'});
+}
 
 // Q: Which classifier has the highest overall accuracy? Which classes are confused most, and why (spectrally)?
 // Q: Which predictors does RF rank highest? Does the wet-season composite help?
@@ -610,7 +620,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',

@@ -39,7 +39,7 @@ Here u\_r is a river-specific effect (ENV506), which captures each river's unmea
 ### 1.3 Data you will upload
 
 1. **`croc-biomass-data.csv`** (download from **Learnline**; restricted data: never post it publicly, including in AT submissions' public repositories, and share it only with markers): 46 dry-season spotlight-survey records for eight NT tidal rivers, 2009–2022. Records per river: Adelaide 14, Mary 7, Daly 6, and 3–4 each for Liverpool, Tomkinson, Blyth, Cadell and Glyde.
-2. **`flooded_areas_shapefiles.zip`** (download from **Learnline**; restricted): flooded-area polygons for the six river systems, namely Adelaide, Mary, Daly, Glyde, Liverpool (also used for the Tomkinson) and Blyth (also used for the Cadell). With the default `ZONE_TYPE = 'hull'`, each river's **floodplain zone** is the convex hull of its polygons. Hull zone sizes are about 3,400 km² (Adelaide), 3,000 (Daly), 2,000 (Mary and Glyde), 1,300 (Blyth/Cadell) and 600 (Liverpool/Tomkinson).
+2. **`flooded_areas_shapefiles.zip`** (download from **Learnline**; restricted): flooded-area polygons for the six river systems, namely Adelaide, Mary, Daly, Glyde, Liverpool (also used for the Tomkinson) and Blyth (also used for the Cadell). With the default `ZONE_TYPE = 'hull'`, each river's **floodplain zone** is the convex hull of its polygons (the tightest outline with no inward bends that encloses them all). Hull zone sizes are about 3,400 km² (Adelaide), 3,000 (Daly), 2,000 (Mary and Glyde), 1,300 (Blyth/Cadell) and 600 (Liverpool/Tomkinson).
 
 | CSV column | Meaning |
 | --- | --- |
@@ -66,7 +66,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 1. Download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from Learnline. **Unzip the zip on your computer.** It contains a folder `flooded_areas_shapefiles` with six sub-folders, one per river system. Do not upload the Learnline zip itself: Earth Engine accepts only one shapefile per zip, and this zip holds six.
 2. In the Code Editor open the **Assets** tab (left panel) → **NEW** → **CSV file (.csv)**. Choose `croc-biomass-data.csv`. Make the end of the asset ID exactly `croc-biomass-data`. The file has no coordinates, so leave the geometry/latitude/longitude settings empty. Click the button that starts the upload (**OK** or **UPLOAD**, depending on the Code Editor version).
-3. **NEW** → **Shape files**. From **one** sub-folder select these five files together: `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg`. (The `.fix` file is an optional index; Earth Engine needs only `.shp`, `.shx` and `.dbf`, and `.prj` gives the coordinate system.) Make the end of the asset ID exactly the name in the right-hand column, then click **UPLOAD**. Repeat for all six:
+3. **NEW** → **Shape files**. From **one** sub-folder select these five files together: `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg` (skip the optional `.fix` index file). Make the end of the asset ID exactly the name in the right-hand column, then click **UPLOAD**. Repeat for all six:
 
    | Sub-folder | Asset name (as in `FLOOD_ASSETS` in the script) |
    | --- | --- |
@@ -86,19 +86,19 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 **Part A – Sentinel-1 flood-mapping workflow (one wet season; class example Adelaide River, Sep–Oct 2018 vs Feb–Mar 2019).**
 
-The method, as in the script's `floodMap()` function: Sentinel-1 IW, DESCENDING pass, 10 m, VH (already linear σ⁰ in `COPERNICUS/S1_GRD_FLOAT`, so no conversion is needed). The dry-season baseline is the per-pixel median of September–October of `PART_A_YEAR` − 1 (floodplain driest); the wet season is the per-pixel minimum (darkest = most flooded) of February–March of `PART_A_YEAR`. Both get a 3 × 3 boxcar mean, then pixels that darken by at least `DROP_DB` = 3 dB (linear wet ÷ baseline < 0.50) are flagged. A ratio of dB values is not a ratio of backscatter, so the script always divides linear values. Permanent water (JRC seasonality ≥ 10 months), patches of fewer than 8 connected pixels (0.08 ha at 10 m) and slopes above 5° (DEM-H) are removed.
+The method, as in the script's `floodMap()` function: Sentinel-1 IW, DESCENDING pass, 10 m, VH (linear σ⁰ from `COPERNICUS/S1_GRD_FLOAT`, as in Prac 08). The dry-season baseline is the per-pixel median of September–October of `PART_A_YEAR` − 1 (floodplain driest); the wet season is the per-pixel minimum (darkest = most flooded) of February–March of `PART_A_YEAR`. Both get a 3 × 3 boxcar mean, then pixels that darken by at least `DROP_DB` = 3 dB (linear wet ÷ baseline < 0.50) are flagged. Permanent water (JRC seasonality ≥ 10 months), patches of fewer than 8 connected pixels (0.08 ha at 10 m) and slopes above 5° (DEM-H) are removed.
 
 1. Leave `USE_MY_TILE = false` and `PART_A_YEAR = 2019`. Click **Run**. **Check:** `Running on` shows `teaching example: Adelaide River`, and `A: Part A river, baseline year (Sep–Oct), wet-season year (Feb–Mar)` shows Adelaide, 2018, 2019.
 2. Read `A: Sentinel-1 scenes (baseline, wet season) — both must be above 0`. Record both numbers. **Check:** both are above 0. If either is 0, the Part A layers cannot be built: set `PART_A_YEAR` to another year between 2016 and 2022 and run again.
 3. In the Layers list tick `A: VH dry baseline Sep–Oct (median, dB)` and `A: VH wet season Feb–Mar (darkest, dB)` (both are off by default). Switch between them: dark = smooth surfaces such as open water.
 4. Tick `A: VH change 10·log10(wet/baseline) (dB)`. Blue = darker in the wet season (possible new water), red = brighter.
-5. Look at `A: Flooded area (wet season)` (on by default) inside `A: Floodplain zone (Part A river)`. Read `A: Flooded area in the Part A zone (ha)` and **record** it for your group poster. **Check:** it is smaller than the Adelaide zone area in `B1: Floodplain zones (km²) — note shared zones` × 100 (km² → ha).
-6. Set `DROP_DB` to 2, then 4 (section `0 Parameters`, Sentinel-1 settings), run each time and **record** the flooded area. **Check:** the area with `DROP_DB = 2` is at least as large as with 3, and with 3 at least as large as with 4 (a smaller drop flags more pixels). Set `DROP_DB` back to 3.
+5. Look at `A: Flooded area (wet season)` (on by default) inside `A: Floodplain zone (Part A river)`. Read `A: Flooded area in the Part A zone (ha)` and **record** it for your group poster. **Check:** it is smaller than the Part A river's zone area in `B1: Floodplain zones (km²) — note shared zones` × 100 (km² → ha).
+6. Set `DROP_DB` to 2, then 4 (block `Sentinel-1 flood-mapping settings`, below `POSTER SETTINGS`), run each time and **record** the flooded area. **Check:** the area with `DROP_DB = 2` is at least as large as with 3, and with 3 at least as large as with 4 (a smaller drop flags more pixels). Set `DROP_DB` back to 3.
 7. **(assessment work: can be finished after class)** Set `USE_MY_TILE = true` and run: Part A now maps your focal system's zone. You may set `PART_A_YEAR` to a survey year of your river (see the `Year` values in `B2: River × year table with floodplain metrics`), from 2016 to 2022. Repeat steps 2–5 and record the results with the river and years printed.
 
 **Part B – Eight rivers, 2009–2022.**
 
-Part B runs the same flood map for every record but at **30 m** (to keep 46 records × large zones fast), with a January–April wet season and a September–October baseline of the year before. At 30 m the 3 × 3 boxcar spans about 90 m, and the "at least 8 connected pixels" rule means at least 8 × 30 m pixels (0.72 ha) instead of 0.08 ha at 10 m. So Part B areas are not directly comparable with Part A.
+Part B runs the same flood map for every record but at **30 m** (to keep 46 records × large zones fast), with a January–April wet season and a September–October baseline of the year before. At 30 m the 3 × 3 boxcar spans about 90 m and the 8-pixel minimum patch is 0.72 ha (0.08 ha at 10 m), so Part B areas are not directly comparable with Part A.
 
 1. **B1 – Floodplain zones.** Tick `B1: All floodplain zones`. **Record** the zone areas from `B1: Floodplain zones (km²) — note shared zones`. Liverpool/Tomkinson and Blyth/Cadell share a zone; note what that means for the analysis.
 2. **B2 – Build the river × year table.** Expand `B2: River × year table with floodplain metrics`. Each record has `metric_year`, `zone_km2`, `jrc_seasonal_ha` and `s1_peak_ha`. **Check:** `metric_year` = `Year` − `LAG_YEARS`; `jrc_seasonal_ha` is empty only for metric years after 2021; `s1_peak_ha` is empty for metric years before 2016.
@@ -110,7 +110,7 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
 5. **B4 – Optical vs SAR.** Look at the chart `JRC seasonal water vs Sentinel-1 peak inundation (2016–2021)`, which shows the records that have both metrics.
 6. **Your focal river system (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and run. **Check:** `Running on` shows `my focal river system:` with your `MY_CROC_RIVER`, and `Focal river system` lists its rivers (two for Liverpool or Blyth). **Record** the focal lines of B3 (steps 4.2–4.3). The all-river lines do not change.
 
-**Group poster (Sessions 3–4, presented Tue 10 Nov).** Each poster group tests one factor. All settings are in the script section `POSTER SETTINGS (P1–P4)`. Record every number with the settings used. Keep `USE_MY_TILE = false` for the poster.
+**Group poster (made in Session 4, presented Tue 10 Nov).** Each poster group tests one factor. All settings are in the script section `POSTER SETTINGS (P1–P4)`. Record every number with the settings used. Keep `USE_MY_TILE = false` for the poster.
 
 - **P1 – Floodplain zone design.**
   1. Run with `ZONE_TYPE = 'hull'` (default), then `'polygons'` (the flooded polygons themselves), then `'buffer'` (the polygons plus `BUFFER_M = 1000` m). `'polygons'` and `'buffer'` take longer; if a run times out, use step 3 of Part B for that setting.
@@ -119,7 +119,7 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
 - **P2 – JRC vs Sentinel-1 as the predictor.** Default settings. Compare `B3: All rivers, JRC` with `B3: All rivers, Sentinel-1`, and use the B4 chart. **Check:** note the different n: JRC covers metric years to 2021, Sentinel-1 from 2016.
 - **P3 – Between-river vs within-river relationships.**
   1. Compare `B3: All rivers, JRC` (between rivers) with `B3: Focal system only, JRC` (within the Adelaide over time). To look at another system in class, replace `'Adelaide'` in the line `var FOCAL = ...` with `'Mary'` or `'Daly'` (keep the quotes) and run again.
-  2. River fixed effects need a multiple regression, which this script does not fit. Use the exported CSV (Part B step 3) in R or Python:
+  2. River fixed effects (a separate intercept for each river) need a multiple regression, which this script does not fit. Use the exported CSV (Part B step 3) in R or Python:
       - **R:** `d <- read.csv("Prac09_croc_floodplain_table_hull_lag0_example.csv")`, then `d <- subset(d, !is.na(jrc_seasonal_ha))`, `summary(lm(Biomass_km ~ jrc_seasonal_ha, d))` (pooled) and `summary(lm(Biomass_km ~ jrc_seasonal_ha + River, d))` (river fixed effects).
       - **Python:** `import pandas as pd, statsmodels.formula.api as smf`, `d = pd.read_csv("Prac09_croc_floodplain_table_hull_lag0_example.csv").dropna(subset=["jrc_seasonal_ha"])`, then `print(smf.ols("Biomass_km ~ jrc_seasonal_ha", d).fit().summary())` (pooled) and `print(smf.ols("Biomass_km ~ jrc_seasonal_ha + C(River)", d).fit().summary())` (river fixed effects).
       - **Check:** the pooled slope equals the `scale` of `B3: All rivers, JRC` (same records, same least-squares fit).
@@ -221,7 +221,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   (4) Read the Console (tables, charts and regression results), turn layers on/off in the Map's Layers list,
  *       and start the table exports in the Tasks tab.
  *   (5) Faster re-runs: run the Prac09_table_... export to an asset once (Tasks tab), then set
- *       TABLE_SOURCE = 'asset' in section 0. B3 and B4 then load that table instead of recomputing it.
+ *       TABLE_SOURCE = 'asset' in POSTER SETTINGS. B3 and B4 then load that table instead of recomputing it.
  *
  * WHAT YOU WILL SEE:
  *   Map (Part A): flooded-area polygons and floodplain zone of the Part A river; VH baseline, wet season and change
@@ -268,7 +268,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -304,7 +304,7 @@ var FOCAL = USE_MY_TILE ? MY_CROC_RIVER : 'Adelaide';
 // Part A year Y: dry-season baseline = Sep–Oct of Y − 1; wet season = Feb–Mar of Y. 2019 is a survey year in the
 // table. You may change it to another survey year from 2016 to 2022 (Sentinel-1 is used from 2016).
 var PART_A_YEAR = 2019;
-print('Running on', USE_MY_TILE ? 'my focal river system: ' + FOCAL : 'teaching example: Adelaide River');
+print('Running on', USE_MY_TILE ? 'my focal river system: ' + FOCAL : 'teaching example: ' + FOCAL + ' River');
 
 // ---------- 0 Parameters: EDIT ROOT ----------
 // The ONLY line you must edit is ROOT. Every asset path below is built as ROOT + asset name, so if ROOT is wrong

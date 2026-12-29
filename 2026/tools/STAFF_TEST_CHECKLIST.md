@@ -28,15 +28,17 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] `prac04a`: draw FeatureCollections `tree` and `water` (property `class`), set `USE_MY_POLYGONS = true`: `Training labels from` says polygons; all four accuracy blocks print 7 × 7 matrices.
 - [ ] Code Editor UI labels used on the Prac 04/13 pages still match: Geometry Imports, + new layer, gear icon, Import as FeatureCollection, + Property, Draw a shape.
 - [ ] `prac04b` (defaults): both metric dictionaries include `mean_Shannon_H` (0–1.95), no time-out; then `LC_SOURCE = 'my_prac04_map'` with the asset from the step above.
-- [ ] `prac05a`: training points per class ≤ 300; purity filter does not time out; matrix 7 × 7; table draws; `Column total` row_total ≈ classified area ≈ tile area; persistence + gross change = 100; CSV has 9 columns in order.
+- [ ] `prac04a` (true + `USE_MY_POLYGONS = true`): task `Prac04a_my_polygons_asset` appears; run it; the asset `prac04_my_polygons` has one feature per polygon with `class` 0–6.
+- [ ] `prac05a` with `USE_MY_TRAINING = true` and that asset's Table ID: `Training data from` names the asset; polygons-per-class line matches; points per class > 0 for every drawn class; 7 × 7 hold-out matrix prints. With the placeholder ID still containing YOUR_PROJECT: the ⚠ line prints and WorldCover is used.
+- [ ] `prac05a` (default): training points per class ≤ 300; purity filter does not time out; matrix 7 × 7; table draws; `Column total` row_total ≈ classified area ≈ tile area; persistence + gross change = 100; CSV has 9 columns in order.
 - [ ] `prac05b` (true): `Bi-temporal years` = prac05a AT1 years; probe chart draws; the 4-band export (now `.toFloat()`) completes; run `Prac05b_CCDC_asset_mytile`, then set `CCDC_ASSET` and check the CCDC layers draw.
 
 ## Prac 06–08
-- [ ] `prac06` (true): Hansen years 2019–2023; composites 2018–2024; every scene count > 0; `Study area (ha)` ≈ 40,000; the two `B: Share (%)` lines add to 100; `B: 10 largest patches` lon ≈ 130–133, lat ≈ −13 to −16. With false: note whether patch statistics time out.
+- [ ] `prac06`: Hansen v1.12 (`global_forest_change_2024_v1_12`) loads; teaching example loss years 2001–2024. With true, test one student with MY_CLEARING_START 2019 and one with 2020: Hansen years = START…START+4; composites START−1…START+5 (2025 composite must have scenes); every scene count > 0; `Study area (ha)` ≈ 40,000; the two `B: Share (%)` lines add to 100; `B: 10 largest patches` lon ≈ 130–133, lat ≈ −13 to −16. With false: note whether patch statistics time out.
 - [ ] `prac07a` (true): fire year 2019 or 2020; `Pre / post check` OK; `4b: Sentinel-2 scenes per window` prints 4 counts; if any is 0, agreement/kappa prints the "not computed" message, not an error.
 - [ ] `prac07b` (true): `Years analysed` = MY_FIRE_START … +9 (ends 2019/2020); fire-regime summary percentages 0–100; FireCCI chart ends at END.
 - [ ] `prac08a`: `JRC no-data area per year (km²)` has one bar per year 1984–2021.
-- [ ] `prac08b` (true): dates 2022-09-01/2022-11-01 and 2023-02-01/2023-04-01; both image counts ≥ 1; pulse chart not empty. With false: one-orbit pulse chart still shows the Feb–Mar 2023 dip.
+- [ ] `prac08b` (true): for MY_CLEARING_START 2019, dates 2022-09-01/2022-11-01 and 2023-02-01/2023-04-01 (for 2020, one year later); both image counts ≥ 1; pulse chart not empty. With false: one-orbit pulse chart still shows the Feb–Mar 2023 dip.
 
 ## Prac 09–10 (needs the Learnline files uploaded as assets; keep them private)
 - [ ] `prac09` defaults: `A: Sentinel-1 scenes (baseline, wet season)` both > 0; `B2: Year data type` not String; `B2: Croc records (expect 46)` = 46; task `Prac09_table_hull_lag0_example_to_asset` completes; then `TABLE_SOURCE = 'asset'` and B3/B4 print.

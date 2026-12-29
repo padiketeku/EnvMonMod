@@ -41,26 +41,27 @@ Typical uses are clustering, few-shot classification, similarity search, change 
 
 ## 2. Practical activities
 
-**Settings.** The `RUN ON` section holds the only settings you need. `USE_MY_TILE = false` runs the teaching example (a rectangle over Darwin–Palmerston–Howard Springs) with `TEACH_YEAR_A = 2018` and `TEACH_YEAR_B = 2024`. With `USE_MY_TILE = true` the script runs on your 20 km Daly tile and uses your AlphaEarth years from MY ALLOCATION (`MY_ALPHA_PAIR`): `YEAR_A` is the earlier year and `YEAR_B` the later one. The embeddings, the Sentinel-2 baseline (section 4) and the change map all follow these years. The Sentinel-2 baseline uses `YEAR_B`, which must be 2019–2024 (Earth Engine's Sentinel-2 surface reflectance is not yet global for 2017–2018); all AlphaEarth year pairs satisfy this.
+**Settings.** In the `RUN ON` section, `USE_MY_TILE = false` runs the teaching example (a rectangle over Darwin–Palmerston–Howard Springs) with `TEACH_YEAR_A = 2018` and `TEACH_YEAR_B = 2024`; `true` runs on your 20 km Daly tile with your AlphaEarth years (`MY_ALPHA_PAIR`). `YEAR_A` is the earlier year and `YEAR_B` the later one; the embeddings, the Sentinel-2 baseline (section 4, `YEAR_B`, which must be 2019–2024; all AlphaEarth year pairs satisfy this) and the change map follow these years.
 
 **Known limitation.** The labels and the cluster check use ESA WorldCover v200, which is a single 2021 map. It is used whatever `YEAR_A` and `YEAR_B` are, so where land cover changed between 2021 and `YEAR_B` the reference itself is out of date. Say so when you report accuracies.
 
 **Activity 13.1 – Validate AlphaEarth in the teaching example.**
 
-1. Leave `USE_MY_TILE = false` and click **Run** (the learning curve trains 10 classifiers: allow a minute or two). Read `Running on` (`teaching example: Darwin–Palmerston–Howard Springs`) and `Years: YEAR_A (baseline), YEAR_B (later)` (2018, 2024).
-   - Check: `Embedding bands` lists 64 names, `A00` to `A63`.
-2. **Explore.** Turn on `1: Embedding 2024 (3 axes as RGB)`. With the **Inspector**, click a mangrove, the Darwin CBD and savanna, and compare a few of the 64 values. Record what you see.
-3. **Cluster.** Turn on `2: k-means clusters (K=8)`. Open `2: Cluster × WorldCover class counts` and read it with `2: WorldCover class key (code: name)` beside it (each cluster shows how many sample pixels fell in each WorldCover code). Record which WorldCover classes each cluster mostly matches, and which classes split or merge.
-   - Check: the clusters are numbered 0–7 (K = 8), and the WorldCover codes in the table all appear in the key.
-4. **Few-shot classification.** Read `3: Sentinel-2 scenes in the May–Sep 2024 composite (must be > 0)` (record it), then the chart `3: Overall accuracy vs number of training labels per class`. Record the accuracies of `embeddings_kNN` and `s2_RF` at 5, 10, 25, 50 and 100 labels per class. Turn on `3: Few-shot map (25 labels/class, embeddings)`.
-   - Check: the scene count is above 0 (if it is 0 the Sentinel-2 baseline is empty and `s2_RF` is not valid); every accuracy is between 0 and 1.
-5. **Similarity search.** Edit `refPoint` (section `5 Similarity search (activity step 4)`) to a feature of interest, e.g. a mango orchard, a solar farm or a mangrove stand: find it on the satellite basemap, click it with the Inspector, and copy its longitude and latitude into `ee.Geometry.Point([longitude, latitude])`. Click **Run** and turn on `4: Similarity to reference point`, `4: Pixels with similarity > 0.9` and `4: Reference point`. Record what it finds and what it misses; try a threshold other than 0.9.
-   - Check: pixels at the reference point itself are bright (close to 1) in `4: Similarity to reference point`, because the reference vector is the average of those pixels.
-6. **Change detection.** Turn on `5: Embedding similarity 2018 vs 2024` and `5: Changed (dot < 0.7)`. Read `5: New built-up 2018→2024 (DW), ha, split by embedding change flag (1 = detected)` and `5: AREA (ha)`. Open `groups`: record the `sum` (ha) of the group with `embedding_changed` = 1 (new built-up land the embedding detected) and of the group with `embedding_changed` = 0 (missed), and the fraction detected = detected ÷ (detected + missed). The comparison is with Dynamic World new built-up land only.
-   - Check: detected + missed is smaller than `5: AREA (ha)`.
-7. Start `Prac13_learning_curve_example` and `Prac13_embedding_change_example` in the **Tasks** tab if you want the files.
+Map and Console labels start with the step number below (`1:` … `5:`), and each script section names its step.
 
-**Activity 13.2 – Group poster: validate against your own points.** The accuracies in step 4 are measured against WorldCover, the same map the training labels came from. Your group checks the few-shot map against points you digitise yourselves.
+1. **Run and explore.** Leave `USE_MY_TILE = false` and click **Run** (the learning curve trains 10 classifiers: allow a minute or two). Read `Running on` (`teaching example: Darwin–Palmerston–Howard Springs`) and `Years: YEAR_A (baseline), YEAR_B (later)` (2018, 2024). Turn on `1: Embedding 2024 (3 axes as RGB)`. With the **Inspector**, click a mangrove, the Darwin CBD and savanna, and compare a few of the 64 values. Record what you see.
+   - Check: `Embedding bands` lists 64 names, `A00` to `A63`.
+2. **Cluster.** Turn on `2: k-means clusters (K=8)`. Open `2: Cluster × WorldCover class counts` and read it with `2: WorldCover class key (code: name)` beside it (each cluster shows how many sample pixels fell in each WorldCover code). Record which WorldCover classes each cluster mostly matches, and which classes split or merge.
+   - Check: the clusters are numbered 0–7 (K = 8), and the WorldCover codes in the table all appear in the key.
+3. **Few-shot classification** (training with only a few labels per class). Read `3: Sentinel-2 scenes in the May–Sep 2024 composite (must be > 0)` (record it), then the chart `3: Overall accuracy vs number of training labels per class`. Record the accuracies of `embeddings_kNN` (embeddings + k-nearest-neighbour) and `s2_RF` (Sentinel-2 + Random Forest) at 5, 10, 25, 50 and 100 labels per class. Turn on `3: Few-shot map (25 labels/class, embeddings)`.
+   - Check: the scene count is above 0 (if it is 0 the Sentinel-2 baseline is empty and `s2_RF` is not valid); every accuracy is between 0 and 1.
+4. **Similarity search.** Edit `refPoint` (section `5 Similarity search (activity step 4)`) to a feature of interest, e.g. a mango orchard, a solar farm or a mangrove stand: find it on the satellite basemap, click it with the Inspector, and copy its longitude and latitude into `ee.Geometry.Point([longitude, latitude])`. Click **Run** and turn on `4: Similarity to reference point`, `4: Pixels with similarity > 0.9` and `4: Reference point`. Record what it finds and what it misses; try a threshold other than 0.9.
+   - Check: pixels at the reference point itself are bright (close to 1) in `4: Similarity to reference point`, because the reference vector is the average of those pixels.
+5. **Change detection.** Turn on `5: Embedding similarity 2018 vs 2024` and `5: Changed (dot < 0.7)`. Read `5: New built-up 2018→2024 (DW), ha, split by embedding change flag (1 = detected)` and `5: AREA (ha)`. Open `groups`: record the `sum` (ha) of the group with `embedding_changed` = 1 (new built-up land the embedding detected) and of the group with `embedding_changed` = 0 (missed), and the fraction detected = detected ÷ (detected + missed). The comparison is with Dynamic World new built-up land only.
+   - Check: detected + missed is smaller than `5: AREA (ha)`.
+6. Start `Prac13_learning_curve_example` and `Prac13_embedding_change_example` in the **Tasks** tab if you want the files.
+
+**Activity 13.2 – Group poster: validate against your own points.** The accuracies in Activity 13.1 step 3 are measured against WorldCover, the same map the training labels came from. Your group checks the few-shot map against points you digitise yourselves.
 
 1. On the satellite basemap, hover over **Geometry Imports** (top left of the map) and click **+ new layer**. Choose the point tool (the placemark icon) and click about 20 points of one class inside the red `AREA outline`, on places where you are confident of the land cover.
 2. Click the settings (gear) icon next to the layer. Import it as a **FeatureCollection** (properties can only be added to a Feature or FeatureCollection import), add a property in the same dialog named `class` and give it the class number as a number: 0 trees/mangrove, 1 grass/shrub/wetland, 2 cropland, 3 built, 4 bare, 5 water. Rename the layer, e.g. `pts_trees`, and click **OK**.
@@ -73,12 +74,12 @@ Typical uses are clustering, few-shot classification, similarity search, change 
 **Activity 13.3 – Your tile** (assessment work: can be finished after class).
 
 1. Set `USE_MY_TILE = true` and click **Run**. Check that `Running on` shows your tile ID (the same as in prac00) and that `Years: YEAR_A (baseline), YEAR_B (later)` shows your AlphaEarth years (the same as in prac00).
-2. Repeat step 3 (clusters, with the class key) and step 6 (change detection) of Activity 13.1 for your tile, and record every number. The layer and Console names now contain your years.
+2. Repeat step 2 (clusters, with the class key) and step 5 (change detection) of Activity 13.1 for your tile, and record every number. The layer and Console names now contain your years.
    - Check: `5: AREA (ha)` is about 40,000 ha (a 20 km tile is 400 km²), and `3: Sentinel-2 scenes in the May–Sep … composite (must be > 0)` is above 0.
    - In a 20 km tile some classes may be rare or absent, so the learning curve can be based on few test points per class.
 3. Compare the change map with your Prac 05 transition matrix or Prac 06 clearing patches, and note where they agree and disagree. The exports are now `Prac13_learning_curve_mytile` and `Prac13_embedding_change_mytile`.
 
-> **Reading link (notes 3.2 and 1.1, Randin et al. 2020 and Foody 2023).** The few-shot and similarity steps (Activity 13.1, steps 4–5) test what Foody calls the promise of artificial intelligence. The learning curves show how accurate the embeddings are; Randin et al.'s emphasis on process-based predictors reminds you to ask what an embedding axis means. In your group poster (Activity 13.2), report both accuracy and interpretability.
+> **Reading link (notes 3.2 and 1.1).** The few-shot and similarity steps (Activity 13.1, steps 3–4) test what Foody calls the promise of artificial intelligence. The learning curves show how accurate the embeddings are; Randin et al.'s process-based predictors remind you to ask what an embedding axis means.
 
 **Key code** (copied from [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js), sections `RUN ON` and `6 Change detection: dot product between years (activity step 5)`; run the full script for the complete workflow):
 
@@ -132,7 +133,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Dataset: GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL — 64-band (A00–A63) unit-length embeddings, 10 m, annual 2017–2024,
  * produced by the AlphaEarth Foundations model from optical, SAR, lidar, climate and other inputs
  * (Brown et al. 2025, arXiv:2507.22291).
- * Activities: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
+ * Steps of Activity 13.1: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
  * (4) similarity search, (5) change detection — each VALIDATED against independent references.
  * Run entirely in the GEE Code Editor.
  *
@@ -200,7 +201,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -257,7 +258,7 @@ Map.centerObject(AREA, USE_MY_TILE ? 12 : 11);
 Map.addLayer(ee.FeatureCollection(AREA).style({color: 'red', fillColor: '00000000', width: 2}), {}, 'AREA outline');
 
 // ---------- 2 Data (activity step 1: explore) ----------
-// Activity 1 (explore): load one year of embeddings. The collection is stored as tiles, one per area per year.
+// Step 1 (explore): load one year of embeddings. The collection is stored as tiles, one per area per year.
 var emb = ee.ImageCollection('GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL');
 // embYear(): all tiles for year y (1 Jan to 1 Jan next year; end date exclusive) over AREA, joined by mosaic().
 function embYear(y) {
@@ -271,7 +272,7 @@ Map.addLayer(e, {bands: ['A01', 'A16', 'A09'], min: -0.3, max: 0.3}, '1: Embeddi
 // Q: The axes have no physical meaning (unlike bands). What does colour similarity mean here?
 
 // ---------- 3 Unsupervised clustering (activity step 2) ----------
-// Activity 2: group pixels with similar embeddings into K clusters WITHOUT any labels (k-means), then check
+// Step 2: group pixels with similar embeddings into K clusters WITHOUT any labels (k-means), then check
 // what the clusters correspond to in an independent land-cover map.
 var K = 8;   // number of clusters — a starting value, test others
 // sample(): 5,000 random pixels at 10 m (seed 1 = repeatable) to train the clusterer.
@@ -296,7 +297,7 @@ print('2: WorldCover class key (code: name)', ee.Dictionary({
   '90': 'Herbaceous wetland', '95': 'Mangroves', '100': 'Moss and lichen'}));
 
 // ---------- 4 Few-shot classification: embeddings vs Sentinel-2 spectral baseline (activity step 3) ----------
-// Activity 3: how many labels does each approach need? Train with 5 to 100 labels per class and compare
+// Step 3: how many labels does each approach need? Train with 5 to 100 labels per class and compare
 // embeddings + k-nearest-neighbour (kNN) against Sentinel-2 bands + Random Forest on the same test set.
 // Labels: WorldCover 2021 merged to 6 classes (teaching labels — section 4b tests against your own points)
 // remap(from, to): WorldCover codes 10 tree, 20 shrub, 30 grass, 40 crop, 50 built, 60 bare, 80 water,
@@ -378,7 +379,7 @@ if (USE_MY_POINTS && MY_POINT_LAYERS.length > 0) {
 }
 
 // ---------- 5 Similarity search (activity step 4) ----------
-// Activity 4: find all pixels whose embedding points in nearly the same direction as a reference location's.
+// Step 4: find all pixels whose embedding points in nearly the same direction as a reference location's.
 // Click-free version: a reference pixel (edit the point — e.g. a mango orchard, a solar farm, a mangrove stand).
 // With USE_MY_TILE = true the default reference is the centre of your tile; replace it with
 // ee.Geometry.Point([longitude, latitude]) inside your tile to search for a feature of your choice.
@@ -396,7 +397,7 @@ Map.addLayer(similarity.gt(0.9).selfMask(), {palette: 'magenta'}, '4: Pixels wit
 Map.addLayer(refPoint, {color: 'cyan'}, '4: Reference point', false);
 
 // ---------- 6 Change detection: dot product between years (activity step 5) ----------
-// Activity 5: the same pixel in two years. A dot product near 1 = the embedding barely changed; low = something changed.
+// Step 5: the same pixel in two years. A dot product near 1 = the embedding barely changed; low = something changed.
 var eA = embYear(YEAR_A);
 var change = eA.multiply(e).reduce('sum').rename('dot_' + YEAR_A + '_' + YEAR_B);   // 1 = unchanged, low = changed
 Map.addLayer(change, {min: 0.3, max: 1, palette: ['red', 'orange', 'white']}, '5: Embedding similarity ' + YEAR_A + ' vs ' + YEAR_B);

@@ -7,7 +7,7 @@
 > **Before you start.**
 >
 > 1. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
-> 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history is assessment evidence).
+> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history is assessment evidence.
 > 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
 > 4. Both scripts have a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). Leave it `false` for the class example; set it to `true` for your own tile (AT3 work).
 
@@ -50,7 +50,7 @@ S counts increases minus decreases across all pairs of years, Z tests whether th
 **NT caveats.**
 
 - Wet-season cloud leaves gaps, so harmonic fits rely on uneven sampling.
-- Rainfall variability can masquerade as trend. RESTREND separates the climate-driven part of the signal from other drivers, and Prac 03 provides the rainfall data.
+- Rainfall variability can masquerade as trend. RESTREND (residual trend analysis) separates the climate-driven part of the signal from other drivers, and Prac 03 provides the rainfall data.
 - Annual fires cause short-lived NDVI drops, which affect means but rarely long-term trends.
 
 ## 2. Practical activities
@@ -60,20 +60,20 @@ Keep a **results log** open while you work. Every "Record" step says what to cop
 **Activity 2.1 – Trends (`prac02a`, Session 2).**
 
 1. Open `prac02a`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and click **Run** (the NT-wide calculation can take a minute or two). **Check:** the Console prints `Running on` followed by `teaching example: whole Northern Territory`.
-2. The script builds annual mean NDVI (MOD13A3) for 2001–2024 and computes Sen's slope, the Mann–Kendall S statistic, Z, p-value and Kendall's tau in every 1 km pixel. Turn on `"Sen's slope (NDVI/yr), all pixels"` and `'Mann–Kendall p-value'`, then compare them with `"Sen's slope where p < 0.05"` (on by default; the name shows the value of `ALPHA`).
+2. The script computes Sen's slope, Mann–Kendall S, Z and p, and Kendall's tau for annual mean NDVI (MOD13A3, 2001–2024) in every 1 km pixel. Turn on `"Sen's slope (NDVI/yr), all pixels"` and `'Mann–Kendall p-value'`, then compare them with `"Sen's slope where p < 0.05"` (on by default; the name shows the value of `ALPHA`).
 3. Console: record `Size of AREA (km²)`, `Area with significant greening (km²)` and `Area with significant browning (km²)`. **Check:** greening + browning is less than `Size of AREA (km²)`.
 4. Console: chart `Annual NDVI at probe` (a Douglas–Daly pixel) and `Probe: Sen slope / tau / p`. Record slope, tau and p. **Check:** p lies between 0 and 1 and tau between −1 and 1. Click any other pixel on the map to get a `Clicked pixel: Sen slope / tau / p` line and a chart for it.
-5. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. Everything is now clipped to your tile: the map layers, the two area totals, the probe (now the centre of your tile) and the export. Record `AT3 focus year (MY_AT3_YEAR)`, `Size of AREA (km²)`, `Area with significant greening (km²)`, `Area with significant browning (km²)` and the probe's slope, tau and p. Read the value for your focus year on the chart `Annual NDVI, mean of my tile`. Click two or three pixels inside `'AREA outline'` to compare trends within the tile. In the Tasks tab click **RUN** next to `Prac02a_NDVI_trend_mytile`. **Check:** `Size of AREA (km²)` is close to 400 (a 20 km × 20 km tile), and greening + browning is not more than that.
+5. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The map layers, area totals, probe (now your tile's centre) and export now use your tile. Record `AT3 focus year (MY_AT3_YEAR)`, `Size of AREA (km²)`, `Area with significant greening (km²)`, `Area with significant browning (km²)` and the probe's slope, tau and p. Read the value for your focus year on the chart `Annual NDVI, mean of my tile`. Click two or three pixels inside `'AREA outline'` to compare trends within the tile. In the Tasks tab click **RUN** next to `Prac02a_NDVI_trend_mytile`. **Check:** `Size of AREA (km²)` is close to 400 (a 20 km × 20 km tile), and greening + browning is not more than that.
 
-> **Reading link (notes 1.3, Skidmore et al. 2021).** In steps 2–5 of Activity 2.1 you map where NDVI is greening or browning. Use discussion question 3 in the notes: is greening in your tile evidence of better biodiversity condition, or could it be woody thickening, invasive grasses or a run of wet years (Prac 03)?
+> **Reading link (notes 1.3, Skidmore et al. 2021).** Activity 2.1 maps where NDVI is greening or browning. Use discussion question 3 in the notes: is greening in your tile evidence of better biodiversity condition, or could it be woody thickening, invasive grasses or a run of wet years (Prac 03)?
 
 **Activity 2.2 – Seasonality (`prac02b`, Session 3).**
 
-1. Open `prac02b`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and `HARMONICS = 1`, and click **Run**. The script fits a first-order harmonic model to Landsat 8/9 NDVI (2014–2024) around the Darwin hinterland. **Check:** the Console prints `Running on` followed by `teaching example: Darwin hinterland`.
-2. Map: turn on `'Seasonality (hue = peak timing, sat = amplitude, value = constant term)'`, `'Amplitude'`, `'Day of year of peak NDVI'`, `'Linear trend term (NDVI/yr)'` and `'Regression RMSE (NDVI units)'`. The constant term is the level of the fitted trend line on 1 January 2014 (t = 0), not the mean NDVI of the period.
-3. Console: the three charts `Howard Springs savanna: observed vs harmonic fit`, `Adelaide River floodplain: observed vs harmonic fit` and `Mixed rural blocks: observed vs harmonic fit`. Record which site has the largest seasonal swing. Record the number printed after `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 1`.
+1. Open `prac02b`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and `HARMONICS = 1` (section 1), and click **Run**. The script fits a first-order harmonic model to Landsat 8/9 NDVI (2014–2024) around the Darwin hinterland. **Check:** the Console prints `Running on` followed by `teaching example: Darwin hinterland`.
+2. Map: `'Seasonality (hue = peak timing, sat = amplitude, value = constant term)'` is on. View `'Amplitude'`, `'Day of year of peak NDVI'`, `'Linear trend term (NDVI/yr)'` and `'Regression RMSE (NDVI units)'` one at a time (layers cover each other, so untick the others). The constant term is the level of the fitted trend line on 1 January 2014 (t = 0), not the mean NDVI of the period.
+3. Console: the three charts `Howard Springs savanna: observed vs harmonic fit`, `Adelaide River floodplain: observed vs harmonic fit` and `Mixed rural blocks: observed vs harmonic fit`. Record which site has the largest seasonal swing, and the number printed after `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 1`.
    Then set `HARMONICS = 2` and click **Run** again. Record the number after `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 2` and compare it with the HARMONICS = 1 value; look at where `'Regression RMSE (NDVI units)'` changed. **Check:** RMSE values are 0 or more; `'Day of year of peak NDVI'` values lie between 0 and 366 (the script wraps them into one year).
-4. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` (and `HARMONICS` back to the value you will report) and click **Run**. The model is fitted inside `'AREA outline'` and the Console shows `My tile centre: observed vs harmonic fit`. To compare land covers, switch the basemap to **Satellite**, pick two different land covers inside the outline (for example woodland and a cleared paddock or floodplain), and click once on each. Each click prints a chart `Clicked <lon>, <lat>: observed vs harmonic fit` and a line `Clicked <lon>, <lat>: amplitude / peak_doy / rmse`. Record the land cover, lon/lat, amplitude and peak_doy for each, and the tile's mean RMSE. In the Tasks tab click **RUN** next to `Prac02b_harmonic_coefs_mytile`. **Check:** each clicked point lies inside `'AREA outline'` (outside it the chart is empty).
+4. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` (and `HARMONICS` back to the value you will report) and click **Run**. The model is fitted inside `'AREA outline'` and the Console shows `My tile centre: observed vs harmonic fit`. To compare land covers, switch the basemap to **Satellite** (untick the result layers to see it) and click once on each of two different land covers inside the outline (for example woodland and a cleared paddock or floodplain). Each click prints a chart and a line `Clicked <lon>, <lat>: amplitude / peak_doy / rmse`. Record the land cover, lon/lat, amplitude and peak_doy for each, and the tile's mean RMSE. In the Tasks tab click **RUN** next to `Prac02b_harmonic_coefs_mytile`. **Check:** each clicked point lies inside `'AREA outline'` (outside it the chart is empty).
 
 > **Reading link (notes 1.3, Skidmore et al. 2021).** Amplitude and day of peak greenness (Activity 2.2) are phenology metrics, part of the ecosystem function class. Differences between land covers in step 4 are the kind of functional signal satellites capture well.
 
@@ -99,7 +99,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 **Extension (ENV506)**
 
-> **ENV506 cohort only: ready-made challenge scripts.** The ENV506 challenges below come as complete code at the end of the script `prac02a`, inside blocks headed `ENV506 COHORT ONLY`. To run one, delete its `/* ENV506-… START` line and its `ENV506-… END */` line, then click Run. The blocks use the same area as the main script: set `USE_MY_TILE = true` at the top and they run on your tile; lines marked `EDIT` are optional settings. ENV306 students: leave these blocks commented out; they do not affect the rest of the script. Your marks come from interpreting the charts, tables and maps, not from the code.
+> **ENV506 cohort only: ready-made challenge scripts.** The ENV506 challenges below come as complete code at the end of the script `prac02a`, inside blocks headed `ENV506 COHORT ONLY`. To run one, delete its `/* ENV506-… START` line and its `ENV506-… END */` line, then click Run. The blocks use the same area as the main script: set `USE_MY_TILE = true` in the `RUN ON` block and they run on your tile; lines marked `EDIT` are optional settings. ENV306 students: leave these blocks commented out; they do not affect the rest of the script. Your marks come from interpreting the charts, tables and maps, not from the code.
 
 1. With about 1.4 million pixels, about 5 % will be "significant" by chance. Run **ENV506 challenge A** in `prac02a` (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.
 2. Run **ENV506 challenge B** in `prac02a` (RESTREND: the trend in NDVI residuals after removing rainfall) and compare it with the NDVI trend map. Where does a trend disappear, and where does it remain?
@@ -190,7 +190,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -529,7 +529,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',

@@ -64,7 +64,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -164,7 +164,9 @@ function annualS1(year) {
 // ---------- Activity 10.1 warm-up: log-ratio change between two dates ----------
 // Use ONE relative orbit so the look geometry is identical. The ratio is computed in linear units and shown in dB.
 // Take the relative orbit of the first YEAR_B dry-season scene, and keep only scenes from that orbit.
-var orbit = ee.Number(s1.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31)).first().get('relativeOrbitNumber_start'));
+// If YEAR_B has no dry-season scene, orbit is set to -1 (no such orbit): the counts below then print 0 instead of an error.
+var dryB = s1.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31));
+var orbit = ee.Number(ee.Algorithms.If(dryB.size().gt(0), dryB.first().get('relativeOrbitNumber_start'), -1));
 var s1o = s1.filter(ee.Filter.eq('relativeOrbitNumber_start', orbit)).select('VV');
 var s1oA = s1o.filterDate(ee.Date.fromYMD(YEAR_A, 5, 1), ee.Date.fromYMD(YEAR_A, 10, 31));
 var s1oB = s1o.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31));

@@ -13,7 +13,7 @@
 
 **Also available in:** Python [`prac10_urban_sprawl_sentinel1.py`](../alternatives/python/prac10_urban_sprawl_sentinel1.py) · R [`prac10_urban_sprawl_sentinel1.R`](../alternatives/r/prac10_urban_sprawl_sentinel1.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Map urban expansion with Sentinel-1 (class example Darwin–Palmerston, 2016 → 2024; for AT4 elective (d), your own site and years): a **log-ratio** change warm-up, then an annual built-up time series, growth rates, expansion types and validation against independent products.
+**Purpose.** Map urban expansion with Sentinel-1: a **log-ratio** change warm-up, then an annual built-up time series, growth rates, expansion types and validation against independent products.
 
 ## 1. Concept notes
 
@@ -43,7 +43,7 @@ Use one orbit pass and dry-season composites to reduce both.
 \text{Annual growth rate}=\frac{\ln(A_{t_2}/A_{t_1})}{t_2-t_1}\times 100\%
 ```
 
-**Years and sites in the script.** `YEAR_A` and `YEAR_B` are the first and last years: 2016 and 2024 in the class example, your `MY_URBAN_PAIR` with `USE_MY_TILE = true`. The study years `YEARS` are every second year from `YEAR_A`, plus `YEAR_B` and 2020 (the validation year: GHSL is published for 5-yearly epochs, and the script uses the 2020 epoch). The site rectangles are in `SITES` (section `1 Study area and years`). Darwin northern suburbs, Palmerston and Litchfield rural fringe are parts of the class-example area; Katherine, Alice Springs and Nhulunbuy are rectangles of about ±0.08° around **approximate** town centres, so always check that the outline covers the town.
+**Years and sites in the script.** `YEAR_A` and `YEAR_B` are the first and last years: 2016 and 2024 in the class example, your `MY_URBAN_PAIR` with `USE_MY_TILE = true`. The study years `YEARS` are every second year from `YEAR_A`, plus `YEAR_B` and 2020 (the validation year: GHSL, the Global Human Settlement Layer, is published for 5-yearly epochs, and the script uses the 2020 epoch). The site rectangles are in `SITES` (section `1 Study area and years`); Katherine, Alice Springs and Nhulunbuy are drawn around **approximate** town centres.
 
 ## 2. Practical activities
 
@@ -52,8 +52,8 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 **Activity 10.1 – Log-ratio warm-up (15 min).**
 
 1. Leave `USE_MY_TILE = false` and click **Run**. **Check:** `Running on` shows `teaching example: Darwin–Palmerston`, and `Years: YEAR_A, YEAR_B, study years (YEARS)` shows 2016, 2024 and the list 2016, 2018, 2020, 2022, 2024. The map opens on the satellite basemap with the yellow `Study area outline`.
-2. Read `10.1: relative orbit used` and `10.1: dry-season scenes in that orbit, YEAR_A and YEAR_B (both must be above 0)`. **Record** the orbit and both counts. **Check:** both counts are above 0 (the ratio needs a median for each year).
-3. In the Layers list tick `10.1: VV log ratio YEAR_B / YEAR_A (shown in dB)` (off by default). Red = brighter in `YEAR_B`, blue = darker. The ratio is of linear dry-season medians from one relative orbit, shown in dB.
+2. Read `10.1: relative orbit used` and `10.1: dry-season scenes in that orbit, YEAR_A and YEAR_B (both must be above 0)`. **Record** the orbit and both counts. **Check:** both counts are above 0 (the ratio needs a median for each year). If a count is 0 (orbit `-1` means no `YEAR_B` scene at all), the 10.1 layers are empty: record this, continue with Activity 10.2, and tell your tutor.
+3. In the Layers list tick `10.1: VV log ratio YEAR_B / YEAR_A (shown in dB)` (off by default). Red = brighter in `YEAR_B`, blue = darker (ratio of dry-season medians from one relative orbit).
 4. Tick `10.1: Brightening > RATIO_T_DB (candidate new build)` (off by default; `RATIO_T_DB = 3` dB, a linear ratio of 2.0). Zoom in on red patches and compare them with the satellite basemap. **Record** two places where brightening is new housing and one where it is not.
 
 **Activity 10.2 – Annual built-up mapping.**
@@ -64,9 +64,9 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 4. Read `Annual growth rate (%/yr)` and **record** it. **Check:** ln(last bar ÷ first bar) ÷ (`YEAR_B` − `YEAR_A`) × 100, worked out by hand from the chart, gives the same value.
 5. Look at `Built-up YEAR_A` (grey) and `New urban YEAR_A→YEAR_B: infill / edge / outlying` (orange infill, red edge, purple outlying). Read `New urban area by type (1 infill, 2 edge, 3 outlying), km²` and **record** the km² of each type (`type` 1, 2, 3; `sum` = km²). **Check:** the three types add up to about the last bar minus the first bar of the chart (new urban = built in `YEAR_B` but not in `YEAR_A`).
 6. Optional layers (off by default): `S1 YEAR_B (VV-VH-VV, dB)`, `Change composite: red = brighter in YEAR_B` and `GHSL built-up 2020 (validation)`.
-7. **Validation (2020).** Read the two lines that start `Agreement S1 2020 vs` (GHSL 2020 and Dynamic World 2020). Each lists `code` 0 (both say not built), 1 (reference only), 2 (Sentinel-1 only) and 3 (both say built) with its `sum` in km². **Record** them and the two `Overall agreement (%) S1 2020 vs` lines. **Worked formula:** overall agreement (%) = (km² of code 0 + km² of code 3) ÷ (km² of codes 0 + 1 + 2 + 3) × 100. **Check:** your hand calculation matches the printed percentage (to rounding). **Important:** agreement is computed on a 100 m grid (EPSG:3577), the grid of GHSL. Earth Engine then also computes the Sentinel-1 map, including its 10 m majority filter and patch rule, at 100 m. This is a defensible comparison with a 100 m product, but it is **not** a 10 m accuracy of the Sentinel-1 map. Codes 1 and 2 show omission and commission relative to each reference, which is not truth either.
-8. **Sensitivity.** Set `VV_T_DB` (section `3 Built-up classification`) to −6, then −10 dB, run each time and **record** the chart values and the growth rate. The script converts each to linear before comparing. **Check:** the bars with −10 dB are not lower than with −6 dB (a lower threshold lets more pixels pass the VV test). Set it back to −8.
-9. **Your site and years (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. **Check:** `Running on` shows your `MY_URBAN_SITE`, and `Years: YEAR_A, YEAR_B, study years (YEARS)` shows your `MY_URBAN_PAIR` and the study years. **Check on the satellite basemap that the yellow `Study area outline` covers the town or suburbs** (the town centres are approximate); if it does not, tell your tutor. Repeat steps 2–4 of 10.1 and steps 1–7 of 10.2 and record everything. In the **Tasks** tab click **RUN** next to `Prac10_urban_S1_mytile` (GeoTIFF: one `built_<year>` band per study year plus `expansion_type`, EPSG:3577, 10 m) and `Prac10_built_area_mytile` (CSV of km² per year).
+7. **Validation (2020).** Read the two lines that start `Agreement S1 2020 vs` (GHSL 2020 and Dynamic World 2020). Each lists `code` 0 (both say not built), 1 (reference only), 2 (Sentinel-1 only) and 3 (both say built) with its `sum` in km². **Record** them and the two `Overall agreement (%) S1 2020 vs` lines. **Worked formula:** overall agreement (%) = (km² of code 0 + km² of code 3) ÷ (km² of codes 0 + 1 + 2 + 3) × 100. **Check:** your hand calculation matches the printed percentage (to rounding). **Important:** agreement is computed on GHSL's 100 m grid (EPSG:3577), so Earth Engine also computes the Sentinel-1 map (majority filter and patch rule included) at 100 m. This is a defensible comparison with a 100 m product, but **not** a 10 m accuracy of the Sentinel-1 map. Codes 1 and 2 show omission and commission relative to each reference, which is not truth either.
+8. **Sensitivity.** Set `VV_T_DB` (section `3 Built-up classification`) to −6, then −10 dB, run each time and **record** the chart values and the growth rate. **Check:** the bars with −10 dB are not lower than with −6 dB (a lower threshold lets more pixels pass the VV test). Set it back to −8.
+9. **Your site and years (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. **Check:** `Running on` shows your `MY_URBAN_SITE`, and `Years: YEAR_A, YEAR_B, study years (YEARS)` shows your `MY_URBAN_PAIR` and the study years. **Check on the satellite basemap that the yellow `Study area outline` covers the town or suburbs**; if it does not, tell your tutor. Repeat steps 2–4 of 10.1 and steps 1–7 of 10.2 and record everything. In the **Tasks** tab click **RUN** next to `Prac10_urban_S1_mytile` (GeoTIFF: one `built_<year>` band per study year plus `expansion_type`, EPSG:3577, 10 m) and `Prac10_built_area_mytile` (CSV of km² per year).
 
 ## 3. Challenge questions (knowledge check)
 
@@ -106,7 +106,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac10_urban_sprawl_sentinel1.js</strong> (305 lines)</summary>
+<summary><strong>prac10_urban_sprawl_sentinel1.js</strong> (307 lines)</summary>
 
 ```javascript
 /**** Prac 10 — Urban sprawl detection with Sentinel-1 SAR
@@ -175,7 +175,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -275,7 +275,9 @@ function annualS1(year) {
 // ---------- Activity 10.1 warm-up: log-ratio change between two dates ----------
 // Use ONE relative orbit so the look geometry is identical. The ratio is computed in linear units and shown in dB.
 // Take the relative orbit of the first YEAR_B dry-season scene, and keep only scenes from that orbit.
-var orbit = ee.Number(s1.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31)).first().get('relativeOrbitNumber_start'));
+// If YEAR_B has no dry-season scene, orbit is set to -1 (no such orbit): the counts below then print 0 instead of an error.
+var dryB = s1.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31));
+var orbit = ee.Number(ee.Algorithms.If(dryB.size().gt(0), dryB.first().get('relativeOrbitNumber_start'), -1));
 var s1o = s1.filter(ee.Filter.eq('relativeOrbitNumber_start', orbit)).select('VV');
 var s1oA = s1o.filterDate(ee.Date.fromYMD(YEAR_A, 5, 1), ee.Date.fromYMD(YEAR_A, 10, 31));
 var s1oB = s1o.filterDate(ee.Date.fromYMD(YEAR_B, 5, 1), ee.Date.fromYMD(YEAR_B, 10, 31));

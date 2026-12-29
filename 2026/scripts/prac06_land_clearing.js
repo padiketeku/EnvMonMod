@@ -1,5 +1,5 @@
 /**** Prac 06 — Land clearing: historic and recent clearing in the Douglas–Daly (Northern Territory)
- * Part A: historic tree-cover loss (Hansen Global Forest Change, 2001–2023) + Landsat cross-check.
+ * Part A: historic tree-cover loss (Hansen Global Forest Change, 2001–2024) + Landsat cross-check.
  * Part B: annual clearing detection with Sentinel-2 dry-season composites → clearing patches
  *         (teaching example: composites 2018–2025, clearing detected 2019–2024; your tile: your clearing period).
  * Context: in the NT, clearing native vegetation generally needs approval — under the Planning Act 1999
@@ -31,7 +31,7 @@
  *     and a table of the 10 largest patches with centroid lon/lat.
  *
  * DATA:
- *   - Hansen Global Forest Change v1.11, UMD/hansen/global_forest_change_2023_v1_11, 30 m, 2000–2023.
+ *   - Hansen Global Forest Change v1.12, UMD/hansen/global_forest_change_2024_v1_12, 30 m, 2000–2024.
  *   - Landsat 5 C2 L2 (LANDSAT/LT05/C02/T1_L2) for 2005 and Landsat 8/9 C2 L2 (LANDSAT/LC08/C02/T1_L2,
  *     LANDSAT/LC09/C02/T1_L2) for 2023, 30 m, dry season May–Sep.
  *   - Sentinel-2 surface reflectance, COPERNICUS/S2_SR_HARMONIZED, 10 m (20 m for B11), Jun–Sep of each year in YEARS.
@@ -67,7 +67,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -101,13 +101,13 @@ var TEACHING_AREA = ee.Geometry.Rectangle([130.9, -14.2, 131.6, -13.6]);   // te
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Douglas–Daly box');
 // Years. Your AT4 clearing period is MY_CLEARING_START to MY_CLEARING_START + 4 (from MY ALLOCATION).
-//   Part A (Hansen): teaching example = all loss years 2001–2023; your tile = your clearing period only.
+//   Part A (Hansen): teaching example = all loss years 2001–2024; your tile = your clearing period only.
 //   Part B (Sentinel-2): clearing in year t needs the composite of year t − 1 (before) and year t + 1 (persistence),
 //   so the composites run from one year before to one year after the years you want detected.
 //   Teaching example: composites 2018–2025, clearing detected 2019–2024.
 //   Your tile: composites (MY_CLEARING_START − 1) to (MY_CLEARING_START + 5), clearing detected exactly in your period.
 var PERIOD_FIRST = USE_MY_TILE ? MY_CLEARING_START : 2001;       // first Hansen loss year summarised
-var PERIOD_LAST = USE_MY_TILE ? MY_CLEARING_START + 4 : 2023;    // last Hansen loss year summarised (v1.11 ends 2023)
+var PERIOD_LAST = USE_MY_TILE ? MY_CLEARING_START + 4 : 2024;    // last Hansen loss year summarised (v1.12 ends 2024)
 var YEARS = USE_MY_TILE ? rangeC(MY_CLEARING_START - 1, MY_CLEARING_START + 5) : rangeC(2018, 2025);   // S2 composite years
 print('A: Hansen loss years summarised', PERIOD_FIRST + '–' + PERIOD_LAST);
 print('B: Sentinel-2 composite years', YEARS[0] + '–' + YEARS[YEARS.length - 1],
@@ -126,12 +126,12 @@ print('Study area (ha)', AREA.area(10).divide(1e4).round());
 // =====================================================================
 // Hansen GFC is a ready-made global map of tree-cover loss per year. We first decide what counts as
 // "forest" in 2000, keep loss only in those pixels and in the years PERIOD_FIRST–PERIOD_LAST, then total the hectares lost each year.
-var GFC_ID = 'UMD/hansen/global_forest_change_2023_v1_11';   // loss years 2001–2023; check the catalogue for a newer version
+var GFC_ID = 'UMD/hansen/global_forest_change_2024_v1_12';   // loss years 2001–2024; check the catalogue for a newer version
 var gfc = ee.Image(GFC_ID).clip(AREA);
 var TREE_COVER_THRESHOLD = 20;   // % canopy cover in 2000 — savanna woodland is often 10–50 %
 // TREE_COVER_THRESHOLD is a starting value — test others (see the first Q below).
 var forest2000 = gfc.select('treecover2000').gte(TREE_COVER_THRESHOLD);   // 1 = "forest" in 2000
-// lossyear is 1–23 (= 2001–2023); keep only loss in the years PERIOD_FIRST–PERIOD_LAST.
+// lossyear is 1–24 (= 2001–2024); keep only loss in the years PERIOD_FIRST–PERIOD_LAST.
 var inPeriod = gfc.select('lossyear').gte(PERIOD_FIRST - 2000).and(gfc.select('lossyear').lte(PERIOD_LAST - 2000));
 var loss = gfc.select('loss').and(forest2000).and(inPeriod);            // 1 = forest in 2000, lost in the period
 var lossYear = gfc.select('lossyear').updateMask(loss).add(2000);       // lossyear + 2000 = the calendar year
@@ -303,7 +303,7 @@ Export.table.toAsset({collection: patches, description: 'Prac06_patches_asset_' 
 // Q: Re-run Part A with TREE_COVER_THRESHOLD = 10, 30, 50. How does total loss change? What does "forest" mean in a savanna?
 // Q: In Part B, which years show most clearing? Inspect three patches with the satellite basemap: what replaced the woodland?
 // Q: Why is the persistence rule (year t+1) needed in the Top End? (Hint: fire scars.)
-// Q: Compare Part A (Hansen) and Part B (S2) for 2019–2023. Where do they disagree and why (resolution, definitions, thresholds)?
+// Q: Compare Part A (Hansen) and Part B (S2) for the same years (teaching example 2019–2024; your tile: your clearing period). Where do they disagree and why (resolution, definitions, thresholds)?
 // EXT: Calibrate NDVI_DROP and BSI_RISE: digitise 30 cleared and 30 uncleared points (geometry tools) and choose thresholds that maximise F1.
 // EXT: Estimate area-adjusted clearing (Olofsson et al. 2014) with a stratified random sample interpreted in the Code Editor.
 // EXT: Design a monthly near-real-time clearing alert for a regulator. What latency, minimum patch size and false-alarm rate are acceptable?

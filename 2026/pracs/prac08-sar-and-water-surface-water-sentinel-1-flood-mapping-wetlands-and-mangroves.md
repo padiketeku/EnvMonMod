@@ -2,7 +2,7 @@
 
 # Prac 08: SAR and water: surface water, Sentinel-1 flood mapping, wetlands and mangroves
 
-**When:** Mon 9 Nov 2026, Session 2 (surface water and Sentinel-1 floods, after the SAR and lidar introduction) and Tue 10 Nov 2026, Session 4 (wetlands and mangroves) · **Scripts:** [`prac08a_surface_water_wetlands.js`](../scripts/prac08a_surface_water_wetlands.js), [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js), [`prac08c_mangrove_dynamics.js`](../scripts/prac08c_mangrove_dynamics.js) · **ULOs:** 1, 2, 3, 4
+**When:** Mon 9 Nov 2026, Session 2 (surface water and Sentinel-1 floods) and Tue 10 Nov 2026, Session 4 (wetlands and mangroves) · **Scripts:** [`prac08a_surface_water_wetlands.js`](../scripts/prac08a_surface_water_wetlands.js), [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js), [`prac08c_mangrove_dynamics.js`](../scripts/prac08c_mangrove_dynamics.js) · **ULOs:** 1, 2, 3, 4
 
 **Also available in:** Python [`prac08_water_floods_mangroves.py`](../alternatives/python/prac08_water_floods_mangroves.py) · R [`prac08_water_floods_mangroves.R`](../alternatives/r/prac08_water_floods_mangroves.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -79,7 +79,7 @@ Optical indices detect open water well, but miss water under emergent vegetation
    - Check: the `nodata_km2` values in the table match the bar heights in the no-data chart.
 5. Turn on `Water (MNDWI>0) Mar–Apr 2024` and `Water (MNDWI>0) Sep–Oct 2024`. Read `Open water km², late wet vs late dry 2024` (two values, each printed as `area` in km²) and record both.
 
-**Activity 8.2 – SAR flood mapping (`prac08b`).** The script loads `COPERNICUS/S1_GRD_FLOAT`, which is already linear σ⁰: there is nothing to convert. All calculations are in linear units; dB is used only for the map layers and the chart.
+**Activity 8.2 – SAR flood mapping (`prac08b`).** The script loads linear `COPERNICUS/S1_GRD_FLOAT`, so there is nothing to convert (see *SAR units* in section 1).
 
 1. Open `prac08b_flood_sentinel1.js`. Leave `USE_MY_TILE = false` (teaching example: Victoria River at Kalkarindji) and click **Run**.
 2. Read `Running on` and `BEFORE (late dry reference) and AFTER (flood / late wet) dates` (teaching example: reference 1 Oct–29 Nov 2022, flood period 25 Feb–14 Mar 2023; `filterDate` excludes the end date).
@@ -91,7 +91,7 @@ Optical indices detect open water well, but miss water under emergent vegetation
 6. Set `DIFF_T_DB` (section 3) to −2, click **Run** and record `Flooded area (km²)`. Repeat with −5, then set it back to −3.
    - Check: −2 dB (a smaller drop needed) gives the same or a larger area than −3 dB, and −5 dB gives the same or a smaller area.
 7. Read the chart `Mean VV at the probe, one relative orbit (mean of linear σ⁰, shown in dB)`. Look for the dip during the flood and record its date. The chart uses only the relative orbit printed in step 3, so all points share one viewing geometry.
-8. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. The dates follow one rule: `BEFORE` = 1 September – 31 October of `MY_WET_YEAR` − 1 (late dry season) and `AFTER` = 1 February – 31 March of `MY_WET_YEAR` (late wet season). `MY_WET_YEAR` defaults to `MY_CLEARING_START + 4` (2023), the last year of your clearing period, so AT4 Part 4 matches Part 2. You may change `MY_WET_YEAR` (for example to a year with a big wet season in the Daly); if you do, write the year and your reason in your results log. `PROBE` is the centre of your tile; you may move it to a floodplain or wetland in your tile. Repeat steps 2–7 and record every number, then start the exports (names contain `mytile`) in the **Tasks** tab.
+8. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. The dates follow one rule: `BEFORE` = 1 September – 31 October of `MY_WET_YEAR` − 1 (late dry season) and `AFTER` = 1 February – 31 March of `MY_WET_YEAR` (late wet season). `MY_WET_YEAR` defaults to `MY_CLEARING_START + 4` (2023 or 2024), the last year of your clearing period (AT4 Part 2). You may change it (for example to a year with a big wet season); if you do, record the year and your reason. `PROBE` is the centre of your tile; you may move it to a floodplain or wetland in your tile. Repeat steps 2–7 and record every number, then start the exports (names contain `mytile`) in the **Tasks** tab.
    - Check: `Running on` shows your tile ID, `Study area (km²)` is about 400 km² (a 20 km tile), and `Images used: before / after` is at least 1 for both. If the chart is empty, the probe is outside the chosen orbit's images: move `PROBE` or set `ORBIT`.
 
 **Activity 8.3 – Mangrove dieback (`prac08c`).**
@@ -213,7 +213,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -394,7 +394,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -431,7 +431,7 @@ print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Victoria River
 // Your tile: wet-season change between a late-dry reference and the late wet season, with one simple rule:
 //   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)
 //   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)
-// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023), so AT4 Part 4 uses the
+// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so AT4 Part 4 uses the
 // same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.
 var MY_WET_YEAR = MY_CLEARING_START + 4;   // <-- EDIT (optional, only used when USE_MY_TILE = true)
 // filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.
@@ -529,10 +529,10 @@ var pulse = s1.filterBounds(probe).filter(ee.Filter.eq('relativeOrbitNumber_star
   var meanLin = ee.Number(img.reduceRegion(ee.Reducer.mean(), probe, 10).get('VV'));   // mean in linear units
   return ee.Feature(null, {date: img.date().millis(), VV_dB: meanLin.log10().multiply(10)}); // converted for display
 });
-// For pulse we further filter imagery to probe to avoid NoData edges of S1 tiles (i.e. pulse = s1.filterBounds(probe))
-// How does the sample size of observations differ between AREA and probe coverage? What might drive this?
-print('S1 Slices over AOI', s1.size());   // all dates and orbits
-print('S1 Slices over probe', s1.filterBounds(probe).size());
+// pulse uses s1.filterBounds(probe), so images whose footprint misses the probe (no-data edges) are left out.
+// Q: How does the number of images differ between AREA and the probe? What might drive this?
+print('S1 images over AREA', s1.size());   // all dates and orbits
+print('S1 images over the probe', s1.filterBounds(probe).size());
 
 // Look for a sharp dip in VV (flooding): teaching example around late Feb–early Mar 2023. One relative orbit only.
 // If the chart is empty, the probe is outside that orbit's images: move PROBE or set ORBIT.
@@ -634,7 +634,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',

@@ -64,7 +64,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | [12](pracs/prac12-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (AT4 elective) | `prac12` |
 | [13](pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (AT4 elective) | `prac13` |
 
-Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) first (Prac 01, Activity 1.0, at the start of Session 1) to get your personal Daly tile, years and AT4 parameters.
+Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) on Day 1 (Prac 01, Activity 1.0, Session 4, with the Assignment 2 briefing) to get your personal Daly tile, years and AT4 parameters.
 
 - **Summative assessments** (AT1–AT4, ENV306 and ENV506 versions, AI-resilient design): [assessments/README.md](assessments/README.md)
 - **Reading list:** [reference/reading-list.md](reference/reading-list.md)

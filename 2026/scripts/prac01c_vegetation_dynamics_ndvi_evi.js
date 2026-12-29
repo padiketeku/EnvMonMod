@@ -1,5 +1,5 @@
 /**** Prac 01c — NDVI and EVI time series (Northern Territory)
- * Sites: Howard Springs savanna (OzFlux tower) vs a cleared paddock in the Douglas–Daly.
+ * Sites: Howard Springs savanna (OzFlux tower), a cleared paddock in the Douglas–Daly, and Alice Springs (arid).
  * Data: MODIS MOD13Q1 (250 m, 16-day, 2000–present) and Sentinel-2 (10 m, 2017–present).
  *
  * WHAT THIS SCRIPT DOES:
@@ -9,8 +9,8 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) For the class example no EDIT lines are needed. For your own tile set USE_MY_TILE = true (RUN ON block):
- *       every chart and the export then also show a fourth site, 'My tile centre'. The first Q asks you to move
+ *   (2) Set STUDENT_NUMBER (MY ALLOCATION block). For your own tile set USE_MY_TILE = true (RUN ON block):
+ *       every chart except 'Howard Springs: NDVI vs EVI', and the export, then also show a fourth site, 'My tile centre'. The first Q asks you to move
  *       the Douglas–Daly point (section 1, TEACHING_SITES).
  *   (3) Click Run.
  *   (4) Read the charts in the Console (right panel) — click the arrow icon on a chart to open it full size and
@@ -59,7 +59,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -90,7 +90,8 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // In this script AREA is the set of chart sites. true adds a fourth site, 'My tile centre' (the centre point of
-// MY_TILE), to every chart and to the export; the three teaching sites stay so you can compare with them.
+// MY_TILE), to every chart except 'Howard Springs: NDVI vs EVI' and to the export; the three teaching sites stay
+// so you can compare with them.
 
 // ---------- 1 Study area ----------
 // Three contrasting sites, stored as points with a "name" property (used to label chart lines).

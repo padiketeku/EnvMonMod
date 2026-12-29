@@ -1,4 +1,4 @@
-/**** Prac 00 — My study tile and years (run this first: Prac 01, Activity 1.0, at the start of Session 1)
+/**** Prac 00 — My study tile and years (run on Day 1: Prac 01, Activity 1.0, Session 4, before any own-tile work)
  * ENV306/506 Environmental Monitoring and Modelling (2026)
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
@@ -11,8 +11,9 @@
  *   a river and an urban site. Nothing is random: the same student number always gives the same answers.
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository (File > Save as).
+ *   (1) Save a copy in your Owner repository (Save as).
  *   (2) Edit ONE line only: STUDENT_NUMBER in section 0 (look for the line marked "EDIT HERE").
+ *       (Section 6 suggests an optional extra edit for exploring data coverage on your tile.)
  *       Type your digits only — for s123456 type 123456. Do not change COHORT_SALT.
  *   (3) Click Run.
  *   (4) Read the Console (right panel) and copy every printed value into your AT2 proposal and results log.
@@ -105,7 +106,8 @@ var at1YearA = ee.Number(pick(ee.List.sequence(2014, ee.Number(2024).subtract(at
 // YEAR_A is chosen from 2014 up to (2024 − gap), so that YEAR_B = YEAR_A + gap is never later than 2024.
 var at1YearB = at1YearA.add(at1Gap);                                                               // ≤ 2024
 // The lists below were changed in Dec 2026 so every personal period fits the data the pracs use:
-//   clearing period 2019–2023 = Sentinel-2 surface-reflectance detection years (Prac 06) and Hansen loss years (to 2023);
+//   clearing period 2019–2023 or 2020–2024 = Sentinel-2 surface-reflectance detection years (Prac 06; composites
+//   to 2025) and Hansen GFC v1.12 loss years (to 2024);
 //   fire windows end 2019–2020 = inside FireCCI51 (to Dec 2020) and contain 2019 or 2020, years with global Sentinel-2
 //   surface reflectance for burn severity (Prac 07; ESA's global Level-2A production began Dec 2018);
 //   AlphaEarth pairs lie in 2018–2024 (embeddings 2017–2024).
@@ -113,7 +115,7 @@ var at1YearB = at1YearA.add(at1Gap);                                            
 //   clearing [2016, 2017, 2018, 2019]; fire [2003, 2005, 2007, 2009, 2011, 2013];
 //   AlphaEarth [[2017, 2024], [2018, 2024], [2017, 2023], [2019, 2024]] (same multipliers).
 // If you change a list here, change it identically in tools/allocation_block.js and run tools/sync_allocation.py.
-var clearingStart = ee.Number(pick([2019], 13));   // first year of your 5-year clearing period (2019–2023)
+var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5-year clearing period (2019–2023 or 2020–2024)
 var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
 var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c) river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);

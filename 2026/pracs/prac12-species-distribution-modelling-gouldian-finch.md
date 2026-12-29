@@ -91,13 +91,13 @@
 
 **If few records remain.** A model built on very few thinned presences is unstable (the AUC values change a lot when anything changes). If `3: Thinned presences (one per 1 km cell)` is small, in this order: (1) check that you did not filter out more than intended (e.g. the State filter); (2) relax the coordinate uncertainty limit (for example keep records up to 2,000 m) and say so in your results log; (3) for your own species in AT4, ask staff before going further. Never invent or copy records you did not download.
 
-> **Reading link (notes 3.1, 3.2 and 3.3, Stobo-Wilson et al. 2020, Randin et al. 2020 and Einoder et al. 2023).** In step 17 of Activity 12.1 you justify each predictor ecologically. Use Randin et al. to link each remotely sensed predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000 (step 3), so think about Randin et al.'s point on matching record dates to predictor dates.
+> **Reading link (notes 3.1–3.3), for step 17.** Use Randin et al. to link each predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000, but the NDVI and tree-cover predictors cover 2015–2024 and fire 2005–2024: note the date mismatch.
 
 **Activity 12.2 – Validation and model comparison.**
 
 1. **Compare** the random split with the 50 km spatial blocks (section `4c Spatial block cross-validation (50 km blocks, 5 folds)`, already in the script). Read `4c: Spatial-block CV (RF) per fold` and `4c: Mean spatial-block AUC (compare with the random-split AUC above)`, and record how much lower or higher it is than `Random Forest test AUC`. Turn on `4c: Presences (inspect fold property)` and click a few points with the Inspector to see their `fold`.
    - Check: the `n_test_presences` values of the five folds add up to `3: Thinned presences (one per 1 km cell)` (every presence is in exactly one fold). A fold with very few presences gives an unstable AUC.
-2. **Suitability in an area.** Read `5b: Mean suitability in AREA (0–1)`, `5b: Share of AREA with suitability > 0.5 (0–1; × 100 = %)` and `5b: Number of 1 km pixels with a suitability value in AREA`, for both models (`suitability_RF`, `suitability_Maxent`). With `USE_MY_TILE = false` AREA is the whole Daly River catchment (`Running on` says `teaching example: Daly River catchment`; black outline `5b: AREA outline`). Record the values.
+2. **Suitability in an area.** Read `5b: Mean suitability in AREA (0–1)` and `5b: Share of AREA with suitability > 0.5 (0–1; × 100 = %)` (each lists `suitability_RF` and `suitability_Maxent`), and `5b: Number of 1 km pixels with a suitability value in AREA`. With `USE_MY_TILE = false` AREA is the whole Daly River catchment (`Running on` says `teaching example: Daly River catchment`; black outline `5b: AREA outline`). Record the values.
    - Check: every mean and share is between 0 and 1.
 3. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. `Running on` should show your tile ID (the same as in prac00). Record the step 2 values for your tile.
    - Check: `5b: Number of 1 km pixels with a suitability value in AREA` is about 400 (a 20 km tile is 400 km² = 400 pixels of 1 km²). Clearly fewer means part of your tile has no suitability value (outside the modelling region or a masked predictor): say so when you report the mean. If it is 0 (and the mean is empty), your tile lies outside the modelling region.
@@ -113,7 +113,7 @@
 - **P4 – Maxent feature types.** Set `MAXENT_FEATURES` to `'linear'`, then `'linearQuadratic'`, `'linearHinge'` and `'all'` (the class run uses `'auto'`, where Maxent chooses the features itself). Click **Run** each time and record `Maxent test AUC`, and compare the `Suitability — Maxent` maps (smooth or patchy?).
   - Check: `Poster settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES` shows the value you set; the Random Forest numbers do not change between these runs (only Maxent uses this setting).
 
-> **Reading link (notes 3.1 and 3.3, Stobo-Wilson et al. 2020 and Einoder et al. 2023).** Group P3 removes the fire predictors. Both papers suggest that fire pattern matters to savanna fauna, so predict the effect before you run it, then explain the result. If removing fire changes little, check whether another predictor (for example tree cover or NDVI) is carrying the same information, the correlated-predictor problem raised in the notes.
+> **Reading link (notes 3.1 and 3.3).** Group P3 removes the fire predictors. Both papers suggest that fire pattern matters to savanna fauna, so predict the effect before you run it, then explain the result. If removing fire changes little, check whether another predictor (for example tree cover or NDVI) is carrying the same information, the correlated-predictor problem raised in the notes.
 
 > **Using your assigned species (AT4 elective a).** Your species is printed in the Console as `Your assigned species (AT4 elective a)` (it is `MY_SPECIES` in the MY ALLOCATION block).
 >
@@ -121,7 +121,7 @@
 > 2. Upload them as a separate asset (steps 10–13), named for the species, e.g. `northern_quoll_ALA`, and paste the ID into `MY_SPECIES_ASSET` (SETTINGS section).
 > 3. Set `USE_MY_SPECIES = true` (and `USE_MY_TILE = true` for your tile) and click **Run**. `Species modelled` must now show your species. The export name contains `myspecies`.
 > 4. Record-count check: record `2: Records in your uploaded asset`, `2: Records inside the NT` and `3: Thinned presences (one per 1 km cell)`, and follow "If few records remain" above if the thinned count is small.
-> 5. Sensitive species: ALA states that records of sensitive species are generalised (their locations are made less precise), and its filters include a **Sensitive** category (under Assertions). Several of the assigned species are threatened, so check the coordinate uncertainty column of your download, and do not use records whose uncertainty is larger than the 1 km pixel unless you say so in your report.
+> 5. Sensitive species: ALA states that records of sensitive species are generalised (their locations are made less precise), and its filters include a **Sensitive** category (under Assertions). Several assigned species are threatened: check the coordinate uncertainty column, and report it if you keep records less precise than the 1 km pixel.
 
 **Key code** (copied from [`prac12_species_distribution_model.js`](../scripts/prac12_species_distribution_model.js), section `4 Models`; run the full script for the complete workflow):
 
@@ -255,7 +255,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',

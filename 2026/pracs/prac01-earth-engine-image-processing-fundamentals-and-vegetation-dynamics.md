@@ -2,13 +2,13 @@
 
 # Prac 01: Earth Engine, image processing fundamentals and vegetation dynamics
 
-**When:** Mon 2 Nov 2026, Sessions 1–3 (start Session 1 with Activity 1.0: run `prac00` first) · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2, 4
+**When:** Mon 2 Nov 2026, Sessions 1–3; Activity 1.0 (`prac00`) in Session 4, after the Assignment 2 briefing · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2, 4
 
 > **Before you start.**
 >
 > 1. Set up Earth Engine and your `GEE_NT` Drive folder as in [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor).
 > 2. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script.
-> 3. Click **Save** (or **Save as**) and save it in your **Owner** repository. The Owner repository is the one under **Scripts → Owner** in the Code Editor (named `users/<your username>/...`); only you can edit it, and its version history is assessment evidence. Never edit the course (Reader) copy.
+> 3. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**, named `users/<your username>/...`): only you can edit it, and its version history is assessment evidence. Never edit the course (Reader) copy.
 > 4. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to your digits only, the same number you use in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile. If it prints a warning starting `⚠ STUDENT_NUMBER is still the example`, you have not changed it.
 
 **Also available in:** Python [`prac01_basics_image_processing_vegetation.py`](../alternatives/python/prac01_basics_image_processing_vegetation.py) · R [`prac01_basics_image_processing_vegetation.R`](../alternatives/r/prac01_basics_image_processing_vegetation.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
@@ -100,30 +100,31 @@ NDVI saturates over dense canopy and is affected by the soil background. EVI red
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
 
-**Activity 1.0 – Your study tile (`prac00`). Do this first, at the start of Session 1.** Activity 1.3 step 5 and every later prac use the tile it gives you.
+**Activity 1.0 – Your study tile (`prac00`). Do this in Session 4 (3:30), straight after the Assignment 2 briefing.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
 
 1. Open [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), save it in your Owner repository, set `STUDENT_NUMBER` (section 0, the line marked `<-- EDIT HERE`) and click **Run**.
 2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `AT1 transition years (Prac 05): YEAR_A, YEAR_B`, `AT3 focus year (Pracs 02–03)`, `AT4 Part 2 clearing period (Prac 06)`, `AT4 Part 3 fire window (Prac 07)` and the four `AT4 elective` lines.
 3. On the map, find the red layer `'MY TILE'` inside the blue `'Daly catchment (HydroATLAS level 5)'` outline.
-4. **Data coverage (sections 5 and 6 of `prac00`).** In the Layers list turn on `'S2 orbit 131 tiles'` (orange), `'S2 orbit 31 tiles'` (purple) and `'L8 tiles'` (yellow). Record whether your red tile lies inside an area where two Sentinel-2 tile outlines (or two Landsat outlines) overlap. Images from overlapping tiles can repeat the same date, which matters when you count scenes or build composites later.
-5. **Check:** the TILE_ID has the form `DALY-` plus three digits, and every later script prints the same TILE_ID after `MY ALLOCATION — student` when you set the same `STUDENT_NUMBER`.
+4. **Data coverage (section 5 of `prac00`).** In the Layers list turn on `'S2 orbit 131 tiles'` (orange), `'S2 orbit 31 tiles'` (purple) and `'L8 tiles'` (yellow). Record whether your red tile lies where two Sentinel-2 (or two Landsat) tile outlines overlap: overlapping tiles can repeat the same date, which matters when you count scenes or build composites later. Section 6 of the script describes an optional edit that repeats this for your tile only.
+5. **Check:** the TILE_ID has the form `DALY-` plus three digits, and every script from `prac01a` on prints the same TILE_ID after `MY ALLOCATION — student` when you set the same `STUDENT_NUMBER`.
 
-**Activity 1.1 – GEE basics (`prac01a`).** No settings to change.
+**Activity 1.1 – GEE basics (`prac01a`).**
 
 1. Open `prac01a`, set `STUDENT_NUMBER`, click **Run**.
 2. Console: read `Number of Landsat scenes` and `Number of Sentinel-2 scenes` and record both. **Check:** both are more than 0 (0 means no images were found and the composites below will be empty).
-3. Map: turn on `'Landsat 8/9 true colour'`, `'Sentinel-2 true colour'` and `'NDVI'` in turn. Open the **Inspector** tab and click:
-   - **CBD:** on the yellow `'Darwin CBD point'` (130.8456 E, 12.4634 S, Darwin city centre).
-   - **Mangroves:** switch the basemap to **Satellite** (top right of the map) and turn `'NDVI'` off. Mangroves are the dense, very dark green bands along the tidal creeks and shores of Darwin Harbour, between the water and the dry land. Click one.
-   - **Savanna:** on the Satellite basemap, find open woodland inside the circle, away from buildings and the harbour: grey-green speckled tree cover on pale or brown ground. Click one.
-   Turn `'NDVI'` back on before each click (the Inspector reports the layers that are switched on). Record the NDVI value at each of the three points and the lon/lat the Inspector shows. **Check:** every NDVI value lies between −1 and 1.
+3. Map: look at `'Landsat 8/9 true colour'`, `'Sentinel-2 true colour'` and `'NDVI'` in turn (layers cover each other: untick the others to see one). Open the **Inspector** tab and, with `'NDVI'` ticked (the Inspector reports the layers that are switched on), click each place below. Record its NDVI value and the lon/lat the Inspector shows.
+   - **CBD:** the yellow `'Darwin CBD point'`.
+   - **Mangroves:** the dense, very dark green bands along the tidal creeks and shores of Darwin Harbour. To find them, switch the basemap to **Satellite** (top right of the map) and untick the image layers for a moment.
+   - **Savanna:** open woodland inside the circle, away from buildings and the harbour: grey-green speckled tree cover on pale or brown ground.
+
+   **Check:** every NDVI value lies between −1 and 1.
 4. Console: read `NDVI mean and SD (Darwin, 2024 dry season)` and record `NDVI_mean` and `NDVI_stdDev`. **Check:** `NDVI_mean` lies between −1 and 1 and `NDVI_stdDev` is more than 0.
 5. Console: look at the chart `NDVI histogram, Darwin 20 km buffer`. **Check:** the bars lie between −1 and 1.
 6. Tasks tab: click **RUN** next to `Prac01a_NDVI_Darwin_2024`. **Check:** a GeoTIFF with that name appears in your `GEE_NT` Drive folder when the task finishes.
 
 > **Reading link (notes 1.1, Foody 2023).** Steps 1–4 of Activity 1.1 use the "analysis-ready" data Foody describes, yet scaling and cloud masking are exactly the specialist steps he says do not disappear: leave out the Collection 2 scale factor and every NDVI value is wrong.
 
-**Activity 1.2 – Image processing fundamentals (`prac01b`).** No settings to change. Most layers start switched off; their names start with the section letter (A–E).
+**Activity 1.2 – Image processing fundamentals (`prac01b`).** Most layers start switched off; their names start with the section letter (A–E).
 
 1. **Management (section A).** Open `prac01b`, set `STUDENT_NUMBER`, click **Run**. Record `Landsat 9 scenes in 2024`, `Tier 2 scenes (excluded from analysis)`, the values printed by `Path/row`, and `Geometric RMSE (model, m)`. Expand `Clearest scene metadata` → properties and record `CLOUD_COVER` and `DATE_ACQUIRED`. **Check:** `Landsat 9 scenes in 2024` is more than 0 and the clearest scene's `CLOUD_COVER` is below 5 (the script only keeps scenes under 5 %).
 2. **Rectification and registration (section B).** Read `Native projection of SR_B4` and `B: Reprojected image — CRS and pixel size` and record both CRS codes. Read `Mean Landsat→S2 offset (m)` and record `offset_m`. Turn on `'B: L9 vs S2 offset (m)'` (white = small offset, red = large) and `'B: L9 red registered to S2'`. **Check:** `offset_m` is in metres and cannot be negative; the reprojected image reports `EPSG:7852`.
@@ -136,12 +137,12 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 **Activity 1.3 – Vegetation dynamics (`prac01c`).**
 
 1. Open `prac01c`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` (in the block `RUN ON: the teaching example, or MY TILE`) and click **Run**. **Check:** the Console prints `Running on` followed by `teaching example: Howard Springs, Douglas-Daly, Alice Springs`.
-2. Console: chart `MODIS NDVI 2001–2025` (one line each for Howard Springs savanna, Douglas-Daly farmland and Alice Springs (arid)). Record the months of peak and lowest NDVI at Howard Springs and compare them with the phenology described in concept note 1.5. **Check:** the chart has three lines, one per site name.
-3. Console: charts `Howard Springs: NDVI vs EVI`, `NDVI seasonal cycle (2001–2025 mean)` and `Sentinel-2 EVI 2018–2025`. Record which index (NDVI or EVI) has the larger values at Howard Springs, and the peak month in the seasonal cycle for each site. **Check:** the seasonal-cycle chart has 12 points (months 1–12) per site. `Sentinel-2 images used in the EVI chart (a chart fails above 5000)` is below 5000 (only scenes under 50% cloud are used).
-4. Map: turn on `'NDVI wet season Jan–Mar 2024'` and `'NDVI dry season May–Sep 2024'`. Record where the biggest wet–dry difference is.
-5. **Your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The Console prints `Running on` with your TILE_ID, the map shows `'My tile outline'`, and the site charts `MODIS NDVI 2001–2025`, `NDVI seasonal cycle (2001–2025 mean)` and `Sentinel-2 EVI 2018–2025` get an extra line, `My tile centre` (the centre point of your tile). The chart `Howard Springs: NDVI vs EVI` does not change. Record your tile's peak and lowest NDVI months from `NDVI seasonal cycle (2001–2025 mean)` and compare them with Howard Springs. Click **RUN** next to `Prac01c_MODIS_NDVI_EVI_sites_mytile` in the Tasks tab to save the table. **Check:** the red `'Sites'` point for `My tile centre` sits in the middle of `'My tile outline'`.
+2. Console: chart `MODIS NDVI 2001–2025` (one line per site) and chart `NDVI seasonal cycle (2001–2025 mean)`. From the seasonal cycle, record the peak and lowest NDVI months for each site and compare Howard Springs with concept note 1.5. **Check:** the first chart has three lines, one per site name; the seasonal-cycle chart has 12 points (months 1–12) per site.
+3. Console: charts `Howard Springs: NDVI vs EVI` and `Sentinel-2 EVI 2018–2025`. Record which index (NDVI or EVI) has the larger values at Howard Springs. **Check:** `Sentinel-2 images used in the EVI chart (a chart fails above 5000)` is below 5000.
+4. Map: compare `'NDVI wet season Jan–Mar 2024'` and `'NDVI dry season May–Sep 2024'` (untick the dry-season layer to see the wet one). Record where the biggest wet–dry difference is.
+5. **Your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The Console prints `Running on` with your TILE_ID, the map shows `'My tile outline'`, and every chart except `Howard Springs: NDVI vs EVI` gets an extra line, `My tile centre` (the centre point of your tile). Record your tile's peak and lowest NDVI months from `NDVI seasonal cycle (2001–2025 mean)` and compare them with Howard Springs. Click **RUN** next to `Prac01c_MODIS_NDVI_EVI_sites_mytile` in the Tasks tab to save the table. **Check:** the red `'Sites'` point for `My tile centre` sits in the middle of `'My tile outline'`.
 
-> **Reading link (notes 1.3, Skidmore et al. 2021).** The NDVI and EVI curves in Activity 1.3 measure ecosystem function (productivity and phenology), one of the EBV classes Skidmore ranks as most feasible from space. For each curve, note what it tells you about the ecosystem and what it cannot tell you, such as which species are present.
+> **Reading link (notes 1.3, Skidmore et al. 2021).** The NDVI and EVI curves in Activity 1.3 measure ecosystem function (productivity and phenology), one of the classes Skidmore ranks as most feasible from space. For each curve, note what it tells you about the ecosystem and what it cannot tell you, such as which species are present.
 
 **Key code** (copied from section 2 of [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js); run the full script for the complete workflow):
 
@@ -204,10 +205,10 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac00_my_study_tile.js</strong> (278 lines)</summary>
+<summary><strong>prac00_my_study_tile.js</strong> (280 lines)</summary>
 
 ```javascript
-/**** Prac 00 — My study tile and years (run this first: Prac 01, Activity 1.0, at the start of Session 1)
+/**** Prac 00 — My study tile and years (run on Day 1: Prac 01, Activity 1.0, Session 4, before any own-tile work)
  * ENV306/506 Environmental Monitoring and Modelling (2026)
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
@@ -220,8 +221,9 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   a river and an urban site. Nothing is random: the same student number always gives the same answers.
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository (File > Save as).
+ *   (1) Save a copy in your Owner repository (Save as).
  *   (2) Edit ONE line only: STUDENT_NUMBER in section 0 (look for the line marked "EDIT HERE").
+ *       (Section 6 suggests an optional extra edit for exploring data coverage on your tile.)
  *       Type your digits only — for s123456 type 123456. Do not change COHORT_SALT.
  *   (3) Click Run.
  *   (4) Read the Console (right panel) and copy every printed value into your AT2 proposal and results log.
@@ -314,7 +316,8 @@ var at1YearA = ee.Number(pick(ee.List.sequence(2014, ee.Number(2024).subtract(at
 // YEAR_A is chosen from 2014 up to (2024 − gap), so that YEAR_B = YEAR_A + gap is never later than 2024.
 var at1YearB = at1YearA.add(at1Gap);                                                               // ≤ 2024
 // The lists below were changed in Dec 2026 so every personal period fits the data the pracs use:
-//   clearing period 2019–2023 = Sentinel-2 surface-reflectance detection years (Prac 06) and Hansen loss years (to 2023);
+//   clearing period 2019–2023 or 2020–2024 = Sentinel-2 surface-reflectance detection years (Prac 06; composites
+//   to 2025) and Hansen GFC v1.12 loss years (to 2024);
 //   fire windows end 2019–2020 = inside FireCCI51 (to Dec 2020) and contain 2019 or 2020, years with global Sentinel-2
 //   surface reflectance for burn severity (Prac 07; ESA's global Level-2A production began Dec 2018);
 //   AlphaEarth pairs lie in 2018–2024 (embeddings 2017–2024).
@@ -322,7 +325,7 @@ var at1YearB = at1YearA.add(at1Gap);                                            
 //   clearing [2016, 2017, 2018, 2019]; fire [2003, 2005, 2007, 2009, 2011, 2013];
 //   AlphaEarth [[2017, 2024], [2018, 2024], [2017, 2023], [2019, 2024]] (same multipliers).
 // If you change a list here, change it identically in tools/allocation_block.js and run tools/sync_allocation.py.
-var clearingStart = ee.Number(pick([2019], 13));   // first year of your 5-year clearing period (2019–2023)
+var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5-year clearing period (2019–2023 or 2020–2024)
 var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
 var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c) river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
@@ -504,7 +507,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines are needed. Later, try changing the buffer distance (section 1) or the dates (section 2) yourself.
+ *   (2) Set STUDENT_NUMBER (MY ALLOCATION block); nothing else needs editing. Later, try changing the buffer distance (section 1) or the dates (section 2) yourself.
  *   (3) Click Run.
  *   (4) Read the Console (right panel), turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
  *
@@ -551,7 +554,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -692,7 +695,7 @@ Export.image.toDrive({
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines are needed. You can change the aoi rectangle or the year if you want to explore.
+ *   (2) Set STUDENT_NUMBER (MY ALLOCATION block); nothing else needs editing. You can change the aoi rectangle or the year if you want to explore.
  *   (3) Click Run.
  *   (4) Read the Console (right panel), turn layers on/off in the Map's Layers list (most start off — the
  *       layer names start with the section letter A–E), and start the export in the Tasks tab.
@@ -742,7 +745,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -942,11 +945,11 @@ Export.image.toDrive({image: tc.addBands(pcs.select(['PC1', 'PC2', 'PC3'])).floa
 </details>
 
 <details>
-<summary><strong>prac01c_vegetation_dynamics_ndvi_evi.js</strong> (206 lines)</summary>
+<summary><strong>prac01c_vegetation_dynamics_ndvi_evi.js</strong> (207 lines)</summary>
 
 ```javascript
 /**** Prac 01c — NDVI and EVI time series (Northern Territory)
- * Sites: Howard Springs savanna (OzFlux tower) vs a cleared paddock in the Douglas–Daly.
+ * Sites: Howard Springs savanna (OzFlux tower), a cleared paddock in the Douglas–Daly, and Alice Springs (arid).
  * Data: MODIS MOD13Q1 (250 m, 16-day, 2000–present) and Sentinel-2 (10 m, 2017–present).
  *
  * WHAT THIS SCRIPT DOES:
@@ -956,8 +959,8 @@ Export.image.toDrive({image: tc.addBands(pcs.select(['PC1', 'PC2', 'PC3'])).floa
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) For the class example no EDIT lines are needed. For your own tile set USE_MY_TILE = true (RUN ON block):
- *       every chart and the export then also show a fourth site, 'My tile centre'. The first Q asks you to move
+ *   (2) Set STUDENT_NUMBER (MY ALLOCATION block). For your own tile set USE_MY_TILE = true (RUN ON block):
+ *       every chart except 'Howard Springs: NDVI vs EVI', and the export, then also show a fourth site, 'My tile centre'. The first Q asks you to move
  *       the Douglas–Daly point (section 1, TEACHING_SITES).
  *   (3) Click Run.
  *   (4) Read the charts in the Console (right panel) — click the arrow icon on a chart to open it full size and
@@ -1006,7 +1009,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -1037,7 +1040,8 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // In this script AREA is the set of chart sites. true adds a fourth site, 'My tile centre' (the centre point of
-// MY_TILE), to every chart and to the export; the three teaching sites stay so you can compare with them.
+// MY_TILE), to every chart except 'Howard Springs: NDVI vs EVI' and to the export; the three teaching sites stay
+// so you can compare with them.
 
 // ---------- 1 Study area ----------
 // Three contrasting sites, stored as points with a "name" property (used to label chart lines).

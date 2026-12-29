@@ -67,7 +67,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -100,10 +100,8 @@ var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 var TEACHING_AREA = ee.Geometry.Rectangle([132.70, -13.00, 133.60, -12.30]);   // eastern Kakadu / western Arnhem Land
 var TEACHING_YEAR = 2023;   // EDIT (teaching example only): fire year to analyse
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
-// Your tile: YEAR = the latest year of your fire window (MY_FIRE_START to MY_FIRE_START + 9) that Sentinel-2 surface
-// reflectance covers. The window ends in 2019 or 2020, so YEAR = min(MY_FIRE_START + 9, 2020).
-// The Earth Engine catalogue warns that 2017–2018 Sentinel-2 SR is not yet global; a staff test found 6–37 scenes for
-// every pixel of the Daly catchment in May–Sep 2018. Always check the scene counts printed below.
+// Your tile: YEAR = the last year of your fire window (MY_FIRE_START to MY_FIRE_START + 9), capped at 2020.
+// The window ends in 2019 or 2020, so YEAR is 2019 or 2020. Always check the scene counts printed below.
 var YEAR = USE_MY_TILE ? Math.min(MY_FIRE_START + 9, 2020) : TEACHING_YEAR;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: eastern Kakadu / western Arnhem Land', 'fire year', YEAR);
 

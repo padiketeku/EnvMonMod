@@ -12,7 +12,7 @@
 
 **Before class:**
 
-- Have your `STUDENT_NUMBER` ready: `prac05a` takes your tile and AT1 years from MY ALLOCATION automatically (no assets needed).
+- Have your `STUDENT_NUMBER` ready: `prac05a` takes your tile and AT1 years from MY ALLOCATION automatically. By default it needs no asset. If you chose to train on your own Prac 04a polygons, have the Table ID of `prac04_my_polygons` ready and make sure a tutor has seen it run.
 
 **Today's sessions:**
 

@@ -1,8 +1,9 @@
 /**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (for AT1)
  * ENV306/506 Environmental Monitoring and Modelling (2026)
- * Inputs: none to edit apart from STUDENT_NUMBER. The script uses your tile (MY_TILE) and your AT1 years
- *         (MY_AT1_YEAR_A, MY_AT1_YEAR_B) from the MY ALLOCATION block, and builds its own training points.
- * Method: WorldCover 2021 training points (7 classes, as in Prac 04a) → Landsat 8/9 dry-season composites →
+ * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your AT1 years (MY_AT1_YEAR_A,
+ *         MY_AT1_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
+ *         Optional: USE_MY_TRAINING = true trains on your own Prac 04a polygons instead (section 0).
+ * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →
  *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model
  *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.
  * AT1 (in class, Thu 5 Nov 3:30–4:30): short answers about THIS matrix. Bring the printed table and the export.
@@ -10,15 +11,17 @@
  * WHAT THIS SCRIPT DOES:
  *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?
  *   It samples training points from ESA WorldCover 2021 in the same way as Prac 04a (same 7 classes, up to 300 points
- *   per class, seed 42), keeping only points inside a patch of a single class. It trains a Random Forest on a 2021
+ *   per class, seed 42), keeping only points inside a patch of a single class (or, with USE_MY_TRAINING = true, uses
+ *   your own Prac 04a polygons). It trains a Random Forest on a 2021
  *   dry-season Landsat composite (the year of the labels), classifies the YEAR_A and YEAR_B composites with that one
  *   model, and counts the hectares in every from-class → to-class combination.
  *   The result is YOUR transition matrix (7 × 7) — the table you bring to the in-class AT1.
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Set STUDENT_NUMBER in the MY ALLOCATION block (the same number as in prac00). Nothing else needs changing:
- *       there is no teaching-example switch in this script, it always runs on your tile and your AT1 years.
+ *   (2) Set STUDENT_NUMBER in the MY ALLOCATION block (the same number as in prac00). There is no teaching-example
+ *       switch: the script always runs on your tile and your AT1 years. Optional: in section 0 set
+ *       USE_MY_TRAINING = true and paste your Prac 04a polygon asset ID into MY_TRAINING_ASSET.
  *   (3) Click Run.
  *   (4) Read the training points, accuracy and the transition matrix in the Console (right panel), turn layers on/off
  *       in the Map's Layers list, and start the export in the Tasks tab. The exported CSV is what you bring to AT1.
@@ -66,7 +69,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -94,11 +97,23 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
 // ---------- 0 Your tile, your AT1 years and the classes ----------
 // AT1 is about YOUR matrix, so this script always runs on your tile and your AT1 years from MY ALLOCATION.
-// There is nothing to edit here.
+// The only thing you may edit here is the optional TRAINING DATA setting below.
 var AREA = MY_TILE;
 var YEAR_A = MY_AT1_YEAR_A;   // the earlier year
 var YEAR_B = MY_AT1_YEAR_B;   // the later year
-var TRAIN_YEAR = 2021;        // the year of the WorldCover labels: the classifier is trained on this year's composite
+var TRAIN_YEAR = 2021;        // the year of the training labels: the classifier is trained on this year's composite
+// TRAINING DATA (the only optional setting in this script):
+//   false = training points sampled from ESA WorldCover 2021 (default; nothing to prepare).
+//   true  = YOUR OWN polygons drawn for your tile in Prac 04a and exported there as the asset prac04_my_polygons
+//           (Prac 04, Activity 4.1 step 12). A tutor should check that the asset loads BEFORE the AT1 session.
+var USE_MY_TRAINING = false;   // <-- EDIT (optional): true to train on your own Prac 04a polygons
+var MY_TRAINING_ASSET = 'projects/YOUR_PROJECT/assets/prac04_my_polygons';   // <-- EDIT if true: paste your asset ID
+// If the ID still contains YOUR_PROJECT the script warns you and uses WorldCover instead, so it never stops here.
+var TRAINING_IS_MINE = USE_MY_TRAINING && MY_TRAINING_ASSET.indexOf('YOUR_PROJECT') === -1;
+if (USE_MY_TRAINING && !TRAINING_IS_MINE) {
+  print('⚠ USE_MY_TRAINING is true but MY_TRAINING_ASSET still contains YOUR_PROJECT. ' +
+        'Paste your asset ID (Assets tab → click the asset → copy the Table ID). Using WorldCover training points instead.');
+}
 print('Running on', MY_TILE_ID);
 print('AT1 years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
 // Size of your tile, for self-checks (a 20 km tile is 400 km² = 40,000 ha).
@@ -140,8 +155,8 @@ Map.addLayer(imgTrain, {bands: ['red', 'green', 'blue'], min: 0, max: 0.2}, 'Com
 Map.addLayer(imgA, {bands: ['red', 'green', 'blue'], min: 0, max: 0.2}, 'Composite ' + YEAR_A, false);   // true colour
 Map.addLayer(imgB, {bands: ['red', 'green', 'blue'], min: 0, max: 0.2}, 'Composite ' + YEAR_B, false);
 
-// ---------- 2 Training points (WorldCover 2021, as in Prac 04a) ----------
-// Labels: ESA WorldCover 2021 remapped to the 7 classes, exactly as in Prac 04a (section 2a there).
+// ---------- 2 Training points (WorldCover 2021 as in Prac 04a, or your own Prac 04a polygons) ----------
+// Default labels: ESA WorldCover 2021 remapped to the 7 classes, exactly as in Prac 04a (section 2a there).
 // WorldCover codes: 10 tree, 20 shrub, 30 grass, 40 crop, 50 built, 60 bare, 80 water, 90 herbaceous wetland, 95 mangrove.
 var wc = ee.ImageCollection('ESA/WorldCover/v200').first();   // v200 = the 2021 map (one image)
 var fromCodes = [10, 20, 30, 40, 50, 60, 80, 90, 95];
@@ -157,15 +172,28 @@ var pureLabels = labels.updateMask(nClasses3x3.eq(1)).clip(AREA);
 var points = pureLabels.stratifiedSample({
   numPoints: 300, classBand: 'class', region: AREA, scale: 10, seed: 42, geometries: true, tileScale: 4});
 // Read the 2021 composite at each point (scale 30 = Landsat pixel) and add a random number for the 70/30 split.
-var samples = imgTrain.sampleRegions({collection: points, properties: ['class'], scale: 30, tileScale: 4})
-  .randomColumn('r', 42);   // random number 0–1 per point (seed 42 makes the split repeatable)
+var samples;
+if (TRAINING_IS_MINE) {
+  // Your polygons: class 0–6 as set in Prac 04a. The random number is given to each POLYGON (seed 42), so all pixels
+  // of one polygon go to either training or testing, as in Prac 04a. Only polygons inside your tile are used.
+  var myPolys = ee.FeatureCollection(MY_TRAINING_ASSET).filterBounds(AREA).randomColumn('r', 42);
+  print('Your Prac 04a polygons inside your tile, per class (class number: count)', myPolys.aggregate_histogram('class'));
+  // Every 30 m Landsat pixel whose centre lies inside a polygon becomes one sample. Very small polygons (under about
+  // 60 m across) may contain no pixel centre and give no samples: check the table below.
+  samples = imgTrain.sampleRegions({collection: myPolys, properties: ['class', 'r'], scale: 30, tileScale: 4});
+} else {
+  samples = imgTrain.sampleRegions({collection: points, properties: ['class'], scale: 30, tileScale: 4})
+    .randomColumn('r', 42);   // random number 0–1 per point (seed 42 makes the split repeatable)
+}
+print('Training data from', TRAINING_IS_MINE ? 'your own Prac 04a polygons (' + MY_TRAINING_ASSET + '), split 70/30 by polygon'
+                                             : 'ESA WorldCover 2021 (single-class 3 × 3 windows), split 70/30 by point');
 // Self-check: how many points per class? Classes with few or no points will be mapped poorly or not at all.
 var pointTable = ee.FeatureCollection(IDX.map(function(i) {
   return ee.Feature(null, {class_number: i, class_name: NAMES[i],
                            training_points: samples.filter(ee.Filter.eq('class', i)).size()});
 }));
 print(ui.Chart.feature.byFeature(pointTable, 'class_name', ['class_number', 'training_points']).setChartType('Table')
-  .setOptions({title: 'Training points per class (WorldCover 2021, single-class 3 × 3 windows)'}));
+  .setOptions({title: 'Training points per class'}));
 
 // ---------- 3 Train on the 2021 composite, 70/30 hold-out ----------
 // Split the points 70 % training / 30 % testing, train a Random Forest and check its accuracy on the 30 % it has not seen.
@@ -177,7 +205,8 @@ var cm = test.classify(rf).errorMatrix('class', 'classification', IDX);
 print('Hold-out error matrix (' + TRAIN_YEAR + '): rows = reference 0–6, columns = predicted 0–6', cm);
 print('Hold-out accuracy (' + TRAIN_YEAR + '): overall, kappa', cm.accuracy(), cm.kappa());   // overall accuracy is 0–1
 print("Producer's and user's accuracy", cm.producersAccuracy(), cm.consumersAccuracy());   // one value per class, in IDX order
-// This accuracy is agreement with WorldCover labels in 2021. It is not measured in YEAR_A or YEAR_B.
+// This accuracy is measured against your training labels in 2021 (WorldCover, or your own polygons).
+// It is not measured in YEAR_A or YEAR_B.
 
 // ---------- 4 Classify both years ----------
 // The same 2021 model is applied to YEAR_A and YEAR_B. Q: what assumption does this make, and when does it fail?
@@ -267,7 +296,8 @@ Map.add(legend);
 Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' + YEAR_A + '_' + YEAR_B, folder: 'GEE_NT',
   selectors: ['from_class'].concat(COLS).concat(['row_total'])});
 
-// Known error sources (see the prac page): labels come from another map (WorldCover), not field data; the model is
+// Known error sources (see the prac page): labels come from another map (WorldCover) or from your own reading of the
+// imagery (your polygons), not field data; the model is
 // trained in 2021 and assumed to work unchanged in YEAR_A and YEAR_B; each map has its own errors, and they compound.
 // Q: Which transition is largest after persistence? Is it real change or classification error? How would you tell?
 // Q: If each map is 85 % accurate, roughly how accurate can the change map be? Why do errors compound?

@@ -33,8 +33,9 @@
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 Part 1 (run with USE_MY_TILE = true). Prac 05a builds its own training points in the
- *   same way, so nothing from this script needs to be saved for AT1.
+ *   Assessment: Prac 04; AT4 Part 1 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   so nothing from this script is needed for AT1, unless you choose to train Prac 05a on your own polygons
+ *   (optional export (c) in section 6).
  *
  * KEY GEE IDEAS:
  *   - Supervised classification: sample predictors at labelled points, train(), then classify() the image.
@@ -63,7 +64,7 @@ var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focu
 var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
 var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
 var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019], 13);                           // AT4 Part 2 clearing period: START to START + 4
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
 var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
@@ -326,6 +327,15 @@ if (USE_MY_TILE) {
   Export.image.toAsset({image: classRF.toByte(), description: 'Prac04a_RF_landcover_asset_mytile',
     assetId: 'prac04_landcover_mytile', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11,
     pyramidingPolicy: {'.default': 'mode'}});
+}
+// (c) Your tile AND your own polygons (USE_MY_TILE = true and USE_MY_POLYGONS = true): your drawn polygons, each with
+// its 'class' number 0–6, as an Earth Engine table asset named prac04_my_polygons. Optional input to Prac 05a
+// (setting USE_MY_TRAINING = true) if you want your AT1 matrix trained on your own labels. Draw them on the
+// 'S2 dry season 2021' layer: Prac 05a trains on 2021 imagery too. An existing asset is not overwritten:
+// delete the old prac04_my_polygons in the Assets tab before exporting again.
+if (USE_MY_TILE && USING_MY_POLYGONS) {
+  Export.table.toAsset({collection: myPolygons.select(['class']), description: 'Prac04a_my_polygons_asset',
+    assetId: 'prac04_my_polygons'});
 }
 
 // Q: Which classifier has the highest overall accuracy? Which classes are confused most, and why (spectrally)?
