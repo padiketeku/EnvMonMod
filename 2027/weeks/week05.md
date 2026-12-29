@@ -22,9 +22,9 @@
 | --- | --- | --- |
 | 1 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): land cover mapping of your Daly tile (Random Forest and SVM) | Activity 4.1 steps 1–8 (teaching example, then your tile). |
 | 2 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): your own polygons, accuracy assessment and landscape metrics | Activity 4.1 steps 9–12, then Activity 4.2. |
-| 3 | Groups for AT2 and AT3 | Meet your group of 2–3 (formed in this lab) and choose your topic: A vegetation condition and climate, B land cover and landscape pattern, or C land cover change. See AT2 and AT3 in the [assessment details](../assessments/README.md). |
+| 3 | Groups for AT2 and AT3 | Meet your group of 2–3 (formed in this lab) and choose your topic: A seasonality and drought, B land cover and landscape pattern, or C land cover change. See AT2 and AT3 in the [assessment details](../assessments/README.md). |
 
-**Assessment this week:** No deadline this week. **AT1 feedback returned by Fri 20 Aug.** Groups and AT2 slots are posted in Learnline by Fri 20 Aug.
+**Assessment this week:** No deadline this week. **AT1 feedback returned by Fri 20 Aug.** Groups and the AT2 running order are posted in Learnline by Fri 20 Aug.
 
 **End-of-week checklist:**
 
@@ -38,7 +38,7 @@
 **Get ready for next week:**
 
 - **Semester break, 23 Aug – 27 Aug: no class.**
-- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1). AT2 presentations start in Week 7: topics A and B in Week 7, topic C in Week 8.
+- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1). All AT2 group presentations are in the Week 8 lab (Wed 15 Sep), to the class.
 - Optional preview: [article review notes](../reference/article-review-notes.md) 2.3 and 2.4, which explain the LandTrendr reading link.
 
 ---

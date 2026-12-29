@@ -104,7 +104,7 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle 
 
 7. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–6 for your tile.
    **Check:** `Running on` shows your tile ID, `Bi-temporal years: YEAR_A, YEAR_B` shows the same two years as `Change-detection years: YEAR_A, YEAR_B` in `prac05a`, and `Change period (disturbance and regrowth tables)` shows your clearing period from `prac00`. Compare `Bi-temporal dNBR <YEAR_A>−<YEAR_B>` with `Tree cover → Cropland` and `Any change` from Activity 5.1. Optionally set `MY_PROBE` to a `[lon, lat]` inside your tile (read it with the Inspector) to chart a pixel you are interested in.
-8. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (6-band GeoTIFF to Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks), `Prac05b_disturbance_regrowth_mytile` (the step 4 table as a CSV, for group topic A (AT2, AT3) and AT4) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
+8. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (6-band GeoTIFF to Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks), `Prac05b_disturbance_regrowth_mytile` (the step 4 table as a CSV, for group topic C (AT2, AT3) and AT4) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
    **Check:** with `CCDC_ASSET` set, the Tasks tab no longer offers `Prac05b_CCDC_asset_…`, and the CCDC layers draw from the saved asset.
 
 > **Reading link (notes 2.3 and 2.4, Edwards et al. 2018 and Thomas et al. 2024).** dNBR (step 2 of Activity 5.2) and LandTrendr respond to any disturbance, fire as well as clearing. Thomas et al. needed clearing only, so permanent clearing must be separated from fire scars that recover within a year or two. Use the recovery after each break in LandTrendr and CCDC (steps 3–5) to make that distinction in your tile.
@@ -247,7 +247,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -520,7 +520,7 @@ Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matri
  *   - Landsat 9 OLI-2 C2 L2, LANDSAT/LC09/C02/T1_L2, 30 m, 2021–present.
  *
  * LINKS: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md (course repository).
- *   Feeds Prac 05, group topic A (AT2, AT3) and AT4 (run with USE_MY_TILE = true).
+ *   Feeds Prac 05, group topic C (AT2, AT3) and AT4 (run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - map() a function over an ImageCollection to mask clouds, rescale and rename bands for every image.
@@ -557,7 +557,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -805,7 +805,7 @@ Map.addLayer(probe, {color: 'blue'}, 'Probe point (chart in Console)');
 Export.image.toDrive({image: yod.addBands(dist.select('mag')).addBands(regrowthOnset).addBands(regrowthMag)
     .addBands(lastBreak).addBands(nBreaks).toFloat(),
   description: 'Prac05b_LT_CCDC_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
-// (b) The disturbance and regrowth table (section 5b) as a CSV, for group topic A (AT2, AT3) and AT4.
+// (b) The disturbance and regrowth table (section 5b) as a CSV, for group topic C (AT2, AT3) and AT4.
 Export.table.toDrive({collection: changeTable, description: 'Prac05b_disturbance_regrowth_' + RUN_TAG, folder: 'GEE_NT',
   selectors: ['year', 'disturbance_ha', 'regrowth_ha']});
 // (c) The full CCDC result as an Earth Engine asset, because recomputing CCDC is slow. Start it in the Tasks tab,

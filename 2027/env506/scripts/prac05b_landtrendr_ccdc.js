@@ -36,7 +36,7 @@
  *   - Landsat 9 OLI-2 C2 L2, LANDSAT/LC09/C02/T1_L2, 30 m, 2021–present.
  *
  * LINKS: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md (course repository).
- *   Feeds Prac 05, group topic A (AT2, AT3) and AT4 (run with USE_MY_TILE = true).
+ *   Feeds Prac 05, group topic C (AT2, AT3) and AT4 (run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - map() a function over an ImageCollection to mask clouds, rescale and rename bands for every image.
@@ -73,7 +73,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -321,7 +321,7 @@ Map.addLayer(probe, {color: 'blue'}, 'Probe point (chart in Console)');
 Export.image.toDrive({image: yod.addBands(dist.select('mag')).addBands(regrowthOnset).addBands(regrowthMag)
     .addBands(lastBreak).addBands(nBreaks).toFloat(),
   description: 'Prac05b_LT_CCDC_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
-// (b) The disturbance and regrowth table (section 5b) as a CSV, for group topic A (AT2, AT3) and AT4.
+// (b) The disturbance and regrowth table (section 5b) as a CSV, for group topic C (AT2, AT3) and AT4.
 Export.table.toDrive({collection: changeTable, description: 'Prac05b_disturbance_regrowth_' + RUN_TAG, folder: 'GEE_NT',
   selectors: ['year', 'disturbance_ha', 'regrowth_ha']});
 // (c) The full CCDC result as an Earth Engine asset, because recomputing CCDC is slow. Start it in the Tasks tab,

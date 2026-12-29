@@ -53,7 +53,7 @@ rgee depends on a working Python environment. If installation fails on a lab mac
 | 09 | `pracE1_crocodile_biomass.py` | `pracE1_crocodile_biomass.R` | Convex hull, join, DataPlotly |
 | 10 | `pracE2_urban_sprawl_sentinel1.py` | `pracE2_urban_sprawl_sentinel1.R` | Overlap analysis (LEI) |
 | 11 | `prac09_lidar_gedi_canopy.py` | `prac09_lidar_gedi_canopy.R` | Sample raster values |
-| 12 | `prac10_species_distribution_model.py` | `prac10_species_distribution_model.R` | Point cleaning, mapping |
+| 12 | `pracE4_species_distribution_model.py` | `pracE4_species_distribution_model.R` | Point cleaning, mapping |
 | 13 | `pracE3_alphaearth_foundation_model.py` | `pracE3_alphaearth_foundation_model.R` | k-means for grids |
 
 ## Assessment evidence with alternative environments

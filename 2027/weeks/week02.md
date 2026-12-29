@@ -29,7 +29,7 @@
 
 **End-of-week checklist:**
 
-- [ ] `prac00` outputs in your results log: TILE_ID, change-detection years, focus year, clearing period, fire window and the Prac 10 and Extension E1–E3 settings.
+- [ ] `prac00` outputs in your results log: TILE_ID, change-detection years, focus year, clearing period, fire window and the Extension E1–E4 settings.
 - [ ] Optional: the `Prac00_my_tile` export started in the Tasks tab.
 - [ ] Prac 01 Activity 1.3 step 5 (your tile) done: the AT1 time series.
 

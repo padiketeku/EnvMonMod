@@ -26,8 +26,8 @@ R = ['[Home](../README.md) · [Schedule](../schedule-2027.md) · [Assessments](.
      'Start each week here. Each week page tells you what you will learn, what to read before class, the lecture topic, what to do in the laboratory (with links to the prac activities), what is due, and a checklist to finish the week. The prac pages hold the full instructions and stay available as a reference.', '',
      'Classes run on **Wednesdays, 9:00 am – 1:00 pm Darwin time (ACST)**: a 1-hour lecture (9–10 am), then a 3-hour hands-on laboratory (prac, 10 am – 1 pm). Times and rooms are in the CDU timetable and Learnline.', '',
      '| Week | Class (Wednesday) | Focus | Assessment |', '| --- | --- | --- | --- |']
-dues = {3: f'AT1 report due Fri {w.d(w.fri(3),False)}, 11:59 pm', 7: 'AT2 group presentations (topics A and B)',
-        8: f'AT2 group presentations (topic C); AT2 slides and AT3 report due Fri {w.d(w.fri(8),False)}', 10: 'Guest lecture (9:00 am)', 11: 'Last teaching week', 12: 'AT4 oral examinations (no teaching)'}
+dues = {3: f'AT1 report due Fri {w.d(w.fri(3),False)}, 11:59 pm',
+        8: f'AT2 group presentations (all groups, to the class); AT2 slides and AT3 report due Fri {w.d(w.fri(8),False)}', 10: 'Guest lecture (9:00 am)', 11: 'Last teaching week', 12: 'AT4 oral examinations (no teaching)'}
 for i in range(1, 13):
     R.append(f'| [Week {i}](week{i:02d}.md) | {w.d(w.wed(i))} | {w.W[i]["title"]} | {dues.get(i, "")} |')
     if i == 5: R.append('| Break | (Wed 25 Aug) | Semester break (23–27 Aug): no classes |  |')

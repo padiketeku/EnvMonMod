@@ -2,7 +2,7 @@
 
 # Reading list (2027)
 
-Recent, findable readings for each prac, with DOIs or stable links. The three article reviews (Week 2, Week 8 and Week 11 labs: Wed 28 Jul, Wed 15 Sep and Wed 6 Oct) draw on these.
+Recent, findable readings for each prac, with DOIs or stable links. The article reviews (Week 2 lab, Wed 28 Jul; Week 8 lecture slot, Wed 15 Sep; Article review 3 optional) draw on these.
 
 ## Core texts
 
@@ -190,9 +190,9 @@ Page: [prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md](../pr
 - Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881
 - Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*. Zenodo. https://doi.org/10.5281/zenodo.7254221
 
-## Prac 10: Species distribution modelling: Gouldian finch
+## Extension E4: Species distribution modelling: Gouldian finch
 
-Page: [prac10-species-distribution-modelling-gouldian-finch.md](../pracs/prac10-species-distribution-modelling-gouldian-finch.md)
+Page: [pracE4-species-distribution-modelling-gouldian-finch.md](../pracs/pracE4-species-distribution-modelling-gouldian-finch.md)
 
 - Crego, R. D., Stabach, J. A., & Connette, G. (2022). Implementation of species distribution models in Google Earth Engine. *Diversity and Distributions, 28*(5), 904–916. https://doi.org/10.1111/ddi.13491
 - Valavi, R., Guillera-Arroita, G., Lahoz-Monfort, J. J., & Elith, J. (2022). Predictive performance of presence-only species distribution models: A benchmark study with reproducible code. *Ecological Monographs, 92*(1), e01486. https://doi.org/10.1002/ecm.1486

@@ -41,16 +41,16 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] `prac08a`: `JRC no-data area per year (km²)` has one bar per year 1984–2021.
 - [ ] `prac08b` (true): for MY_CLEARING_START 2019, dates 2022-09-01/2022-11-01 and 2023-02-01/2023-04-01 (for 2020, one year later); both image counts ≥ 1; pulse chart not empty. With false: one-orbit pulse chart still shows the Feb–Mar 2023 dip.
 
-## Extension E1–10 (needs the Learnline files uploaded as assets; keep them private)
+## Extensions E1 and E2 (E1 needs the Learnline files uploaded as assets; keep them private)
 - [ ] `pracE1` defaults: `A: Sentinel-1 scenes (baseline, wet season)` both > 0; `B2: Year data type` not String; `B2: Croc records (expect 46)` = 46; task `PracE1_table_hull_lag0_example_to_asset` completes; then `TABLE_SOURCE = 'asset'` and B3/B4 print.
 - [ ] `pracE1` with `ZONE_TYPE = 'polygons'` and `'buffer'`: B1 completes without time-out.
 - [ ] `pracE1` with a Liverpool or Blyth allocation (true): `Focal river system` lists 2 rivers; focal B3 lines print.
 - [ ] `pracE2` (true), ideally for several pairs incl. 2016/2025 and Alice Springs/Nhulunbuy: `E2.1: dry-season scenes …` both > 0; `Descending S1 scenes per year` has no zeros; `Overall agreement (%)` = (code 0 + code 3) ÷ total × 100; the site rectangle covers the town.
 
-## Pracs 09–10 and Extensions E1–E3
+## Prac 09 and Extensions E3–E4
 - [ ] `prac09`: delete all 9 markers; 16 band names; five `…: RMSE (m), R²` lines; residual layer and histogram; section 6 table renders and `n_footprints` sum ≈ the total line. With true: train/test counts > 0.
-- [ ] `prac10` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors.
-- [ ] `prac10` with an asset uploaded WITHOUT X/Y: `2: Status` shows the re-upload message rather than an error.
+- [ ] `pracE4` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors.
+- [ ] `pracE4` with an asset uploaded WITHOUT X/Y: `2: Status` shows the re-upload message rather than an error.
 - [ ] `pracE3` (true): `Years` = MY_ALPHA_PAIR; Sentinel-2 scene count > 0; `5: AREA (ha)` ≈ 40,000. With two drawn point layers (`class` 0 and 3) and `USE_MY_POINTS = true`: `4b:` matrix and accuracy print; confirm a typed `class` value is stored as a number.
 
 ## Python / R alternatives (optional environments)

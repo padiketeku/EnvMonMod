@@ -27,3 +27,12 @@ Each prac page and each week page shows the ULOs it develops.
 - Prac pages: in the weekly guide, or in the [pracs](pracs) folder. Code Editor scripts: [scripts](scripts).
 - Reference: [article review notes](reference/article-review-notes.md), [reading list](reference/reading-list.md), [datasets and troubleshooting](reference/datasets-and-troubleshooting.md).
 - ENV506 challenge code in Pracs 02 and 03 is at the end of the scripts, switched off until you remove its two comment lines (see each prac page).
+
+## Getting the scripts into the Code Editor
+
+1. Sign up for Earth Engine with a Google account and select or create a Cloud project (noncommercial and academic use is free).
+2. Open the shared course repository in the Code Editor (**Scripts → Reader**), or create a new script and paste in any file from [`scripts/`](scripts). Each prac page also ends with a **Full scripts** section holding a copy of every script for that prac.
+3. **Save as** your own copy in your **Owner** repository before editing. The Code Editor version history is assessment evidence.
+4. Create a Google Drive folder called `GEE_NT`. All exports go there.
+5. **Set your student number in every script.** Every script from `prac01a` onwards starts with a `MY ALLOCATION` block. Change only `STUDENT_NUMBER` (it must be the same number you used in `prac00`); the block then works out your tile, years and settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.
+6. **Teaching example or your tile.** Most scripts have a `RUN ON` switch, `var USE_MY_TILE = false;`. Leave it `false` to follow the class example; set it to `true` (and click **Run**) for your own tile, years or site. The Console line `Running on` always says which one you are looking at.

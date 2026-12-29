@@ -13,7 +13,7 @@
 
 **Also available in:** Python [`pracE3_alphaearth_foundation_model.py`](../../alternatives/python/pracE3_alphaearth_foundation_model.py) · R [`pracE3_alphaearth_foundation_model.R`](../../alternatives/r/pracE3_alphaearth_foundation_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Judge a geospatial foundation model against the methods you now know: spectral classification (Prac 04), change detection (Pracs 05–06), urban SAR mapping (Extension E2) and habitat modelling (Prac 10).
+**Purpose.** Judge a geospatial foundation model against the methods you now know: spectral classification (Prac 04), change detection (Pracs 05–06), urban SAR mapping (Extension E2) and habitat modelling (Extension E4).
 
 > **Before you start.** Open [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
 
@@ -235,7 +235,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -453,7 +453,7 @@ Export.table.toDrive({collection: curve, description: 'PracE3_learning_curve_' +
 Export.image.toDrive({image: change.float(), description: 'PracE3_embedding_change_' + RUN_TAG, folder: 'GEE_NT', region: AREA,
   scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 
-// Q: Compare the embedding classifier with your Prac 04 Random Forest map and your Prac 10 habitat predictors: what is gained and lost?
+// Q: Compare the embedding classifier with your Prac 04 Random Forest map and your Extension E4 habitat predictors: what is gained and lost?
 // Q: How do the k-means clusters correspond to WorldCover classes? Which classes split or merge?
 // Q: At 5–10 labels per class, which approach wins: embeddings + kNN or Sentinel-2 + RF? At 100? Why?
 // Q: What fraction of new built-up land (DW) is flagged by the embedding change map? What else does it flag (fire, clearing, wet/dry year)?

@@ -1,8 +1,8 @@
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 08](prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) · [Prac 10 →](prac10-species-distribution-modelling-gouldian-finch.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 08](prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) · [Extension E4 →](pracE4-species-distribution-modelling-gouldian-finch.md)
 
 # Prac 09: Lidar: GEDI canopy structure and optical–SAR–lidar fusion
 
-**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep; Activities 9.1–9.2; Activity 9.3 can be finished after class) · **Script:** [`prac09_lidar_gedi_canopy.js`](../scripts/prac09_lidar_gedi_canopy.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct; Activities 9.1–9.2; Activity 9.3 can be finished after class) · **Script:** [`prac09_lidar_gedi_canopy.js`](../scripts/prac09_lidar_gedi_canopy.js) · **ULOs:** 1, 2, 3, 4
 
 **Also available in:** Python [`prac09_lidar_gedi_canopy.py`](../alternatives/python/prac09_lidar_gedi_canopy.py) · R [`prac09_lidar_gedi_canopy.R`](../alternatives/r/prac09_lidar_gedi_canopy.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -48,7 +48,7 @@ Filter with `quality_flag = 1`, `degrade_flag = 0` and `sensitivity > 0.95`.
 
 This is the logic behind global canopy height products (Potapov et al., 2021; Lang et al., 2023), and it reuses the Random Forest workflow from Prac 04, now in regression mode.
 
-**Landscape relevance.** Savanna structure varies along the NT rainfall gradient (Prac 03). It shapes fire behaviour (Prac 07), habitat such as hollow-bearing trees (Prac 10), and the carbon stocks used in savanna-burning accounting.
+**Landscape relevance.** Savanna structure varies along the NT rainfall gradient (Prac 03). It shapes fire behaviour (Prac 07), habitat such as hollow-bearing trees (Extension E4), and the carbon stocks used in savanna-burning accounting.
 
 ### Why these methods
 
@@ -264,7 +264,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -578,4 +578,4 @@ print('6: Total quality-filtered GEDI footprints in AREA', gediH.reduceRegion({r
 
 ---
 
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 08](prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) · [Prac 10 →](prac10-species-distribution-modelling-gouldian-finch.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 08](prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) · [Extension E4 →](pracE4-species-distribution-modelling-gouldian-finch.md)

@@ -3,7 +3,7 @@
 
 # Article review reading list and summary notes
 
-Three article reviews run during the semester, in the Week 2, Week 8 and Week 11 labs. Each one is a guided discussion of three or four recent, peer-reviewed articles that connect the pracs to the research literature and to land management in the Northern Territory (NT). Read the articles for a review before its lab, and use these notes to guide your reading. The notes do not replace the articles: they point you to what matters for this unit and give you questions to bring to class.
+Three article reviews are set: Article review 1 in the Week 2 lab, Article review 2 in the Week 8 lecture slot, and Article review 3 as optional reading. Each one is a guided discussion of three or four recent, peer-reviewed articles that connect the pracs to the research literature and to land management in the Northern Territory (NT). Read the articles for a review before its lab, and use these notes to guide your reading. The notes do not replace the articles: they point you to what matters for this unit and give you questions to bring to class.
 
 All articles have a DOI and are available through the CDU Library: search the title or paste the DOI into the Library search.
 
@@ -138,7 +138,7 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 
 ## Article review 2: Land clearing and fire in northern Australia
 
-- **When:** [Week 8](../weeks/week08.md) lab (Wed 15 Sep): small-group discussion, then a whole-class wrap-up.
+- **When:** [Week 8](../weeks/week08.md) lecture slot (Wed 15 Sep, 9:00–10:00 am): small-group discussion, then a whole-class wrap-up.
 - **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 4 (team discussion and professional judgement on monitoring problems)
 - **Linked pracs:** Prac 05 (change detection), Prac 06 (land clearing) and Prac 07 (fire regime, burn severity and seasonality)
 - **Focus question:** How have land clearing and fire management changed northern Australian landscapes, how do we measure these changes with satellites, and how well does the evidence support policy?
@@ -269,7 +269,7 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 - Most clearing in the Northern Territory went through assessment, but assessed clearing was almost always approved, so better compliance alone may not reduce clearing rates. In Queensland, most clearing was exempt from assessment under state law.
 - Agricultural development, especially pasture for beef cattle, was a major driver of clearing.
 
-**Link to the NT and this unit.** Clearing for agriculture in the Daly catchment is the focus of Prac 06 and of group topic A (AT2, AT3). This paper shows what happens next with clearing maps: they are compared with permits and threatened species habitat to test whether the law is working. Think about how your own clearing estimate could support (or fail to support) a decision by the hypothetical Daly advisory group.
+**Link to the NT and this unit.** Clearing for agriculture in the Daly catchment is the focus of Prac 06 and of the clearing option in AT4. This paper shows what happens next with clearing maps: they are compared with permits and threatened species habitat to test whether the law is working. Think about how your own clearing estimate could support (or fail to support) a decision by the hypothetical Daly advisory group.
 
 **Limitations to think about.** Only clearing larger than 20 ha was assessed, so small or incremental clearing is missed. "Potentially non-compliant" is based on public records, which may be incomplete; it is not a legal finding. Results depend on the accuracy of the satellite clearing maps and on separating clearing from fire or regrowth.
 
@@ -285,9 +285,9 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 
 ## Article review 3: Species–landscape relationships
 
-- **When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct)
+- **When:** optional reading (not timetabled in 2027); it supports Extension E4
 - **Learning outcomes:** ULO 1 (concepts), ULO 3 (evaluating species distribution models) and ULO 4 (team discussion in the jigsaw)
-- **Linked pracs:** Prac 10 (species distribution modelling and spatial cross-validation), Extension E3 (AlphaEarth) and Extension E1 (crocodile biomass)
+- **Linked pracs:** Extension E4 (species distribution modelling and spatial cross-validation), Extension E3 (AlphaEarth) and Extension E1 (crocodile biomass)
 - **Focus question:** How do landscape pattern, disturbance and habitat condition shape where species occur, and how do we model these relationships with remote sensing without fooling ourselves?
 
 ### 3.1 Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics
@@ -296,7 +296,7 @@ Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hil
 
 **Type:** Research article **Access:** CDU Library.
 
-**Used in the pracs:** Prac 09 (Read first; Activities 9.1–9.2) and Prac 10 (Read first; Activities 10.1–10.2).
+**Used in the pracs:** Prac 09 (Read first; Activities 9.1–9.2) and Extension E4 (Read first; Activities E4.1–E4.2).
 
 **Why we read it.** A large NT field study, carried out with Indigenous ranger groups, that links native mammal richness to habitat condition, fire, feral herbivores and predators. It shows the ecological processes behind the landscape patterns you map, in the same savannas as your study tile.
 
@@ -311,7 +311,7 @@ Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hil
 - Feral cats were less likely to occur where vegetation was more complex, so the impact of cats increases where frequent fire and grazing have degraded habitat.
 - The authors conclude that long-term recovery of mammal diversity is unlikely without restoring habitat, especially through better management of fire and feral herbivores.
 
-**Link to the NT and this unit.** Many of the drivers here can be mapped from space: fire frequency and seasonality (Prac 07), vegetation structure (Prac 09, GEDI), and grazing pressure through changes in ground cover and vegetation condition (Prac 02). The species in the Prac 10 list, such as the northern quoll and black-footed tree-rat, belong to this declining fauna.
+**Link to the NT and this unit.** Many of the drivers here can be mapped from space: fire frequency and seasonality (Prac 07), vegetation structure (Prac 09, GEDI), and grazing pressure through changes in ground cover and vegetation condition (Prac 02). The species in the Extension E4 list, such as the northern quoll and black-footed tree-rat, belong to this declining fauna.
 
 **Limitations to think about.** A correlative study: the predictors are linked and can stand in for each other (for example, fire and grazing both reduce ground cover). Richness can hide changes in individual species. Detection by cameras and traps varies between species and habitats.
 
@@ -323,7 +323,7 @@ Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hil
 2. Why does habitat complexity change the impact of feral cats? How could you map habitat complexity from space?
 3. How does this study change your view of the EDS/LDS fire results from Article review 2?
 
-> **Extension.** ENV506: Choose one of the Prac 10 species and build a conceptual model linking at least three remotely sensed predictors to its occurrence. Identify which predictors are correlated and how you would handle that in an SDM.
+> **Extension.** ENV506: Choose one of the Extension E4 species and build a conceptual model linking at least three remotely sensed predictors to its occurrence. Identify which predictors are correlated and how you would handle that in an SDM.
 
 ### 3.2 Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models
 
@@ -331,9 +331,9 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 
 **Type:** Review article **Access:** CDU Library (an open access version is also available).
 
-**Used in the pracs:** Prac 10 (Read first; Activity 10.1) and Extension E3 (Read first; few-shot and similarity steps).
+**Used in the pracs:** Extension E4 (Read first; Activity E4.1) and Extension E3 (Read first; few-shot and similarity steps).
 
-**Why we read it.** A review of how remote sensing data can improve species distribution models (SDMs). It explains what satellite predictors add beyond climate, which is exactly what you test when you build the Gouldian finch model in Prac 10.
+**Why we read it.** A review of how remote sensing data can improve species distribution models (SDMs). It explains what satellite predictors add beyond climate, which is exactly what you test when you build the Gouldian finch model in Extension E4.
 
 **Aim.** To survey the remote sensing data available to ecological modellers for predicting species distributions and range dynamics, and to discuss how ecological modelling and Earth observation communities can work together to monitor biodiversity.
 
@@ -345,7 +345,7 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 - Satellite data can capture biophysical processes that climate-only models miss, including land cover change, habitat structure and disturbance.
 - Closer collaboration between ecological modellers and the Earth observation community is needed to make biodiversity monitoring useful for global targets such as the UN Sustainable Development Goals and the post-2020 global biodiversity framework.
 
-**Link to the NT and this unit.** In Prac 10 you combine climate layers with remotely sensed predictors (land cover, vegetation indices, fire history) to model the Gouldian finch. In Extension E3 you test whether AlphaEarth embeddings can replace hand-picked predictors. This review gives you the reasons for each choice.
+**Link to the NT and this unit.** In Extension E4 you combine climate layers with remotely sensed predictors (land cover, vegetation indices, fire history) to model the Gouldian finch. In Extension E3 you test whether AlphaEarth embeddings can replace hand-picked predictors. This review gives you the reasons for each choice.
 
 **Limitations to think about.** A broad review: it does not test which predictors work best for any particular species or region. Remote sensing predictors bring their own errors (classification errors, cloud gaps, mismatched dates between records and imagery) that pass into the SDM.
 
@@ -357,7 +357,7 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 2. Records from the Atlas of Living Australia span decades. Why does the date of each record matter when you use satellite predictors?
 3. Do AlphaEarth embeddings (Extension E3) fit the "process-based predictor" approach this review argues for? Why or why not?
 
-> **Extension.** ENV506: Explain how classification error in a land cover predictor propagates into SDM predictions, and propose a way to test its effect on your Prac 10 model.
+> **Extension.** ENV506: Explain how classification error in a land cover predictor propagates into SDM predictions, and propose a way to test its effect on your Extension E4 model.
 
 ### 3.3 Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., & Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology.
 
@@ -365,7 +365,7 @@ Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J
 
 **Type:** Research article **Access:** CDU Library. The data are published in the Dryad repository (https://doi.org/10.5061/dryad.6m905qg4q).
 
-**Used in the pracs:** Prac 07 (Read first; Activity 7.2) and Prac 10 (Read first; Activities 10.1–10.2).
+**Used in the pracs:** Prac 07 (Read first; Activity 7.2) and Extension E4 (Read first; Activities E4.1–E4.2).
 
 **Why we read it.** A 24-year study in NT national parks that links mammal decline to the spatial pattern of fire: fire size, the amount of long-unburnt vegetation and the distance to large long-unburnt patches. It connects fire mosaics that you can map from satellites (Prac 07) directly to species outcomes, which is the core idea of species–landscape relationships.
 
@@ -399,5 +399,5 @@ Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J
 - Zou, Y., et al. (2025). Fragmentation increased in over half of global forests from 2000 to 2020. Science. https://doi.org/10.1126/science.adr6450 (read with Ma et al., 2023: same period, different metrics, opposite headline).
 - Wulder, M. A., Roy, D. P., Radeloff, V. C., Loveland, T. R., Anderson, M. C., et al. (2022). Fifty years of Landsat science and impacts. Remote Sensing of Environment, 280, 113195. https://doi.org/10.1016/j.rse.2022.113195
 - Ward, M. S., Simmonds, J. S., Reside, A. E., Watson, J. E. M., Rhodes, J. R., Possingham, H. P., Trezise, J., Fletcher, R., File, L., & Taylor, M. (2019). Lots of loss with little scrutiny: The attrition of habitat critical for threatened species in Australia. Conservation Science and Practice, 1(11), e117. https://doi.org/10.1111/csp2.117
-- Valavi, R., Guillera-Arroita, G., Lahoz-Monfort, J. J., & Elith, J. (2022). Predictive performance of presence-only species distribution models: A benchmark study with reproducible code. Ecological Monographs, 92(1), e01486. https://doi.org/10.1002/ecm.1486 (also on the Prac 10 reading list).
+- Valavi, R., Guillera-Arroita, G., Lahoz-Monfort, J. J., & Elith, J. (2022). Predictive performance of presence-only species distribution models: A benchmark study with reproducible code. Ecological Monographs, 92(1), e01486. https://doi.org/10.1002/ecm.1486 (also on the Extension E4 reading list).
 - Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., & Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. Remote Sensing of Environment, 148, 42–57. https://doi.org/10.1016/j.rse.2014.02.015

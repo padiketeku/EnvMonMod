@@ -10,13 +10,12 @@ L=['[Home](README.md) · [Weekly guide](weeks/README.md) · [Assessments](assess
 '| 1 Foundations | 01 | 1–2 | How do I get, process and read satellite images in Earth Engine? |',
 '| 2 Vegetation condition and its drivers | 02, 03 | 3–4 | Is the vegetation changing (trends, seasonality), and how do rainfall, drought, heat and water use explain it? |',
 '| 3 Pattern and change | 04, 05 | 5–7 | What is where (land cover, landscape pattern), and what changed between dates and over decades? |',
-'| 4 Disturbance applications | 06, 07 | 7–8 | How much clearing and fire, and where and when? |',
-'| 5 Beyond optical: SAR and lidar | 08, 09 | 9–10 | How do radar and lidar see water, floods and canopy structure? |',
-'| 6 Modelling | 10 | 11 | Where is suitable habitat for a species, and how do we test the model honestly? |','','Optional extensions (not timetabled; materials stay online): Extension E1 (crocodile biomass, restricted data), Extension E2 (urban sprawl with Sentinel-1) and Extension E3 (AlphaEarth foundation model).','',
+'| 4 Disturbance applications | 06, 07 | 7, 9 | How much clearing and fire, and where and when? |',
+'| 5 Beyond optical: SAR and lidar | 08, 09 | 10–11 | How do radar and lidar see water, floods and canopy structure? |','','Week 8 has no new prac: the lecture slot is Article review 2 and the lab holds the AT2 group presentations.','','Optional extensions (not timetabled; materials stay online): Extension E1 (crocodile biomass, restricted data), Extension E2 (urban sprawl with Sentinel-1), Extension E3 (AlphaEarth foundation model) and Extension E4 (species distribution modelling).','',
 '## Week by week','',
 '| Week | Topic/Lecture | Laboratory and other learning activities | Assessments |','| --- | --- | --- | --- |']
-due={3:f'**AT1** report due Fri {w.d(w.fri(3),False)}, 11:59 pm',7:'**AT2** group presentations (topics A and B)',
-     8:f'**AT2** group presentations (topic C); **AT2** slides and **AT3** report due Fri {w.d(w.fri(8),False)}, 11:59 pm',12:'**AT4** oral examinations (booked slots)'}
+due={3:f'**AT1** report due Fri {w.d(w.fri(3),False)}, 11:59 pm',
+     8:f'**AT2** group presentations (all groups, to the class); **AT2** slides and **AT3** report due Fri {w.d(w.fri(8),False)}, 11:59 pm',12:'**AT4** oral examinations (booked slots)'}
 for i in range(1,13):
     x=w.W[i]; lab='; '.join(strip(a).replace('**','') for a,b in x['lab'])
     L.append(f'| [Week {i}](weeks/week{i:02d}.md) Wed {w.d(w.wed(i),False)} | {x["lecture"]} | {lab} | {due.get(i,"")} |')
@@ -25,18 +24,18 @@ L.append(f'| Week 13 Wed {w.d(w.AT4_DAY2,False)} | No teaching (CDU exam period)
 L+=['','## Assessment dates (ENV506)','',
 '| Task | Description | Weight | ULOs | Due |','| --- | --- | --- | --- | --- |',
 f'| AT1 Vegetation condition of your study tile: report (1000 words ± 10 %) | Individual: your tile, its NDVI time series and trend (Pracs 01–02) | 10 % | 1, 5 | Fri {w.d(w.fri(3),False)} 2027, 11:59 pm (Week 3) |',
-f'| AT2 Vegetation and land cover in the Daly: group presentation (2–3 students; PowerPoint; 30 minutes) | One topic (A vegetation condition and climate, B land cover and landscape pattern, C land cover change); each member\'s own-tile results; a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | Presented in the Week 7 or 8 lab; slides due Fri {w.d(w.fri(8),False)} 2027, 11:59 pm |',
+f'| AT2 Vegetation and land cover in the Daly: group presentation (2–3 students; PowerPoint; 15 minutes) | One topic (A seasonality and drought, B land cover and landscape pattern, C land cover change); each member\'s own-tile results; a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | Presented to the class in the Week 8 lab (Wed {w.d(w.wed(8),False)}); slides due Fri {w.d(w.fri(8),False)} 2027, 11:59 pm |',
 f'| AT3 Vegetation and land cover in your tile: individual report (Word; 1500 words maximum) | Your own-tile results for your group topic, with a comparison of two methods | 20 % | 2, 3, 5 | Fri {w.d(w.fri(8),False)} 2027, 11:59 pm (same day as AT2) |',
 f'| AT4 Your tile and the unit: individual oral examination (15 minutes) | Land cover and change, clearing or fire, drivers, radar or lidar evidence and a recommendation for your tile, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | Booked slot, Wed {w.d(w.wed(12),False)} or Wed {w.d(w.AT4_DAY2,False)} 2027 (Weeks 12–13) |',
 '','## Notes for staff','',
 '- Week dates follow the CDU Higher Education Semester 2 2027 dates (www.cdu.edu.au/current-students/important-dates): teaching Mon 19 Jul – Fri 15 Oct; census Wed 11 Aug; semester break 23–27 Aug; revision 18–19 Oct; exams 20–29 Oct; grades released Fri 12 Nov. Teaching ends in Week 11 (Wed 6 Oct). Week 12 (Wed 13 Oct) and Week 13 (Wed 20 Oct, exam period) hold only the AT4 orals.',
 '- Classes run on Wednesdays. No 2027 NT public holiday falls on a teaching Wednesday (Picnic Day is Mon 2 Aug; Darwin Show Day, Darwin region only, is Fri 23 Jul).',
 '- Each Wednesday is a 4-hour in-class session, 9:00 am – 1:00 pm Darwin time (ACST): lecture 9–10 am, hands-on laboratory (prac) 10 am – 1 pm. Every lecture is live except Week 10, when the guest lecture takes the slot and the Week 10 lecture is recorded.',
-'- Planning figure: 25 ENV506 students in 9 groups (7 of 3, 2 of 2), formed in the Week 5 lab and posted with their AT2 slots by Fri 20 Aug.',
-'- AT2: 30 minutes per group, one examiner in a separate room during the Week 7 lab (topics A and B, up to 5 groups, 2.5 h) and the Week 8 lab (topic C and any remaining groups); about three groups per topic. The other staff member teaches the lab (Pracs 05, 06 and 07). AT2 slides and AT3 reports are both due Fri 17 Sep; feedback for both by Fri 1 Oct, almost four weeks before the first AT4 orals.',
+'- Planning figure: 25 ENV506 students in 9 groups (7 of 3, 2 of 2), formed in the Week 5 lab and posted with the AT2 running order by Fri 20 Aug.',
+'- AT2: all groups present to the class in the Week 8 lab (Wed 15 Sep, 10:00 am – 1:00 pm), one examiner: 15 minutes per group (10 presenting, 5 questions) with 5-minute changeovers, so 9 groups take 175 minutes. This holds only for 9 groups or fewer: keep groups at 3 where possible (7 of 3 and 2 of 2 for 25 students). With 10 or more groups, start the presentations in the lecture slot and move Article review 2. Week 8 has no prac; Prac 07 moved to Week 9, Prac 08 to Week 10 and Prac 09 to Week 11, and species distribution modelling became Extension E4. AT2 slides and AT3 reports are both due Fri 17 Sep; feedback for both by Fri 1 Oct, 12 days before the first AT4 orals.',
 '- AT4: 15-minute individual orals with 3-minute changeovers (13 slots a day, 9:00 am – 1:00 pm; 26 slots for 25 students), booked by Fri 1 Oct, on Wed 13 Oct and Wed 20 Oct, one examiner in the usual class room. Week 13 is in the CDU exam period: check slots against students\' exams in other units. Make-ups by Fri 29 Oct. Recording the orals for moderation is recommended (a 50 % task).',
-'- Article reviews: Weeks 2 and 8 in the lab; Article review 3 (notes 3.1–3.3) is optional reading.',
+'- Article reviews: Week 2 in the lab and Week 8 in the lecture slot; Article review 3 (notes 3.1–3.3) is optional reading.',
 '- Guest lecture: Week 10 lecture slot (Wed 29 Sep, 9:00–10:00 am), speaker TBC.',
-'- Group posters (Prac 10 and Extensions E1 and E3), used in the 2026 intensive, are not scheduled in 2027; the poster recipes remain in the prac pages as optional group work.',
+'- Group posters (Extensions E1, E3 and E4), used in the 2026 intensive, are not scheduled in 2027; the poster recipes remain in the prac pages as optional group work.',
 '- Every assessment task uses the student\'s own study tile from prac00 and the pracs taught just before it.','']
 open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))), 'schedule-2027.md'),'w',encoding='utf-8').write('\n'.join(L))

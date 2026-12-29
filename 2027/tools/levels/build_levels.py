@@ -111,7 +111,7 @@ def script_title(js, lvl):
 # What ENV506 students must do beyond the core, by prac. Written from the ENV506 requirements in
 # assessments/README.md (AT1 ENV506 bullet; AT2 ENV506 list; AT3 ENV506 items 1-4; AT4 "all six parts" and items 1-6).
 # Keep in step with those pages when the requirements change.
-REQ_506 = {n: [] for n in ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', 'E1', 'E2', 'E3')}
+REQ_506 = {n: [] for n in ('01', '02', '03', '04', '05', '06', '07', '08', '09', 'E1', 'E2', 'E3', 'E4')}
 # 2027: every ENV506 student does the same project (six elements; see the assessment details). The box therefore
 # points to section 4 of each prac page instead of listing extra assessment requirements.
 
@@ -292,9 +292,10 @@ ULOS_506 = [
 # Which ENV506 ULOs each prac develops. ULO 3 where models are fitted and evaluated; ULO 4 (teams) and ULO 5
 # (communication) are developed through the article-review jigsaws and the assessments, not claimed for pracs.
 PRAC_ULO_506 = {'01': '1, 2', '02': '1, 2', '03': '1, 2, 3', '04': '1, 2, 3', '05': '1, 2, 3', '06': '1, 2', '07': '1, 2',
-                '08': '1, 2', '09': '1, 2, 3', '10': '1, 2, 3', 'E1': '2, 3', 'E2': '1, 2', 'E3': '1, 2, 3'}
+                '08': '1, 2', '09': '1, 2, 3', 'E1': '2, 3', 'E2': '1, 2', 'E3': '1, 2, 3', 'E4': '1, 2, 3'}
 # "This week you will" bullets: old tag -> ENV506 tag, keyed by the start of the bullet text.
 WEEK_ULO_506 = {
+    'Present and defend a group analysis': '2, 4, 5', 'Critique published evidence on land clearing and fire': '1, 3',
     'Explain why remote sensing is central to landscape ecology': '1', 'Apply the main image processing steps': '2',
     'Build an NDVI time series': '2', 'Run `prac00`': '2', 'Discuss how remote sensing supports landscape ecology': '1, 4',
     "Calculate Sen's slope": '2', 'Fit a harmonic seasonality model': '2, 3',
@@ -372,7 +373,15 @@ ENV306 and ENV506 are taught together in the same lectures and labs, use the sam
 - [Schedule](schedule-2027.md): weeks, topics and due dates.
 - Prac pages: in the weekly guide, or in the [pracs](pracs) folder. Code Editor scripts: [scripts](scripts).
 - Reference: [article review notes](reference/article-review-notes.md), [reading list](reference/reading-list.md), [datasets and troubleshooting](reference/datasets-and-troubleshooting.md).{extra}
-"""
+
+{scripts_section()}"""
+
+
+def scripts_section():   # the master README's 'Getting the scripts into the Code Editor' section (prac pages link to it)
+    m = open(os.path.join(Y, 'README.md'), encoding='utf-8').read()
+    i = m.index('## Getting the scripts into the Code Editor')
+    j = m.find('\n## ', i + 5)
+    return m[i:j if j > 0 else None].strip() + '\n'
 
 
 # ------------------------------------------------------------------------------------------------- links
