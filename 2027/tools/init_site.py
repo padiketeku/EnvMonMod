@@ -25,15 +25,15 @@ def main():
     t = open(os.path.join(src, 'index.html'), encoding='utf-8').read()
     head = t[:t.index('<body>')]
     tail = t[t.index('<footer>'):]
-    tail = re.sub(r'<footer>.*?</footer>', '<footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, %s. '
+    tail = re.sub(r'<footer>.*?</footer>', '<footer>%s Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, %s. '
                   'Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/%s">padiketeku/EnvMonMod</a>.</footer>'
-                  % (R.YEAR, R.YEAR), tail, flags=re.S)
+                  % (R.LABEL, R.YEAR, R.PREFIX), tail, flags=re.S)
     for src_md, name in R.PAGES.items():
         md = open(os.path.join(R.ROOT, src_md), encoding='utf-8').read()
         m = re.search(r'^# (.+)$', md, re.M); title = re.sub(r'[`*]|\[([^\]]*)\]\([^)]*\)', r'\1', m.group(1)) if m else name
-        h = re.sub(r'<title>[^<]*</title>', '<title>%s · ENV306/506</title>' % html.escape(title, quote=False), head)
+        h = re.sub(r'<title>[^<]*</title>', '<title>%s · %s</title>' % (html.escape(title, quote=False), R.LABEL), head)
         open(os.path.join(out, name + '.html'), 'w', encoding='utf-8').write(h + '<body>' + nav('') + '\n<div class="wrap">\n' + tail)
-    h = re.sub(r'<title>[^<]*</title>', '<title>ENV306/506 Environmental Monitoring and Modelling %s</title>' % R.YEAR, head)
+    h = re.sub(r'<title>[^<]*</title>', '<title>%s Environmental Monitoring and Modelling %s</title>' % (R.LABEL, R.YEAR), head)
     body = ''.join('<section id="page-%s">\n</section>\n' % n for n in R.PAGES.values())
     open(os.path.join(out, 'all-in-one.html'), 'w', encoding='utf-8').write(h + '<body>' + nav('', True) + '\n<div class="wrap">' + body + tail)
     print('shells:', len(R.PAGES) + 1)

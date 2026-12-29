@@ -40,6 +40,11 @@ Each student runs [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js
 
 Staff keep the master allocation sheet and check, before allocation, that each listed species has enough Atlas of Living Australia records.
 
+> **Before you start any assessment: check your assigned values.** In 2026 several students did part of an assignment before noticing they had not used their own assigned years or settings. Each time you start AT1, AT3 or AT4 work:
+> 1. Copy your values from `prac00` into the first lines of your results log: tile ID, AT1 year pair, AT3 focus year, AT4 clearing period, fire window and elective setting.
+> 2. In every script you run, set `USE_MY_TILE = true` (where the script has it) and check the Console: `MY ALLOCATION` must show your student number and tile, and `Running on` must show your tile ID, not the teaching example.
+> 3. Check that the years each script prints are the ones in your results log.
+
 ## Safeguards against AI-generated work
 
 No take-home task can be made completely "AI-proof". This design follows TEQSA's *Assessment reform for the age of artificial intelligence* (Lodge et al., 2023): assess process, personalise data, and secure key outcomes under supervision.
@@ -63,7 +68,7 @@ No take-home task can be made completely "AI-proof". This design follows TEQSA's
 
 **Restricted data:** the crocodile survey data and floodplain shapefiles come from Learnline only. Students must not post them publicly, and should share their assets only with markers.
 
-**Grade bands:** HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. Each criterion is marked against its descriptors and weighted as shown; for ENV506, the descriptors also cover the extra elements named in brackets.
+**Grade bands:** HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %.
 
 ## AT1 — Critical assessment: short answers (10 %), from Pracs 04–05, supervised
 

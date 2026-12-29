@@ -43,6 +43,21 @@
 | Script runs but shows nothing (Prac 11, Prac 12) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
 | Export task fails or runs for hours | Large area or fine scale | Use your tile, a coarser `scale`, or export to an asset first and load it |
 
+## Earth Engine compute quota (free projects)
+
+Since 27 April 2026, every non-commercial Earth Engine Cloud project has a **monthly compute quota**, measured in EECU-hours (Earth Engine compute units). The free Community tier is **150 EECU-hours per month per project**. The quota covers both interactive work (clicking **Run**) and exports, and it **resets at the start of each calendar month** (midnight US Pacific time). If you use it all, Earth Engine still works, in a *restricted mode*: your scripts and exports still run, but more slowly. Source: [Earth Engine noncommercial tiers](https://developers.google.com/earth-engine/guides/noncommercial_tiers).
+
+In the 2026 intensive many students reached the quota near the end, because two weeks of heavy work fell in one month. In the 2027 semester the work spreads over four months (July to October), so the quota resets three times during the unit. To make it last:
+
+- **Run the teaching example once, then switch to your tile** (`USE_MY_TILE = true`). A 20 km tile is far smaller than most teaching areas.
+- **Do not click Run after every small edit.** Make the changes you need, then run once.
+- **Turn off map layers you are not looking at.** Visible layers are computed for every new view as you pan or zoom.
+- **Export large results instead of printing or charting them**, and then load the exported asset (Prac 09 does this).
+- **Optional sections cost compute too.** Leave optional switches (for example `RUN_PCA` in Prac 01b) and muted sections off unless you need them.
+- If your scripts become very slow, check whether you are in restricted mode before changing your code: the Code Editor shows a quota message, and your project's usage is in the Google Cloud console. Tell your tutor if it affects assessment work.
+
+Exploring beyond the pracs is encouraged; just plan heavy runs early in a month rather than in the days before a deadline.
+
 ## Core texts
 
 - Turner, M. G., & Gardner, R. H. (2015). *Landscape ecology in theory and practice* (2nd ed.). Springer. https://doi.org/10.1007/978-1-4939-2794-4
@@ -58,13 +73,14 @@ Prac-specific readings appear in section 5 of each prac, and together in [refere
 | Path | Contents |
 | --- | --- |
 | `README.md` | Unit overview, ULOs, the learning sequence, prac index, Code Editor setup |
+| `env306/`, `env506/` | The student versions: ENV306 (core only) and ENV506 (core plus everything extra for ENV506). Generated from the master pages below by `tools/levels/build_levels.py`; do not edit them directly |
 | `schedule-2027.md` | The 2027 timetable (Semester 2, Weeks 1–12, 19 Jul – 15 Oct) and assessment dates |
 | `weeks/README.md`, `weeks/week01.md` – `week12.md` | The weekly guide: what to read, the lecture, the laboratory activities, what is due and a checklist for each week |
 | `pracs/prac01-…md` – `prac13-…md` | One page per prac: concept notes, activities, challenge questions, assessment link, reading |
 | `scripts/prac00_…js` – `prac13_…js` | Code Editor scripts (the main environment), including the personal tile allocator (`prac00`) |
 | `alternatives/python/`, `alternatives/r/`, `alternatives/qgis/` | Optional Python (earthengine-api + geemap), R (rgee) and QGIS versions |
-| `assessments/README.md` | AT1–AT4: separate ENV306 and ENV506 briefs; AI-resilient design |
+| `assessments/README.md` | AT1–AT4 for both units (master copy; each unit's version is in `env306/` or `env506/`); AI-resilient design |
 | `reference/` | Reading list; article review notes; datasets and troubleshooting |
-| `tools/` | Staff tools: allocation and page sync, site and Ultra package builders, staff test checklist |
+| `tools/` | Staff tools: allocation and page sync, site and Ultra package builders, the ENV306/ENV506 builders (`tools/levels/`), staff test checklist |
 
 Restricted data (crocodile survey CSV, floodplain shapefiles) are distributed via Learnline only and are never committed to the repository.

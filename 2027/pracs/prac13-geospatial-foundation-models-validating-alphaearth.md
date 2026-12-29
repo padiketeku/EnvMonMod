@@ -113,6 +113,7 @@ Write your answers, and every number you report, in your results log. These ques
 2. At 5–10 labels per class, which approach wins? At 100? Why?
 3. What fraction of new built-up land does the embedding change map detect? What else does it flag (fire, clearing, a wet or dry year)?
 4. Name two risks of using a GeoFM trained mostly outside Australia for NT decisions.
+5. Discussion (a use case raised by a 2026 student): invasive grasses such as olive hymenachne and para grass spread across NT floodplains, and managers most want to find small outlying patches early. How could AlphaEarth embeddings and k-means clustering (step 2) help find candidate patches without labels, and what field or image evidence would you need before a ranger acted on them?
 
 **Extension (ENV506)**
 

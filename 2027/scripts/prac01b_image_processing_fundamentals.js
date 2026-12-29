@@ -86,6 +86,8 @@ var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
 print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
 var aoi = ee.Geometry.Rectangle([130.85, -12.75, 131.35, -12.35]);   // Darwin rural area to Adelaide River
+// Section E3, principal components analysis (PCA): true = run it; false = skip it (saves Earth Engine compute).
+var RUN_PCA = true;   // <-- optional EDIT
 // Rectangle corners are [west lon, south lat, east lon, north lat] in degrees.
 Map.centerObject(aoi, 10);
 
@@ -221,35 +223,37 @@ var tc = ee.Image(coeffs).matrixMultiply(img.toArray().toArray(1))
 Map.addLayer(tc, {bands: ['brightness', 'greenness', 'wetness'], min: [0, -0.1, -0.3], max: [0.6, 0.3, 0.1]},
   'E: Tasseled cap (B-G-W)', false);
 
-// E3 Principal components analysis
+// E3 Principal components analysis (runs only when RUN_PCA = true)
 // PCA finds new axes (PCs) that capture the most variance across the six bands. PC1 holds the most.
-var bandNames = img.bandNames();
-var meanDict = img.reduceRegion({reducer: ee.Reducer.mean(), geometry: aoi, scale: 60, maxPixels: 1e9});
-var centered = img.subtract(ee.Image.constant(meanDict.values(bandNames)));   // subtract each band's mean
-var arrays = centered.toArray();   // one 6-value array per pixel
-var covar = arrays.reduceRegion({reducer: ee.Reducer.centeredCovariance(), geometry: aoi, scale: 60, maxPixels: 1e9});   // 6 × 6
-// eigen() returns a 6 × 7 array: column 0 = eigenvalues, columns 1–6 = eigenvectors (one row per PC).
-// The rows are sorted by eigenvalue, largest first, so row 1 is PC1.
-var eigens = ee.Array(covar.get('array')).eigen();
-var eigenValues = eigens.slice(1, 0, 1);
-var eigenVectors = eigens.slice(1, 1);
-// Project each pixel onto the eigenvectors to get its PC scores.
-var pcs = ee.Image(eigenVectors).matrixMultiply(arrays.toArray(1))
-  .arrayProject([0]).arrayFlatten([['PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6']]);
-print('Eigenvalues (variance per PC)', eigenValues);
-print('Proportion of variance', eigenValues.divide(eigenValues.reduce(ee.Reducer.sum(), [0]).get([0, 0])));   // each ÷ total
-print('Eigenvectors (rows = PCs, cols = bands)', eigenVectors);
-Map.addLayer(pcs, {bands: ['PC1', 'PC2', 'PC3'], min: [-0.5, -0.15, -0.08], max: [0.5, 0.15, 0.08]}, 'E: PCA 1-2-3', false);
+if (RUN_PCA) {
+  var bandNames = img.bandNames();
+  var meanDict = img.reduceRegion({reducer: ee.Reducer.mean(), geometry: aoi, scale: 60, maxPixels: 1e9});
+  var centered = img.subtract(ee.Image.constant(meanDict.values(bandNames)));   // subtract each band's mean
+  var arrays = centered.toArray();   // one 6-value array per pixel
+  var covar = arrays.reduceRegion({reducer: ee.Reducer.centeredCovariance(), geometry: aoi, scale: 60, maxPixels: 1e9});   // 6 × 6
+  // eigen() returns a 6 × 7 array: column 0 = eigenvalues, columns 1–6 = eigenvectors (one row per PC).
+  // The rows are sorted by eigenvalue, largest first, so row 1 is PC1.
+  var eigens = ee.Array(covar.get('array')).eigen();
+  var eigenValues = eigens.slice(1, 0, 1);
+  var eigenVectors = eigens.slice(1, 1);
+  // Project each pixel onto the eigenvectors to get its PC scores.
+  var pcs = ee.Image(eigenVectors).matrixMultiply(arrays.toArray(1))
+    .arrayProject([0]).arrayFlatten([['PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6']]);
+  print('Eigenvalues (variance per PC)', eigenValues);
+  print('Proportion of variance', eigenValues.divide(eigenValues.reduce(ee.Reducer.sum(), [0]).get([0, 0])));   // each ÷ total
+  print('Eigenvectors (rows = PCs, cols = bands)', eigenVectors);
+  Map.addLayer(pcs, {bands: ['PC1', 'PC2', 'PC3'], min: [-0.5, -0.15, -0.08], max: [0.5, 0.15, 0.08]}, 'E: PCA 1-2-3', false);
+}
 
 // ============================ Export ============================
-// Save tasseled cap (3 bands) + PC1–PC3 as one 6-band GeoTIFF in Google Drive. Start it in the Tasks tab.
+// Save tasseled cap (3 bands), plus PC1–PC3 if RUN_PCA = true, as one GeoTIFF in Google Drive. Start it in the Tasks tab.
 // float() gives every band the same data type (required for export); crs EPSG:7852 = GDA2020 / MGA zone 52.
-Export.image.toDrive({image: tc.addBands(pcs.select(['PC1', 'PC2', 'PC3'])).float(),
-  description: 'Prac01b_TC_PCA', folder: 'GEE_NT', region: aoi, scale: 30, crs: 'EPSG:7852', maxPixels: 1e10});
+Export.image.toDrive({image: RUN_PCA ? tc.addBands(pcs.select(['PC1', 'PC2', 'PC3'])).float() : tc.float(),
+  description: RUN_PCA ? 'Prac01b_TC_PCA' : 'Prac01b_TC', folder: 'GEE_NT', region: aoi, scale: 30, crs: 'EPSG:7852', maxPixels: 1e10});
 
 // Q: Which stretch best separates floodplain, mangrove and savanna? Why?
 // Q: Compare low-pass, median and high-pass outputs. When would you use each?
-// Q: What proportion of variance is in PC1? Interpret PC1 and PC2 from the eigenvectors.
+// Q: (if RUN_PCA = true) What proportion of variance is in PC1? Interpret PC1 and PC2 from the eigenvectors.
 // Q: Interpret greenness and wetness over the Adelaide River floodplain.
 // EXT: Compare register() vs displacement() + displace(), and report residual offset after registration.
 // EXT: Standardised PCA (correlation matrix) vs covariance PCA — which is appropriate here and why?
