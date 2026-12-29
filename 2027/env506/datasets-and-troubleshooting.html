@@ -94,8 +94,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Land cover</td>
 <td>ESA WorldCover; Dynamic World</td>
 <td><code>ESA/WorldCover/v200</code>; <code>GOOGLE/DYNAMICWORLD/V1</code></td>
-<td>10 m</td>
-<td>04, 06, E2, E3</td>
+<td>10 m; WorldCover 2021, Dynamic World 2015–present</td>
+<td>00, 04–06, 08, 09, E2, E3</td>
 </tr>
 <tr class="even">
 <td>Forest change</td>
@@ -115,8 +115,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Water and mangroves</td>
 <td>JRC Global Surface Water; Giri 2000 mangroves</td>
 <td><code>JRC/GSW1_4/GlobalSurfaceWater</code>, <code>YearlyHistory</code>; <code>LANDSAT/MANGROVE_FORESTS</code></td>
-<td>30 m</td>
-<td>08, 09, E1, E2</td>
+<td>30 m; JRC 1984–2021, Giri c. 2000</td>
+<td>00, 08, 09, E1, E2</td>
 </tr>
 <tr class="odd">
 <td>Climate</td>
@@ -127,9 +127,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="even">
 <td>Terrain and hydrology</td>
-<td>NASADEM; DEM-H; HydroSHEDS; MERIT Hydro</td>
-<td><code>NASA/NASADEM_HGT/001</code>; <code>AU/GA/DEM_1SEC/v10/DEM-H</code>; <code>WWF/HydroSHEDS/v1/Basins/hybas_4</code>, <code>hybas_5</code>; <code>MERIT/Hydro/v1_0_1</code></td>
-<td>30–90 m</td>
+<td>NASADEM; DEM-H; HydroSHEDS and HydroATLAS basins; MERIT Hydro</td>
+<td><code>NASA/NASADEM_HGT/001</code>; <code>AU/GA/DEM_1SEC/v10/DEM-H</code>; <code>WWF/HydroSHEDS/v1/Basins/hybas_5</code>, <code>WWF/HydroATLAS/v1/Basins/level05</code> (the Daly catchment for every tile); <code>MERIT/Hydro/v1_0_1</code></td>
+<td>30–90 m; basins are vectors</td>
 <td>Many</td>
 </tr>
 <tr class="odd">
@@ -224,9 +224,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>In the upload's <strong>Advanced options</strong>, set the X column to the longitude column and the Y column to the latitude column</td>
 </tr>
 <tr class="even">
-<td>Script runs but shows nothing (Prac 08 lidar script <code>prac08b</code>, Prac 09)</td>
-<td>Sections are muted with <code>/*</code> … <code>*/</code> markers</td>
-<td>Follow the page's table: delete the marker pair for the section you want, then Run</td>
+<td>Script runs but shows nothing new (Prac 08 lidar script <code>prac08b</code>, Prac 09)</td>
+<td>Later sections are switched off by a mute marker, a line holding only <code>/*</code></td>
+<td>Delete the next <code>/*</code> marker line (one at a time, from the top; never the final <code>/* */</code> line), then Run. The prac page lists what each marker switches on</td>
 </tr>
 <tr class="odd">
 <td>Export task fails or runs for hours</td>
@@ -275,7 +275,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="odd">
 <td><code>schedule-2027.md</code></td>
-<td>The 2027 timetable (Semester 2, Weeks 1–12, 19 Jul – 15 Oct) and assessment dates</td>
+<td>The 2027 timetable (Semester 2: classes in Weeks 1–11, 21 Jul – 6 Oct; ENV506 AT4 orals on 13 and 20 Oct) and assessment dates</td>
 </tr>
 <tr class="even">
 <td><code>weeks/README.md</code>, <code>weeks/week01.md</code> – <code>week12.md</code></td>

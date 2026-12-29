@@ -32,8 +32,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Before you start.</strong></p>
 <ol type="1">
 <li>Open the script in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env506/scripts"><code>scripts/</code></a>) into a new script (set-up help: <a href="index.html#getting-the-scripts-into-the-code-editor">Getting the scripts into the Code Editor</a>).</li>
-<li>Click <strong>Save</strong> (or <strong>Save as</strong>) and save it in your <strong>Owner</strong> repository (under <strong>Scripts → Owner</strong>; only you can edit it, and its version history is assessment evidence).</li>
-<li>Set <code>STUDENT_NUMBER</code> at the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number.</li>
+<li>Click <strong>Save</strong> (or <strong>Save as</strong>) and save it in your <strong>Owner</strong> repository (under <strong>Scripts → Owner</strong>; only you can edit it, and its version history helps show that the work is yours).</li>
+<li>Set <code>STUDENT_NUMBER</code> in the <code>MY ALLOCATION</code> block near the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number.</li>
 <li>The script has a <code>USE_MY_TILE</code> switch (block <code>RUN ON: the teaching example, or MY TILE</code>). In this prac "my tile" means your <strong>focal river system</strong> (<code>MY_CROC_RIVER</code>). Leave it <code>false</code> for the class example (Adelaide); set it to <code>true</code> for your own river system.</li>
 <li>This script needs restricted data that <strong>you</strong> upload as your own assets (Activity E1.0) and one edit, <code>ROOT</code>. It will not run until both are done.</li>
 </ol>
@@ -51,7 +51,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p>Here u_r is a river-specific effect (ENV506), which captures each river's unmeasured carrying capacity.</p>
 <h3 id="13-data-you-will-upload">1.3 Data you will upload</h3>
 <ol type="1">
-<li><strong><code>croc-biomass-data.csv</code></strong> (download from <strong>Learnline</strong>; restricted data: never post it publicly, including in AT submissions' public repositories, and share it only with markers): 46 dry-season spotlight-survey records for eight NT tidal rivers, 2009–2022. Records per river: Adelaide 14, Mary 7, Daly 6, and 3–4 each for Liverpool, Tomkinson, Blyth, Cadell and Glyde.</li>
+<li><strong><code>croc-biomass-data.csv</code></strong> (download from <strong>Learnline</strong>; restricted data: never post it publicly, for example in a public repository, and share it only with your markers): 46 dry-season spotlight-survey records for eight NT tidal rivers, 2009–2022. Records per river: Adelaide 14, Mary 7, Daly 6, and 3–4 each for Liverpool, Tomkinson, Blyth, Cadell and Glyde.</li>
 <li><strong><code>flooded_areas_shapefiles.zip</code></strong> (download from <strong>Learnline</strong>; restricted): flooded-area polygons for the six river systems, namely Adelaide, Mary, Daly, Glyde, Liverpool (also used for the Tomkinson) and Blyth (also used for the Cadell). With the default <code>ZONE_TYPE = 'hull'</code>, each river's <strong>floodplain zone</strong> is the convex hull of its polygons (the tightest outline with no inward bends that encloses them all). Hull zone sizes are about 3,400 km² (Adelaide), 3,000 (Daly), 2,000 (Mary and Glyde), 1,300 (Blyth/Cadell) and 600 (Liverpool/Tomkinson).</li>
 </ol>
 <table>

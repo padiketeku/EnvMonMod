@@ -27,8 +27,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Before you start.</strong></p>
 <ol type="1">
 <li>Open each script in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a>) into a new script (set-up help: <a href="index.html#getting-the-scripts-into-the-code-editor">Getting the scripts into the Code Editor</a>).</li>
-<li>Click <strong>Save</strong> (or <strong>Save as</strong>) into your <strong>Owner</strong> repository (<strong>Scripts → Owner</strong>); its version history is assessment evidence.</li>
-<li>Set <code>STUDENT_NUMBER</code> at the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number and tile.</li>
+<li>Click <strong>Save</strong> (or <strong>Save as</strong>) into your <strong>Owner</strong> repository (<strong>Scripts → Owner</strong>); its version history helps show that the work is yours.</li>
+<li>Set <code>STUDENT_NUMBER</code> in the <code>MY ALLOCATION</code> block near the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number and tile.</li>
 <li>Both scripts have a <code>USE_MY_TILE</code> switch (block <code>RUN ON: the teaching example, or MY TILE</code>). Leave it <code>false</code> for the class example; set it to <code>true</code> for your own tile (assessment work).</li>
 </ol>
 </blockquote>
@@ -163,9 +163,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>ENV506 cohort only: ready-made challenge scripts.</strong> The ENV506 challenges below come as complete code at the end of the script <code>prac02a</code>, inside blocks headed <code>ENV506 COHORT ONLY</code>. To run one, delete its <code>/* ENV506-… START</code> line and its <code>ENV506-… END */</code> line, then click Run. The blocks use the same area as the main script: set <code>USE_MY_TILE = true</code> in the <code>RUN ON</code> block and they run on your tile; lines marked <code>EDIT</code> are optional settings. ENV306 students: leave these blocks commented out; they do not affect the rest of the script. Your marks come from interpreting the charts, tables and maps, not from the code.</p>
 </blockquote>
 <ol type="1">
-<li>With about 1.4 million pixels, about 5 % will be "significant" by chance. Run <strong>ENV506 challenge A</strong> in <code>prac02a</code> (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.</li>
+<li>The NT has about 1.4 million 1 km pixels. Even if no pixel had a real trend, about 5 % of them (about 70,000) would test "significant" at p &lt; 0.05 by chance. Run <strong>ENV506 challenge A</strong> in <code>prac02a</code> (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.</li>
 <li>Run <strong>ENV506 challenge B</strong> in <code>prac02a</code> (RESTREND: the trend in NDVI residuals after removing rainfall) and compare it with the NDVI trend map. Where does a trend disappear, and where does it remain?</li>
-<li>Fit harmonics for 2014–2018 and for 2020–2024, then map the shifts in phenology.</li>
+<li>Fit the harmonic model in <code>prac02b</code> twice, for 2014–2018 and for 2020–2024 (edit the two dates in the line <code>.filterDate('2014-01-01', '2025-01-01')</code> and the date <code>'2014-01-01'</code> in the line that sets <code>t</code>), then map the shift in <code>'Day of year of peak NDVI'</code> between the two periods.</li>
 <li>Test for serial autocorrelation, apply pre-whitening, and discuss its effect on significance.</li>
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
@@ -405,7 +405,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Where is the NT greening or browning? Propose landscape processes (rainfall trend, woody thickening, clearing, fire).</span></span>
 <span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Why use Sen&#39;s slope and Mann–Kendall rather than OLS regression for NDVI?</span></span>
-<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: About 5% of pixels will be &quot;significant&quot; by chance at α = 0.05. Why is this a problem for a map with ~1.4 million pixels?</span></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Even with no real trends, about 5% of pixels would test &quot;significant&quot; by chance at α = 0.05. Why is this a problem for a map of ~1.4 million pixels?</span></span>
 <span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Benjamini–Hochberg false-discovery-rate correction: ready to run in ENV506 challenge A at the end of this script.</span></span>
 <span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Autocorrelated series inflate significance. Implement pre-whitening (Yue–Pilon) or the modified MK test for one region.</span></span>
 <span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: RESTREND (trend in NDVI residuals after removing rainfall): ready to run in ENV506 challenge B at the end of this script.</span></span>

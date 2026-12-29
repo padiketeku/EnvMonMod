@@ -24,10 +24,10 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h1 id="env306506-environmental-monitoring-and-modelling">ENV306/506 Environmental Monitoring and Modelling</h1>
 <p><strong>Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm</strong></p>
 <blockquote>
-<p><strong>Students: use the version for your unit.</strong> <a href="env306/index.html">ENV306 (undergraduate)</a> shows only the core work and the ENV306 assessment requirements. <a href="env506/index.html">ENV506 (postgraduate)</a> shows everything, with an "ENV506: what is extra for you" box on every prac page and one complete requirement list per assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run <code>python3 tools/levels/build_levels.py</code>).</p>
+<p><strong>Students: use the version for your unit.</strong> <a href="env306/index.html">ENV306 (undergraduate)</a> shows the core work; its 2027 assessment is still being set, so follow Learnline for ENV306 assessment details. <a href="env506/index.html">ENV506 (postgraduate)</a> shows everything, with an "ENV506: what is extra for you" box on every prac page and one complete requirement list per assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run <code>python3 tools/levels/build_levels.py</code>).</p>
 </blockquote>
 <blockquote>
-<p><strong>Start here each week: the <a href="weekly-guide.html">Weekly guide</a>.</strong> The week pages (teaching in Weeks 1–11; AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.</p>
+<p><strong>Start here each week: the <a href="weekly-guide.html">Weekly guide</a>.</strong> The week pages (classes in Weeks 1–11; ENV506 AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.</p>
 </blockquote>
 <p>ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in <strong>Semester 2, 2027</strong>, from <strong>Mon 19 Jul to Fri 15 Oct 2027</strong> (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. <strong>The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of the pracs are in <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/alternatives"><code>alternatives/</code></a>; a few steps are Code Editor only.</strong></p>
 <table>
@@ -124,7 +124,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>Link to summative assessment:</strong> which assessment tasks the prac supports.</li>
 <li><strong>Reading:</strong> recent, findable references with DOIs or stable links.</li>
 </ol>
-<p>Scripts follow the layout <strong>1 Study area → 2 Data → 3 Processing → 4 Analysis → 5 Visualise → 6 Export</strong>. Core questions appear as <code>// Q:</code> comments and ENV506 extensions as <code>// EXT:</code>. Students save their own copy in their Code Editor <strong>Owner</strong> repository, because the version history is assessment evidence.</p>
+<p>Most scripts follow the layout <strong>1 Study area → 2 Data → 3 Processing → 4 Analysis → 5 Visualise → 6 Export</strong>. Core questions appear as <code>// Q:</code> comments and ENV506 extensions as <code>// EXT:</code>. Students save their own copy in their Code Editor <strong>Owner</strong> repository: its version history helps show that the work is yours (see <em>Academic integrity</em> in the <a href="assessments.html">assessment details</a>).</p>
 <h2 id="the-learning-sequence">The learning sequence</h2>
 <p>The course moves from tools to drivers, then to change, sensors and finally models. Each prac uses skills from the one before. The week-by-week schedule is in <a href="schedule-2027.html">schedule-2027.md</a>.</p>
 <table>
@@ -229,7 +229,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tr class="even">
 <td>10</td>
 <td><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">08</a></td>
-<td>Radar and lidar: Sentinel-1 floods, GEDI canopy structure, sensor fusion; surface water, wetlands and mangroves; the tile check for AT4</td>
+<td>Radar and lidar: Sentinel-1 floods, GEDI canopy structure, sensor fusion; surface water, wetlands and mangroves; the tile check (AT4)</td>
 <td><code>prac08a</code>–<code>d</code></td>
 </tr>
 <tr class="odd">
@@ -272,7 +272,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>NT throughout:</strong> every prac uses Northern Territory case studies.</li>
 <li><strong>Three data families:</strong> optical, SAR and lidar, combined in Prac 08 and used in AT4. The species distribution model (Prac 09) then uses predictors from earlier pracs.</li>
 <li><strong>Rigorous science:</strong> significance testing, accuracy assessment, spatial cross-validation and uncertainty run through the pracs.</li>
-<li><strong>Four assessment tasks on your own tile (AT2 and AT3 are one group project):</strong> a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on seasonality and drought, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Teaching runs in Weeks 1–11.</li>
+<li><strong>Four assessment tasks on your own tile (AT2 and AT3 are one group project):</strong> a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on seasonality and drought, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Classes run in Weeks 1–11.</li>
 <li><strong>Choice of environment:</strong> optional Python, R and QGIS versions; the Code Editor remains the main environment.</li>
 <li><strong>Consistent structure:</strong> every prac has concept notes, activities, challenge questions, an assessment link and recent readings.</li>
 </ul>
@@ -280,9 +280,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ol type="1">
 <li>Sign up for Earth Engine with a Google account and select or create a Cloud project (noncommercial and academic use is free).</li>
 <li>Open the shared course repository in the Code Editor (<strong>Scripts → Reader</strong>), or create a new script and paste in any file from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a>. Each prac page also ends with a <strong>Full scripts</strong> section holding a copy of every script for that prac.</li>
-<li><strong>Save as</strong> your own copy in your <strong>Owner</strong> repository before editing. The Code Editor version history is assessment evidence.</li>
+<li><strong>Save as</strong> your own copy in your <strong>Owner</strong> repository before editing. Its version history helps show that the work is yours.</li>
 <li>Create a Google Drive folder called <code>GEE_NT</code>. All exports go there.</li>
-<li><strong>Set your student number in every script.</strong> Every script from <code>prac01a</code> onwards starts with a <code>MY ALLOCATION</code> block. Change only <code>STUDENT_NUMBER</code> (it must be the same number you used in <code>prac00</code>); the block then works out your tile, years and settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.</li>
+<li><strong>Set your student number in every script.</strong> Every script from <code>prac01a</code> onwards has a <code>MY ALLOCATION</code> block near the top, just below the header comments. Change only <code>STUDENT_NUMBER</code> (it must be the same number you used in <code>prac00</code>); the block then works out your tile, years and settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.</li>
 <li><strong>Teaching example or your tile.</strong> Most scripts have a <code>RUN ON</code> switch, <code>var USE_MY_TILE = false;</code>. Leave it <code>false</code> to follow the class example; set it to <code>true</code> (and click <strong>Run</strong>) for your own tile, years or site. The Console line <code>Running on</code> always says which one you are looking at.</li>
 </ol>
 <h2 id="licence-and-data">Licence and data</h2>

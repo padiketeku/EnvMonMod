@@ -33,8 +33,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Before you start.</strong></p>
 <ol type="1">
 <li>Open each script in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env506/scripts"><code>scripts/</code></a>) into a new script (set-up help: <a href="index.html#getting-the-scripts-into-the-code-editor">Getting the scripts into the Code Editor</a>).</li>
-<li>Click <strong>Save</strong> (or <strong>Save as</strong>) into your <strong>Owner</strong> repository (<strong>Scripts → Owner</strong>); its version history is assessment evidence.</li>
-<li>Set <code>STUDENT_NUMBER</code> at the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number and tile.</li>
+<li>Click <strong>Save</strong> (or <strong>Save as</strong>) into your <strong>Owner</strong> repository (<strong>Scripts → Owner</strong>); its version history helps show that the work is yours.</li>
+<li>Set <code>STUDENT_NUMBER</code> in the <code>MY ALLOCATION</code> block near the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number and tile.</li>
 <li>Each script has a <code>USE_MY_TILE</code> switch (block <code>RUN ON: the teaching example, or MY TILE</code>). Leave it <code>false</code> in class; set it to <code>true</code> for your own tile and focus year (<code>MY_FOCUS_YEAR</code>, worked out from <code>STUDENT_NUMBER</code>: the year <code>prac00</code> prints as <code>Focus year (Pracs 02–03)</code>).</li>
 </ol>
 </blockquote>
@@ -62,12 +62,12 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tr class="even">
 <td>Agricultural / ecological</td>
 <td>Soil moisture, plant water</td>
-<td>VCI, TCI, VHI, evaporative stress index</td>
+<td>VCI, TCI, VHI, evaporative stress (ESI), Palmer Drought Severity Index (PDSI, TerraClimate)</td>
 </tr>
 <tr class="odd">
 <td>Hydrological</td>
 <td>Streams, groundwater</td>
-<td>12-month SPI-type index, Palmer Drought Severity Index (PDSI, TerraClimate)</td>
+<td>12-month SPI-type index</td>
 </tr>
 </tbody>
 </table>
@@ -78,7 +78,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Land surface temperature (LST) and evapotranspiration (ET).</strong></p>
 <ul>
 <li>LST is the radiometric skin temperature of the surface, which differs from air temperature. Landsat thermal (100 m, resampled to 30 m) suits urban heat studies; MODIS (1 km, daily/8-day) suits regional monitoring.</li>
-<li>ET links the water and energy balances. The evaporative stress index is ESI = 1 − ET/PET, where PET (potential ET) is the evaporative demand of the air.</li>
+<li>ET links the water and energy balances. In this prac, evaporative stress is ESI = 1 − ET/PET, where PET (potential ET) is the evaporative demand of the air: 0 = vegetation uses all the water the air demands, near 1 = severe water stress. This is a simple ratio index; the Evaporative Stress Index of Anderson et al. (2011) is a different, standardised anomaly of ET/PET, so say which one you mean when you cite it.</li>
 <li>In the Daly River, dry-season flow is sustained by groundwater from limestone aquifers, which makes ET relevant to water allocation.</li>
 </ul>
 <h3 id="why-these-methods">Why these methods</h3>
@@ -131,7 +131,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="even">
 <td>Evapotranspiration</td>
-<td>MODIS MOD16A2GF ET and the ratio ET/PET (ESI)</td>
+<td>MODIS MOD16A2GF ET and evaporative stress, ESI = 1 − ET/PET</td>
 <td>Gap-filled ET with a long record; ESI shows water stress relative to demand</td>
 <td>SSEBop, water-balance models</td>
 <td>Mu et al. (2011); Anderson et al. (2011)</td>
@@ -142,7 +142,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="2-practical-activities">2. Practical activities</h2>
 <p>Keep a <strong>results log</strong> open while you work. Every "Record" step says what to copy into it. In the Week 4 lab do steps 1–3 of Activities 3.1 and 3.2 and steps 1–2 of Activity 3.3; the "Your tile" steps can be finished after class.</p>
 <p><strong>Activity 3.1 – Rainfall anomalies (<code>prac03a</code>).</strong></p>
-<p>The script sums CHIRPS rainfall for each Oct–Apr wet season from 1981/82 to 2024/25 and compares one target season with the 1991–2020 baseline. <code>TARGET</code> is the year the target wet season <strong>starts</strong> (October of <code>TARGET</code> to April of <code>TARGET + 1</code>).</p>
+<p>The script sums CHIRPS rainfall for each Oct–Apr wet season from 1981/82 to 2024/25 and compares one target season with the 1991–2020 baseline (the 29 wet seasons 1991/92 to 2019/20, which all fall within 1991–2020). <code>TARGET</code> is the year the target wet season <strong>starts</strong> (October of <code>TARGET</code> to April of <code>TARGET + 1</code>).</p>
 <ol type="1">
 <li>Open <code>prac03a</code>, set <code>STUDENT_NUMBER</code>, leave <code>USE_MY_TILE = false</code> and click <strong>Run</strong>. <strong>Check:</strong> the Console prints <code>Running on</code> followed by <code>teaching example: whole Northern Territory</code>, and <code>Target wet season (Oct–Apr)</code> followed by <code>2024/2025</code>.</li>
 <li>Console: chart <code>Oct–Apr rainfall (mm), CHIRPS</code> (one line each for Darwin, Katherine, Tennant Creek and Alice Springs) and chart <code>Mean monthly rainfall 1991–2020 (mm)</code>. Record the wettest and driest site and the wettest month. Map: view <code>'Mean Oct–Apr rainfall (mm)'</code>, then <code>'Coefficient of variation (%)'</code>, and describe the north–south gradients (layers cover each other: untick the others, including <code>'2024/2025 % of mean'</code>). <strong>Check:</strong> the x-axis of the first chart runs from 1981 to 2024 (the year each season starts).</li>
@@ -201,7 +201,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
 <li><strong>AT2 and AT3, topic A (seasonality and drought):</strong> how far your focus year departed from normal (rainfall anomaly, Activity 3.1 step 4; VCI, TCI and VHI month by month, Activity 3.2 step 4; ESI and annual ET, Activity 3.3 step 3), set against the normal seasonal cycle of your tile (Prac 02, Activity 2.2). VCI vs VHI as the drought indicator is the comparison for AT3.</li>
-<li><strong>AT4 (oral), part 3 — drivers:</strong> the climate evidence for the drivers part. Give a number for the link (for example a correlation or slope).</li>
+<li><strong>AT4 (oral), part 3 — drivers:</strong> the climate evidence for the drivers part: your focus-year rainfall anomaly and drought indices from this prac, set beside the change and the clearing or fire you found. Give a number for the link where you can, for example the rainfall–NDVI correlation from ENV506 challenge A in <code>prac03a</code>, or the slope from RESTREND (ENV506 challenge B in <code>prac02a</code>).</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>

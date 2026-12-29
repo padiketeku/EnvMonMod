@@ -32,8 +32,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Before you start.</strong></p>
 <ol type="1">
 <li>Open the script in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env506/scripts"><code>scripts/</code></a>) into a new script (set-up help: <a href="index.html#getting-the-scripts-into-the-code-editor">Getting the scripts into the Code Editor</a>).</li>
-<li>Click <strong>Save</strong> (or <strong>Save as</strong>) and save it in your <strong>Owner</strong> repository (under <strong>Scripts → Owner</strong>; only you can edit it, and its version history is assessment evidence).</li>
-<li>Set <code>STUDENT_NUMBER</code> at the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number.</li>
+<li>Click <strong>Save</strong> (or <strong>Save as</strong>) and save it in your <strong>Owner</strong> repository (under <strong>Scripts → Owner</strong>; only you can edit it, and its version history helps show that the work is yours).</li>
+<li>Set <code>STUDENT_NUMBER</code> in the <code>MY ALLOCATION</code> block near the top of the script (the line marked <code>&lt;-- EDIT HERE</code>) to the same number you used in <code>prac00</code>. The Console then prints <code>MY ALLOCATION — student</code> with your number.</li>
 <li>The script has a <code>USE_MY_TILE</code> switch (block <code>RUN ON: the teaching example, or MY TILE</code>). In this prac "my tile" means your <strong>urban site and years</strong> (<code>MY_URBAN_SITE</code> and <code>MY_URBAN_PAIR</code>). Leave it <code>false</code> for the class example (Darwin–Palmerston, 2016 → 2024); set it to <code>true</code> for your own site and years.</li>
 </ol>
 </blockquote>
@@ -287,7 +287,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="co">// Nothing else needs editing to switch: every section below uses AREA and the years set here.</span></span>
 <span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> USE_MY_TILE <span class="op">=</span> <span class="kw">false</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT: true for your own tile</span></span>
 <span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="co">// In this prac &quot;your own tile&quot; means your urban site MY_URBAN_SITE and your years MY_URBAN_PAIR from MY ALLOCATION</span></span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="co">//. The teaching example is Darwin–Palmerston, 2016 → 2024.</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="co">// The teaching example is Darwin–Palmerston, 2016 → 2024.</span></span>
 <span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 1 Study area and years ----------</span></span>
 <span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="co">// Site rectangles [west, south, east, north] in degrees. Darwin northern suburbs, Palmerston and Litchfield rural</span></span>
@@ -466,7 +466,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> s1_A <span class="op">=</span> <span class="fu">annualS1</span>(YEAR_A)<span class="op">,</span> s1_B <span class="op">=</span> <span class="fu">annualS1</span>(YEAR_B)<span class="op">;</span></span>
 <span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a><span class="co">// False colour: R = VV, G = VH, B = VV. Each band has its own dB stretch (min/max lists).</span></span>
 <span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a><span class="co">// </span><span class="al">NOTE</span><span class="co">: SAR false-colour images often use the same band for two colours.</span></span>
-<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a><span class="co">//       GEE gets grumpy when you try to map the same band to two different colours for an RGB display</span></span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a><span class="co">//       Earth Engine will not map the same band to two different colours in an RGB display.</span></span>
 <span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a><span class="co">//       To get around this, we&#39;ll duplicate the relevant polarisation channel and add it back to the image with a suffix. Same data, distinct band name.</span></span>
 <span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> vv <span class="op">=</span> s1_B<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;VV&#39;</span>)<span class="op">.</span><span class="fu">rename</span>(<span class="st">&#39;VV2&#39;</span>)<span class="op">;</span></span>
 <span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> s1_Brgb <span class="op">=</span> s1_B<span class="op">.</span><span class="fu">addBands</span>(vv)<span class="op">;</span></span>

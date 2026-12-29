@@ -80,12 +80,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </table>
 <h3 id="12-accuracy-assessment">1.2 Accuracy assessment</h3>
 <ul>
-<li><strong>Error (confusion) matrix:</strong> rows = reference, columns = map.</li>
+<li><strong>Error (confusion) matrix:</strong> in Earth Engine (and in this prac's Console output) rows = reference, columns = map. Olofsson et al. (2014) put the map classes in the rows, so the formula below uses i for the <strong>map</strong> class and k for the <strong>reference</strong> class.</li>
 <li><strong>Overall accuracy;</strong> <strong>producer's accuracy</strong> = 1 − omission error; <strong>user's accuracy</strong> = 1 − commission error; F1.</li>
 <li>Kappa is reported by convention but is widely criticised (Pontius &amp; Millones, 2011).</li>
 <li><strong>Good practice</strong> (Olofsson et al., 2014): use a probability-based sample and report <em>area-adjusted</em> accuracy and area estimates with confidence intervals.</li>
 </ul>
 <pre class="math"><code>\hat{p}_{\cdot k}=\sum_i W_i\frac{n_{ik}}{n_{i\cdot}} \qquad \hat{A}_k=A_{tot}\,\hat{p}_{\cdot k} \qquad W_i=\text{mapped area proportion of class } i</code></pre>
+<p>Here n<sub>ik</sub> is the number of sample points mapped as class i whose reference class is k, n<sub>i·</sub> is the number of sample points mapped as class i, and Â<sub>k</sub> is the estimated true area of class k.</p>
 <h3 id="13-spatial-pattern-analysis-landscape-metrics">1.3 Spatial pattern analysis: landscape metrics</h3>
 <table>
 <thead>
@@ -695,7 +696,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <summary><strong>prac04b_landscape_metrics.js</strong> (279 lines)</summary>
 
 <div class="sourceCode" id="cb6"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Prac 04b — Spatial pattern analysis: landscape metrics for woodland habitat (Douglas–Daly, NT, or your Daly tile)</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * LO1 + LO4. Patch–corridor–matrix, fragmentation, edge, core area, isolation, heterogeneity.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Topics: patch–corridor–matrix, fragmentation, edge, core area, isolation, heterogeneity.</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * Data: Google Dynamic World (10 m, 2015–present) dry-season modal land cover, YEAR_BEFORE (2017) vs YEAR_AFTER (2024).</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * Or (LC_SOURCE = &#39;my_prac04_map&#39;): your own Prac 04a Random Forest map of your tile (2021, one year only).</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
