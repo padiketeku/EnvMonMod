@@ -1,4 +1,4 @@
-# Extension E4 (R / rgee): Gouldian finch SDM with spatial-block cross-validation
+# Prac 09 (R / rgee): Gouldian finch SDM with spatial-block cross-validation
 # R extras: ALA CSV via read.csv (or the galah package); AUC with pROC.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 library(pROC)

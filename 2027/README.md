@@ -10,9 +10,9 @@ ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught togeth
 
 | Data family | Sensors | Pracs |
 | --- | --- | --- |
-| **Optical** (passive, reflected sunlight) | Landsat 5/7/8/9, Sentinel-2, MODIS | 01–08, E3 (and as predictors in 09, E1, E2 and E4) |
-| **SAR** (active microwave, all-weather) | Sentinel-1 C-band, ALOS PALSAR-2 L-band | 08, 09, E1, E2 |
-| **Lidar** (active laser, 3-D structure) | GEDI spaceborne waveform lidar | 09 (and in the AlphaEarth inputs, Extension E3) |
+| **Optical** (passive, reflected sunlight) | Landsat 5/7/8/9, Sentinel-2, MODIS | 01–09, E3 (and as reference data in E1 and E2) |
+| **SAR** (active microwave, all-weather) | Sentinel-1 C-band, ALOS PALSAR-2 L-band | 08, E1, E2 |
+| **Lidar** (active laser, 3-D structure) | GEDI spaceborne waveform lidar | 08 (and in the AlphaEarth inputs, Extension E3) |
 
 ## Unit learning outcomes
 
@@ -45,8 +45,9 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | 2 Vegetation condition and its drivers | 02, 03 | Is the vegetation changing (trends, seasonality), and how do rainfall, drought, heat and water use explain it? |
 | 3 Pattern and change | 04, 05 | What is where (land cover, landscape pattern), and what changed between dates and over decades? |
 | 4 Disturbance applications | 06, 07 | How much clearing and fire, and where and when? |
-| 5 Beyond optical: SAR and lidar | 08, 09 | How do radar and lidar see water, floodplains and canopy structure? |
-| Optional extensions | E1–E4 | Crocodile habitat, urban growth with radar, foundation models (AlphaEarth) and species distribution models |
+| 5 Beyond optical: SAR and lidar | 08 | How do radar and lidar see water, floods and canopy structure, and what does combining sensors add? |
+| 6 Habitat modelling | 09 | Where is habitat suitable for a threatened species, and how far can the model be trusted? |
+| Optional extensions | E1–E3 | Crocodile habitat, urban growth with radar, and foundation models (AlphaEarth) |
 
 ## Practicals in teaching order
 
@@ -59,12 +60,11 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | 6–7 | [05](pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) | Change detection: transition matrix, LandTrendr, CCDC (AT2, AT3, AT4) | `prac05a`, `prac05b` |
 | 7 | [06](pracs/prac06-monitoring-land-clearing.md) | Monitoring land clearing (AT4) | `prac06` |
 | 9 | [07](pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md) | Fire regime: severity, frequency, seasonality (AT4) | `prac07a`, `prac07b` |
-| 10 | [08](pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) | SAR and water: surface water, Sentinel-1 floods, wetlands, mangroves (AT4) | `prac08a`–`c` |
-| 11 | [09](pracs/prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) | Lidar: GEDI canopy structure and sensor fusion (AT4) | `prac09` |
+| 10 | [08](pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md) | Radar and lidar: Sentinel-1 floods, GEDI canopy structure, sensor fusion; surface water, wetlands and mangroves; the tile check for AT4 | `prac08a`–`d` |
+| 11 | [09](pracs/prac09-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling: Gouldian finch and your assigned species (an AT4 option) | `prac09` |
 | Optional | [E1](pracs/pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) | Crocodile biomass modelling (data from Learnline only) | `pracE1` |
 | Optional | [E2](pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md) | Urban sprawl with Sentinel-1 | `pracE2` |
 | Optional | [E3](pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth | `pracE3` |
-| Optional | [E4](pracs/pracE4-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling: Gouldian finch | `pracE4` |
 
 Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) in the Week 2 lab (Prac 01, Activity 1.0) to get your personal Daly tile, years and settings.
 
@@ -76,9 +76,9 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 
 ## How the unit is designed
 
-- **A logical sequence:** foundations, then vegetation condition and its climate drivers, then pattern and change, disturbance, SAR and lidar, and finally modelling and AI. SAR flood mapping (Prac 08) is taught before it is applied to crocodiles (Extension E1) and cities (Extension E2). AlphaEarth comes last, so it is judged against methods students already know.
+- **A logical sequence:** foundations, then vegetation condition and its climate drivers, then pattern and change, disturbance, SAR and lidar, habitat modelling, and AI in the extensions. SAR flood mapping (Prac 08) is taught before it is applied to crocodiles (Extension E1) and cities (Extension E2). AlphaEarth comes last, so it is judged against methods students already know.
 - **NT throughout:** every prac uses Northern Territory case studies.
-- **Three data families:** optical, SAR and lidar, combined in Prac 09 and used in AT4.
+- **Three data families:** optical, SAR and lidar, combined in Prac 08 and used in AT4. The species distribution model (Prac 09) then uses predictors from earlier pracs.
 - **Rigorous science:** significance testing, accuracy assessment, spatial cross-validation and uncertainty run through every prac.
 - **Four assessment tasks on your own tile (AT2 and AT3 are one group project):** a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on seasonality and drought, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Teaching runs in Weeks 1–11.
 - **Choice of environment:** optional Python, R and QGIS versions; the Code Editor remains the main environment.

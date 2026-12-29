@@ -23,7 +23,7 @@
  *
  * WHAT YOU WILL SEE:
  *   Map: the Daly catchment outline (blue), the 20 km tile grid (grey, off by default) and MY TILE (red).
- *   Console: number of tiles, your tile index and TILE_ID, your change-detection years, focus year, clearing period and fire window, and your Extension E1–E4 settings,
+ *   Console: number of tiles, your tile index and TILE_ID, your change-detection years, focus year, clearing period and fire window, and your species (Prac 09) and Extension E1–E3 settings,
  *   an allocation code for the staff master sheet, and your tile's corner coordinates.
  *
  * DATA:
@@ -121,7 +121,7 @@ var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde']
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
 // Extension E2: urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
 var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29));
-// Extension E4 species: staff check Atlas of Living Australia record counts (and coordinate generalisation of
+// Prac 09 species (assessed in AT4): staff check Atlas of Living Australia record counts (and coordinate generalisation of
 // sensitive species) before the cohort starts, and edit this list if needed.
 var species = pick(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
                     'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
@@ -138,7 +138,7 @@ print('Change-detection years (Prac 05): YEAR_A, YEAR_B', changeYearA, changeYea
 print('Focus year (Pracs 02–03)', focusYear);
 print('Clearing period (Prac 06)', clearingStart, '→', clearingStart.add(4));   // 5 years, inclusive
 print('Fire window (Prac 07)', fireStart, '→', fireStart.add(9));   // 10 years, inclusive
-print('Species (Extension E4)', species);
+print('Species (Prac 09, AT4)', species);
 print('AlphaEarth years (Extension E3)', alphaPair);
 print('Focal river system (Extension E1)', crocRiver);
 print('Urban site and years (Extension E2)', urbanSite, urbanPair);

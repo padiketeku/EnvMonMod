@@ -31,7 +31,7 @@ W[1] = dict(name='Remote sensing for landscape ecology and Earth Engine', slides
                'the interface and how images are managed, corrected and lined up, and then enhance and transform images. Next week you meet '
                'vegetation indices and receive your own study tile in the Daly River catchment.')),
  (1, 3, {}), (1, 4, {}),
- (1, 5, {'script_sub': [('This week we start with optical data.', 'The first weeks use optical data; radar and lidar come in Weeks 9 and 10.')]}),
+ (1, 5, {'script_sub': [('This week we start with optical data.', 'The first weeks use optical data; radar and lidar come in Week 10.')]}),
  (1, 6, {}), (1, 7, {}), (1, 8, {}),
  (1, 9, {'script_sub': [('which you will do on Day 4.', 'which you will do in Week 6.')]}),
  (1, 10, {}),
@@ -205,44 +205,56 @@ W[9] = dict(name='Fire regime', slides=[
  (5, 16, {'script_sub': [('In AT4 Part 3, you check MODIS against the ESA FireCCI product and discuss what each misses.', 'If you present fire in your AT4 oral, check MODIS against the ESA FireCCI product and say what each misses.')]}),
  (5, 17, {}), (5, 18, {}),
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
- (5, 20, before(['Finish Prac 07 for your tile', 'Read the "Read first" box in Prac 08',
+ (5, 20, before(['Finish Prac 07 for your tile', 'Watch the recorded Week 10 lecture; read the Prac 08 "Read first" box',
                  'ENV506: book your AT4 oral slot by Fri 1 Oct'],
-                'Before next week, finish Prac 07 for your tile, and read the Read first box in Prac 08 on radar and water. '
+                'Before next week, finish Prac 07 for your tile. Week 10 has a guest lecture, so watch the recorded Week 10 lecture on radar and lidar before class, and read the Read first box in Prac 08. '
                 'ENV506 students, book your fifteen-minute AT4 oral slot in Learnline by Friday the first of October.')),
 ])
-W[10] = dict(name='SAR: water, floods, wetlands and mangroves', slides=[
- (6, 1, dict(title(10, '29 September', '29 September', 'SAR and water', 'Recorded lecture: Sentinel-1 floods, wetlands and mangroves', 'Guest lecture (live) · Prac 08'), script='Week 10, Wednesday 29 September. This is the recorded lecture for Week 10: synthetic aperture radar, floods, wetlands and mangroves. The live lecture slot this week is a guest lecture, so watch this recording in your own time. Each slide has a short voice-over like this one. Press play on the speaker icon in the bottom right corner to listen.')),
- (6, 2, glance([('Lecture', 'Guest lecture (live, 9:00 am). This recording: SAR and water', 'Wed 29 Sep'), ('Lab', 'Surface water and Sentinel-1 flood mapping (Activities 8.1–8.2)', 'Prac 08'),
-                ('Lab', 'Wetlands and mangroves (Activity 8.3)', 'Prac 08'), ('ENV506', 'Book your AT4 oral slot by Fri 1 Oct', 'AT4')],
-               'Week 10 moves from optical data to radar. The live lecture slot is a guest lecture, so this recording introduces synthetic aperture radar and how it sees water. Radar is one option for the radar or lidar part of your AT4 oral. In the lab, Prac 08 maps surface water and floods with Sentinel-1 and then tracks wetlands and mangroves. ENV506 students, book your AT4 oral slot by Friday.')),
+W[10] = dict(name='Radar and lidar: floods, canopy structure and sensor fusion', slides=[
+ (6, 1, dict(title(10, '29 September', '29 September', 'Radar and lidar', 'Recorded lecture: Sentinel-1 floods, GEDI canopy structure and sensor fusion', 'Guest lecture (live) · Prac 08'), script='Week 10, Wednesday 29 September. This is the recorded lecture for Week 10, in two parts: first synthetic aperture radar and how it sees water and floods, then lidar, canopy structure and how to combine sensors. The live lecture slot this week is a guest lecture, so watch this recording before class. Each slide has a short voice-over like this one. Press play on the speaker icon in the bottom right corner to listen.')),
+ (6, 2, glance([('Lecture', 'Guest lecture (live, 9:00 am). This recording: radar, then lidar', 'Wed 29 Sep'), ('Lab', 'Sentinel-1 flood mapping (Activity 8.1)', 'Prac 08'),
+                ('Lab', 'GEDI lidar and sensor fusion (Activities 8.2–8.3)', 'Prac 08'), ('ENV506', 'Book your AT4 oral slot by Fri 1 Oct', 'AT4')],
+               'Week 10 adds the two other sensor families. The live lecture slot is a guest lecture, so this recording covers both: radar, which sees water through cloud, and lidar, which measures canopy height. In the lab, Prac 08 maps a flood with Sentinel-1, explores GEDI lidar, and combines optical, radar and lidar data to map canopy height. At the end of the lab you run a tile check. Tiles differ: most are savanna woodland, some have floodplain, a few reach the coast. Part four of your AT4 oral uses the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability from next week. ENV506 students, book your AT4 oral slot by Friday.')),
  (5, 3, {}),
- (5, 4, {'script_sub': [('These four mechanisms explain most of what you see next week.', 'These four mechanisms explain most of what you see in the radar pracs.')]}),
- (5, 5, {}), (6, 4, {}), (6, 5, {}), (6, 6, {}), (6, 7, {}), (6, 8, {}), (7, 6, {}), (6, 12, {}), (6, 13, {}),
- (6, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
- (6, 15, before(['Save your flood map and statistics in linear units', 'Read article review notes 1.3 and 3.1 for Prac 09',
-                 'ENV506: book your AT4 slot; read your AT2 and AT3 feedback'],
-                'Before next week, save your Sentinel-1 flood map, with its statistics in linear units: it is one way to add radar to your AT4 oral. '
-                'Read the article review notes 1.3 and 3.1 for Prac 09 on lidar. ENV506 students, book your AT4 oral slot by Friday the first of October, and read your AT2 and AT3 feedback, which comes back the same day.')),
-])
-W[11] = dict(name='Canopy structure: lidar and sensor fusion, and preparing for AT4', slides=[
- (7, 1, title(11, '6 October', '6 October', 'Canopy structure, and preparing for AT4', 'GEDI lidar, sensor fusion and your AT4 oral', 'Prac 09 · AT4')),
- (7, 2, glance([('Lecture', 'Lidar and sensor fusion; preparing your AT4 oral', 'Wed 6 Oct'), ('Lab', 'Lidar canopy structure (GEDI) and fusion (Activities 9.1–9.3)', 'Prac 09'),
-                ('Lab', 'Preparing your AT4 oral', 'AT4'), ('Next', 'ENV506: AT4 orals, Wed 13 and Wed 20 Oct', 'AT4')],
-               'Week 11 is the last teaching week. The lecture adds lidar to optical and radar data: canopy structure and how to combine sensors, and ends with how to prepare your final oral, assessment four. '
-               'In the lab, Prac 09 maps canopy height with GEDI lidar for your tile, the lidar option in your AT4 oral. The lab ends with time to prepare your oral.')),
- (5, 6, {'script_sub': [('You will use GEDI on Tuesday to map canopy height.', 'You will use GEDI in Prac 09 to map canopy height.')]}),
+ (5, 4, {'script_sub': [('These four mechanisms explain most of what you see next week.', 'These four mechanisms explain most of what you see in Prac 08.')]}),
+ (5, 5, {}), (6, 4, {}), (6, 5, {}), (6, 6, {}), (6, 7, {}), (6, 8, {}), (7, 6, {}), (6, 12, {}),
+ (5, 6, {'script_sub': [('You will use GEDI on Tuesday to map canopy height.', 'You will use GEDI in Prac 08 to map canopy height.')]}),
  (7, 7, {'script_sub': [('Recall from Friday that GEDI records a waveform for each footprint.', 'Recall that GEDI records a waveform for each footprint.')]}),
  (7, 8, {}), (7, 9, {}),
- (7, 10, {'script_sub': [('In AT4 Part 4, you show what radar and lidar add to your optical results.', 'In your AT4 oral, you show what radar or lidar adds to your optical results.')]}), (7, 11, {}),
+ (7, 10, {'script_sub': [('In AT4 Part 4, you show what radar and lidar add to your optical results.', 'If radar or lidar is your AT4 option, you show what it adds to your optical results.')]}), (7, 11, {}),
  (7, 12, {'text': {'Log-ratio of +6 dB: how much brighter?': 'What does rh98 measure in a GEDI footprint?'},
           'script_sub': [('A log-ratio of plus six decibels: how much brighter is the surface?', 'What does rh98 measure in a GEDI footprint?'),
                          ('1. About four times brighter (each +3 dB doubles power).', '1. The height below which 98 % of the returned energy lies: close to the top of the canopy.')]}),
- (7, 13, {}),
+ (6, 13, {}), (7, 13, {}),
+ (6, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
+ (7, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
+ (6, 15, before(['Tile check done; your AT4 option chosen and started', 'Upload the Gouldian finch records for Prac 09',
+                 'Article review 3; ENV506: book your AT4 slot'],
+                'Before next week, finish the tile check and start the AT4 option your tile permits: radar, Activity 8.1 step 8; lidar, Activity 8.4; surface water, Activity 8.5; or mangroves, Activity 8.6, for coastal tiles. Do the teaching examples of Activities 8.5 and 8.6 too. '
+                'Then download the Gouldian finch records from the Atlas of Living Australia and upload them to Earth Engine, Prac 09 Activity 9.1 steps 1 to 13. Start early, because the Atlas emails the file. Without the asset you cannot run the model in class. '
+                'Do Article review 3, the notes 3.1 to 3.3. ENV506 students, book your AT4 oral slot by Friday the first of October, and read your AT2 and AT3 feedback, which comes back the same day.')),
+])
+W[11] = dict(name='Species distribution modelling, and preparing for AT4', slides=[
+ (8, 1, dict(title(11, '6 October', '6 October', 'Species distribution modelling', 'Habitat suitability, spatial validation and your AT4 oral', 'Article review 3 · Prac 09 · AT4'))),
+ (8, 2, glance([('Lecture', 'Species distribution models; preparing your AT4 oral', 'Wed 6 Oct'), ('Lab', 'Gouldian finch model: Random Forest and Maxent (Activities 9.1–9.2)', 'Prac 09'),
+                ('Lab', 'Preparing your AT4 oral (12:00–1:00)', 'AT4'), ('After class', 'Your species in your tile (Activity 9.3)', 'AT4')],
+               'Week 11 is the last teaching week. The lecture introduces species distribution models: presence records, background points, two algorithms and honest validation. '
+               'In the lab, Prac 09 models habitat for the Gouldian finch. After class you can run it for your assigned species in your tile: habitat suitability is one of the options for part four of your AT4 oral, and it suits any tile. The last hour of the lab is for preparing your oral.')),
+ (8, 3, {}),
+ (8, 4, {'script_sub': [("The other two articles link to today's prac.", 'The other two articles link to Prac 09.'),
+                        ('Einoder and colleagues, which you met on Friday, show', 'Einoder and colleagues, which you met in Week 9, show'),
+                        ('In the jigsaw, ask: which remote sensing variables', 'As you read them, ask: which remote sensing variables')]}),
+ (8, 5, {}), (8, 6, {}),
+ (8, 7, {}),
+ (8, 8, {}),
+ (8, 9, {'script_sub': [('AT4 elective (a) requires spatial-block cross-validation.', 'If habitat suitability is your AT4 option, report the spatial-block AUC for your species.')]}),
+ (8, 10, {}), (8, 11, {}), (8, 12, {}),
+ (8, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (10, 3, {'text': {'Six parts, one argument': 'AT4: five parts, one oral', 'Every part feeds the synthesis and a recommendation.': 'Every part leads to your recommendation.'},
           'images': {'image-3-1.png': os.path.join(FIG, 'elements_2027.png')},
           'script': 'ENV506 students: your final oral, assessment four, is fifteen minutes on your own tile: ten minutes presenting, five minutes of questions. Present five parts. '
                     'One, your land cover map with its accuracy, and how your tile changed, improved with your AT2 and AT3 feedback. Two, clearing or fire in your tile. '
-                    'Three, the drivers: climate, and that clearing or fire. Four, at least one radar or lidar result. Five, your recommendation for land managers, and how far it can be relied on. '
+                    'Three, the drivers: climate, and that clearing or fire. Four, the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability for your assigned species. Run the tile check in Prac 08 to choose, and say why it suits your tile. Five, your recommendation for land managers, and how far it can be relied on. '
                     'Use up to eight slides, and upload them by nine on the morning of your oral.' + FIGNOTE}),
  (10, 5, {'images': {'image-5-1.png': os.path.join(FIG, 'uncertainty_2027.png')}, 'text': {'The interval from Part 1 should still be there in Part 6. (Olofsson et al., 2014)': 'The interval from your map should still be there in your recommendation. (Olofsson et al., 2014)'},
           'script': 'Uncertainty does not disappear between parts. If your cleared area is eight hundred and sixty hectares plus or minus one hundred and twenty, that interval '
@@ -259,10 +271,9 @@ W[11] = dict(name='Canopy structure: lidar and sensor fusion, and preparing for 
            'script': 'Before your oral, run through this checklist. Your numbers agree across your slides and with what you presented in AT2 and AT3. Uncertainty is carried into '
                      'your recommendation. Every figure has your student ID and TILE ID. You have up to eight slides and you have rehearsed to ten minutes. And your laptop is signed in, '
                      'with your saved scripts ready to open, because the examiner will ask you to explain one step. Thank you for a great semester, and good luck.'}),
- (7, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (10, 12, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
- (8, 14, dict(before(['ENV506: use your AT2 and AT3 feedback', 'ENV506: AT4 oral Wed 13 or 20 Oct (your booked slot)',
+ (8, 14, dict(before(['Your AT4 option for your tile (habitat: Prac 09 Activity 9.3)', 'ENV506: AT4 oral Wed 13 or 20 Oct (your booked slot)',
                  'Upload your AT4 slides by 9:00 am on your oral day'],
-                'Before your oral: ENV506 students, use your AT2 and AT3 feedback to improve your results. There are no more classes. '
+                'Before your oral, finish the AT4 option your tile permits. If it is habitat suitability, run Prac 09 Activity 9.3 for your assigned species in your tile. ENV506 students, use your AT2 and AT3 feedback to improve your results. There are no more classes. '
                 'Your AT4 oral is in your booked slot on Wednesday the thirteenth or the twentieth of October: upload your slides by nine that morning and bring your laptop with your saved scripts.'), title_text='Before your AT4 oral')),
 ])

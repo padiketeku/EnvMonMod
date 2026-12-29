@@ -1,8 +1,8 @@
-/**** Extension E4 — Habitat suitability / species distribution model: Gouldian finch (Erythrura gouldiae), NT
+/**** Prac 09 — Habitat suitability / species distribution model: Gouldian finch (Erythrura gouldiae), NT
  * Presence data: Atlas of Living Australia (ala.org.au) → download occurrences (CSV), keep records since 2000 with
  *   coordinate uncertainty < 1 km. Upload to GEE: Assets → NEW → CSV file → in Advanced options set the X column to
  *   decimalLongitude and the Y column to decimalLatitude → copy the asset ID into FINCH_ASSET (SETTINGS section).
- *   The prac page (Activity E4.1) gives the ALA download steps one by one.
+ *   The prac page (Activity 9.1) gives the ALA download steps one by one.
  * Models: Random Forest (probability) and Maxent (ee.Classifier.amnhMaxent) with background points.
  *
  * WHAT THIS SCRIPT DOES:
@@ -14,7 +14,7 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
- *   (2) Upload the presence data (prac page, Activity E4.1), then EDIT FINCH_ASSET in the SETTINGS section:
+ *   (2) Upload the presence data (prac page, Activity 9.1), then EDIT FINCH_ASSET in the SETTINGS section:
  *       Code Editor → Assets tab → click the uploaded asset → copy its ID (it looks like
  *       projects/YOUR_PROJECT/assets/gouldian_finch_ALA) and paste it between the quotes.
  *   (3) Click Run. The script stops at the mute marker below section 2 (a line holding only "/*"), so the first
@@ -22,7 +22,7 @@
  *       and click Run again for the models. The cross-validation in 4c trains five extra models: allow a few minutes.
  *   (4) Read the Console, turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
  *   Other settings (SETTINGS section): USE_MY_TILE (area for the suitability summary), USE_MY_SPECIES and
- *   MY_SPECIES_ASSET (your assigned species), and the poster settings BACKGROUND,
+ *   MY_SPECIES_ASSET (your assigned species), and the model-test settings BACKGROUND,
  *   TARGET_GROUP_ASSET, DROP_PREDICTORS and MAXENT_FEATURES.
  *
  * WHAT YOU WILL SEE:
@@ -46,8 +46,8 @@
  *   - JRC/GSW1_4/GlobalSurfaceWater ('occurrence') — 30 m, 1984–2021.
  *   All predictors are resampled to 1 km (SCALE) in EPSG:3577.
  *
- * LINKS: pracs/pracE4-species-distribution-modelling-gouldian-finch.md
- *   Feeds Extension E4 (optional; extra evidence for AT4).
+ * LINKS: pracs/prac09-species-distribution-modelling-gouldian-finch.md
+ *   (course repository). Feeds Prac 09 (Activities 9.1–9.3) and AT4 (option (e), habitat suitability: Activity 9.3).
  *
  * KEY GEE IDEAS:
  *   - Building a multi-band predictor stack and fixing its projection and scale (reproject).
@@ -84,7 +84,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -113,7 +113,7 @@ var TEACHING_AREA = MY_DALY;
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Daly River catchment');
 
-// ---------- SETTINGS: species, presence asset and poster options ----------
+// ---------- SETTINGS: species, presence asset and model tests ----------
 // Species. false = Gouldian finch (the teaching example). true = your assigned species:
 // upload its ALA records the same way and paste the asset ID into MY_SPECIES_ASSET.
 var USE_MY_SPECIES = false;   // <-- EDIT: true for your assigned species
@@ -127,10 +127,10 @@ if (OCC_ASSET.indexOf('YOUR_PROJECT') >= 0) {
   print('⚠ The presence asset ID is still the placeholder. Paste your own asset ID into ' +
         (USE_MY_SPECIES ? 'MY_SPECIES_ASSET' : 'FINCH_ASSET') + ' (SETTINGS section), or the next lines will show an error.');
 }
-// Poster settings (groups P1–P4; see the prac page). Leave them as they are for the class run.
+// Model-test settings (tests P1–P4; see the prac page). Leave them as they are for the class run.
 // BACKGROUND: 'random' = random 1 km pixels in the modelling region (default);
 //             'targetGroup' = records of related species from ALA (TARGET_GROUP_ASSET), which share the sampling
-//             bias of the presences (poster P2).
+//             bias of the presences (test P2).
 var BACKGROUND = 'random';   // <-- EDIT (P2): 'random' or 'targetGroup'
 var TARGET_GROUP_ASSET = 'projects/YOUR_PROJECT/assets/target_group_ALA';   // <-- EDIT (P2): target-group asset ID
 // DROP_PREDICTORS: names of predictor bands to leave out, e.g. ['fire_freq', 'late_fire_freq'] for "no fire" (P3).
@@ -140,7 +140,7 @@ var DROP_PREDICTORS = [];   // <-- EDIT (P3)
 //   'linear' = linear only; 'linearQuadratic' = linear + quadratic; 'linearHinge' = linear + hinge;
 //   'all' = linear, quadratic, product, threshold and hinge.
 var MAXENT_FEATURES = 'auto';   // <-- EDIT (P4)
-print('Poster settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES', BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES);
+print('Model-test settings: BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES', BACKGROUND, DROP_PREDICTORS, MAXENT_FEATURES);
 
 // ---------- 1 Study area ----------
 // The NT boundary. SCALE (metres) is the pixel size for every predictor and sample.
@@ -158,7 +158,7 @@ var occ = occAll.filterBounds(nt);
 print('2: Records inside the NT', occ.size());
 print('2: Status', ee.Algorithms.If(occ.size().eq(0),
   'NO RECORDS INSIDE THE NT. Most likely the upload did not turn the rows into points: delete the asset and upload the ' +
-  'CSV again with Advanced options X column = decimalLongitude and Y column = decimalLatitude (prac page, Activity E4.1). ' +
+  'CSV again with Advanced options X column = decimalLongitude and Y column = decimalLatitude (prac page, Activity 9.1). ' +
   'Also check that the CSV holds records from the NT.',
   'OK: records loaded as points. Check the red dots on the map, then delete the /* line below section 2 and Run again.'));
 Map.addLayer(occ, {color: 'red'}, '2: Records inside the NT');
@@ -412,7 +412,7 @@ print('5b: Number of 1 km pixels with a suitability value in AREA', suitRF.reduc
 // region.bounds() = the bounding rectangle of the modelling region; scale: 1 km; crs: Australian Albers (equal-area).
 // The task name says which species (finch or myspecies) and which run (example or mytile).
 Export.image.toDrive({image: suitBoth.float(),
-  description: 'PracE4_suitability_' + (USE_MY_SPECIES ? 'myspecies' : 'finch') + '_' + (USE_MY_TILE ? 'mytile' : 'example'),
+  description: 'Prac09_suitability_' + (USE_MY_SPECIES ? 'myspecies' : 'finch') + '_' + (USE_MY_TILE ? 'mytile' : 'example'),
   folder: 'GEE_NT', region: region.bounds(), scale: SCALE, crs: 'EPSG:3577', maxPixels: 1e11});
 
 // Q: Which predictors matter most? Does this fit what is known about Gouldian finch ecology (fire, seeding grasses, water, hollows)

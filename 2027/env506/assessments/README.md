@@ -18,7 +18,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
 | **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class in the Week 8 class (Wed 15 Sep, 9:00 am – 1:00 pm); slides submitted by Fri 17 Sep 2027, 11:59 pm |
 | **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words max. | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
-| **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, radar or lidar evidence and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
+| **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
 
 **Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
 
@@ -286,10 +286,15 @@ Figures, tables, captions, references and the appendix do not count towards the 
 1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B or C, show how you improved this work with your AT2 and AT3 feedback.
 2. **Clearing or fire:** clearing and regrowth over your clearing period (Prac 06), or the fire regime over your fire window (Prac 07).
 3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to clearing or fire.
-4. **Radar or lidar:** at least one result from Sentinel-1 (Prac 08) or GEDI (Prac 09), and what it adds to the optical results.
+4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
+   - (a) **Radar:** Sentinel-1 wet-season inundation, with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs floodplain or seasonal water.
+   - (b) **Lidar:** GEDI canopy height by land cover class (Prac 08, Activity 8.4). Needs at least 20 % tree cover and 100 GEDI footprints.
+   - (c) **Surface water and wetlands:** the JRC water history and Sentinel-2 wet- and dry-season water (Prac 08, Activity 8.5 steps 8–9). Needs at least 100 ha where water was seen.
+   - (d) **Mangrove change:** mangrove extent and NDVI change (Prac 08, Activity 8.6 steps 6–7). Coastal tiles with at least 50 ha of mangrove only.
+   - (e) **Habitat suitability:** a species distribution model for your assigned species in your tile, with the spatial-block AUC (Prac 09, Activity 9.3). Any tile; if your species has fewer than 30 thinned presences, use the Gouldian finch and say so.
 5. **Recommendation:** your advice for land managers, and how far it can be relied on.
 
-You may also use any optional extension (E1–E4) as extra evidence; it is not required and earns no extra marks on its own.
+You may also use any optional extension (E1–E3) as extra evidence; it is not required and earns no extra marks on its own.
 
 **Questions (5 minutes).** The examiner asks you to explain or justify one of your results or methods, to open your saved script and explain one step, and about the limitations of your work.
 
@@ -303,7 +308,7 @@ You may also use any optional extension (E1–E4) as extra evidence; it is not r
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | All five parts correct and complete for your tile; accuracy and uncertainty reported; radar or lidar evidence used well |
+| HD | All five parts correct and complete for your tile; accuracy and uncertainty reported; the part 4 option justified for your tile and used well |
 | D | All five parts correct; uncertainty reported for most results |
 | C | Most parts complete; uncertainty partly reported |
 | P | Several parts incomplete or with errors |

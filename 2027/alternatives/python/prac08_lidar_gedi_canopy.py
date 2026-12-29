@@ -1,6 +1,6 @@
 # %% [markdown]
-# # Prac 09 (Python): GEDI lidar canopy height and optical–SAR–lidar fusion
-# Optional Python version of `prac09_lidar_gedi_canopy.js`.
+# # Prac 08b (Python): GEDI lidar canopy height and optical–SAR–lidar fusion
+# Optional Python version of `prac08b_lidar_gedi_canopy.js`.
 # Python extra: pull the GEDI training table locally and compare sensor sets with scikit-learn cross-validation.
 
 # %%

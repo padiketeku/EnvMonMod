@@ -111,7 +111,7 @@ def script_title(js, lvl):
 # What ENV506 students must do beyond the core, by prac. Written from the ENV506 requirements in
 # assessments/README.md (AT1 ENV506 bullet; AT2 ENV506 list; AT3 ENV506 items 1-4; AT4 "all six parts" and items 1-6).
 # Keep in step with those pages when the requirements change.
-REQ_506 = {n: [] for n in ('01', '02', '03', '04', '05', '06', '07', '08', '09', 'E1', 'E2', 'E3', 'E4')}
+REQ_506 = {n: [] for n in ('01', '02', '03', '04', '05', '06', '07', '08', '09', 'E1', 'E2', 'E3')}
 # 2027: every ENV506 student does the same project (six elements; see the assessment details). The box therefore
 # points to section 4 of each prac page instead of listing extra assessment requirements.
 
@@ -292,7 +292,7 @@ ULOS_506 = [
 # Which ENV506 ULOs each prac develops. ULO 3 where models are fitted and evaluated; ULO 4 (teams) and ULO 5
 # (communication) are developed through the assessments, not claimed for pracs.
 PRAC_ULO_506 = {'01': '1, 2', '02': '1, 2', '03': '1, 2, 3', '04': '1, 2, 3', '05': '1, 2, 3', '06': '1, 2', '07': '1, 2',
-                '08': '1, 2', '09': '1, 2, 3', 'E1': '2, 3', 'E2': '1, 2', 'E3': '1, 2, 3', 'E4': '1, 2, 3'}
+                '08': '1, 2, 3', '09': '1, 2, 3', 'E1': '2, 3', 'E2': '1, 2', 'E3': '1, 2, 3'}
 # "This week you will" bullets: old tag -> ENV506 tag, keyed by the start of the bullet text.
 WEEK_ULO_506 = {
     'Present and defend a group analysis': '2, 4, 5', 'Explain how remote sensing supports landscape ecology': '1',
@@ -310,6 +310,7 @@ WEEK_ULO_506 = {
     'Evaluate models with spatial-block cross-validation': '1, 3',
     'Explain what a geospatial foundation model is': '1, 3', 'Compare embeddings with Sentinel-2': '2, 3',
     'Test a species–habitat relationship': '3',
+    'Model habitat suitability from presence records': '2, 3', 'Evaluate a species distribution model': '1, 3',
 }
 ARTICLE_ULO_506 = [
     ('- **Learning outcomes:** ULO 1 (landscape ecology concepts and management relevance) and ULO 2 (image management and processing principles)',

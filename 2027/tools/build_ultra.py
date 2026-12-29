@@ -22,7 +22,7 @@ STYLE = ('<style>body{font:16px/1.55 Arial,Helvetica,sans-serif;color:#1d2733;ma
          'h1,h2,h3{color:#1f4e79}p.formula{font-size:17px;background:#f7f7f2;border:1px solid #ddd;padding:8px 12px}</style>')
 # Week module -> prac pages placed in it (a prac that spans two weeks sits in its first week's module).
 DAY_PRACS = {1: ['01'], 2: [], 3: ['02'], 4: ['03'], 5: ['04'], 6: ['05'], 7: ['06'], 8: [], 9: ['07'], 10: ['08'],
-             11: ['09', 'E1', 'E2', 'E3', 'E4'], 12: []}       # Week 8 is AT2; optional extensions E1-E4 sit in the Week 11 module
+             11: ['09', 'E1', 'E2', 'E3'], 12: []}       # Week 8 is AT2; optional extensions E1-E3 sit in the Week 11 module
 if os.path.basename(ROOT) == 'env306':                               # ENV306 is frozen at the 2026-style numbering
     DAY_PRACS = {1: ['01'], 2: [], 3: ['02'], 4: ['03'], 5: ['04'], 6: ['05'], 7: ['06'], 8: ['07'], 9: ['08'],
                  10: ['11', '10'], 11: ['12'], 12: ['13', '09']}

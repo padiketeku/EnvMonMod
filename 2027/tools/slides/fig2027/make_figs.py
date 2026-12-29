@@ -11,7 +11,7 @@ def box(ax, x, y, w, h, c, txt, fs=21):
 
 # 1 Six elements, one argument (1720 x 680 px)
 fig = plt.figure(figsize=(17.2, 6.8), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 17.2); ax.set_ylim(0, 6.8); ax.axis('off')
-labs = ['1 Land cover\nand change', '2 Clearing\nor fire', '3 Drivers', '4 Radar or\nlidar', '5 Recommend-\nation']
+labs = ['1 Land cover\nand change', '2 Clearing\nor fire', '3 Drivers', '4 The option\nyour tile permits', '5 Recommend-\nation']
 cols = [G, T, O, K, R]
 for i, (l, c) in enumerate(zip(labs, cols)):
     x = 0.6 + i * 3.22

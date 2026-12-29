@@ -8,21 +8,21 @@
 | Family | Theme | GEE ID | Resolution / period | Pracs |
 | --- | --- | --- | --- | --- |
 | Optical | Landsat 5/7/8/9 SR and ST | `LANDSAT/LT05`, `LE07`, `LC08`, `LC09/C02/T1_L2` | 30 m; 1984–present | 01–06, 08 |
-| Optical | Sentinel-2 SR + Cloud Score+ | `COPERNICUS/S2_SR_HARMONIZED`, `GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED` | 10–20 m; 2017–present (the catalogue warns that 2017–2018 surface reflectance is not yet global; a staff test found 6–37 scenes per pixel over the Daly catchment in May–Sep 2018; always print scene counts) | 01, 04, 06–09, E2, E3 |
-| Optical | MODIS VI, LST, ET, tree cover, burned area | `MODIS/061/MOD13Q1`, `MOD13A3`, `MOD11A2`, `MOD16A2GF` (gap-filled ET, 2000–2025; the non-gap-filled `MOD16A2` in Earth Engine starts only in 2021), `MOD44B`, `MCD64A1` | 250 m – 1 km | 01–03, 07, E4 |
+| Optical | Sentinel-2 SR + Cloud Score+ | `COPERNICUS/S2_SR_HARMONIZED`, `GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED` | 10–20 m; 2017–present (the catalogue warns that 2017–2018 surface reflectance is not yet global; a staff test found 6–37 scenes per pixel over the Daly catchment in May–Sep 2018; always print scene counts) | 01, 04, 06–08, E2, E3 |
+| Optical | MODIS VI, LST, ET, tree cover, burned area | `MODIS/061/MOD13Q1`, `MOD13A3`, `MOD11A2`, `MOD16A2GF` (gap-filled ET, 2000–2025; the non-gap-filled `MOD16A2` in Earth Engine starts only in 2021), `MOD44B`, `MCD64A1` | 250 m – 1 km | 01–03, 07, 09 |
 | Optical | ESA FireCCI51 burned area | `ESA/CCI/FireCCI/5_1` | 250 m; 2001 – Dec 2020 (fire windows therefore end by 2020) | 07 (AT4) |
-| SAR | Sentinel-1 GRD (C-band), linear σ⁰ | `COPERNICUS/S1_GRD_FLOAT` | 10 m; 2014–present | 08, 09, E1, E2 |
-| SAR | ALOS PALSAR-2 yearly mosaic (L-band) | `JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH` | 25 m; 2015–present | 09 |
-| Lidar | GEDI L2A, L4A (monthly), L4B (gridded) | `LARSE/GEDI/GEDI02_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_B_002` | 25 m footprints; 1 km; 2019– | 09 |
+| SAR | Sentinel-1 GRD (C-band), linear σ⁰ | `COPERNICUS/S1_GRD_FLOAT` | 10 m; 2014–present | 08, E1, E2 |
+| SAR | ALOS PALSAR-2 yearly mosaic (L-band) | `JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH` | 25 m; 2015–present | 08 |
+| Lidar | GEDI L2A, L4A (monthly), L4B (gridded) | `LARSE/GEDI/GEDI02_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_B_002` | 25 m footprints; 1 km; 2019– | 08 |
 | Foundation model | AlphaEarth satellite embeddings | `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL` | 10 m; 2017–2024 | E3 |
 | Land cover | ESA WorldCover; Dynamic World | `ESA/WorldCover/v200`; `GOOGLE/DYNAMICWORLD/V1` | 10 m | 04, 06, E2, E3 |
 | Forest change | Hansen GFC | `UMD/hansen/global_forest_change_2024_v1_12` (check for newer) | 30 m; 2000–2024 | 06 |
 | Built-up | GHSL built surface | `JRC/GHSL/P2023A/GHS_BUILT_S` | 100 m | E2 |
-| Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m | 08, E1, E2, E4 |
-| Climate | CHIRPS; TerraClimate; WorldClim | `UCSB-CHG/CHIRPS/PENTAD`; `IDAHO_EPSCOR/TERRACLIMATE`; `WORLDCLIM/V1/BIO` | 0.05°; \~4 km; 1 km | 03, E4 |
+| Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m | 08, 09, E1, E2 |
+| Climate | CHIRPS; TerraClimate; WorldClim | `UCSB-CHG/CHIRPS/PENTAD`; `IDAHO_EPSCOR/TERRACLIMATE`; `WORLDCLIM/V1/BIO` | 0.05°; \~4 km; 1 km | 03, 09 |
 | Terrain and hydrology | NASADEM; DEM-H; HydroSHEDS; MERIT Hydro | `NASA/NASADEM_HGT/001`; `AU/GA/DEM_1SEC/v10/DEM-H`; `WWF/HydroSHEDS/v1/Basins/hybas_4`, `hybas_5`; `MERIT/Hydro/v1_0_1` | 30–90 m | Many |
 | Learnline (restricted) | Crocodile survey data; river floodplain shapefiles | `croc-biomass-data.csv`; `flooded_areas_shapefiles.zip` | Table; vector | E1 |
-| Uploaded by students | Gouldian finch occurrences | [Atlas of Living Australia](https://www.ala.org.au) | Points | E4 |
+| Uploaded by students | Gouldian finch occurrences | [Atlas of Living Australia](https://www.ala.org.au) | Points | 09 |
 
 ## Troubleshooting in the Code Editor
 
@@ -41,7 +41,7 @@
 | `Collection query aborted after accumulating over 5000 elements` | A chart or `print` given more than 5,000 features or images | Print `.size()` instead, chart a smaller area or shorter period, or export the table |
 | Shapefile upload fails or only one river appears | Earth Engine takes one shapefile per upload | Unzip on your computer; upload each shapefile separately with its `.shp`, `.shx`, `.dbf`, `.prj` (and `.cpg`) files |
 | CSV upload gives points in the wrong place or none | Coordinate columns not recognised | In the upload's **Advanced options**, set the X column to the longitude column and the Y column to the latitude column |
-| Script runs but shows nothing (Prac 09, Extension E4) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
+| Script runs but shows nothing (Prac 08 lidar script `prac08b`, Prac 09) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
 | Export task fails or runs for hours | Large area or fine scale | Use your tile, a coarser `scale`, or export to an asset first and load it |
 
 ## Earth Engine compute quota (free projects)

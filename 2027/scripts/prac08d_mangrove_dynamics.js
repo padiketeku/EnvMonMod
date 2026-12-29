@@ -1,4 +1,4 @@
-/**** Prac 08c — Mangrove dynamics: the 2015–16 Gulf of Carpentaria dieback (Limmen Bight, NT)
+/**** Prac 08d — Mangrove dynamics: the 2015–16 Gulf of Carpentaria dieback (Limmen Bight, NT)
  * Context: ~7,400 ha of mangroves died along ~1,000 km of coast between the Roper River (NT) and Karumba (Qld)
  * over summer 2015–16; the NT lost ~5,500 ha (Duke et al. 2017). Drought, heat and a temporary sea-level drop
  * during a strong El Niño are the likely causes.
@@ -10,7 +10,8 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines. You may move the aoi rectangle (section 1) or test other thresholds (section 4).
+ *   (2) EDIT line: USE_MY_TILE (section 1): false = teaching example, true = your tile (AT4 mangrove option, coastal
+ *       tiles only). Optional: YEAR_BEFORE, YEAR_AFTER, RECOVERY_YEAR (section 1) and the thresholds (section 4).
  *   (3) Click Run.
  *   (4) Read the Console (chart and areas in ha), turn layers on/off in the Map's Layers list,
  *       and start the export in the Tasks tab.
@@ -26,8 +27,8 @@
  *   - LANDSAT/LC08/C02/T1_L2 and LANDSAT/LC09/C02/T1_L2 — Landsat 8/9 Collection 2 surface reflectance,
  *     30 m, 2013–present (used here for 2014–2024).
  *
- * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   Feeds Prac 08 (optical mangrove change; not part of the AT4 radar option, which uses prac08b).
+ * LINKS: pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md
+ *   (course repository). Feeds Prac 08, Activity 8.6 (AT4 option (d), mangrove change, coastal tiles only).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.
@@ -64,7 +65,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -85,8 +86,18 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ---------- 1 Study area ----------
 // A rectangle (west, south, east, north in decimal degrees) around the NT section of the dieback.
 // All filtering and statistics below use this area of interest (aoi).
-var aoi = ee.Geometry.Rectangle([135.30, -15.60, 136.60, -14.60]);   // Roper River mouth to Limmen Bight & beyond
-Map.centerObject(aoi, 9);   // zoom level 9 shows the whole coastline in view
+// RUN ON: false = the teaching example (Limmen Bight); true = your own 20 km tile (the AT4 mangrove option, coastal
+// tiles only: run the tile check in prac08c first). Nothing else needs editing to switch.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+var TEACHING_AREA = ee.Geometry.Rectangle([135.30, -15.60, 136.60, -14.60]);   // Roper River mouth to Limmen Bight & beyond
+var aoi = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Roper River mouth to Limmen Bight');
+Map.centerObject(aoi, USE_MY_TILE ? 12 : 9);   // zoom 9 shows the whole teaching coastline; 12 shows a 20 km tile
+var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';
+// Years compared: the 2015–16 Gulf dieback by default. For your tile you may choose another before/after pair
+// (2014–2023 and 2015–2024 are possible; keep YEAR_BEFORE < YEAR_AFTER < RECOVERY_YEAR) and say why.
+var YEAR_BEFORE = 2015, YEAR_AFTER = 2017, RECOVERY_YEAR = 2024;   // <-- EDIT (optional)
+var PERIOD = YEAR_BEFORE + '→' + YEAR_AFTER;
 
 // ---------- 2 Data ----------
 // Two independent mangrove maps (before and after the event) plus Landsat 8/9 for yearly NDVI.
@@ -94,7 +105,7 @@ Map.centerObject(aoi, 9);   // zoom level 9 shows the whole coastline in view
 // Pre-dieback mangrove extent: Giri et al. (2011), Landsat 2000
 // The collection is stored as tiles: filterBounds keeps tiles touching the aoi, mosaic() joins them into one image,
 // and selfMask() hides the 0 (not mangrove) pixels so only mangroves remain.
-var mangrove2000 = ee.ImageCollection('LANDSAT/MANGROVE_FORESTS').filterBounds(aoi).mosaic().clip(aoi).selfMask();
+var mangrove2000 = ee.ImageCollection('LANDSAT/MANGROVE_FORESTS').mosaic().clip(aoi).selfMask();   // whole collection: never empty, even where a tile has no mangroves
 // Post-dieback reference: ESA WorldCover 2021, class 95 = mangroves
 // eq(95) makes a 1/0 image (1 where the class is mangrove); selfMask() then hides the 0s.
 var mangrove2021 = ee.ImageCollection('ESA/WorldCover/v200').first().clip(aoi).eq(95).selfMask();
@@ -140,10 +151,10 @@ print(ui.Chart.image.series(annual, aoi, ee.Reducer.mean(), 90)
   .setOptions({title: 'Mean dry-season NDVI within 2000 mangrove extent', pointSize: 4}));
 
 // Pull single years out of the annual collection: 2015 (before), 2017 (after) and 2024 (latest).
-var ndvi2015 = annual.filter(ee.Filter.eq('year', 2015)).first();
-var ndvi2017 = annual.filter(ee.Filter.eq('year', 2017)).first();
-var ndvi2024 = annual.filter(ee.Filter.eq('year', 2024)).first();
-var dNDVI = ndvi2017.subtract(ndvi2015).rename('dNDVI');   // negative = canopy lost greenness between 2015 and 2017
+var ndvi2015 = annual.filter(ee.Filter.eq('year', YEAR_BEFORE)).first();   // names kept from the teaching example:
+var ndvi2017 = annual.filter(ee.Filter.eq('year', YEAR_AFTER)).first();    // "2015" = YEAR_BEFORE, "2017" = YEAR_AFTER,
+var ndvi2024 = annual.filter(ee.Filter.eq('year', RECOVERY_YEAR)).first(); // "2024" = RECOVERY_YEAR
+var dNDVI = ndvi2017.subtract(ndvi2015).rename('dNDVI');   // negative = canopy lost greenness between YEAR_BEFORE and YEAR_AFTER
 // Dieback rule: NDVI fell by more than 0.2 AND 2017 NDVI is below 0.3 (sparse or dead canopy).
 // These are starting values — test others and see how the area changes.
 var dieback = dNDVI.lt(-0.2).and(ndvi2017.lt(0.3)).selfMask();   // teaching thresholds — test them
@@ -160,26 +171,32 @@ function sumHa(mask) {
     scale: 30, maxPixels: 1e11, tileScale: 4}).get('area');   // pixelArea's band is named 'area'
 }
 // print() sends each server-side result to the Console once it has been computed.
-print('Mangrove area 2000 (Giri), ha', sumHa(mangrove2000));
+var m2000 = ee.Number(sumHa(mangrove2000));   // 0 where the area has no mangroves
+print('Mangrove area 2000 (Giri), ha', m2000);
+print('Mangrove status', ee.Algorithms.If(m2000.lt(50),
+  'Under 50 ha of mangrove in this area: the mangrove option does not suit it. Choose another AT4 option (prac08c tile check).',
+  'OK: enough mangrove for the analysis.'));
 print('Mangrove area 2021 (WorldCover), ha', sumHa(mangrove2021));
-print('Dieback 2015→2017 (NDVI rule), ha', sumHa(dieback));
-print('Of which NDVI > 0.45 by 2024, ha', sumHa(recovery));
+print('Dieback ' + PERIOD + ' (NDVI rule), ha', sumHa(dieback));
+print('Of which NDVI > 0.45 by ' + RECOVERY_YEAR + ', ha', sumHa(recovery));
 
 // ---------- 5 Visualise ----------
 // Add layers to the Map. The last argument false means "added but switched off" — tick it in the Layers list.
 Map.addLayer(mangrove2000, {palette: '#1b7837'}, 'Mangroves 2000 (Giri)');
 Map.addLayer(mangrove2021, {palette: '#a6dba0'}, 'Mangroves 2021 (WorldCover)', false);
 // dNDVI colours: dark red = large NDVI loss, white = little change, blue = NDVI gain.
-Map.addLayer(dNDVI, {min: -0.5, max: 0.2, palette: ['#67001f', '#f4a582', '#f7f7f7', '#4393c3']}, 'dNDVI 2015→2017');
+Map.addLayer(dNDVI, {min: -0.5, max: 0.2, palette: ['#67001f', '#f4a582', '#f7f7f7', '#4393c3']}, 'dNDVI ' + PERIOD);
 Map.addLayer(dieback, {palette: '#ff00ff'}, 'Dieback (NDVI rule)');
-Map.addLayer(recovery, {palette: '#00ff00'}, 'Recovered by 2024', false);
+Map.addLayer(recovery, {palette: '#00ff00'}, 'Recovered by ' + RECOVERY_YEAR, false);
 
 // ---------- 6 Export ----------
 // Save dNDVI and a 0/1 dieback band as a GeoTIFF to Google Drive (start it in the Tasks tab).
 // unmask(0) turns masked (no dieback) pixels into 0 so the band is a full 0/1 layer; float() gives both bands one type.
-// folder: Drive folder name. scale: 30 m. crs 'EPSG:32753' = WGS 84 / UTM zone 53S (metres), which covers this coast.
+// folder: Drive folder name. scale: 30 m. crs: 'EPSG:32753' = WGS 84 / UTM zone 53S (metres), which covers the teaching
+// coast; your Daly tile uses 'EPSG:3577' (Australian Albers, metres), as in the other pracs.
 Export.image.toDrive({image: dNDVI.addBands(dieback.unmask(0).rename('dieback')).float(),
-  description: 'Prac08c_mangrove_dieback', folder: 'GEE_NT', region: aoi, scale: 30, crs: 'EPSG:32753', maxPixels: 1e11});
+  description: 'Prac08d_mangrove_dieback_' + RUN_TAG, folder: 'GEE_NT', region: aoi, scale: 30,
+  crs: USE_MY_TILE ? 'EPSG:3577' : 'EPSG:32753', maxPixels: 1e11});
 
 // Q: Where along the coast is dieback concentrated: the seaward fringe or the landward edge next to saltpans? Why?
 // Q: Compare the Giri 2000 and WorldCover 2021 areas. List reasons (other than dieback) they differ.

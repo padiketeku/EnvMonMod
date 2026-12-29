@@ -33,7 +33,7 @@
 **Get ready for next week:**
 
 - Book your AT4 oral slot in Learnline by Fri 1 Oct.
-- [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) (surface water, floods, wetlands and mangroves): read its "Read first" box.
+- [Prac 08](../pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md) (radar and lidar) next week: watch the recorded Week 10 lecture before class (the live slot is a guest lecture) and read its "Read first" box.
 
 ---
 

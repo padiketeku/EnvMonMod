@@ -7,7 +7,7 @@
 
 **This week you will:**
 
-- Present how your tile has changed and why, with radar or lidar evidence and a recommendation (ULO 1, 2, 5).
+- Present how your tile has changed and why, with the option your tile permits and a recommendation (ULO 1, 2, 5).
 - Justify your methods and explain your own code (ULO 2, 3).
 
 **Before class:**
@@ -32,7 +32,7 @@
 
 **After Week 12:**
 
-- Make-ups (approved reasons only) by Fri 29 Oct. Optional extensions for after the unit: [Extension E1](../pracs/pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md), [Extension E2](../pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md), [Extension E3](../pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md) and [Extension E4](../pracs/pracE4-species-distribution-modelling-gouldian-finch.md).
+- Make-ups (approved reasons only) by Fri 29 Oct. Optional extensions for after the unit: [Extension E1](../pracs/pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md), [Extension E2](../pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md) and [Extension E3](../pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md).
 
 ---
 

@@ -1,5 +1,5 @@
 # Prac 08 (R / rgee): JRC surface water, Sentinel-1 flood mapping, mangrove NDVI
-# Optional R version of prac08a, prac08b and prac08c.
+# Optional R version of prac08c, prac08a and prac08d.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 km2 <- ee$Image$pixelArea()$divide(1e6)
 

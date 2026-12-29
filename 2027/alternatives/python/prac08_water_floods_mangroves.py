@@ -1,6 +1,6 @@
 # %% [markdown]
 # # Prac 08 (Python): surface water, Sentinel-1 flood mapping, mangrove dieback
-# Optional Python version of `prac08a_surface_water_wetlands.js`, `prac08b_flood_sentinel1.js` and `prac08c_mangrove_dynamics.js`. Python extra: Otsu threshold with scikit-image.
+# Optional Python version of `prac08c_surface_water_wetlands.js`, `prac08a_flood_sentinel1.js` and `prac08d_mangrove_dynamics.js`. Python extra: Otsu threshold with scikit-image.
 
 # %%
 import ee, geemap, pandas as pd, numpy as np, matplotlib.pyplot as plt
@@ -8,7 +8,7 @@ from skimage.filters import threshold_otsu
 import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
 
-# %% Prac 08a: JRC seasonal vs permanent water per year (Kakadu / Mary River floodplains)
+# %% Prac 08c: JRC seasonal vs permanent water per year (Kakadu / Mary River floodplains)
 aoi = ee.Geometry.Rectangle([131.60, -12.95, 132.70, -12.10])
 yearly = ee.ImageCollection("JRC/GSW1_4/YearlyHistory")
 km2 = ee.Image.pixelArea().divide(1e6)
@@ -23,7 +23,7 @@ for f in ee.FeatureCollection(recs).getInfo()["features"]:
     rows.append({"year": f["properties"]["year"], "seasonal": g.get(2, 0), "permanent": g.get(3, 0)})
 pd.DataFrame(rows).set_index("year").plot.bar(stacked=True, figsize=(11, 4), title="JRC water (km²)"); plt.show()
 
-# %% Prac 08b: Sentinel-1 flood: Victoria River at Kalkarindji, Feb–Mar 2023
+# %% Prac 08a: Sentinel-1 flood: Victoria River at Kalkarindji, Feb–Mar 2023
 aoi2 = ee.Geometry.Rectangle([130.40, -17.80, 131.20, -17.00])
 s1 = nt.s1_grd(aoi2, "2022-10-01", "2023-03-15")
 after_col = s1.filterDate("2023-02-25", "2023-03-15")
@@ -43,7 +43,7 @@ m = geemap.Map(center=[-17.43, 130.83], zoom=10)
 m.addLayer(nt.to_db(after), {"min": -25, "max": 0}, "VV flood period (dB)"); m.addLayer(flood, {"palette": ["00FFFF"]}, "Flood (Otsu)")
 m
 
-# %% Prac 08c: Mangrove dieback at Limmen Bight: dry-season NDVI inside the 2000 mangrove extent
+# %% Prac 08d: Mangrove dieback at Limmen Bight: dry-season NDVI inside the 2000 mangrove extent
 aoi3 = ee.Geometry.Rectangle([135.30, -15.60, 136.60, -14.60])
 mang = ee.ImageCollection("LANDSAT/MANGROVE_FORESTS").filterBounds(aoi3).mosaic().clip(aoi3).selfMask()
 ls = nt.landsat89(aoi3, "2014-01-01", "2025-01-01")

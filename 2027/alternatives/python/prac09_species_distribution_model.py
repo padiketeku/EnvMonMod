@@ -1,6 +1,6 @@
 # %% [markdown]
-# # Extension E4 (Python): Gouldian finch species distribution model
-# Optional Python version of `pracE4_species_distribution_model.js`.
+# # Prac 09 (Python): Gouldian finch species distribution model
+# Optional Python version of `prac09_species_distribution_model.js`.
 # Python extras: read ALA records directly from CSV; compute ROC/AUC with scikit-learn; spatial-block CV.
 
 # %%

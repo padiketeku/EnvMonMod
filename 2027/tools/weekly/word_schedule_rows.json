@@ -131,24 +131,25 @@
   "date": "29Sep",
   "lecture": [
    "Guest lecture, 9–10 am (speaker TBC)",
-   "(recorded lecture: SAR)"
+   "(recorded lecture: radar and lidar)"
   ],
   "lab": [
-   "Prac 08: surface water, floods, wetlands, mangroves"
+   "Prac 08: Sentinel-1 floods, GEDI lidar and sensor fusion"
   ],
   "due": [
    "AT2 and AT3 feedback by Friday 1 Oct",
-   "Book your AT4 slot by Friday 1 Oct"
+   "Book your AT4 slot by Friday 1 Oct",
+   "Upload ALA records before Week 11"
   ]
  },
  {
   "week": "11",
   "date": "6Oct",
   "lecture": [
-   "Lidar and sensor fusion; preparing for AT4"
+   "Species distribution models; preparing for AT4"
   ],
   "lab": [
-   "Prac 09: GEDI canopy structure and fusion",
+   "Prac 09: species distribution model (AT4 part 5)",
    "Preparing your AT4 oral"
   ],
   "due": [

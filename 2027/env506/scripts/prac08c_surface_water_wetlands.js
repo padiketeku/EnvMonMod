@@ -1,4 +1,4 @@
-/**** Prac 08a — Surface water and wetland dynamics (Kakadu / Mary River floodplains, NT)
+/**** Prac 08c — Surface water and wetland dynamics (Kakadu / Mary River floodplains, NT, or your tile)
  * Data: JRC Global Surface Water v1.4 (Landsat, 1984–2021), Sentinel-2 MNDWI (2017–present).
  *
  * WHAT THIS SCRIPT DOES:
@@ -8,7 +8,8 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Optional EDIT lines: aoi (section 1) and the wet/dry date windows for wetMNDWI and dryMNDWI.
+ *   (2) EDIT line: USE_MY_TILE (section RUN ON): false = teaching example, true = your tile (tile check and AT4).
+ *       Optional EDIT lines: the wet/dry date windows for wetMNDWI and dryMNDWI.
  *   (3) Click Run.
  *   (4) Read the Console (right panel) for the chart and water areas, turn layers on/off in the Map's Layers list,
  *       and start the export in the Tasks tab.
@@ -25,8 +26,8 @@
  *   - Sentinel-2 surface reflectance, COPERNICUS/S2_SR_HARMONIZED, B3 (10 m) and B11 (20 m), Mar–Apr and Sep–Oct 2024.
  *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.
  *
- * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08 (optical water: context for the radar option in AT4, which uses prac08b).
+ * LINKS: pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md
+ *   (course repository). Feeds Prac 08, Activity 8.5 (the tile check, and AT4 option (c), surface water and wetlands).
  *
  * KEY GEE IDEAS:
  *   - Using a ready-made global product (JRC) and its band meanings and class codes.
@@ -63,7 +64,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -81,10 +82,29 @@ var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geom
 var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
 print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
-// ---------- 1 Study area ----------
-// A rectangle over the coastal floodplains between Darwin and Kakadu.
-var aoi = ee.Geometry.Rectangle([131.60, -12.95, 132.70, -12.10]);   // Mary, Wildman, West & South Alligator floodplains
-Map.centerObject(aoi, 9);
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example (coastal floodplains between Darwin and Kakadu). true = your own 20 km tile.
+// Nothing else needs editing to switch: every section below uses aoi.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile (tile check in section 1b, and the AT4 surface-water option)
+var TEACHING_AREA = ee.Geometry.Rectangle([131.60, -12.95, 132.70, -12.10]);   // Mary, Wildman, West & South Alligator floodplains
+var aoi = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Mary, Wildman, West and South Alligator floodplains');
+Map.centerObject(aoi, USE_MY_TILE ? 12 : 9);
+var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';   // export names: letters, digits, _ and - only
+
+// ---------- 1b Tile check: which AT4 option does this area permit? ----------
+// The dominant surface differs between tiles: some have floodplain and wetland, a few have mangroves (near the coast),
+// most are savanna woodland. These numbers tell you which AT4 option (part 4) your tile can support.
+var haImgCheck = ee.Image.pixelArea().divide(1e4);   // pixel area in hectares
+var wcCheck = ee.ImageCollection('ESA/WorldCover/v200').first().select('Map');
+var wcHa = ee.Dictionary(haImgCheck.addBands(wcCheck).reduceRegion({
+  reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'class'}), geometry: aoi, scale: 10, maxPixels: 1e11, tileScale: 4}).get('groups'));
+print('1b: WorldCover 2021 area by class in AREA (ha; 10 tree, 20 shrub, 30 grass, 40 crop, 50 built, 60 bare, 80 water, 90 herbaceous wetland, 95 mangrove)', wcHa);
+var everWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('occurrence').gt(0);
+print('1b: Area where JRC saw water at least once 1984–2021 (ha)', haImgCheck.updateMask(everWater).reduceRegion({
+  reducer: ee.Reducer.sum(), geometry: aoi, scale: 30, maxPixels: 1e11, tileScale: 4}).get('area'));
+print('1b: Mangrove area c. 2000, Giri (ha)', haImgCheck.updateMask(ee.ImageCollection('LANDSAT/MANGROVE_FORESTS').mosaic().gt(0))
+  .reduceRegion({reducer: ee.Reducer.sum(), geometry: aoi, scale: 30, maxPixels: 1e11, tileScale: 4}).get('area'));
 
 // ---------- 2 Data ----------
 // JRC Global Surface Water: water mapped from every Landsat image since 1984.
@@ -159,10 +179,10 @@ print('Open water km², late wet vs late dry 2024', wetArea, dryArea);   // each
 
 // ---------- 6 Export ----------
 // The yearly JRC area table (including nodata_km2) as a CSV in Google Drive. Start it in the Tasks tab.
-Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_area', folder: 'GEE_NT'});
+Export.table.toDrive({collection: waterSeries, description: 'Prac08c_JRC_water_area_' + RUN_TAG, folder: 'GEE_NT'});
 
 // Q: Which parts of the floodplain are permanent vs seasonal water? Relate this to the paperbark swamps and billabongs.
 // Q: MNDWI under-detects water beneath emergent vegetation (sedges, water lilies). How would this bias the wet-season area?
 // Q: Look at transition classes near the coast of the Mary River. What do "new permanent" or "lost" classes suggest? (Hint: saltwater intrusion.)
-// EXT: Optical sensors miss vegetated wetlands. Add Sentinel-1 VH (Prac 08b) and compare inundation extents.
+// EXT: Optical sensors miss vegetated wetlands. Add Sentinel-1 VH (Prac 08a) and compare inundation extents.
 // EXT: Calibrate the MNDWI threshold with Otsu's method instead of 0, and report the area sensitivity.

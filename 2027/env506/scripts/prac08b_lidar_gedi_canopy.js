@@ -1,4 +1,4 @@
-/**** Prac 09 — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)
+/**** Prac 08b — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)
  * GEDI = full-waveform spaceborne lidar on the ISS (2019–2023, resumed 2024), ~25 m footprints, 51.6°N–51.6°S.
  * Part A: explore GEDI L2A canopy height (rh98) and L4A biomass footprints along the NT rainfall gradient.
  * Part B: wall-to-wall canopy height — train Random Forest regression on GEDI footprints with
@@ -42,8 +42,8 @@
  *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).
  *
- * LINKS: pracs/prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
- *   Feeds Prac 09 and AT4 (the lidar option).
+ * LINKS: pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md
+ *   (course repository). Feeds Prac 08 (Activities 8.2–8.4) and AT4 (option (b), lidar, Activity 8.4).
  *
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
@@ -92,7 +92,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -210,7 +210,7 @@ var optical = s2.select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11', 'B12'])
 /*
 //--------------------------------------------------
 
-// ---------- SAR units convention (ENV306/506) ----------
+// ---------- SAR units convention (ENV506) ----------
 // COPERNICUS/S1_GRD_FLOAT stores backscatter (σ⁰) as LINEAR power (its twin, COPERNICUS/S1_GRD, stores the same
 // values in dB). So the data arrive in linear units: averages, medians of composites, ratios, filters, thresholds and
 // all statistics are computed in LINEAR power units; dB is used ONLY for display (map layers, chart axes).
@@ -355,7 +355,7 @@ Map.addLayer(heightMap, hVis, 'B: Predicted canopy height 10 m (m)');
 // Save the height map as a GeoTIFF to Google Drive (start it in the Tasks tab).
 // scale: 10 m (Sentinel-2 resolution); crs 'EPSG:3577' = GDA94 / Australian Albers (metres, valid for the whole NT).
 // The task name ends in _example (teaching area) or _mytile (your tile).
-Export.image.toDrive({image: heightMap.float(), description: 'Prac09_canopy_height_' + (USE_MY_TILE ? 'mytile' : 'example'),
+Export.image.toDrive({image: heightMap.float(), description: 'Prac08b_canopy_height_' + (USE_MY_TILE ? 'mytile' : 'example'),
   folder: 'GEE_NT', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 
 //--------------------------------------------------

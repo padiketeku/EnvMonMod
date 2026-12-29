@@ -1,4 +1,4 @@
-/**** Prac 08b — Flood mapping with Sentinel-1 SAR: Victoria River, Kalkarindji (NT), Feb–Mar 2023
+/**** Prac 08a — Flood mapping with Sentinel-1 SAR: Victoria River, Kalkarindji (NT), Feb–Mar 2023
  * A monsoonal low brought 200–300 mm in a week; Kalkarindji, Daguragu and Pigeon Hole were evacuated (~1 March 2023).
  * Method: change detection on VV backscatter between a dry reference and the flood period.
  * Units: statistics in linear σ⁰; dB for display only (see the SAR units convention below).
@@ -30,8 +30,8 @@
  *   - JRC Global Surface Water v1.4, JRC/GSW1_4/GlobalSurfaceWater, 30 m, 1984–2021 (seasonality band).
  *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.
  *
- * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08 and AT4 (the radar option); also supports Extension E1.
+ * LINKS: pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md
+ *   (course repository). Feeds Prac 08 (Activity 8.1) and AT4 (option (a), radar, Activity 8.1 step 8); also supports Extension E1.
  *
  * KEY GEE IDEAS:
  *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.
@@ -68,7 +68,7 @@ var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield 
 var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Extension E4
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
@@ -220,10 +220,10 @@ Map.addLayer(flood, {palette: '#00ffff'}, 'Flood extent');
 // The flooded-area number is also exported as a one-row CSV. Start both in the Tasks tab.
 // Task names end in 'example…' or 'mytile…' so the two runs do not overwrite each other.
 var RUN_TAG = USE_MY_TILE ? 'mytile_' + MY_WET_YEAR : 'example_Kalkarindji_2023';
-Export.image.toDrive({image: flood.toByte(), description: 'Prac08b_flood_' + RUN_TAG, folder: 'GEE_NT',
+Export.image.toDrive({image: flood.toByte(), description: 'Prac08a_flood_' + RUN_TAG, folder: 'GEE_NT',
   region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm2)]),
-  description: 'Prac08b_flood_area_' + RUN_TAG, folder: 'GEE_NT'});
+  description: 'Prac08a_flood_area_' + RUN_TAG, folder: 'GEE_NT'});
 
 // Q: Why is SAR suited to wet-season flood mapping in the NT?
 // Q: Why must the before and after images come from the same relative orbit?
