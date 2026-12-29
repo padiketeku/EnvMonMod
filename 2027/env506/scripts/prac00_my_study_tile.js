@@ -2,7 +2,7 @@
  * ENV506 Environmental Monitoring and Modelling (2027)
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
- * script (and the staff check-value coordinates) and check that your figures and numbers came from YOUR tile (all four assessment tasks).
+ * script and check that your figures and numbers came from YOUR tile (all four assessment tasks).
  * Copy your outputs into your results log. Do not swap tiles or years without written approval.
  *
  * WHAT THIS SCRIPT DOES:
@@ -143,7 +143,7 @@ print('AlphaEarth years (Extension E3)', alphaPair);
 print('Focal river system (Extension E1)', crocRiver);
 print('Urban site and years (Extension E2)', urbanSite, urbanPair);
 // TILE_ID is your tile index written with 3 digits, e.g. tile 7 → "DALY-007".
-// Your AT2/AT3 group and AT2 slot (posted by Fri 20 Aug) and your AT4 slot (booked by Fri 1 Oct) are in Learnline.
+// Your AT2/AT3 group and the AT2 running order (posted by Fri 20 Aug) and your AT4 slot (booked by Fri 1 Oct) are in Learnline.
 print('AT2/AT3 group and AT4 slot', 'see Learnline (groups by Fri 20 Aug; AT4 booking by Fri 1 Oct)');
 var TILE_ID = ee.String('DALY-').cat(tileIndex.int().format('%03d'));
 print('Your TILE_ID (label every figure with it and your student ID)', TILE_ID);
@@ -174,7 +174,7 @@ Export.table.toAsset({collection: ee.FeatureCollection([tile]), description: 'Pr
 // These areas of overlap can cause issues for landscape-scale analysis.
 // Knowing where they are and how they affect your site is the first step in solving these problems.
 // The below code will highlight the geometric footprints of Landsat and Sentinel-2 imagery over the Daly.
-// In prep for your assignments, we'll help identify any problem areas for your TILE and the steps needed to correct them. 
+// To prepare for your assessments, this helps you identify any problem areas for your TILE and the steps needed to correct them.
 
 // We'll start with Sentinel-2, which delivers imagery based on the Military Grid Reference System (MGRS).
 
@@ -229,7 +229,7 @@ Map.addLayer(fp131.style({color: 'orange', fillColor: '00000000', width: 2}), {}
 Map.addLayer(fp31.style({color: 'purple', fillColor: '00000000', width: 2}), {}, 'S2 orbit 31 tiles', false);
 
 // You should be able to clearly see the tiles that require partial coverage from both orbits for full data coverage.
-// You might also notice the overlap in orbit 131's Eastern most tile rows.
+// You might also notice the overlap in orbit 131's easternmost tile rows.
 // This is due to a shift in UTM zone (52 to 53) in the MGRS grid.
 // If this seems annoying, that's only because it is!
 // Bauer-Marschallinger & Falkner state in no uncertain terms just how wasteful the MGRS system is in their 2023 paper:

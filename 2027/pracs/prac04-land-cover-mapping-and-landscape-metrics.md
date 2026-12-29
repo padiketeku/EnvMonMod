@@ -75,6 +75,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Default land cover in 04b | Dynamic World (10 m, from 2015) | Annual maps for any year, so two years can be compared | Your own Prac 04a map | Brown et al. (2022) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 **Activity 4.1 – Classification (`prac04a`), Darwin–Litchfield and then your tile.**
@@ -124,7 +125,7 @@ The 7 classes (the same in Prac 04a, Prac 04b's own-map option and Prac 05a):
 11. In the **Tasks** tab start `Prac04a_RF_landcover_2021_mytile` (GeoTIFF to Drive) and `Prac04a_RF_landcover_asset_mytile` (an Earth Engine asset named `prac04_landcover_mytile`). The asset is an optional input to Prac 04b (step 6 of Activity 4.2). These two tasks map whichever training source was active when you clicked Run.
     **Check:** when the asset task has finished, `prac04_landcover_mytile` appears in the **Assets** tab.
 12. **Optional: save your polygons for Prac 05a.** By default Prac 05a trains on WorldCover points and needs nothing from Prac 04; this step is only if you want your Prac 05a matrix trained on your own polygons. With `USE_MY_TILE = true` and `USE_MY_POLYGONS = true`, the **Tasks** tab also lists `Prac04a_my_polygons_asset`. Click **RUN** to save your polygons as the table asset `prac04_my_polygons`. When it has finished, click it in the **Assets** tab and copy its **Table ID** (it starts with `projects/`) into your results log. An existing asset cannot be overwritten: to export again after redrawing, delete it in the Assets tab first.
-    **Check:** `prac04_my_polygons` appears in the **Assets** tab, and in Prac 05a (Activity 5.1 step 2) its polygons per class match `Your polygons per class`. **Before the Week 6 lab, show a tutor that Prac 05a runs with your asset** (see the [Week 5](../weeks/week05.md) checklist).
+    **Check:** `prac04_my_polygons` appears in the **Assets** tab, and in Prac 05a (Activity 5.1 step 2) its polygons per class match `Your polygons per class`. If you will use your own polygons in Prac 05a, check that Prac 05a runs with your asset before the Week 6 lab: ask a tutor at the end of the Week 5 lab, or at the start of the Week 6 lab (see the [Week 5](../weeks/week05.md) checklist).
 
 > **Reading link (notes 1.2, Ma et al. 2023).** Ma et al. calculated their metrics from a global forest map. Your metrics in Activity 4.2 will inherit every error in your map, so the accuracy from step 3 (and the effect of your own polygons in steps 9–10) sets how far you can trust them.
 
@@ -146,7 +147,7 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly box of about 43 × 
 
 6. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–3 for your tile, and start `Prac04b_landscape_metrics_DW_mytile` and `Prac04b_patches_DW_mytile` in the Tasks tab.
    **Check:** `Running on` shows your tile ID and `Study area (ha)` is about 40,000.
-7. Optional, for metrics from your own classification: after the Prac 04a asset task has finished (step 11 of Activity 4.1), open the **Assets** tab, click `prac04_landcover_mytile`, copy its ID and paste it between the quotes of `MY_LC_ASSET`. Set `LC_SOURCE = 'my_prac04_map'` (keep `USE_MY_TILE = true`) and click **Run**. Habitat is then Tree cover (class 0) only, because Prac 04a merges shrub with grass; the map is from 2021, so there is one set of metrics, `Landscape metrics 2021 my Prac 04a map`, and no 'habitat lost' layer.
+7. Metrics from your own classification (optional, but **required for group topic B**): after the Prac 04a asset task has finished (step 11 of Activity 4.1), open the **Assets** tab, click `prac04_landcover_mytile`, copy its ID and paste it between the quotes of `MY_LC_ASSET`. Set `LC_SOURCE = 'my_prac04_map'` (keep `USE_MY_TILE = true`) and click **Run**. Habitat is then Tree cover (class 0) only, because Prac 04a merges shrub with grass; the map is from 2021, so there is one set of metrics, `Landscape metrics 2021 my Prac 04a map`, and no 'habitat lost' layer.
    **Check:** `Land-cover source` shows `my Prac 04a map:` followed by your asset ID. If the Console shows an error that the asset was not found or cannot be accessed, the Prac 04a task has not finished, or the ID in `MY_LC_ASSET` is not exactly the one shown in the Assets tab (keep the quotes).
 
 > **Reading link (notes 1.1 and 1.2, Foody 2023 and Ma et al. 2023).** ED, NP and MPS in step 2 are the same three metrics (edge density, patch density, mean patch area) that Ma et al. combined into their Forest Fragmentation Index. Step 4 is Foody's point about grain: watch which metrics change most between 10, 30 and 90 m. Step 6 is Ma et al.'s two-date comparison at the scale of your tile; decide whether your woodland became more or less fragmented, and whether a different metric would give a different answer (see Zou et al., 2025, in section 5 below and in the Further reading of the [article review notes](../reference/article-review-notes.md)).
@@ -191,8 +192,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT2 and AT3, topic B (land cover and landscape pattern):** your Random Forest map of your tile from your own training polygons (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`), its error matrix, accuracy and area per class, and two landscape metrics (Activity 4.2). Random Forest against SVM is the comparison for AT3.
-- **AT4 (oral, land cover):** the same map, improved with your feedback.
+- **AT2 and AT3, topic B (land cover and landscape pattern):** your Random Forest map of your tile from your own training polygons (Activity 4.1 steps 8–11, `USE_MY_TILE = true`, `USE_MY_POLYGONS = true`), its error matrix, accuracy and area per class, and two landscape metrics calculated from that map (Activity 4.2 step 7, `LC_SOURCE = 'my_prac04_map'`). Random Forest against SVM is the comparison for AT3.
+- **AT4 (oral, part 1 land cover and change):** your land cover map of your tile and its accuracy (Activity 4.1 step 8 or 9–11); if your group topic was B, show how you improved it with your AT2/AT3 feedback.
 
 ## 5. Reading
 
@@ -226,7 +227,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Better practice: digitise your own training polygons (section 2b, setting USE_MY_POLYGONS) or use field data.
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks: how well can three machine-learning classifiers map land cover, and which inputs matter most? It builds
+ *   Asks: how well can two machine-learning classifiers map land cover, and which inputs matter most? It builds
  *   Sentinel-2 composites for the 2021 dry and late-wet seasons plus terrain, samples 7-class labels, trains
  *   Random Forest (RF) and SVM, compares their accuracy on held-out points, and maps the classes and their areas.
  *   Teaching example: Darwin–Litchfield. With USE_MY_TILE = true the whole workflow runs on your own 20 km Daly tile.
@@ -255,7 +256,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   Assessment: Prac 04; AT2 and AT3, group topic B, and AT4 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
  *   so nothing from this script is needed for Prac 05a, unless you choose to train Prac 05a on your own polygons
  *   (optional export (c) in section 6).
  *
@@ -605,7 +606,7 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 (landscape metrics of your tile: run with USE_MY_TILE = true).
+ *   Assessment: Prac 04; AT2 and AT3, group topic B, and AT4 (landscape metrics of your tile: run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - Projections and scale: reproject() fixes the analysis grain, so metrics change when SCALE changes.

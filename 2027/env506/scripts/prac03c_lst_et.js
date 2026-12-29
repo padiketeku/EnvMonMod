@@ -20,7 +20,7 @@
  * WHAT YOU WILL SEE:
  *   Map layers: A: LST (°C) and NDVI for Darwin; B: Daly basin outline, AREA outline, evaporative stress
  *   (1 − ET/PET) Sep–Oct of FOCUS_YEAR, annual ET of FOCUS_YEAR (mm). The map opens on Darwin; zoom out to the
- *   south-west to see the Daly basin.
+ *   south to see the Daly basin.
  *   Console: Darwin LST vs NDVI scatter plot; Daly basin area (km²); monthly P/ET/PET chart; monthly day/night LST
  *   chart; mean ESI and annual ET over AREA.
  *
@@ -35,7 +35,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; AT4 (climate drivers).
+ *   Assessment: Prac 03; AT2 and AT3, group topic A (heat and water use); AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with bitwiseAnd on a QA band, and scale factors/offsets to convert stored integers to real units.

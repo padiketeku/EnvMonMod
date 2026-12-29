@@ -55,6 +55,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Breaks in all observations | CCDC (harmonic models with breaks) | Uses every clear image, so it can date change within a year | LandTrendr (annual only) | Zhu & Woodcock (2014); Arévalo et al. (2020) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 **Activity 5.1 – Bi-temporal change and the transition matrix (`prac05a`, Week 6 lab).**
@@ -68,7 +69,7 @@ The 7 classes are those of Prac 04a: 0 Tree cover, 1 Shrub/grass, 2 Cropland, 3 
 - `USE_MY_TRAINING = false` (default, nothing to prepare): the script samples its own training points from ESA WorldCover 2021 as in Prac 04a (up to 300 points per class, seed 42), keeping only points whose 3 × 3 WorldCover neighbourhood (about one 30 m Landsat pixel) is a single class.
 - `USE_MY_TRAINING = true`: your own polygons, the table asset `prac04_my_polygons` from Prac 04, Activity 4.1 step 12. Paste its Table ID (starting `projects/`) into `MY_TRAINING_ASSET`. Choose this only if a tutor has seen it run before the Week 6 lab: a missing asset or mistyped ID stops the script with an error that the asset was not found, and there is no time to fix that in the lab. If `MY_TRAINING_ASSET` still contains `YOUR_PROJECT`, the script prints a ⚠ warning and uses WorldCover instead.
 
-Either choice is acceptable. Say in your AT4 oral which one you used, because it changes what your accuracy means (see "Known error sources" below).
+Either choice is acceptable. Say which one you used (in AT2 and AT3 if your group topic is C, and in your AT4 oral), because it changes what your accuracy means (see "Known error sources" below).
 
 1. Open `prac05a` (only if you chose your own polygons: set `USE_MY_TRAINING` and `MY_TRAINING_ASSET`) and click **Run**.
    **Check:** `Running on` shows your tile ID (`DALY-…`) and `Change-detection years: YEAR_A, YEAR_B` shows your two change-detection years, both the same as `prac00` printed for you. `Tile area (ha)` is about 40,000 (a 20 km tile is 400 km²). `Training data from` names the training source you chose. Record all four in your results log.
@@ -175,7 +176,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 <summary><strong>prac05a_transition_matrix.js</strong> (306 lines)</summary>
 
 ```javascript
-/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (AT4)
+/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (topic C and AT4)
  * ENV506 Environmental Monitoring and Modelling (2027)
  * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your change-detection years (MY_CHANGE_YEAR_A,
  *         MY_CHANGE_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
@@ -183,7 +184,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →
  *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model
  *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.
- * Your matrix is a learning activity and is part of your AT4 oral.
+ * Your matrix is part of group topic C (AT2, AT3) if that is your topic, and of your AT4 oral (part 1).
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?
@@ -217,7 +218,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md
- *   Assessment: Prac 05; AT4 (your transition matrix).
+ *   Assessment: Prac 05; AT2 and AT3, group topic C, and AT4 (your transition matrix).
  *
  * KEY GEE IDEAS:
  *   - Post-classification comparison: classify each date, then compare the maps pixel by pixel.

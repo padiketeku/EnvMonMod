@@ -30,7 +30,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; AT4 (climate drivers).
+ *   Assessment: Prac 03; AT2 and AT3, group topic A (VCI vs VHI in your focus year); AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Scale factors: MODIS bands are stored as integers and must be multiplied (and offset) to get real units.

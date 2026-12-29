@@ -30,7 +30,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
+ *   Assessment: Prac 01 practice (AT1 uses prac00 and prac01c).
  *
  * KEY GEE IDEAS:
  *   - Collection metadata: aggregate_array, filter on properties, sort, first().

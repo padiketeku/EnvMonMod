@@ -13,7 +13,7 @@
 
 **Also available in:** Python [`prac03_climate_hydrology_drought.py`](../alternatives/python/prac03_climate_hydrology_drought.py) · R [`prac03_climate_hydrology_drought.R`](../alternatives/r/prac03_climate_hydrology_drought.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Explain the climate drivers behind the vegetation trends of Prac 02, and supply rainfall for RESTREND. With Prac 02, this prac gives the climate evidence for the drivers section of AT4.
+**Purpose.** Explain the climate drivers behind the vegetation trends of Prac 02, and supply rainfall for RESTREND. With Prac 02, this prac gives the evidence for group topic A (AT2 and AT3) and the climate evidence for the drivers part of AT4.
 
 ## 1. Concept notes
 
@@ -53,7 +53,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 | Step | Method used here | Why this method | Main alternative | Reference |
 |---|---|---|---|---|
-| Rainfall data | CHIRPS daily rainfall (0.05°) | Satellite estimates blended with gauges; long record (1981–) needed for a 30-year baseline | Gauge interpolation (AGCD/SILO); ERA5 | Funk et al. (2015) |
+| Rainfall data | CHIRPS pentad (5-day) rainfall (0.05°) | Satellite estimates blended with gauges; long record (1981–) needed for a 30-year baseline | Gauge interpolation (AGCD/SILO); ERA5 | Funk et al. (2015) |
 | Rainfall anomaly | Percent of mean and standardised anomaly (z) against 1991–2020 | A z-score makes wet and dry regions comparable, as standardised drought indices do | Deciles; true SPI with a gamma fit (ENV506) | McKee et al. (1993); Guttman (1999) |
 | Soil-moisture drought | Palmer Drought Severity Index from TerraClimate | Uses temperature as well as rainfall, so it reflects water demand | SPEI | Abatzoglou et al. (2018) |
 | Vegetation stress | VCI, TCI and VHI | Scale NDVI and temperature between each pixel's own historical extremes | NDVI anomaly (z) | Kogan (1995) |
@@ -61,9 +61,10 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Evapotranspiration | MODIS MOD16A2GF ET and the ratio ET/PET (ESI) | Gap-filled ET with a long record; ESI shows water stress relative to demand | SSEBop, water-balance models | Mu et al. (2011); Anderson et al. (2011) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
-Keep a **results log** open while you work. Every "Record" step says what to copy into it. In the Week 4 lab do steps 1–3 of Activities 3.1 and 3.2.
+Keep a **results log** open while you work. Every "Record" step says what to copy into it. In the Week 4 lab do steps 1–3 of Activities 3.1 and 3.2 and steps 1–2 of Activity 3.3; the "Your tile" steps can be finished after class.
 
 **Activity 3.1 – Rainfall anomalies (`prac03a`).**
 
@@ -84,7 +85,7 @@ The script sums CHIRPS rainfall for each Oct–Apr wet season from 1981/82 to 20
 **Activity 3.3 – LST and ET (`prac03c`).**
 
 1. Open `prac03c`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and click **Run**. **Part A:** the map opens on Darwin with `'A: LST (°C) Sep–Nov median'`; turn on `'A: NDVI'`. Console: chart `Darwin: LST vs NDVI (build-up season)`. Record which land covers are hottest and coolest and the direction of the trend line. **Check:** the scatter plot's x-axis (NDVI) lies between −1 and 1.
-2. **Part B:** zoom out to the south-west to find `'B: HydroSHEDS basin (level 5)'`. Console: record `Basin area (km²)`, and read the charts `Daly basin: rainfall, actual ET and potential ET (mm/month)` and `Daly basin: day and night LST (°C)`. Record the months when PET is greater than rainfall. Map: view `'B: Evaporative stress (1 − ET/PET), Sep–Oct 2023'` and `'B: Annual ET 2023 (mm)'` one at a time. **Check:** each chart has 12 points (months 1–12) per line; `Part B focus year` is 2023.
+2. **Part B:** zoom out to the south to find `'B: HydroSHEDS basin (level 5)'`. Console: record `Basin area (km²)`, and read the charts `Daly basin: rainfall, actual ET and potential ET (mm/month)` and `Daly basin: day and night LST (°C)`. Record the months when PET is greater than rainfall. Map: view `'B: Evaporative stress (1 − ET/PET), Sep–Oct 2023'` and `'B: Annual ET 2023 (mm)'` one at a time. **Check:** each chart has 12 points (months 1–12) per line; `Part B focus year` is 2023.
 3. **Your tile and focus year (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. Part B's map layer names now end in your focus year, the red `'B: AREA outline'` is your tile, and the Console line `B: mean over AREA — ESI (Sep–Oct) and annual ET (mm),` followed by your year gives the tile means. Record them. **Check:** `Part B focus year` equals `MY_FOCUS_YEAR`.
 4. **Optional (ENV506 challenge):** map LST and ESI for your tile in your focus year with ENV506 challenge A at the end of `prac03c` (with `USE_MY_TILE = true` it uses your tile and focus year automatically).
 
@@ -131,7 +132,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT2 and AT3, topic A (seasonality and drought):** rainfall anomalies and drought indices for your focus year, and how they changed the seasonal cycle (Prac 02, Activity 2.2); VCI vs VHI as the drought indicator is the comparison for AT3.
+- **AT2 and AT3, topic A (seasonality and drought):** how far your focus year departed from normal (rainfall anomaly, Activity 3.1 step 4; VCI, TCI and VHI month by month, Activity 3.2 step 4; ESI and annual ET, Activity 3.3 step 3), set against the normal seasonal cycle of your tile (Prac 02, Activity 2.2). VCI vs VHI as the drought indicator is the comparison for AT3.
 - **AT4 (oral, drivers):** the climate evidence for the drivers part. Give a number for the link (for example a correlation or slope).
 
 ## 5. Reading
@@ -186,7 +187,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; AT4 (climate drivers).
+ *   Assessment: Prac 03; AT2 and AT3, group topic A (rainfall in your focus year); AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection by mapping a function over a list of years (ee.List.sequence(...).map()).
@@ -486,7 +487,7 @@ ENV506-A END */
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; AT4 (climate drivers).
+ *   Assessment: Prac 03; AT2 and AT3, group topic A (VCI vs VHI in your focus year); AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Scale factors: MODIS bands are stored as integers and must be multiplied (and offset) to get real units.
@@ -777,7 +778,7 @@ ENV506-A END */
  * WHAT YOU WILL SEE:
  *   Map layers: A: LST (°C) and NDVI for Darwin; B: Daly basin outline, AREA outline, evaporative stress
  *   (1 − ET/PET) Sep–Oct of FOCUS_YEAR, annual ET of FOCUS_YEAR (mm). The map opens on Darwin; zoom out to the
- *   south-west to see the Daly basin.
+ *   south to see the Daly basin.
  *   Console: Darwin LST vs NDVI scatter plot; Daly basin area (km²); monthly P/ET/PET chart; monthly day/night LST
  *   chart; mean ESI and annual ET over AREA.
  *
@@ -792,7 +793,7 @@ ENV506-A END */
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; AT4 (climate drivers).
+ *   Assessment: Prac 03; AT2 and AT3, group topic A (heat and water use); AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with bitwiseAnd on a QA band, and scale factors/offsets to convert stored integers to real units.

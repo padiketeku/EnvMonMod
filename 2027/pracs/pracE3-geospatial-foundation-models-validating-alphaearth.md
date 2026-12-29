@@ -1,4 +1,4 @@
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E2](pracE2-urban-sprawl-detection-with-sentinel-1.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E2](pracE2-urban-sprawl-detection-with-sentinel-1.md) · [Extension E4 →](pracE4-species-distribution-modelling-gouldian-finch.md)
 
 # Extension E3: Geospatial foundation models: validating AlphaEarth
 
@@ -26,7 +26,7 @@
 
 | Model | Inputs | What users get | Access |
 | --- | --- | --- | --- |
-| AlphaEarth Foundations (Google DeepMind, 2025) | Optical (Sentinel-2, Landsat), SAR (Sentinel-1), lidar (GEDI), climate, elevation and more | Annual 64-dimensional embeddings at 10 m (2017–2024) | GEE: `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL` |
+| AlphaEarth Foundations (Google DeepMind, 2025) | Optical (Sentinel-2, Landsat), SAR (Sentinel-1), lidar (GEDI), climate, elevation and more | Annual 64-dimensional embeddings at 10 m (2017–2024 used here; check the catalogue for newer years) | GEE: `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL` |
 | Prithvi-EO-2.0 (NASA & IBM, 2024) | Multi-temporal Harmonized Landsat Sentinel-2 | Model weights to fine-tune | Hugging Face; conceptual only in this unit |
 
 **Embeddings.** Each 10 m pixel and year has a 64-number, **unit-length** vector (bands A00–A63) that summarises its surface and its seasonal pattern. The axes have no physical meaning, but similar places have similar vectors. Because the vectors are unit length, the dot product is the cosine similarity:
@@ -52,6 +52,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Validation | Accuracy against WorldCover, Dynamic World and your own points | An embedding map is only useful if checked against independent references | Visual inspection only | Olofsson et al. (2014); Zanaga et al. (2022); Brown et al. (2022) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 **Settings.** In the `RUN ON` section, `USE_MY_TILE = false` runs the teaching example (a rectangle over Darwin–Palmerston–Howard Springs) with `TEACH_YEAR_A = 2018` and `TEACH_YEAR_B = 2024`; `true` runs on your 20 km Daly tile with your AlphaEarth years (`MY_ALPHA_PAIR`). `YEAR_A` is the earlier year and `YEAR_B` the later one; the embeddings, the Sentinel-2 baseline (section 4, `YEAR_B`, which must be 2019–2024; all AlphaEarth year pairs satisfy this) and the change map follow these years.
@@ -84,7 +85,7 @@ Map and Console labels start with the step number below (`1:` … `5:`), and eac
    - Check: `4b: Your validation points per class` shows about 20 per class; `4b: Points with a map value (points outside AREA or on masked pixels are dropped)` equals the total number of points you drew, unless some are outside `AREA outline`; the error matrix entries add up to that number.
    - If you see `USE_MY_POINTS is true but MY_POINT_LAYERS is empty`, add your layer names to `MY_POINT_LAYERS`. The script runs normally with `USE_MY_POINTS = false`.
 
-**Activity E3.3 – Your tile** (assessment work: can be finished after class).
+**Activity E3.3 – Your tile.**
 
 1. Set `USE_MY_TILE = true` and click **Run**. Check that `Running on` shows your tile ID (the same as in prac00) and that `Years: YEAR_A (baseline), YEAR_B (later)` shows your AlphaEarth years (the same as in prac00).
 2. Repeat step 2 (clusters, with the class key) and step 5 (change detection) of Activity E3.1 for your tile, and record every number. The layer and Console names now contain your years.
@@ -460,4 +461,4 @@ Export.image.toDrive({image: change.float(), description: 'PracE3_embedding_chan
 
 ---
 
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E2](pracE2-urban-sprawl-detection-with-sentinel-1.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E2](pracE2-urban-sprawl-detection-with-sentinel-1.md) · [Extension E4 →](pracE4-species-distribution-modelling-gouldian-finch.md)

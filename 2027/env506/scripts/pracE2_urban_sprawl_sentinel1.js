@@ -35,7 +35,7 @@
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).
  *
  * LINKS: pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md
- *   Feeds Extension E2 (optional extension) and AT4 (radar).
+ *   Feeds Extension E2 (optional extension; extra evidence for AT4).
  *
  * KEY GEE IDEAS:
  *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.

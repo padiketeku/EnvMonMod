@@ -82,12 +82,13 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Step | Method used here | Why this method | Main alternative | Reference |
 |---|---|---|---|---|
 | Long-term water | JRC Global Surface Water (1984–2021) | Validated monthly water history from the whole Landsat archive | Your own Landsat water classification | Pekel et al. (2016) |
-| Optical water index | MNDWI with an Otsu threshold | MNDWI separates water from built-up and soil better than NDWI; Otsu picks the threshold from the image histogram | A fixed threshold (0) | Xu (2006); Otsu (1979) |
+| Optical water index | MNDWI with a threshold of 0 | MNDWI separates water from built-up and soil better than NDWI; 0 is the usual starting threshold | Otsu's threshold from the image histogram (extension) | Xu (2006); Otsu (1979) |
 | Flood mapping | Sentinel-1 VV change, after/before ratio, one relative orbit | Radar sees through cloud; open water is dark; one orbit keeps the viewing geometry the same | Single-image thresholding | Twele et al. (2016); Tiwari et al. (2020); Torres et al. (2012) |
 | Speckle and units | Boxcar (focal mean) in linear power; dB only for display | Speckle averages out in linear units; averaging dB values is biased | Lee or refined Lee filter | Lee (1980); Mullissa et al. (2021) |
 | Mangroves | Mangrove extent c. 2000 (Giri) vs WorldCover 2021 mangrove class, and Landsat NDVI change | Two independent extent maps give area change; an NDVI drop shows dieback like the 2015–16 Gulf event | Global Mangrove Watch time series | Giri et al. (2011); Zanaga et al. (2022); Duke et al. (2017) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 **Activity 8.1 – Surface water and wetlands (`prac08a`).**
@@ -157,7 +158,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral, radar):** Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection in your tile (Activity 8.2 step 8).
+- **AT4 (oral, radar option):** Sentinel-1 wet-season change or inundation in your tile, with statistics in linear units (Activity 8.2 step 8).
 
 ## 5. Reading
 
@@ -210,7 +211,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).
+ *   (course repository). Feeds Prac 08 (optical water: context for the radar option in AT4, which uses prac08b).
  *
  * KEY GEE IDEAS:
  *   - Using a ready-made global product (JRC) and its band meanings and class codes.
@@ -391,7 +392,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_a
  *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar); also supports Extension E1.
+ *   (course repository). Feeds Prac 08 and AT4 (the radar option); also supports Extension E1.
  *
  * KEY GEE IDEAS:
  *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.
@@ -458,7 +459,7 @@ print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Victoria River
 //   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)
 //   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)
 // MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so the AT4 radar result uses the
-// same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.
+// same years as your clearing period (Prac 06). You may change it (e.g. to a year with a known big wet season); say why in your results log.
 var MY_WET_YEAR = MY_CLEARING_START + 4;   // <-- EDIT (optional, only used when USE_MY_TILE = true)
 // filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.
 var BEFORE = USE_MY_TILE ? [(MY_WET_YEAR - 1) + '-09-01', (MY_WET_YEAR - 1) + '-11-01'] : ['2022-10-01', '2022-11-30'];
@@ -631,7 +632,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  *     30 m, 2013–present (used here for 2014–2024).
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).
+ *   Feeds Prac 08 (optical mangrove change; not part of the AT4 radar option, which uses prac08b).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.

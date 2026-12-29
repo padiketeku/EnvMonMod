@@ -1,4 +1,4 @@
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E4](pracE4-species-distribution-modelling-gouldian-finch.md) · [Extension E2 →](pracE2-urban-sprawl-detection-with-sentinel-1.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 09](prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) · [Extension E2 →](pracE2-urban-sprawl-detection-with-sentinel-1.md)
 
 # Extension E1: Crocodile biomass modelling with SAR floodplain inundation
 
@@ -71,6 +71,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | SAR processing | Linear power for averaging, 3 × 3 boxcar, minimum patch size | Unbiased averages, less speckle, fewer one-pixel false floods | Speckle filters (Lee) | Flores-Anderson et al. (2019) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
@@ -107,7 +108,7 @@ The method, as in the script's `floodMap()` function: Sentinel-1 IW, DESCENDING 
 4. Tick `A: VH change 10·log10(wet/baseline) (dB)`. Blue = darker in the wet season (possible new water), red = brighter.
 5. Look at `A: Flooded area (wet season)` (on by default) inside `A: Floodplain zone (Part A river)`. Read `A: Flooded area in the Part A zone (ha)` and **record** it (also for the optional group poster). **Check:** it is smaller than the Part A river's zone area in `B1: Floodplain zones (km²) — note shared zones` × 100 (km² → ha).
 6. Set `DROP_DB` to 2, then 4 (block `Sentinel-1 flood-mapping settings`, below `POSTER SETTINGS`), run each time and **record** the flooded area. **Check:** the area with `DROP_DB = 2` is at least as large as with 3, and with 3 at least as large as with 4 (a smaller drop flags more pixels). Set `DROP_DB` back to 3.
-7. **(assessment work: can be finished after class)** Set `USE_MY_TILE = true` and run: Part A now maps your focal system's zone. You may set `PART_A_YEAR` to a survey year of your river (see the `Year` values in `B2: River × year table with floodplain metrics`), from 2016 to 2022. Repeat steps 2–5 and record the results with the river and years printed.
+7. **(your own river system)** Set `USE_MY_TILE = true` and run: Part A now maps your focal system's zone. You may set `PART_A_YEAR` to a survey year of your river (see the `Year` values in `B2: River × year table with floodplain metrics`), from 2016 to 2022. Repeat steps 2–5 and record the results with the river and years printed.
 
 **Part B – Eight rivers, 2009–2022.**
 
@@ -121,7 +122,7 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
    2. Read the four regression lines `B3: All rivers, JRC`, `B3: All rivers, Sentinel-1`, `B3: Focal system only, JRC` and `B3: Focal system only, Sentinel-1`. For each **record** n, the slope (`scale`, kg/km per ha), the intercept (`offset`), Pearson's r (`correlation`) and p (`p-value`). **Check:** the slope and r have the same sign; n for `B3: All rivers, JRC` is at most 46.
    3. Read `B3: Focal system records: all, with JRC, with Sentinel-1` and the warning lines below it. **Rule of thumb** (not a strict cut-off): a regression on fewer than about 6 records is not meaningful; describe those points instead of relying on the slope and p.
 5. **B4 – Optical vs SAR.** Look at the chart `JRC seasonal water vs Sentinel-1 peak inundation (2016–2021)`, which shows the records that have both metrics.
-6. **Your focal river system (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and run. **Check:** `Running on` shows `my focal river system:` with your `MY_CROC_RIVER`, and `Focal river system` lists its rivers (two for Liverpool or Blyth). **Record** the focal lines of B3 (steps 4.2–4.3). The all-river lines do not change.
+6. **Your focal river system.** Set `USE_MY_TILE = true` and run. **Check:** `Running on` shows `my focal river system:` with your `MY_CROC_RIVER`, and `Focal river system` lists its rivers (two for Liverpool or Blyth). **Record** the focal lines of B3 (steps 4.2–4.3). The all-river lines do not change.
 
 **Group poster (optional group exercise, not scheduled in 2027).** Each poster group tests one factor. All settings are in the script section `POSTER SETTINGS (P1–P4)`. Record every number with the settings used. Keep `USE_MY_TILE = false` for the poster.
 
@@ -141,7 +142,7 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for optional extra evidence in your AT4 oral (if you do the optional group poster, its Q&A is practice for the questions in AT2 and AT4).
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for optional extra evidence in your AT4 oral (if you do the optional group poster, its Q&A is practice for the questions in your AT4 oral).
 
 **Core**
 
@@ -617,4 +618,4 @@ print(ui.Chart.feature.byFeature(both, 'jrc_seasonal_ha', 's1_peak_ha').setChart
 
 ---
 
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E4](pracE4-species-distribution-modelling-gouldian-finch.md) · [Extension E2 →](pracE2-urban-sprawl-detection-with-sentinel-1.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 09](prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) · [Extension E2 →](pracE2-urban-sprawl-detection-with-sentinel-1.md)

@@ -58,6 +58,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Growth form | Infill, edge-expansion and outlying growth | Standard landscape index of urban expansion type | Area growth only | Liu et al. (2010) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
@@ -71,7 +72,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 **Activity E2.2 – Annual built-up mapping.**
 
-1. Read `Descending S1 scenes per year` (one number per year in `YEARS`, in the same order). **Record** them and note the drop after Sentinel-1B failed in December 2021. **Check:** there are as many numbers as years in `YEARS`.
+1. Read `Descending S1 scenes per year` (one number per year in `YEARS`, in the same order). **Record** them and note the drop after Sentinel-1B failed in December 2021 (Sentinel-1C, launched in December 2024, adds scenes again from 2025). **Check:** there are as many numbers as years in `YEARS`.
 2. The script builds, for each year, dry-season (May–Oct) VV/VH medians (linear σ⁰) and the temporal coefficient of variation of linear VV (`annualS1()`), then classifies built-up land with the thresholds `VV_T_DB`, `VH_T_DB` and `CV_T`, a water and slope mask, a majority filter and a minimum patch size (`builtUp()`). Once built, a pixel stays built in later years.
 3. Look at the chart `Built-up area from Sentinel-1 (km²)` and **record** the area for each year. **Check:** the bars never go down from one year to the next (the script enforces this).
 4. Read `Annual growth rate (%/yr)` and **record** it. **Check:** ln(last bar ÷ first bar) ÷ (`YEAR_B` − `YEAR_A`) × 100, worked out by hand from the chart, gives the same value.
@@ -79,7 +80,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 6. Optional layers (off by default): `S1 YEAR_B (VV-VH-VV, dB)`, `Change composite: red = brighter in YEAR_B` and `GHSL built-up 2020 (validation)`.
 7. **Validation (2020).** Read the two lines that start `Agreement S1 2020 vs` (GHSL 2020 and Dynamic World 2020). Each lists `code` 0 (both say not built), 1 (reference only), 2 (Sentinel-1 only) and 3 (both say built) with its `sum` in km². **Record** them and the two `Overall agreement (%) S1 2020 vs` lines. **Worked formula:** overall agreement (%) = (km² of code 0 + km² of code 3) ÷ (km² of codes 0 + 1 + 2 + 3) × 100. **Check:** your hand calculation matches the printed percentage (to rounding). **Important:** agreement is computed on GHSL's 100 m grid (EPSG:3577), so Earth Engine also computes the Sentinel-1 map (majority filter and patch rule included) at 100 m. This is a defensible comparison with a 100 m product, but **not** a 10 m accuracy of the Sentinel-1 map. Codes 1 and 2 show omission and commission relative to each reference, which is not truth either.
 8. **Sensitivity.** Set `VV_T_DB` (section `3 Built-up classification`) to −6, then −10 dB, run each time and **record** the chart values and the growth rate. **Check:** the bars with −10 dB are not lower than with −6 dB (a lower threshold lets more pixels pass the VV test). Set it back to −8.
-9. **Your site and years (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. **Check:** `Running on` shows your `MY_URBAN_SITE`, and `Years: YEAR_A, YEAR_B, study years (YEARS)` shows your `MY_URBAN_PAIR` and the study years. **Check on the satellite basemap that the yellow `Study area outline` covers the town or suburbs**; if it does not, tell your tutor. Repeat steps 2–4 of E2.1 and steps 1–7 of E2.2 and record everything. In the **Tasks** tab click **RUN** next to `PracE2_urban_S1_mytile` (GeoTIFF: one `built_<year>` band per study year plus `expansion_type`, EPSG:3577, 10 m) and `PracE2_built_area_mytile` (CSV of km² per year).
+9. **Your site and years.** Set `USE_MY_TILE = true` and click **Run**. **Check:** `Running on` shows your `MY_URBAN_SITE`, and `Years: YEAR_A, YEAR_B, study years (YEARS)` shows your `MY_URBAN_PAIR` and the study years. **Check on the satellite basemap that the yellow `Study area outline` covers the town or suburbs**; if it does not, tell your tutor. Repeat steps 2–4 of E2.1 and steps 1–7 of E2.2 and record everything. In the **Tasks** tab click **RUN** next to `PracE2_urban_S1_mytile` (GeoTIFF: one `built_<year>` band per study year plus `expansion_type`, EPSG:3577, 10 m) and `PracE2_built_area_mytile` (CSV of km² per year).
 
 ## 3. Challenge questions (knowledge check)
 
@@ -102,7 +103,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **Optional extension:** not required for any task. The Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example as radar evidence in your AT4 oral.
+- **Optional extension:** not required for any task. The script runs on your urban site, not your Daly tile; you may adapt the log-ratio method to your tile as extra radar evidence in your AT4 oral.
 
 ## 5. Reading
 
@@ -158,7 +159,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).
  *
  * LINKS: pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md
- *   Feeds Extension E2 (optional extension) and AT4 (radar).
+ *   Feeds Extension E2 (optional extension; extra evidence for AT4).
  *
  * KEY GEE IDEAS:
  *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.

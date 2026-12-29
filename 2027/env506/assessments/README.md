@@ -67,7 +67,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 
 1. Run `prac00` (Prac 01, Activity 1.0) and note your tile ID and years.
 2. Describe your tile from the Prac 01 imagery: land cover, rivers, roads, land use. Make a map of your tile.
-3. Build the NDVI or EVI time series for your tile (Prac 01, Activity 1.3 step 5).
+3. Build the NDVI or EVI time series at your tile centre (Prac 01, Activity 1.3 step 5). It is one 250 m MODIS pixel, so say so; use the trend map for the whole tile.
 4. Map the vegetation trend for your tile with Sen's slope and the Mann–Kendall test (Prac 02, Activity 2.1 step 5, done in the Week 3 lab). Record the area greening and browning.
 5. Write the report using the structure below.
 
@@ -134,7 +134,7 @@ AT2 and AT3 are **one project in two formats**: your group presents it (AT2, Pow
 
 | Topic | What each member measures in their own tile | Pracs | Two methods to compare (for AT3) |
 | --- | --- | --- | --- |
-| A Seasonality and drought | The seasonal cycle (amplitude and peak timing) and how rainfall, drought and heat in your focus year changed it | 02 (Activity 2.2), 03 | VCI (greenness only) vs VHI (greenness and temperature) as the drought indicator for your focus year |
+| A Seasonality and drought | The seasonal cycle (amplitude and peak timing, Landsat 2014–2024), and how far your focus year departed from normal: rainfall anomaly, drought indices month by month, heat and water use | 02 (Activity 2.2), 03 | VCI (greenness only) vs VHI (greenness and temperature) as the drought indicator for your focus year |
 | B Land cover and landscape pattern | A land cover map with its accuracy, and landscape metrics | 04 | Random Forest vs SVM |
 | C Land cover change and regrowth | Change between your two years, and disturbance and regrowth over decades | 05 | The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC) |
 

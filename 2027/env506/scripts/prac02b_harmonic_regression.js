@@ -29,7 +29,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; AT1 (trend map) and AT4.
+ *   Assessment: Prac 02; AT2 and AT3, group topic A (seasonal cycle of your tile: amplitude and peak timing).
  *
  * KEY GEE IDEAS:
  *   - map() to add predictor bands (constant, time, cos, sin) to every image.

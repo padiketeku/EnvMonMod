@@ -38,7 +38,7 @@
  *   - MODIS burned area, MODIS/061/MCD64A1, 500 m, monthly, band BurnDate (day of year), Jan–Dec of YEAR.
  *
  * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).
- *   Feeds Prac 07 and AT4 (drivers).
+ *   Feeds Prac 07 and AT4 (the fire option, and fire as a disturbance driver).
  *
  * KEY GEE IDEAS:
  *   - filterDate/filterBounds + map() to build cloud-masked collections; median() composites.

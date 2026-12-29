@@ -31,7 +31,7 @@
  *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar); also supports Extension E1.
+ *   (course repository). Feeds Prac 08 and AT4 (the radar option); also supports Extension E1.
  *
  * KEY GEE IDEAS:
  *   - SAR units: load linear σ⁰ (S1_GRD_FLOAT), do all maths in linear units, convert to dB only for display.
@@ -98,7 +98,7 @@ print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Victoria River
 //   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)
 //   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)
 // MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so the AT4 radar result uses the
-// same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.
+// same years as your clearing period (Prac 06). You may change it (e.g. to a year with a known big wet season); say why in your results log.
 var MY_WET_YEAR = MY_CLEARING_START + 4;   // <-- EDIT (optional, only used when USE_MY_TILE = true)
 // filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.
 var BEFORE = USE_MY_TILE ? [(MY_WET_YEAR - 1) + '-09-01', (MY_WET_YEAR - 1) + '-11-01'] : ['2022-10-01', '2022-11-30'];

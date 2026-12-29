@@ -1,6 +1,7 @@
 /**** Prac 01c — NDVI and EVI time series (Northern Territory)
  * Sites: Howard Springs savanna (OzFlux tower), a cleared paddock in the Douglas–Daly, and Alice Springs (arid).
- * Data: MODIS MOD13Q1 (250 m, 16-day, 2000–present) and Sentinel-2 (10 m, 2017–present).
+ * Data: MODIS MOD13Q1 (250 m, 16-day, Feb 2000 – Dec 2026: Terra stopped collecting new data on 1 Dec 2026; the
+ * archive stays available) and Sentinel-2 (10 m, 2017–present).
  *
  * WHAT THIS SCRIPT DOES:
  *   Charts how vegetation greenness (NDVI and EVI) rises and falls through the wet and dry seasons at three NT
@@ -30,7 +31,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
+ *   Assessment: Prac 01; AT1 (NDVI or EVI time series at your tile centre, Activity 1.3 step 5).
  *
  * KEY GEE IDEAS:
  *   - map() over an ImageCollection to mask, scale and calculate indices for every image.

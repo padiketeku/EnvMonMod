@@ -43,7 +43,7 @@
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).
  *
  * LINKS: pracs/prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
- *   Feeds Prac 09 and AT4 (lidar).
+ *   Feeds Prac 09 and AT4 (the lidar option).
  *
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.

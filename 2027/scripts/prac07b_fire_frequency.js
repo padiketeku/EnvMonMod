@@ -28,7 +28,7 @@
  *   - FAO GAUL 2015 level 1 boundaries, FAO/GAUL/2015/level1 (NT outline).
  *
  * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).
- *   Feeds Prac 07 and AT4 (drivers).
+ *   Feeds Prac 07 and AT4 (the fire option, and fire as a disturbance driver).
  *
  * KEY GEE IDEAS:
  *   - Building an annual ImageCollection from a list of years with ee.List.sequence and map().
@@ -174,7 +174,7 @@ print('Most recent fire year in AREA (last_fire_year)', lastFireInArea.get('year
 // the number of years (END − START + 1); mean_LDS_share is between 0 and 1.
 
 // ---------- 4b Product comparison: MCD64A1 vs ESA FireCCI51 (START to the earlier of END and 2020) ----------
-// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). Group topic B (AT2, AT3) and AT4 use this check for your tile.
+// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). The fire option in AT4 uses this check for your tile.
 // ESA FireCCI51 covers 2001–2020 only, so the comparison stops at 2020.
 var cci = ee.ImageCollection('ESA/CCI/FireCCI/5_1');
 // One feature per year with km² burned by each product, and km² where BOTH say burned (their overlap).

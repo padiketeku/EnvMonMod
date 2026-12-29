@@ -106,10 +106,11 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Cloud masking | Landsat: QA_PIXEL cloud and shadow bits; Sentinel-2: Cloud Score+ `cs_cdf` ≥ 0.6 | Per-pixel quality flags supplied with each product; Cloud Score+ gives a continuous clear-sky score so the threshold can be tuned | Sentinel-2 QA60 or SCL masks (often miss thin cloud and shadow) | Crawford et al. (2023); Pasquarella et al. (2023) |
 | Compositing | Per-pixel median of all clear images in a window | Robust to leftover cloud, shadow and single odd dates | Medoid or greenest-pixel composites | Flood (2013) |
 | Vegetation index | NDVI and EVI | NDVI is the long-standing greenness index; EVI saturates less in dense canopy and reduces soil and atmosphere effects | SAVI, NIRv | Tucker (1979); Huete et al. (2002) |
-| Band reduction | Principal component analysis (eigen-decomposition of the band covariance) | Packs correlated bands into a few uncorrelated components | Pick bands by hand; tasselled cap | Byrne et al. (1980); Richards (2022) |
+| Band reduction | Principal component analysis (eigen-decomposition of the band covariance) | Packs correlated bands into a few uncorrelated components | Pick bands by hand; tasseled cap | Byrne et al. (1980); Richards (2022) |
 | Edge detection | Laplacian, Sobel and Canny edge detectors | Compares simple gradient filters with Canny, which adds smoothing and gives thin, connected edges | Digitising boundaries by hand | Canny (1986); Richards (2022) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
@@ -154,7 +155,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 2. Console: chart `MODIS NDVI 2001–2025` (one line per site) and chart `NDVI seasonal cycle (2001–2025 mean)`. From the seasonal cycle, record the peak and lowest NDVI months for each site and compare Howard Springs with concept note 1.5. **Check:** the first chart has three lines, one per site name; the seasonal-cycle chart has 12 points (months 1–12) per site.
 3. Console: charts `Howard Springs: NDVI vs EVI` and `Sentinel-2 EVI 2018–2025`. Record which index (NDVI or EVI) has the larger values at Howard Springs. **Check:** `Sentinel-2 images used in the EVI chart (a chart fails above 5000)` is below 5000.
 4. Map: compare `'NDVI wet season Jan–Mar 2024'` and `'NDVI dry season May–Sep 2024'` (untick the dry-season layer to see the wet one). Record where the biggest wet–dry difference is.
-5. **Your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The Console prints `Running on` with your TILE_ID, the map shows `'My tile outline'`, and every chart except `Howard Springs: NDVI vs EVI` gets an extra line, `My tile centre` (the centre point of your tile). Record your tile's peak and lowest NDVI months from `NDVI seasonal cycle (2001–2025 mean)` and compare them with Howard Springs. Click **RUN** next to `Prac01c_MODIS_NDVI_EVI_sites_mytile` in the Tasks tab to save the table. **Check:** the red `'Sites'` point for `My tile centre` sits in the middle of `'My tile outline'`.
+5. **Your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The Console prints `Running on` with your TILE_ID, the map shows `'My tile outline'`, and every chart except `Howard Springs: NDVI vs EVI` gets an extra line, `My tile centre` (the centre point of your tile). Record your tile's peak and lowest NDVI months from `NDVI seasonal cycle (2001–2025 mean)` and compare them with Howard Springs. Click **RUN** next to `Prac01c_MODIS_NDVI_EVI_sites_mytile` in the Tasks tab to save the table. Note that `My tile centre` is one 250 m MODIS pixel at the centre of your tile, not the whole 20 km tile: say so when you use it in AT1, and use your Prac 02 maps for the whole tile. **Check:** the red `'Sites'` point for `My tile centre` sits in the middle of `'My tile outline'`.
 
 > **Reading link (notes 1.3, Skidmore et al. 2021).** The NDVI and EVI curves in Activity 1.3 measure ecosystem function (productivity and phenology), one of the classes Skidmore ranks as most feasible from space. For each curve, note what it tells you about the ecosystem and what it cannot tell you, such as which species are present.
 
@@ -198,7 +199,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT1 (report, due Week 3):** your tile map (Activity 1.0, `prac00`) and the NDVI or EVI time series for your tile (Activity 1.3 step 5).
+- **AT1 (report, due Week 3):** your tile map (Activity 1.0, `prac00`) and the NDVI or EVI time series at your tile centre (Activity 1.3 step 5; one 250 m pixel, so state that it is a point record).
 - **All tasks:** run `prac00` for your tile, years and settings, and label every figure with your student ID and tile ID.
 
 ## 5. Reading
@@ -231,7 +232,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * ENV306/506 Environmental Monitoring and Modelling (2027)
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
- * script (and the staff check-value coordinates) and check that your figures and numbers came from YOUR tile (all four assessment tasks).
+ * script and check that your figures and numbers came from YOUR tile (all four assessment tasks).
  * Copy your outputs into your results log. Do not swap tiles or years without written approval.
  *
  * WHAT THIS SCRIPT DOES:
@@ -372,7 +373,7 @@ print('AlphaEarth years (Extension E3)', alphaPair);
 print('Focal river system (Extension E1)', crocRiver);
 print('Urban site and years (Extension E2)', urbanSite, urbanPair);
 // TILE_ID is your tile index written with 3 digits, e.g. tile 7 → "DALY-007".
-// Your AT2/AT3 group and AT2 slot (posted by Fri 20 Aug) and your AT4 slot (booked by Fri 1 Oct) are in Learnline.
+// Your AT2/AT3 group and the AT2 running order (posted by Fri 20 Aug) and your AT4 slot (booked by Fri 1 Oct) are in Learnline.
 print('AT2/AT3 group and AT4 slot', 'see Learnline (groups by Fri 20 Aug; AT4 booking by Fri 1 Oct)');
 var TILE_ID = ee.String('DALY-').cat(tileIndex.int().format('%03d'));
 print('Your TILE_ID (label every figure with it and your student ID)', TILE_ID);
@@ -403,7 +404,7 @@ Export.table.toAsset({collection: ee.FeatureCollection([tile]), description: 'Pr
 // These areas of overlap can cause issues for landscape-scale analysis.
 // Knowing where they are and how they affect your site is the first step in solving these problems.
 // The below code will highlight the geometric footprints of Landsat and Sentinel-2 imagery over the Daly.
-// In prep for your assignments, we'll help identify any problem areas for your TILE and the steps needed to correct them. 
+// To prepare for your assessments, this helps you identify any problem areas for your TILE and the steps needed to correct them.
 
 // We'll start with Sentinel-2, which delivers imagery based on the Military Grid Reference System (MGRS).
 
@@ -458,7 +459,7 @@ Map.addLayer(fp131.style({color: 'orange', fillColor: '00000000', width: 2}), {}
 Map.addLayer(fp31.style({color: 'purple', fillColor: '00000000', width: 2}), {}, 'S2 orbit 31 tiles', false);
 
 // You should be able to clearly see the tiles that require partial coverage from both orbits for full data coverage.
-// You might also notice the overlap in orbit 131's Eastern most tile rows.
+// You might also notice the overlap in orbit 131's easternmost tile rows.
 // This is due to a shift in UTM zone (52 to 53) in the MGRS grid.
 // If this seems annoying, that's only because it is!
 // Bauer-Marschallinger & Falkner state in no uncertain terms just how wasteful the MGRS system is in their 2023 paper:
@@ -544,7 +545,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
+ *   Assessment: Prac 01 practice (AT1 uses prac00 and prac01c).
  *
  * KEY GEE IDEAS:
  *   - ImageCollection filtering (filterBounds, filterDate) and map() to apply a function to every image.
@@ -735,7 +736,7 @@ Export.image.toDrive({
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
+ *   Assessment: Prac 01 practice (AT1 uses prac00 and prac01c).
  *
  * KEY GEE IDEAS:
  *   - Collection metadata: aggregate_array, filter on properties, sort, first().
@@ -968,12 +969,13 @@ Export.image.toDrive({image: RUN_PCA ? tc.addBands(pcs.select(['PC1', 'PC2', 'PC
 </details>
 
 <details>
-<summary><strong>prac01c_vegetation_dynamics_ndvi_evi.js</strong> (207 lines)</summary>
+<summary><strong>prac01c_vegetation_dynamics_ndvi_evi.js</strong> (208 lines)</summary>
 
 ```javascript
 /**** Prac 01c — NDVI and EVI time series (Northern Territory)
  * Sites: Howard Springs savanna (OzFlux tower), a cleared paddock in the Douglas–Daly, and Alice Springs (arid).
- * Data: MODIS MOD13Q1 (250 m, 16-day, 2000–present) and Sentinel-2 (10 m, 2017–present).
+ * Data: MODIS MOD13Q1 (250 m, 16-day, Feb 2000 – Dec 2026: Terra stopped collecting new data on 1 Dec 2026; the
+ * archive stays available) and Sentinel-2 (10 m, 2017–present).
  *
  * WHAT THIS SCRIPT DOES:
  *   Charts how vegetation greenness (NDVI and EVI) rises and falls through the wet and dry seasons at three NT
@@ -1003,7 +1005,7 @@ Export.image.toDrive({image: RUN_PCA ? tc.addBands(pcs.select(['PC1', 'PC2', 'PC
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md
- *   Assessment: Prac 01; AT1 (your tile and its NDVI time series).
+ *   Assessment: Prac 01; AT1 (NDVI or EVI time series at your tile centre, Activity 1.3 step 5).
  *
  * KEY GEE IDEAS:
  *   - map() over an ImageCollection to mask, scale and calculate indices for every image.

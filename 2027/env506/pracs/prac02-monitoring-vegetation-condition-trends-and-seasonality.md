@@ -76,6 +76,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Rainfall-driven change (ENV506) | RESTREND: trend in NDVI residuals after regressing on rainfall | Separates change explained by rainfall from change due to other causes | Rain-use efficiency | Evans & Geerken (2004); Wessels et al. (2007) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 Keep a **results log** open while you work. Every "Record" step says what to copy into it.
@@ -132,7 +133,7 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **AT1 (report, due Week 3):** the trend and significance maps for your tile, with the area greening and browning (Activity 2.1 step 5).
-- **AT2 and AT3, topic A (seasonality and drought):** the seasonal cycle of your tile from Activity 2.2 (amplitude and peak timing), linked to drought in Prac 03. Your AT1 trend map (Activity 2.1) is not an AT2 or AT3 result.
+- **AT2 and AT3, topic A (seasonality and drought):** the normal seasonal cycle of your tile from Activity 2.2 (amplitude and peak timing, 2014–2024), set against how far your focus year departed from normal in Prac 03. Your AT1 trend map (Activity 2.1) is not an AT2 or AT3 result.
 
 ## 5. Reading
 
@@ -189,7 +190,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; AT1 (trend map) and AT4.
+ *   Assessment: Prac 02; AT1 (trend and significance map for your tile).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection with ee.List.sequence(...).map() (one image per year).
@@ -527,7 +528,7 @@ ENV506-B END */
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; AT1 (trend map) and AT4.
+ *   Assessment: Prac 02; AT2 and AT3, group topic A (seasonal cycle of your tile: amplitude and peak timing).
  *
  * KEY GEE IDEAS:
  *   - map() to add predictor bands (constant, time, cos, sin) to every image.

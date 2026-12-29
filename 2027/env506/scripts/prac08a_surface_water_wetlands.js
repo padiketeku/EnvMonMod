@@ -26,7 +26,7 @@
  *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   (course repository). Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).
+ *   (course repository). Feeds Prac 08 (optical water: context for the radar option in AT4, which uses prac08b).
  *
  * KEY GEE IDEAS:
  *   - Using a ready-made global product (JRC) and its band meanings and class codes.

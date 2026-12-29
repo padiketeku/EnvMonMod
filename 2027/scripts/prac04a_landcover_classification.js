@@ -4,7 +4,7 @@
  * Better practice: digitise your own training polygons (section 2b, setting USE_MY_POLYGONS) or use field data.
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks: how well can three machine-learning classifiers map land cover, and which inputs matter most? It builds
+ *   Asks: how well can two machine-learning classifiers map land cover, and which inputs matter most? It builds
  *   Sentinel-2 composites for the 2021 dry and late-wet seasons plus terrain, samples 7-class labels, trains
  *   Random Forest (RF) and SVM, compares their accuracy on held-out points, and maps the classes and their areas.
  *   Teaching example: Darwin–Litchfield. With USE_MY_TILE = true the whole workflow runs on your own 20 km Daly tile.
@@ -33,7 +33,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   Assessment: Prac 04; AT2 and AT3, group topic B, and AT4 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
  *   so nothing from this script is needed for Prac 05a, unless you choose to train Prac 05a on your own polygons
  *   (optional export (c) in section 6).
  *

@@ -27,7 +27,7 @@
  *     30 m, 2013–present (used here for 2014–2024).
  *
  * LINKS: pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md
- *   Feeds Prac 08, group topic C (AT2, AT3) and AT4 (radar).
+ *   Feeds Prac 08 (optical mangrove change; not part of the AT4 radar option, which uses prac08b).
  *
  * KEY GEE IDEAS:
  *   - Cloud masking with QA bits (bitwiseAnd) and applying Collection 2 scale factors.

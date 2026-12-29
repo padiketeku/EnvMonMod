@@ -32,7 +32,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 (landscape metrics of your tile: run with USE_MY_TILE = true).
+ *   Assessment: Prac 04; AT2 and AT3, group topic B, and AT4 (landscape metrics of your tile: run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - Projections and scale: reproject() fixes the analysis grain, so metrics change when SCALE changes.

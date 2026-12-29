@@ -86,6 +86,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Fire regime | Fire frequency, share of late fires, years since last fire | The regime attributes linked to biodiversity outcomes | Fire-return interval models | Evans & Russell-Smith (2020); Einoder et al. (2023) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 **Activity 7.1 – Burn severity (`prac07a`).**
@@ -237,7 +238,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - MODIS burned area, MODIS/061/MCD64A1, 500 m, monthly, band BurnDate (day of year), Jan–Dec of YEAR.
  *
  * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).
- *   Feeds Prac 07 and AT4 (drivers).
+ *   Feeds Prac 07 and AT4 (the fire option, and fire as a disturbance driver).
  *
  * KEY GEE IDEAS:
  *   - filterDate/filterBounds + map() to build cloud-masked collections; median() composites.
@@ -563,7 +564,7 @@ Export.image.toDrive({image: dNBR.addBands(RdNBR).addBands(sev).float(),
  *   - FAO GAUL 2015 level 1 boundaries, FAO/GAUL/2015/level1 (NT outline).
  *
  * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).
- *   Feeds Prac 07 and AT4 (drivers).
+ *   Feeds Prac 07 and AT4 (the fire option, and fire as a disturbance driver).
  *
  * KEY GEE IDEAS:
  *   - Building an annual ImageCollection from a list of years with ee.List.sequence and map().
@@ -709,7 +710,7 @@ print('Most recent fire year in AREA (last_fire_year)', lastFireInArea.get('year
 // the number of years (END − START + 1); mean_LDS_share is between 0 and 1.
 
 // ---------- 4b Product comparison: MCD64A1 vs ESA FireCCI51 (START to the earlier of END and 2020) ----------
-// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). Group topic B (AT2, AT3) and AT4 use this check for your tile.
+// FireCCI51 (250 m, MODIS red/NIR) maps smaller fires than MCD64A1 (500 m). The fire option in AT4 uses this check for your tile.
 // ESA FireCCI51 covers 2001–2020 only, so the comparison stops at 2020.
 var cci = ee.ImageCollection('ESA/CCI/FireCCI/5_1');
 // One feature per year with km² burned by each product, and km² where BOTH say burned (their overlap).

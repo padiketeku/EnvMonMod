@@ -28,7 +28,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; AT1 (trend map) and AT4.
+ *   Assessment: Prac 02; AT1 (trend and significance map for your tile).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection with ee.List.sequence(...).map() (one image per year).
