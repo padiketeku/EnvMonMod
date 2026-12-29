@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 7 · Wednesday 1 September 2027: Disturbance history and land clearing · ENV306/506</title><style>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 7 · Wednesday 8 September 2027: Disturbance history and land clearing · ENV306/506</title><style>
 :root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
@@ -21,7 +21,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 @media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
 </style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
-<h1 id="week-7--wednesday-1-september-2027-disturbance-history-and-land-clearing">Week 7 · Wednesday 1 September 2027: Disturbance history and land clearing</h1>
+<h1 id="week-7--wednesday-8-september-2027-disturbance-history-and-land-clearing">Week 7 · Wednesday 8 September 2027: Disturbance history and land clearing</h1>
 <p><strong>Theme.</strong> You map disturbance and regrowth over decades with LandTrendr and CCDC, then map land clearing in the Daly catchment. These methods serve Element 2 of your project.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
@@ -30,11 +30,10 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
-<li>Watch the recorded Week 7 lecture (Learnline).</li>
 <li>Read <a href="article-review-notes.html">article review notes</a> 2.3 (the Prac 05 reading link) and 2.4 (the "Read first" for <a href="prac06-monitoring-land-clearing.html">Prac 06</a>); 2.1–2.2 are for Week 8.</li>
-<li>Groups 1–3: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.</li>
+<li>Groups 1–3: submit your one-page methods summary in Learnline by 9:00 am, and bring your saved scripts and results log to your AT2 slot.</li>
 </ul>
-<p><strong>Lecture:</strong> Recorded lecture (AT2 session 1 runs during class time): monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire.</p>
+<p><strong>Lecture:</strong> Monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire.</p>
 <p><strong>Laboratory:</strong></p>
 <table>
 <thead>
@@ -47,8 +46,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td><strong>AT2 oral defence, session 1 (groups 1–3)</strong>, 9:00 am – 1:00 pm, in a separate room</td>
-<td>30-minute booked slots. Outside your slot, take part in the lab.</td>
+<td><strong>AT2 oral defence, session 1 (groups 1–3)</strong>, 10:00 am – 1:00 pm, in a separate room</td>
+<td>15-minute booked slots (10 minutes presenting, 5 minutes questions). Outside your slot, take part in the lab.</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -73,7 +72,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>3 extension questions in section 3 (practice; not marked on their own).</li>
 </ul></li>
 </ul>
-<p><strong>Assessment this week:</strong> <strong>AT2 oral defence, session 1 (groups 1–3), Wed 1 Sep (20 %).</strong> See the <a href="assessments.html">assessment details</a>.</p>
+<p><strong>Assessment this week:</strong> <strong>AT2 oral defence, session 1 (groups 1–3), Wed 8 Sep (20 %).</strong> See the <a href="assessments.html">assessment details</a>.</p>
 <p><strong>End-of-week checklist:</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />LandTrendr or CCDC disturbance map and the regrowth table for your tile (Element 2).</label></li>
@@ -81,7 +80,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul>
 <p><strong>Get ready for next week:</strong></p>
 <ul>
-<li>Over the semester break (6–10 Sep): keep your project analysis moving. Groups 4–6: prepare for AT2 (Wed 15 Sep).</li>
+<li><strong>AT2 session 2 (groups 4–6)</strong> is next week, Wed 15 Sep.</li>
 <li><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a> (fire regime): read <a href="article-review-notes.html">article review notes</a> 3.3 and re-read 2.1–2.4 for Article review 2.</li>
 </ul>
 <hr />

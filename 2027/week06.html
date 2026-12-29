@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 6 · Wednesday 25 August 2027: Change detection · ENV306/506</title><style>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 6 · Wednesday 1 September 2027: Change detection · ENV306/506</title><style>
 :root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
@@ -21,7 +21,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 @media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
 </style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
-<h1 id="week-6--wednesday-25-august-2027-change-detection">Week 6 · Wednesday 25 August 2027: Change detection</h1>
+<h1 id="week-6--wednesday-1-september-2027-change-detection">Week 6 · Wednesday 1 September 2027: Change detection</h1>
 <p><strong>Theme.</strong> You measure change between two dates in your own tile with a transition matrix, and learn where the uncertainty of change maps comes from. Your first results for AT2 come together this week.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
@@ -51,11 +51,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tr class="even">
 <td>2</td>
 <td>Project work: your AT2 first results</td>
-<td>Check your Element 1 map and accuracy and one more first result (from Pracs 01–07). Draft your one-page methods summary. See AT2 in the <a href="assessments.html">assessment details</a>.</td>
+<td>Check your Element 1 map and accuracy and one more first result from a method taught by Week 6 (Pracs 01–04, or Prac 05 Activity 5.1). Draft your one-page methods summary. See AT2 in the <a href="assessments.html">assessment details</a>.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Assessment this week:</strong> No deadline this week. <strong>AT2 starts next week:</strong> session 1 (groups 1–3), Wed 1 Sep, 9:00 am – 1:00 pm.</p>
+<p><strong>Assessment this week:</strong> No deadline this week. <strong>AT2 starts next week:</strong> session 1 (groups 1–3), Wed 8 Sep, 10:00 am – 1:00 pm, during the lab.</p>
 <p><strong>End-of-week checklist:</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />Transition matrix exported (hectares, 7 classes: Tree cover, Shrub/grass, Cropland, Built-up, Bare, Water, Mangrove).</label></li>
@@ -64,7 +64,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul>
 <p><strong>Get ready for next week:</strong></p>
 <ul>
-<li><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a> Activity 5.2 (LandTrendr and CCDC) and <a href="prac06-monitoring-land-clearing.html">Prac 06</a> (land clearing): read <a href="article-review-notes.html">article review notes</a> 2.3–2.4 (about 20 minutes). The Week 7 lecture is recorded (AT2 session 1 runs that morning).</li>
+<li><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a> Activity 5.2 (LandTrendr and CCDC) and <a href="prac06-monitoring-land-clearing.html">Prac 06</a> (land clearing): read <a href="article-review-notes.html">article review notes</a> 2.3–2.4 (about 20 minutes).</li>
 </ul>
 <hr />
 <footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027">padiketeku/EnvMonMod</a>.</footer></div><script>
