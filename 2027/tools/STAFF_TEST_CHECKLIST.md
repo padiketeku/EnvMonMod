@@ -13,6 +13,7 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] With `STUDENT_NUMBER = 123456` the ⚠ warning line prints.
 
 ## Prac 01
+- [ ] `prac00` section 4b (tile profile), for several student numbers incl. a floodplain tile and one near the Daly mouth: `Tile profile 1` table prints with `percent` adding to about 100 and `area_ha` to about 40,000; the chart draws; `Tile profile 2`–`4` print numbers (0 is fine for water or mangroves); the two `Tile profile:` layers draw with the WorldCover colours. Note how long the run takes (the 10 m grouped sum is the slowest part).
 - [ ] `prac01b`: layers `D: Sobel edges` and `D: Canny edges` draw.
 - [ ] `prac01c`: `Sentinel-2 images used in the EVI chart …` is below 5000 and the chart draws; with `true`, three charts gain `My tile centre`, and the point sits inside `My tile outline`.
 

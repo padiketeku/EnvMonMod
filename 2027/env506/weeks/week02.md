@@ -9,6 +9,7 @@
 
 - Build an NDVI time series and describe savanna phenology (ULO 2).
 - Run `prac00` and record your tile, years and settings (ULO 2).
+- Profile your tile: its dominant surface type, other land cover, water and mangroves (ULO 1).
 - Explain how remote sensing supports landscape ecology and biodiversity monitoring, from Article review 1 (ULO 1).
 
 **Before class:**
@@ -22,7 +23,7 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | Your study tile: Activity 1.0 in [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Run `prac00` and record your TILE_ID, years and settings. |
+| 1 | Your study tile: Activity 1.0 in [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Run `prac00`, record your TILE_ID, years and settings, and profile your tile (step 4: what covers the ground). |
 | 2 | [Prac 01](../pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md): vegetation dynamics (NDVI/EVI) | Activity 1.3 (step 5, your tile, can be finished after class). |
 
 **ENV506 extra this week:**
@@ -35,6 +36,7 @@
 **End-of-week checklist:**
 
 - [ ] `prac00` outputs in your results log: TILE_ID, change-detection years, focus year, clearing period, fire window, your species (Prac 09) and the Extension E1–E3 settings.
+- [ ] Tile profile recorded (Prac 01 Activity 1.0 step 4): land cover by class, the dominant surface type, water and mangrove areas, and a 2–3 sentence description of your tile (the start of the AT1 study area).
 - [ ] Optional: the `Prac00_my_tile` export started in the Tasks tab.
 - [ ] Prac 01 Activity 1.3 step 5 (your tile) done: the AT1 time series.
 

@@ -127,8 +127,15 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 1. Open [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), save it in your Owner repository, set `STUDENT_NUMBER` (section 0, the line marked `<-- EDIT HERE`) and click **Run**.
 2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `Change-detection years (Prac 05): YEAR_A, YEAR_B`, `Focus year (Pracs 02–03)`, `Clearing period (Prac 06)`, `Fire window (Prac 07)` your species for Prac 09 and AT4 (`Species (Prac 09, AT4)`), and the three lines for the Extension E1–E3 settings (`AlphaEarth years (Extension E3)`, `Focal river system (Extension E1)`, `Urban site and years (Extension E2)`).
 3. On the map, find the red layer `'MY TILE'` inside the blue `'Daly catchment (HydroATLAS level 5)'` outline.
-4. **Data coverage (section 5 of `prac00`).** In the Layers list turn on `'S2 orbit 131 tiles'` (orange), `'S2 orbit 31 tiles'` (purple) and `'L8 tiles'` (yellow). Record whether your red tile lies where two Sentinel-2 (or two Landsat) tile outlines overlap: overlapping tiles can repeat the same date, which matters when you count scenes or build composites later. Section 6 of the script describes an optional edit that repeats this for your tile only.
-5. **Check:** the TILE_ID has the form `DALY-` plus three digits, and every script from `prac01a` on prints the same TILE_ID after `MY ALLOCATION — student` when you set the same `STUDENT_NUMBER`.
+4. **Your tile profile: what covers the ground (section 4b of `prac00`).** Tiles differ: most of the Daly is savanna woodland, but some tiles hold floodplain, rivers, cropland or towns, and a few reach the coast. Record this profile in your results log; you will use it all semester.
+   - Read `Tile profile 1: land cover in your tile, ESA WorldCover 2021 (…)` (a table of `class_name`, `area_ha` and `percent`, largest first) and the chart `Your tile: % of area by WorldCover class (2021)`. Record every class above 1 %.
+   - Record `Tile profile 2: dominant surface type (largest class)`, `Tile profile 3: area where water was seen at least once, 1984–2021 (ha, JRC)` and `Tile profile 4: mangrove area c. 2000 (ha, Giri)`.
+   - Turn on `Tile profile: WorldCover 2021 land cover` and `Tile profile: water seen 1984–2021 (JRC)`, and compare them with the satellite basemap (`HYBRID`). Use the **Inspector** to click five places (for example woodland, open grass, a river, a cleared paddock or a road) and note whether WorldCover's class looks right. WorldCover is another map, not ground truth: in NT savanna the tree, shrub and grass classes often blur, so say where you think it is wrong.
+   - In two or three sentences in your results log, describe your tile: the dominant surface type, the other main types and where they are (for example "riparian forest along the river in the north-east"), water features, and land use (roads, clearing, cropland, towns). This is the start of the study-area section of **AT1** (Introduction and study area).
+   - Note which surfaces your tile **lacks** too (for example no floodplain, no mangroves). Later pracs use radar, lidar, surface-water and mangrove methods, and part 4 of your AT4 oral uses the one option your tile permits; your profile shows which are likely (the Prac 08 tile check confirms it).
+   - Check: the `percent` values add up to about 100, and `area_ha` adds up to about 40,000 ha (a 20 km tile).
+5. **Data coverage (section 5 of `prac00`).** In the Layers list turn on `'S2 orbit 131 tiles'` (orange), `'S2 orbit 31 tiles'` (purple) and `'L8 tiles'` (yellow). Record whether your red tile lies where two Sentinel-2 (or two Landsat) tile outlines overlap: overlapping tiles can repeat the same date, which matters when you count scenes or build composites later. Section 6 of the script describes an optional edit that repeats this for your tile only.
+6. **Check:** the TILE_ID has the form `DALY-` plus three digits, and every script from `prac01a` on prints the same TILE_ID after `MY ALLOCATION — student` when you set the same `STUDENT_NUMBER`.
 
 **Activity 1.1 – GEE basics (`prac01a`).**
 
@@ -232,7 +239,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac00_my_study_tile.js</strong> (280 lines)</summary>
+<summary><strong>prac00_my_study_tile.js</strong> (327 lines)</summary>
 
 ```javascript
 /**** Prac 00 — My study tile and years (run in the Week 2 lab: Prac 01, Activity 1.0, before any own-tile work)
@@ -259,13 +266,18 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *       so you do not need to export or paste anything. The "Prac00_my_tile" export in the Tasks tab is optional.
  *
  * WHAT YOU WILL SEE:
- *   Map: the Daly catchment outline (blue), the 20 km tile grid (grey, off by default) and MY TILE (red).
+ *   Map: the Daly catchment outline (blue), the 20 km tile grid (grey, off by default), MY TILE (red), and the tile-profile
+ *   layers (WorldCover 2021 land cover and water seen 1984–2021; both off by default).
  *   Console: number of tiles, your tile index and TILE_ID, your change-detection years, focus year, clearing period and fire window, and your species (Prac 09) and Extension E1–E3 settings,
- *   an allocation code for the staff master sheet, and your tile's corner coordinates.
+ *   an allocation code for the staff master sheet, your tile profile (land cover by class with a chart, the dominant
+ *   surface type, water and mangrove areas: section 4b) and your tile's corner coordinates.
  *
  * DATA:
  *   'WWF/HydroATLAS/v1/Basins/level05 — HydroATLAS level-5 river basins (vector polygons, derived from ~15 arc-second
  *   (~500 m) elevation data; static, no time period). Only used to get the Daly catchment outline.
+ *   ESA/WorldCover/v200 — ESA WorldCover land cover, 10 m, 2021 (tile profile, section 4b).
+ *   JRC/GSW1_4/GlobalSurfaceWater ('occurrence') — 30 m, 1984–2021 (tile profile).
+ *   LANDSAT/MANGROVE_FORESTS — Giri et al. (2011) mangroves, 30 m, c. 2000 (tile profile).
  *
  * LINKS:
  *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Activity 1.0).
@@ -396,6 +408,48 @@ Map.addLayer(daly.style({color: '#08519c', fillColor: '00000000', width: 2}), {}
 Map.addLayer(grid.style({color: '#999999', fillColor: '00000000', width: 1}), {}, '20 km tile grid', false);
 Map.addLayer(ee.FeatureCollection([tile]).style({color: 'red', fillColor: 'ff000022', width: 3}), {}, 'MY TILE');
 Map.setOptions('HYBRID');   // satellite basemap with labels
+
+// ---------- 4b Your tile profile: what covers the ground? ----------
+// Tiles differ: most of the Daly is savanna woodland, some tiles hold floodplain and river channels, a few reach the
+// coast. Record this profile now: AT1 describes your tile with it, Prac 04 checks your own map against it, and it
+// tells you early which AT4 options (part 4) your tile is likely to permit (confirmed by the Prac 08 tile check).
+// ESA WorldCover 2021 is another map, not ground truth: check its classes against the satellite basemap.
+var haImg = ee.Image.pixelArea().divide(1e4);   // pixel area in m² ÷ 10,000 = hectares
+var wc = ee.ImageCollection('ESA/WorldCover/v200').first().select('Map').clip(TILE);
+var wcNames = ee.Dictionary({'10': 'Tree cover', '20': 'Shrubland', '30': 'Grassland', '40': 'Cropland', '50': 'Built-up',
+  '60': 'Bare / sparse vegetation', '70': 'Snow and ice', '80': 'Permanent water', '90': 'Herbaceous wetland',
+  '95': 'Mangroves', '100': 'Moss and lichen'});
+// Sum the hectares of each WorldCover class in your tile (grouped reducer: band 1 holds the class code).
+var wcGroups = ee.List(ee.Dictionary(haImg.addBands(wc).reduceRegion({
+  reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'class'}), geometry: TILE, scale: 10,
+  maxPixels: 1e11, tileScale: 4})).get('groups'));
+var tileHa = TILE.area(1).divide(1e4);   // about 40,000 ha for a 20 km tile
+var profile = ee.FeatureCollection(wcGroups.map(function(g) {
+  g = ee.Dictionary(g);
+  var code = ee.Number(g.get('class')).int();
+  var ha = ee.Number(g.get('sum'));
+  return ee.Feature(null, {class_code: code, class_name: wcNames.get(code.format('%d')), area_ha: ha.round(),
+                           percent: ha.divide(tileHa).multiply(1000).round().divide(10)});   // one decimal place
+})).sort('area_ha', false);   // largest class first
+print('Tile profile 1: land cover in your tile, ESA WorldCover 2021 (class_name, area_ha, percent; largest first)', profile);
+print(ui.Chart.feature.byFeature(profile, 'class_name', 'percent').setChartType('ColumnChart')
+  .setOptions({title: 'Your tile: % of area by WorldCover class (2021)', legend: {position: 'none'}, vAxis: {title: '% of tile'}}));
+print('Tile profile 2: dominant surface type (largest class)', profile.first().get('class_name'));
+// Water and mangroves matter for the AT4 options: water seen at least once by Landsat, 1984–2021 (JRC), and
+// mangroves c. 2000 (Giri). Both are 0 on many tiles.
+var everWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('occurrence').gt(0);
+print('Tile profile 3: area where water was seen at least once, 1984–2021 (ha, JRC)', haImg.updateMask(everWater)
+  .reduceRegion({reducer: ee.Reducer.sum(), geometry: TILE, scale: 30, maxPixels: 1e11, tileScale: 4}).get('area'));
+var mangroves = ee.ImageCollection('LANDSAT/MANGROVE_FORESTS').mosaic().gt(0);   // whole collection: never empty
+print('Tile profile 4: mangrove area c. 2000 (ha, Giri)', haImg.updateMask(mangroves)
+  .reduceRegion({reducer: ee.Reducer.sum(), geometry: TILE, scale: 30, maxPixels: 1e11, tileScale: 4}).get('area'));
+// Layers start switched off (false): tick them in the Layers list. Colours are the official WorldCover legend:
+// dark green tree, orange shrub, yellow grass, pink crop, red built-up, grey bare, blue water, teal herbaceous wetland,
+// bright green mangroves. remap() turns the codes 10…100 into 0…10 so each class gets one palette colour.
+Map.addLayer(wc.remap([10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+  {min: 0, max: 10, palette: ['006400', 'ffbb22', 'ffff4c', 'f096ff', 'fa0000', 'b4b4b4', 'f0f0f0', '0064c8', '0096a0', '00cf75', 'fae6a0']},
+  'Tile profile: WorldCover 2021 land cover', false);
+Map.addLayer(everWater.selfMask().clip(TILE), {palette: '#08519c'}, 'Tile profile: water seen 1984–2021 (JRC)', false);
 
 // Later scripts recompute your tile from STUDENT_NUMBER, so nothing needs saving. The corners and export are optional extras.
 print('Your tile corners (paste into later scripts as ee.Geometry.Polygon)', TILE.coordinates());   // lon, lat pairs

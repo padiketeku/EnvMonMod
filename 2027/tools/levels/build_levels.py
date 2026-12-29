@@ -297,7 +297,7 @@ PRAC_ULO_506 = {'01': '1, 2', '02': '1, 2', '03': '1, 2, 3', '04': '1, 2, 3', '0
 WEEK_ULO_506 = {
     'Present and defend a group analysis': '2, 4, 5', 'Explain how remote sensing supports landscape ecology': '1',
     'Explain why remote sensing is central to landscape ecology': '1', 'Apply the main image processing steps': '2',
-    'Build an NDVI time series': '2', 'Run `prac00`': '2', 'Discuss how remote sensing supports landscape ecology': '1, 4',
+    'Build an NDVI time series': '2', 'Run `prac00`': '2', 'Profile your tile': '1', 'Discuss how remote sensing supports landscape ecology': '1, 4',
     "Calculate Sen's slope": '2', 'Fit a harmonic seasonality model': '2, 3',
     'Calculate rainfall anomalies': '2', 'Interpret land surface temperature': '1, 2', 'Plan the figures your project needs': '4, 5', 'Present how your tile has changed and why': '1, 2, 5', 'Justify your methods and explain your own code': '2, 3',
     'Classify land cover with Random Forest': '2, 3', 'Calculate landscape metrics': '1, 2',

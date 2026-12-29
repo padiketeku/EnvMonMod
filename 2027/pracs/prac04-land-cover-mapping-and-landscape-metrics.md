@@ -111,6 +111,7 @@ The 7 classes (the same in Prac 04a, Prac 04b's own-map option and Prac 05a):
 *Your tile (assessment work: can be finished after class):*
 
 8. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–6 and record the results for your tile.
+   - **Compare with your tile profile** (Week 2, `prac00` section 4b, Prac 01 Activity 1.0 step 4). Turn each class in `Mapped area by class (ha), RF` into a % of `Study area (ha)` and set it beside your WorldCover profile. Add Shrubland, Grassland and Herbaceous wetland together to match class 1 (Shrub/grass). Record any class that differs by more than 5 percentage points, and use the imagery to decide which map is closer. If the dominant surface type of your tile changes, update your tile description in your results log.
    **Check:** `Running on` shows your tile ID (`DALY-…`, the same as in `prac00`) and `Study area (ha)` is about 40,000 (a 20 km tile is 400 km²). A class that does not occur in your tile (for example Mangrove inland) has no points in `Points per class`; its row in the confusion matrix is then all zeros.
 9. **Required: your own training polygons** (at least 30 in total). With `USE_MY_TILE = true` and the 'Study area outline' on the Map:
     1. Hover over **Geometry Imports** at the top left of the Map and click **+ new layer**. (No Geometry Imports box yet? Draw your first polygon as in 3; a layer named `geometry` appears.)

@@ -66,7 +66,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 **What to do:**
 
 1. Run `prac00` (Prac 01, Activity 1.0) and note your tile ID and years.
-2. Describe your tile from the Prac 01 imagery: land cover, rivers, roads, land use. Make a map of your tile.
+2. Describe your tile from your **tile profile** (`prac00`, Prac 01 Activity 1.0 step 4) and the Prac 01 imagery: the dominant surface type and the other main land cover types (with their % of the tile), rivers and water, roads and land use. Make a map of your tile.
 3. Build the NDVI or EVI time series at your tile centre (Prac 01, Activity 1.3 step 5). It is one 250 m MODIS pixel, so say so; use the trend map for the whole tile.
 4. Map the vegetation trend for your tile with Sen's slope and the Mann–Kendall test (Prac 02, Activity 2.1 step 5, done in the Week 3 lab). Record the area greening and browning.
 5. Write the report using the structure below.

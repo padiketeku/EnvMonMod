@@ -29,6 +29,7 @@
 **End-of-week checklist:**
 
 - [ ] At least 30 of your own training polygons drawn in `prac04a` for your tile (Activity 4.1 step 9); keep your saved script for AT4.
+- [ ] Your RF class areas compared with your Week 2 tile profile (Activity 4.1 step 8), and your tile description updated if needed.
 - [ ] Optional (only if you want your Prac 05a matrix trained on your own polygons): `prac04_my_polygons` exported (Activity 4.1 step 12), its Table ID pasted into `prac05a`, and the script shown running to a tutor **before the Week 6 lab**. Otherwise Prac 05a uses WorldCover points and needs no asset.
 - [ ] Random Forest map of your tile with error matrix, producer's and user's accuracy and area per class (AT4).
 - [ ] Random Forest compared with SVM for your tile.
