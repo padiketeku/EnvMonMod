@@ -6,7 +6,7 @@
 import ee, geemap, pandas as pd, matplotlib.pyplot as plt
 import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
-aoi = ee.Geometry.Rectangle([130.9, -14.2, 131.6, -13.6])
+aoi = ee.Geometry.Rectangle([131.70, -14.21, 131.82, -14.09])   # teaching example: box around permit PLC21/02, Claravale (Part C of the .js script checks against it)
 area_ha = ee.Image.pixelArea().divide(1e4)
 
 # %% Part A: Hansen loss by year at several canopy thresholds
@@ -21,9 +21,9 @@ loss_df.pivot(index="year", columns="threshold", values="area").plot.bar(figsize
 plt.show()
 
 # %% Part B: annual Sentinel-2 clearing detection
-# Teaching example (as in prac06_land_clearing.js): composites 2018–2025, clearing detected 2019–2024.
+# Teaching example (as in prac06_land_clearing.js): composites 2019–2024, clearing detected 2020–2023.
 # Your tile (AT4 clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS = list(range(START - 1, START + 6)).
-YEARS = list(range(2018, 2026))
+YEARS = list(range(2019, 2025))
 def dry(y):
     c = nt.s2_sr(aoi, f"{y}-06-01", f"{y}-09-30").median()
     ndvi = c.normalizedDifference(["B8", "B4"]).rename("NDVI")
@@ -31,7 +31,7 @@ def dry(y):
                                                         "N": c.select("B8"), "B": c.select("B2")}).rename("BSI")
     return ndvi.addBands(bsi).clip(aoi)
 comps = [dry(y) for y in YEARS]
-woody = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(aoi).filterDate("2018-05-01", "2018-09-30") \
+woody = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(aoi).filterDate(f"{YEARS[0]}-05-01", f"{YEARS[0]}-09-30") \
     .select("trees").mean().gt(0.4).clip(aoi)
 clear = ee.Image(0)
 for i in range(1, len(YEARS) - 1):
@@ -54,5 +54,5 @@ print(gdf.sort_values("area_ha", ascending=False).head(10))
 ee.batch.Export.table.toDrive(collection=patches, description="Prac06_patches_py", folder="GEE_NT", fileFormat="SHP").start()
 
 m = geemap.Map(center=[-13.9, 131.25], zoom=10)
-m.addLayer(clear, {"min": 2019, "max": 2024, "palette": ["#fee08b", "#f46d43", "#a50026"]}, "S2 clearing year")
+m.addLayer(clear, {"min": 2020, "max": 2023, "palette": ["#fee08b", "#f46d43", "#a50026"]}, "S2 clearing year")
 m

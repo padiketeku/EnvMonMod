@@ -1,17 +1,20 @@
-/**** Prac 06 — Land clearing: historic and recent clearing in the Douglas–Daly (Northern Territory)
+/**** Prac 06 — Land clearing: historic and recent clearing in the Daly Basin (Northern Territory)
  * Part A: historic tree-cover loss (Hansen Global Forest Change, 2001–2024) + Landsat cross-check.
  * Part B: annual clearing detection with Sentinel-2 dry-season composites → clearing patches
- *         (teaching example: composites 2018–2025, clearing detected 2019–2024; your tile: your clearing period).
+ *         (teaching example: composites 2019–2024, clearing detected 2020–2023; your tile: your clearing period).
+ * Part C (teaching example only): check Parts A and B against a known clearing: pastoral land clearing permit
+ *         PLC21/02, Claravale Station on the Daly River (926.85 ha, approved 13 Sep 2021).
  * Context: in the NT, clearing native vegetation generally needs approval — under the Planning Act 1999
  * (freehold land) or the Pastoral Land Act 1992 (pastoral leases). Satellite monitoring supports compliance
  * and reporting.
  * Run entirely in the GEE Code Editor.
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks how much woody vegetation has been cleared in the Douglas–Daly (or in your own tile), and when.
+ *   Asks how much woody vegetation has been cleared in the teaching area (or in your own tile), and when.
  *   Part A summarises a global tree-cover loss product (Hansen) per year and checks it against Landsat NDVI.
  *   Part B builds our own rule-based clearing map from Sentinel-2 dry-season NDVI and a bare soil index,
  *   then turns cleared pixels into patch polygons that could be checked against clearing approvals.
+ *   Part C does that check for the teaching example: how much of a permitted clearing area each method finds.
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
@@ -29,6 +32,8 @@
  *   - Console: years used, Sentinel-2 scenes per composite, column charts of Hansen loss (ha/yr) and Sentinel-2
  *     clearing (ha/yr) with totals, number of patches ≥ 1 ha, area and share in patches 1–20 ha and ≥ 20 ha,
  *     and a table of the 10 largest patches with centroid lon/lat.
+ *   - Part C (teaching example): the permit outline (magenta), Hansen and Sentinel-2 clearing inside the permit per
+ *     year, the share of the permit area each method finds, and Sentinel-2 clearing in the box outside the permit.
  *
  * DATA:
  *   - Hansen Global Forest Change v1.12, UMD/hansen/global_forest_change_2024_v1_12, 30 m, 2000–2024.
@@ -37,6 +42,11 @@
  *   - Sentinel-2 surface reflectance, COPERNICUS/S2_SR_HARMONIZED, 10 m (20 m for B11), Jun–Sep of each year in YEARS.
  *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.
  *   - Dynamic World, GOOGLE/DYNAMICWORLD/V1, 10 m, May–Sep of the first composite year (tree probability, woody baseline).
+ *   - Permit PLC21/02 outline (Part C): from "Areas of pastoral land permitted to clear under the Pastoral Land Act",
+ *     Northern Territory Government, data.nt.gov.au (downloaded 29 Dec 2026), CC BY 4.0. Its 11 polygons are copied
+ *     into this script (simplified to 5 m; 928.6 ha), so no asset is needed. The ABC reported (11 Jan 2023 and
+ *     29 Jan 2024) that satellite images showed land at Claravale Station cleared, allegedly without a permit, between
+ *     June and September 2021, and that a permit for part of the property was then issued retrospectively.
  *
  * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT4 Part 2.
  *
@@ -96,25 +106,26 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // false = the teaching example used in class. true = your own tile and years (assessment work).
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
-var TEACHING_AREA = ee.Geometry.Rectangle([130.9, -14.2, 131.6, -13.6]);   // teaching example: Douglas–Daly box
+// Teaching example: a 13 × 13 km box (about 17,200 ha) around clearing permit PLC21/02, Claravale Station, Daly River.
+var TEACHING_AREA = ee.Geometry.Rectangle([131.70, -14.21, 131.82, -14.09]);
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
-print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Douglas–Daly box');
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Claravale, Daly River (permit PLC21/02)');
 // Years. Your AT4 clearing period is MY_CLEARING_START to MY_CLEARING_START + 4 (from MY ALLOCATION).
 //   Part A (Hansen): teaching example = all loss years 2001–2024; your tile = your clearing period only.
 //   Part B (Sentinel-2): clearing in year t needs the composite of year t − 1 (before) and year t + 1 (persistence),
 //   so the composites run from one year before to one year after the years you want detected.
-//   Teaching example: composites 2018–2025, clearing detected 2019–2024.
+//   Teaching example: composites 2019–2024, clearing detected 2020–2023 (the permitted clearing was in 2021).
 //   Your tile: composites (MY_CLEARING_START − 1) to (MY_CLEARING_START + 5), clearing detected exactly in your period.
 var PERIOD_FIRST = USE_MY_TILE ? MY_CLEARING_START : 2001;       // first Hansen loss year summarised
 var PERIOD_LAST = USE_MY_TILE ? MY_CLEARING_START + 4 : 2024;    // last Hansen loss year summarised (v1.12 ends 2024)
-var YEARS = USE_MY_TILE ? rangeC(MY_CLEARING_START - 1, MY_CLEARING_START + 5) : rangeC(2018, 2025);   // S2 composite years
+var YEARS = USE_MY_TILE ? rangeC(MY_CLEARING_START - 1, MY_CLEARING_START + 5) : rangeC(2019, 2024);   // S2 composite years
 print('A: Hansen loss years summarised', PERIOD_FIRST + '–' + PERIOD_LAST);
 print('B: Sentinel-2 composite years', YEARS[0] + '–' + YEARS[YEARS.length - 1],
       'clearing detected for', YEARS[1] + '–' + YEARS[YEARS.length - 2]);
 
 // ---------- 1 Study area ----------
 // Draw the outline of AREA, and prepare a pixel-area image used for all area totals.
-Map.centerObject(AREA, USE_MY_TILE ? 12 : 10);
+Map.centerObject(AREA, 12);
 Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // paint draws the outline only (width 2 px)
 var areaHa = ee.Image.pixelArea().divide(1e4);   // each pixel's area in m², ÷ 10 000 = hectares
 // Size of the study area, for self-checks (a 20 km tile is 400 km² = 40,000 ha).
@@ -253,8 +264,7 @@ print('B: Sentinel-2 clearing total (ha), all detected years', clearFc.aggregate
 // Clearing patches as polygons (for compliance checks against approved clearing)
 // reduceToVectors joins touching pixels with the same clear_year into one polygon (eightConnected = diagonals count).
 // toInt() is needed because reduceToVectors works on integer images.
-// Over the large teaching box the patch statistics below can time out in the Console: if they do, set USE_MY_TILE = true
-// (a 20 km tile is much quicker) or start the patch export (Tasks tab) and read the shapefile in a GIS.
+// If the patch statistics below time out in the Console, start the patch export (Tasks tab) and read the shapefile in a GIS.
 var patches = clearingYear.toInt().reduceToVectors({geometry: AREA, scale: 10, geometryType: 'polygon',
   labelProperty: 'clear_year', eightConnected: true, maxPixels: 1e11, tileScale: 8})
   .map(function(f) { return f.set('area_ha', f.area(1).divide(1e4)); })   // polygon area in m² (1 m error margin) → ha
@@ -287,6 +297,64 @@ var largest10Table = largest10.map(function(f) {
 });
 print('B: 10 largest patches (area_ha, clear_year, centroid lon/lat)', largest10Table);
 
+// =====================================================================
+// PART C — Check against a known clearing (teaching example only)
+// =====================================================================
+// Pastoral land clearing permit PLC21/02, Claravale Station (NT Portion 1169): 11 polygons, 926.85 ha on the permit,
+// approved 13 Sep 2021. Source and licence: see DATA at the top. A permit says where clearing is ALLOWED, not when it
+// happened: Part C asks how much of the permitted area each method finds, and in which years.
+if (!USE_MY_TILE) {
+  var KNOWN_PERMIT = ee.Geometry.MultiPolygon([
+    [[131.73638, -14.121096], [131.737748, -14.122124], [131.742374, -14.124864], [131.740479, -14.126645], [131.732112, -14.126645], [131.731143, -14.125187], [131.730134, -14.125178], [131.724853, -14.123632], [131.724896, -14.121631], [131.725996, -14.121644], [131.72605, -14.118558], [131.731713, -14.118563], [131.73187, -14.119219], [131.732154, -14.119726], [131.732447, -14.120024], [131.733443, -14.12076], [131.7342, -14.121002], [131.73638, -14.121096]],
+    [[131.748648, -14.130527], [131.748624, -14.138392], [131.749694, -14.139739], [131.749839, -14.140409], [131.74973, -14.141187], [131.748565, -14.143629], [131.747489, -14.144552], [131.746298, -14.144522], [131.745392, -14.143526], [131.745417, -14.141657], [131.745953, -14.141533], [131.747011, -14.140785], [131.747246, -14.140378], [131.747222, -14.139854], [131.746904, -14.139431], [131.746399, -14.139252], [131.74593, -14.139349], [131.74525, -14.139829], [131.744345, -14.139712], [131.742953, -14.13971], [131.743011, -14.134075], [131.742118, -14.131704], [131.74003, -14.13405], [131.739999, -14.136099], [131.738828, -14.136102], [131.735233, -14.131787], [131.73533, -14.129429], [131.736063, -14.128882], [131.74764, -14.128887], [131.748648, -14.130527]],
+    [[131.757541, -14.145748], [131.760035, -14.149419], [131.758847, -14.149179], [131.756899, -14.148382], [131.755998, -14.147517], [131.754289, -14.146499], [131.752608, -14.146256], [131.75124, -14.14361], [131.75125, -14.142673], [131.753978, -14.140754], [131.754159, -14.140943], [131.754711, -14.141956], [131.755671, -14.1434], [131.757541, -14.145748]],
+    [[131.786634, -14.134891], [131.783578, -14.137485], [131.777693, -14.137317], [131.776888, -14.136902], [131.776171, -14.136706], [131.775564, -14.1364], [131.782276, -14.127407], [131.784523, -14.130094], [131.785031, -14.130587], [131.788502, -14.131627], [131.786634, -14.134891]],
+    [[131.774281, -14.142937], [131.775027, -14.14291], [131.775956, -14.142632], [131.776316, -14.142632], [131.776736, -14.142689], [131.778586, -14.143345], [131.777832, -14.144779], [131.772441, -14.153132], [131.770565, -14.151938], [131.766725, -14.150681], [131.765794, -14.150127], [131.771239, -14.142259], [131.772611, -14.14276], [131.774281, -14.142937]],
+    [[131.781531, -14.158106], [131.779903, -14.15961], [131.778323, -14.158071], [131.777119, -14.15538], [131.776959, -14.155159], [131.775617, -14.154006], [131.774296, -14.153693], [131.779245, -14.146004], [131.784169, -14.14606], [131.784194, -14.153715], [131.783113, -14.1544], [131.782598, -14.154913], [131.782173, -14.155499], [131.781848, -14.156143], [131.781631, -14.15683], [131.781531, -14.158106]],
+    [[131.774311, -14.157682], [131.774261, -14.160695], [131.767211, -14.160619], [131.760953, -14.157387], [131.764757, -14.151625], [131.765975, -14.152339], [131.769735, -14.153562], [131.77118, -14.154533], [131.772338, -14.155104], [131.774311, -14.157682]],
+    [[131.767132, -14.162425], [131.767043, -14.167699], [131.766484, -14.167146], [131.765179, -14.165526], [131.764326, -14.165012], [131.763068, -14.164049], [131.761545, -14.163632], [131.760391, -14.163945], [131.759414, -14.164386], [131.758768, -14.164826], [131.758222, -14.165689], [131.758104, -14.166458], [131.758088, -14.167196], [131.757955, -14.167315], [131.757246, -14.16744], [131.754693, -14.16742], [131.752662, -14.167739], [131.755532, -14.16436], [131.75983, -14.158869], [131.766503, -14.162318], [131.767132, -14.162425]],
+    [[131.778893, -14.162542], [131.778916, -14.164257], [131.775465, -14.164932], [131.774263, -14.164294], [131.77331, -14.166198], [131.774947, -14.166911], [131.774928, -14.168911], [131.778973, -14.168667], [131.779017, -14.1721], [131.776245, -14.172102], [131.77581, -14.171904], [131.774509, -14.171795], [131.770666, -14.170053], [131.769686, -14.169769], [131.768842, -14.1697], [131.768984, -14.162445], [131.778893, -14.162542]],
+    [[131.76519, -14.16844], [131.7626, -14.17172], [131.761858, -14.171349], [131.760901, -14.171263], [131.760416, -14.171449], [131.760073, -14.172005], [131.75993, -14.172634], [131.759887, -14.173319], [131.75973, -14.173576], [131.759516, -14.173719], [131.759159, -14.173833], [131.757617, -14.173633], [131.756918, -14.173619], [131.75629, -14.173918], [131.75549, -14.174018], [131.754633, -14.173719], [131.753477, -14.172676], [131.753249, -14.17152], [131.753343, -14.171225], [131.754037, -14.170531], [131.754342, -14.169986], [131.754416, -14.169262], [131.757411, -14.169242], [131.758748, -14.168955], [131.759273, -14.168629], [131.759815, -14.167938], [131.759946, -14.167256], [131.759995, -14.166282], [131.760122, -14.166087], [131.761111, -14.16561], [131.76154, -14.165477], [131.762164, -14.165648], [131.763236, -14.166473], [131.764003, -14.166938], [131.76519, -14.16844]],
+    [[131.753245, -14.177462], [131.754052, -14.177703], [131.757215, -14.177504], [131.758785, -14.177004], [131.759833, -14.177127], [131.760122, -14.177275], [131.760541, -14.177675], [131.761073, -14.178357], [131.76124, -14.178833], [131.761549, -14.179225], [131.761985, -14.181872], [131.758326, -14.182578], [131.753772, -14.181022], [131.749588, -14.179152], [131.744831, -14.178294], [131.74398, -14.177953], [131.749329, -14.17166], [131.749942, -14.172661], [131.750097, -14.173184], [131.750073, -14.173612], [131.749788, -14.174528], [131.749857, -14.175983], [131.749993, -14.176359], [131.750449, -14.176764], [131.751795, -14.177262], [131.752367, -14.17739], [131.753245, -14.177462]]
+  ].map(function(ring) { return [ring]; }));
+  Map.addLayer(ee.Image().paint(KNOWN_PERMIT, 0, 2), {palette: 'ff00ff'}, 'C: Permit PLC21/02 (magenta outline)');
+  var permitHa = KNOWN_PERMIT.area(1).divide(1e4);
+  print('C: Permit PLC21/02 area (ha) from its outline (926.85 ha on the permit)', permitHa.round());
+
+  // C1 Hansen loss inside the permit, per year (same grouped reducer as Part A, over the permit only)
+  var lossInPermit = areaHa.updateMask(loss).addBands(gfc.select('lossyear')).reduceRegion({
+    reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'year'}),
+    geometry: KNOWN_PERMIT, scale: 30, maxPixels: 1e10});
+  var lossInFc = ee.FeatureCollection(ee.List(lossInPermit.get('groups')).map(function(g) {
+    g = ee.Dictionary(g);
+    return ee.Feature(null, {year: ee.Number(g.get('year')).add(2000), area_ha: g.get('sum')});
+  }));
+  print(ui.Chart.feature.byFeature(lossInFc, 'year', 'area_ha').setChartType('ColumnChart')
+    .setOptions({title: 'C: Hansen loss inside permit PLC21/02 (ha)', legend: {position: 'none'}}));
+  var hansenInHa = ee.Number(lossInFc.aggregate_sum('area_ha'));
+  print('C: Hansen loss inside the permit (ha), all years', hansenInHa.round());
+  print('C: Hansen loss inside the permit (ha), 2021 only', ee.Number(lossInFc.filter(ee.Filter.eq('year', 2021)).aggregate_sum('area_ha')).round());
+  print('C: Share (%) of the permit area that Hansen shows as lost', hansenInHa.divide(permitHa).multiply(100).round());
+
+  // C2 Sentinel-2 clearing inside the permit, per year (same grouped reducer as Part B)
+  var s2InPermit = areaHa.addBands(clearingYear).reduceRegion({
+    reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'year'}),
+    geometry: KNOWN_PERMIT, scale: 10, maxPixels: 1e11, tileScale: 8});
+  var s2InFc = ee.FeatureCollection(ee.List(s2InPermit.get('groups')).map(function(g) {
+    g = ee.Dictionary(g);
+    return ee.Feature(null, {year: g.get('year'), area_ha: g.get('sum')});
+  }));
+  print(ui.Chart.feature.byFeature(s2InFc, 'year', 'area_ha').setChartType('ColumnChart')
+    .setOptions({title: 'C: Sentinel-2 clearing inside permit PLC21/02 (ha)', legend: {position: 'none'}}));
+  var s2InHa = ee.Number(s2InFc.aggregate_sum('area_ha'));
+  print('C: Sentinel-2 clearing inside the permit (ha), all detected years', s2InHa.round());
+  print('C: Share (%) of the permit area that Sentinel-2 detects', s2InHa.divide(permitHa).multiply(100).round());
+  // Clearing detected in the box but outside this permit: other land or other approvals (e.g. freehold land under the
+  // Planning Act), regrowth or fire mistaken for clearing, or clearing that no permit covers. Check it in imagery.
+  print('C: Sentinel-2 clearing outside the permit, inside the box (ha)',
+    ee.Number(clearFc.aggregate_sum('area_ha')).subtract(s2InHa).round());
+}
+
 // ---------- 6 Export ----------
 // Three exports — start each in the Tasks tab. Names end in 'example' or 'mytile' so the two runs do not overwrite each other.
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';
@@ -302,4 +370,5 @@ Export.table.toAsset({collection: patches, description: 'Prac06_patches_asset_' 
 // Q: Re-run Part A with TREE_COVER_THRESHOLD = 10, 30, 50. How does total loss change? What does "forest" mean in a savanna?
 // Q: In Part B, which years show most clearing? Inspect three patches with the satellite basemap: what replaced the woodland?
 // Q: Why is the persistence rule (year t+1) needed in the Top End? (Hint: fire scars.)
-// Q: Compare Part A (Hansen) and Part B (S2) for the same years (teaching example 2019–2024; your tile: your clearing period). Where do they disagree and why (resolution, definitions, thresholds)?
+// Q: (Part C) How much of the permit area does each method find, and in which years? Give two reasons why neither finds all of it.
+// Q: Compare Part A (Hansen) and Part B (S2) for the same years (teaching example 2020–2023; your tile: your clearing period). Where do they disagree and why (resolution, definitions, thresholds)?

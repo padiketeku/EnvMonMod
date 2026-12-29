@@ -20,7 +20,7 @@
 | Part | Activity | What to do |
 | --- | --- | --- |
 | 1 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): LandTrendr and CCDC | Activity 5.2 (including step 4, regrowth), and the reading link on separating clearing from fire. |
-| 2 | [Prac 06](../pracs/prac06-monitoring-land-clearing.md): monitoring land clearing | Part A, then Part B, including step 7 for your tile (`USE_MY_TILE = true`). |
+| 2 | [Prac 06](../pracs/prac06-monitoring-land-clearing.md): monitoring land clearing | Parts A–C on the teaching example (a known, permitted clearing at Claravale), then Part D for your tile (`USE_MY_TILE = true`). |
 
 **Assessment this week:** No deadline this week.
 

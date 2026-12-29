@@ -1,6 +1,6 @@
 # Prac 06 (R / rgee): Hansen loss and annual Sentinel-2 clearing detection
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
-aoi <- ee$Geometry$Rectangle(c(130.9, -14.2, 131.6, -13.6))
+aoi <- ee$Geometry$Rectangle(c(131.70, -14.21, 131.82, -14.09))   # teaching example: box around permit PLC21/02, Claravale (Part C of the .js script checks against it)
 ha <- ee$Image$pixelArea()$divide(1e4)
 
 # Part A: Hansen loss by year at four canopy thresholds
@@ -13,9 +13,9 @@ ggplot(loss_df, aes(factor(year), area, fill = factor(threshold))) + geom_col(po
   labs(x = NULL, y = "Loss (ha)", fill = "Canopy %") + theme_minimal() + theme(axis.text.x = element_text(angle = 90))
 
 # Part B: Sentinel-2 clearing rules (NDVI drop, BSI rise, persistence, woody baseline)
-# Teaching example (as in prac06_land_clearing.js): composites 2018–2025, clearing detected 2019–2024.
+# Teaching example (as in prac06_land_clearing.js): composites 2019–2024, clearing detected 2020–2023.
 # Your tile (AT4 clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS <- (START - 1):(START + 5).
-YEARS <- 2018:2025
+YEARS <- 2019:2024
 dry <- function(y) {
   c <- s2_sr(aoi, paste0(y, "-06-01"), paste0(y, "-09-30"))$median()
   c$normalizedDifference(c("B8", "B4"))$rename("NDVI")$addBands(
@@ -23,7 +23,7 @@ dry <- function(y) {
                                                      N = c$select("B8"), B = c$select("B2")))$rename("BSI"))$clip(aoi)
 }
 comps <- lapply(YEARS, dry)
-woody <- ee$ImageCollection("GOOGLE/DYNAMICWORLD/V1")$filterBounds(aoi)$filterDate("2018-05-01", "2018-09-30")$
+woody <- ee$ImageCollection("GOOGLE/DYNAMICWORLD/V1")$filterBounds(aoi)$filterDate(paste0(YEARS[1], "-05-01"), paste0(YEARS[1], "-09-30"))$
   select("trees")$mean()$gt(0.4)$clip(aoi)
 clear <- ee$Image(0)
 for (i in 2:(length(YEARS) - 1)) {
@@ -41,5 +41,5 @@ patches <- clear$toInt()$reduceToVectors(geometry = aoi, scale = 10, geometryTyp
   map(function(f) f$set("area_ha", f$area(1)$divide(1e4)))$filter(ee$Filter$gte("area_ha", 1))
 patches_sf <- ee_as_sf(patches$limit(500L))            # sf object for mapping / analysis in R
 print(head(patches_sf[order(-patches_sf$area_ha), ], 10))
-Map$centerObject(aoi, 10)
-Map$addLayer(clear, list(min = 2019, max = 2024, palette = c("#fee08b", "#f46d43", "#a50026")), "S2 clearing year")
+Map$centerObject(aoi, 12)
+Map$addLayer(clear, list(min = 2020, max = 2023, palette = c("#fee08b", "#f46d43", "#a50026")), "S2 clearing year")

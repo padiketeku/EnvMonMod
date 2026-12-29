@@ -139,9 +139,9 @@ W[6] = dict(name='Change detection and AT1', slides=[
 W[7] = dict(name='Disturbance history and land clearing', slides=[
  (5, 1, title(7, '1 September', '1 September', 'Disturbance history and land clearing', 'LandTrendr, CCDC and clearing in the Daly catchment', 'Prac 05 · Prac 06')),
  (5, 2, glance([('Lecture', 'Land clearing in northern Australia; time series change', 'Wed 1 Sep'), ('Lab', 'LandTrendr and CCDC, including regrowth (Activity 5.2)', 'Prac 05'),
-                ('Lab', 'Monitoring land clearing: Part A, then Part B', 'Prac 06'), ('Break', 'Semester break 6–10 Sep: draft AT3', 'AT3')],
+                ('Lab', 'Land clearing: a known clearing at Claravale, then your tile', 'Prac 06'), ('Break', 'Semester break 6–10 Sep: draft AT3', 'AT3')],
                'Week 7 is about disturbance history and land clearing. The lecture covers time series change detection and land clearing in northern Australia. '
-               'In the lab you map disturbance and regrowth over decades with LandTrendr and CCDC, then map clearing in your tile with Prac 06. '
+               'In the lab you map disturbance and regrowth over decades with LandTrendr and CCDC, then, in Prac 06, test clearing maps against a known, permitted clearing at Claravale on the Daly River, and map clearing in your own tile. '
                'Next week is the semester break: use it to draft your magazine article.')),
  (4, 6, {}), (4, 7, {'script_sub': [("like yesterday's seasonal curve", 'like the seasonal curve from Prac 02')]}),
  (4, 8, {'script_sub': [('Global products such as Hansen\'s forest loss map can confuse the two, which you explore tomorrow.',
