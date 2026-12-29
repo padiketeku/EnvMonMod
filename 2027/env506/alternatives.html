@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alternative environments: Python, R and QGIS (optional) · ENV506</title><style>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alternative environments: Python, R and QGIS (optional) · ENV306/506</title><style>
 :root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
@@ -163,19 +163,19 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tbody>
 </table>
 <h2 id="assessment-evidence-with-alternative-environments">Assessment evidence with alternative environments</h2>
-<p>You may complete AT2, AT3 and AT4 in Python, R or QGIS. Your evidence must remain <strong>re-runnable</strong>:</p>
+<p>You may do your project analysis (AT1–AT4) in Python, R or QGIS. Your evidence must remain <strong>re-runnable</strong>:</p>
 <ul>
 <li><strong>Your tile and years:</strong> the Python and R files run on the teaching examples. To use your own allocation, call the helper in <code>nt_common</code>, which reproduces the Code Editor's MY ALLOCATION block exactly (same lists, same multipliers, same 20 km grid):
 <ul>
-<li>Python: <code>A = nt.my_allocation(123456)</code> (your digits), then <code>aoi = A["tile"]</code>; <code>A["tile_id"].getInfo()</code> must equal the TILE_ID <code>prac00</code> printed. Years and settings are plain values: <code>A["at3_year"]</code>, <code>A["at1_year_a"]</code>, <code>A["at1_year_b"]</code>, <code>A["clearing_start"]</code>, <code>A["fire_start"]</code>, <code>A["croc_river"]</code>, <code>A["urban_site"]</code>, <code>A["urban_pair"]</code>, <code>A["species"]</code>, <code>A["alpha_pair"]</code>.</li>
+<li>Python: <code>A = nt.my_allocation(123456)</code> (your digits), then <code>aoi = A["tile"]</code>; <code>A["tile_id"].getInfo()</code> must equal the TILE_ID <code>prac00</code> printed. Years and settings are plain values: <code>A["focus_year"]</code>, <code>A["change_year_a"]</code>, <code>A["change_year_b"]</code>, <code>A["clearing_start"]</code>, <code>A["fire_start"]</code>, <code>A["croc_river"]</code>, <code>A["urban_site"]</code>, <code>A["urban_pair"]</code>, <code>A["species"]</code>, <code>A["alpha_pair"]</code>.</li>
 <li>R: <code>A &lt;- my_allocation(123456)</code>, then <code>aoi &lt;- A$tile</code>; <code>A$tile_id$getInfo()</code> must equal your TILE_ID. The same names as Python, with <code>$</code>.</li>
 <li>Then replace the script's area (<code>aoi</code>) and set the years where the script says <code>&lt;-- edit</code> or names your allocation. If the TILE_ID does not match <code>prac00</code>, use the Code Editor results (the Python year picks were tested against the Code Editor block for 400 student numbers; the R helper and the server-side tile have not been run).</li>
 </ul></li>
 <li><strong>Python/R:</strong> submit the notebook or script, with outputs, and its Git history or dated versions. Report the three <strong>check values</strong>. Markers re-run the code with their own Earth Engine credentials.</li>
 <li><strong>QGIS:</strong> submit the Earth Engine export script, the Processing History or graphical model, and the check values.</li>
-<li>The <strong>viva</strong> (AT4) and <strong>supervised AT1</strong> are the same for everyone.</li>
+<li>The <strong>oral tasks</strong> (AT2, AT3) and the <strong>AT4 viva</strong> are the same for everyone.</li>
 </ul>
-<footer>ENV506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env506">padiketeku/EnvMonMod</a>.</footer></div><script>
+<footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027">padiketeku/EnvMonMod</a>.</footer></div><script>
 document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
 b.onclick=function(){var t=p.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'});};p.parentNode.insertBefore(b,p);});
 </script></body></html>

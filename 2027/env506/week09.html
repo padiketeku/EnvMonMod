@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves · ENV506</title><style>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves · ENV306/506</title><style>
 :root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
@@ -22,7 +22,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
 <h1 id="week-9--wednesday-22-september-2027-sar-water-floods-wetlands-and-mangroves">Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves</h1>
-<p><strong>Theme.</strong> You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves.</p>
+<p><strong>Theme.</strong> You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves: SAR for Element 4 of your project.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
 <li>Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 1).</li>
@@ -31,10 +31,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
-<li>Group A: bring your Parts 1–2 and fire results for the check-in.</li>
+<li>Watch the recorded Week 9 lecture (Learnline).</li>
+<li>Groups 7–9: bring your saved scripts, results log and methods summary (submitted by 9:00 am) to your AT2 slot.</li>
 <li>Read the "Read first" box in <a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a>.</li>
 </ul>
-<p><strong>Lecture:</strong> Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.</p>
+<p><strong>Lecture:</strong> Recorded lecture (AT2 session 3 runs during class time): synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.</p>
 <p><strong>Laboratory:</strong></p>
 <table>
 <thead>
@@ -47,8 +48,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td><strong>AT4 check-in, Group A</strong> (during the lab, about 5 minutes each)</td>
-<td>Covers Parts 1–2 and the fire analysis in Part 3, as far as you have gone. Group B works on Prac 08.</td>
+<td><strong>AT2 oral defence, session 3 (groups 7–9)</strong>, 9:00 am – 1:00 pm, in a separate room</td>
+<td>30-minute booked slots. Outside your slot, take part in the lab.</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -66,25 +67,23 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ul>
 <li><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a>:
 <ul>
-<li><strong>AT4 Part 4 is required for you</strong> (ENV306 students choose Part 4 or an elective): Sentinel-1, in linear units, for wet-season change, inundation or cloud-free clearing detection.</li>
-<li><strong>AT2:</strong> your proposal needs a multi-sensor design (optical, SAR and lidar).</li>
 <li>3 extension questions in section 3 (practice; not marked on their own).</li>
 </ul></li>
 </ul>
-<p><strong>Assessment this week:</strong> Group A: first AT4 check-in (ungraded).</p>
+<p><strong>Assessment this week:</strong> <strong>AT2 oral defence, session 3 (groups 7–9), Wed 22 Sep (20 %).</strong> See the <a href="assessments.html">assessment details</a>.</p>
 <p><strong>End-of-week checklist:</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox" />Sentinel-1 flood map, with statistics in linear units.</label></li>
-<li><label><input type="checkbox" />Sentinel-1 wet-season change or inundation for your tile (AT4 Part 4; Prac 08, Activity 8.2 step 8).</label></li>
+<li><label><input type="checkbox" />Sentinel-1 wet-season change or inundation for your tile (Element 4; Prac 08, Activity 8.2 step 8).</label></li>
 </ul>
 <p><strong>Get ready for next week:</strong></p>
 <ul>
-<li><strong>Group B:</strong> first AT4 check-in in the Week 10 lab.</li>
+<li>AT2 feedback is returned by Fri 1 Oct (Week 10). AT2 make-ups: Wed 29 Sep.</li>
 <li><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a>: read the "Read first" notes (<a href="article-review-notes.html">article review notes</a> 1.3 and 3.1).</li>
-<li><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a> (urban sprawl, elective (d)) is also in the Week 10 lab: read its "Read first" box.</li>
+<li><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a> (urban sprawl with Sentinel-1) is also in the Week 10 lab: read its "Read first" box.</li>
 </ul>
 <hr />
-<footer>ENV506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env506">padiketeku/EnvMonMod</a>.</footer></div><script>
+<footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027">padiketeku/EnvMonMod</a>.</footer></div><script>
 document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
 b.onclick=function(){var t=p.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'});};p.parentNode.insertBefore(b,p);});
 </script></body></html>
