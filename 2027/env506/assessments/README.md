@@ -16,9 +16,9 @@ The unit has **three assessments**, all on **your own study tile** in the Daly R
 | Task | Description | Weight | ULOs | Length | Due |
 | ----------------- | ---------------------- | -------- | -------- | ---------- | ------------ |
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
-| **AT2** Monitoring disturbance in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (land clearing, fire or water), each member's results for their own tile, and a joint management message (Pracs 05–08) | 20 % | 2, 4, 5 | 30 min per group | Presented in the Week 10 or 11 lab; slides submitted by Fri 8 Oct 2027, 11:59 pm |
-| **AT3** Monitoring disturbance in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 05–08) | 20 % | 2, 3, 5 | 1500 words max. | Fri 8 Oct 2027, 11:59 pm (Week 11), the same day as the AT2 slides |
-| **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover, change and drivers, with radar or lidar evidence and a recommendation, then questions (Pracs 02–11) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
+| **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (vegetation condition and climate, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 30 min per group | Presented in the Week 7 or 8 lab; slides submitted by Fri 17 Sep 2027, 11:59 pm |
+| **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words max. | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
+| **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, radar or lidar evidence and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
 
 **Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
 
@@ -44,16 +44,16 @@ The unit has **three assessments**, all on **your own study tile** in the Daly R
 | -------- | ------------ | ---------------------------------------- |
 | 2 | Wed 28 Jul | Run `prac00` in the lab: your study tile and its settings |
 | 3 | Fri 6 Aug | **AT1 due** (11:59 pm) |
-| 5 | Fri 20 Aug | AT1 feedback returned |
+| 5 | Wed 18 Aug | Groups for AT2 and AT3 formed in the lab; each group chooses its topic |
+| 5 | Fri 20 Aug | AT1 feedback returned; groups and AT2 presentation slots posted in Learnline |
 | — | 23–27 Aug | Semester break (no class) |
-| 6 | Wed 1 Sep | Groups for AT2 and AT3 formed in the lab; each group chooses its topic |
-| 6 | Fri 3 Sep | Groups and AT2 presentation slots posted in Learnline |
-| 10 | Wed 29 Sep | Guest lecture (9:00 am); **AT2** presentations, first groups (in the lab) |
-| 10 | Fri 1 Oct | Book your AT4 slot in Learnline by today |
-| 11 | Wed 6 Oct | **AT2** presentations, remaining groups (in the lab); last teaching class |
-| 11 | Fri 8 Oct | **AT2 slides and AT3 report due** (11:59 pm) |
+| 7 | Wed 8 Sep | **AT2** presentations, topics A and B (in the lab) |
+| 8 | Wed 15 Sep | **AT2** presentations, topic C and any remaining groups (in the lab) |
+| 8 | Fri 17 Sep | **AT2 slides and AT3 report due** (11:59 pm) |
+| 10 | Wed 29 Sep | Guest lecture (9:00 am) |
+| 10 | Fri 1 Oct | AT2 and AT3 feedback returned; book your AT4 slot in Learnline by today |
+| 11 | Wed 6 Oct | Last teaching class |
 | 12 | Wed 13 Oct | **AT4** orals, 9:00 am – 1:00 pm (no teaching) |
-| 12 | Fri 15 Oct | AT2 and AT3 feedback returned |
 | 13 | Wed 20 Oct | **AT4** orals, 9:00 am – 1:00 pm (no teaching; CDU exam period) |
 
 **For every task.** Use your own tile and years from `prac00`. In each script, set `USE_MY_TILE = true` where the script has it. Check that the Console shows your student number and tile (`MY ALLOCATION`) and your tile ID (`Running on`). Label every figure with your student ID and tile ID. Keep your scripts saved in your Owner repository: their version history shows your work.
@@ -129,23 +129,23 @@ The figures, captions and references do not count towards the word limit.
 
 ## 3. The group project: AT2 and AT3
 
-AT2 and AT3 are **one project in two formats**: your group presents it (AT2, PowerPoint), and each member writes up their own part (AT3, Word document). Both are submitted on the same day, **Fri 8 Oct 2027**.
+AT2 and AT3 are **one project in two formats**: your group presents it (AT2, PowerPoint), and each member writes up their own part (AT3, Word document). Both are submitted on the same day, **Fri 17 Sep 2027**, and use the pracs of Weeks 3–7.
 
-**Groups and topics.** Staff form groups of 2–3 in the Week 6 lab (Wed 1 Sep). Groups and presentation slots are posted in Learnline by Fri 3 Sep. Each group chooses one topic, and each member analyses it in their own tile:
+**Groups and topics.** Staff form groups of 2–3 in the Week 5 lab (Wed 18 Aug). Groups and presentation slots are posted in Learnline by Fri 20 Aug. Each group chooses one topic (staff keep about three groups per topic), and each member analyses it in their own tile:
 
 | Topic | What each member measures in their own tile | Pracs | Two methods to compare (for AT3) |
 | --- | --- | --- | --- |
-| A Land clearing and regrowth | Clearing over your clearing period, and regrowth | 05 (Activity 5.2), 06 | Hansen GFC vs the annual Sentinel-2 rule, or LandTrendr vs CCDC |
-| B Fire regime | Fire frequency, season and severity over your fire window | 07 | MODIS (MCD64A1) vs ESA FireCCI burned area |
-| C Surface water and floods | Wet-season inundation and its change between years | 08 | Landsat surface water (JRC) vs Sentinel-1 radar |
+| A Vegetation condition and climate | Greening and browning, seasonality, and their link to rainfall and drought | 02, 03 | Sen's slope with Mann–Kendall vs an ordinary least-squares trend |
+| B Land cover and landscape pattern | A land cover map with its accuracy, and landscape metrics | 04 | Random Forest vs SVM |
+| C Land cover change and regrowth | Change between your two years, and disturbance and regrowth over decades | 05 | The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC) |
 
-Groups with topic C (Prac 08, taught in Week 9) present in Week 11.
+Groups with topics A and B present in Week 7; groups with topic C (Prac 05, Weeks 6–7) present in Week 8.
 
-## 4. AT2 — Monitoring disturbance in the Daly (group presentation, 20 %)
+## 4. AT2 — Vegetation and land cover in the Daly (group presentation, 20 %)
 
-**ULOs 2, 4, 5 · Groups of 2–3 · 30 minutes per group (20 minutes presenting, 10 minutes questions) · Your group's slot in the lab on Wed 29 Sep (Week 10) or Wed 6 Oct 2027 (Week 11), in a separate room, to one examiner · Slides (PowerPoint) and contribution statement submitted in Learnline by Fri 8 Oct 2027, 11:59 pm**
+**ULOs 2, 4, 5 · Groups of 2–3 · 30 minutes per group (20 minutes presenting, 10 minutes questions) · Your group's slot in the lab on Wed 8 Sep (Week 7) or Wed 15 Sep 2027 (Week 8), in a separate room, to one examiner · Slides (PowerPoint) and contribution statement submitted in Learnline by Fri 17 Sep 2027, 11:59 pm**
 
-**What it is.** Your group shows the catchment advisory group how one kind of disturbance differs across the group's tiles, and what land managers should do about it.
+**What it is.** Your group shows the catchment advisory group how your topic differs across the group's tiles, and what land managers should do about it.
 
 **Format:**
 
@@ -156,7 +156,7 @@ Groups with topic C (Prac 08, taught in Week 9) present in Week 11.
 
 Outside your slot, you take part in the lab as usual.
 
-**Submit in Learnline by Fri 8 Oct 2027, 11:59 pm** (one submission per group): the slides you presented, and a one-page **contribution statement**, signed by every member, saying who did what.
+**Submit in Learnline by Fri 17 Sep 2027, 11:59 pm** (one submission per group): the slides you presented, and a one-page **contribution statement**, signed by every member, saying who did what.
 
 **Marks.** Criteria G1–G4 (80 % of AT2) give one shared mark for the group. Criterion I1 (20 %) is marked for each member on their own answers. If the contribution statement or the examiner shows that a member did not contribute, staff may adjust that member's shared mark after discussing it with the group. A member absent with an approved reason presents their part and answers questions to the examiner within one week.
 
@@ -212,9 +212,9 @@ Outside your slot, you take part in the lab as usual.
 | P | Partly accurate answers |
 | F | Cannot answer for your own part |
 
-## 5. AT3 — Monitoring disturbance in your tile (individual report, 20 %)
+## 5. AT3 — Vegetation and land cover in your tile (individual report, 20 %)
 
-**ULOs 2, 3, 5 · Individual · 1500 words maximum · Word document · Due Fri 8 Oct 2027, 11:59 pm (Week 11), the same day as the AT2 slides · Submit in Learnline**
+**ULOs 2, 3, 5 · Individual · 1500 words maximum · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline**
 
 **What it is.** A short scientific report on your own part of the group project: your group's topic in your tile, with a comparison of two methods. It is your own work, even though the topic is shared with your group.
 
@@ -274,7 +274,7 @@ Figures, tables, captions, references and the appendix do not count towards the 
 | P | Unclear in places; figures lack labels; references incomplete |
 | F | Hard to follow; figures missing; unverifiable references; well over 1500 words |
 
-**Feedback** on AT2 and AT3 is returned by Fri 15 Oct 2027.
+**Feedback** on AT2 and AT3 is returned by Fri 1 Oct 2027, two weeks before the first AT4 orals.
 
 ## 6. AT4 — Your tile and the unit (individual oral examination, 50 %)
 
@@ -284,11 +284,13 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 **What to present** (up to 8 slides, all for your own tile):
 
-1. **Land cover and change:** your Random Forest land cover map with its accuracy, and your transition matrix (Pracs 04–05).
-2. **Your group topic in your tile:** your AT3 results, improved with the AT2 and AT3 feedback.
-3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to disturbance (clearing or fire, Pracs 06–07).
-4. **Radar or lidar:** at least one result from Sentinel-1 or GEDI (Prac 08, 10 or 11), and what it adds to the optical results.
+1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05), improved with your AT2 and AT3 feedback.
+2. **Clearing or fire:** clearing and regrowth over your clearing period (Prac 06), or the fire regime over your fire window (Prac 07).
+3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to clearing or fire.
+4. **Radar or lidar:** at least one result from Sentinel-1 (Prac 08) or GEDI (Prac 09), and what it adds to the optical results.
 5. **Recommendation:** your advice for land managers, and how far it can be relied on.
+
+You may also use the species distribution model (Prac 10) or an optional extension (E1–E3) as extra evidence.
 
 **Questions (5 minutes).** The examiner asks you to explain or justify one of your results or methods, to open your saved script and explain one step, and about the limitations of your work.
 
@@ -364,7 +366,7 @@ Figures, tables, captions, references and the appendix do not count towards the 
   - *Generative AI permitted:* debugging code, grammar, and explaining error messages.
   - *Generative AI not permitted:* generating analysis, interpretation, figures or references.
   - Every written submission (AT1, AT3) includes a GenAI declaration.
-- **Restricted data.** The crocodile survey data and floodplain shapefiles (Prac 09) come from Learnline only. Do not post them publicly; share your Earth Engine assets only with your markers.
+- **Restricted data.** The crocodile survey data and floodplain shapefiles (Extension E1) come from Learnline only. Do not post them publicly; share your Earth Engine assets only with your markers.
 - **Earth Engine quota.** Plan heavy runs early in a month (see [Datasets and troubleshooting](../reference/datasets-and-troubleshooting.md#earth-engine-compute-quota-free-projects)); the quota resets at the start of each month.
 - **Extensions and special consideration** follow CDU policy; apply through Learnline before the due date.
 

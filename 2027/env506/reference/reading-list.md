@@ -152,9 +152,9 @@ Page: [prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-
 - Giri, C., Ochieng, E., Tieszen, L. L., Zhu, Z., Singh, A., Loveland, T., Masek, J., & Duke, N. (2011). Status and distribution of mangrove forests of the world using earth observation satellite data. *Global Ecology and Biogeography, 20*(1), 154–159. https://doi.org/10.1111/j.1466-8238.2010.00584.x
 - Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*. Zenodo. https://doi.org/10.5281/zenodo.7254221
 
-## Prac 09: Crocodile biomass modelling with SAR floodplain inundation
+## Extension E1: Crocodile biomass modelling with SAR floodplain inundation
 
-Page: [prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md)
+Page: [pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md](../pracs/pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md)
 
 - UN-SPIDER. *Recommended Practice: Flood mapping and damage assessment using Sentinel-1 SAR data in Google Earth Engine*. https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step
 - Flores-Anderson, A. I., Herndon, K. E., Thapa, R. B., & Cherrington, E. (Eds.). (2019). *The SAR handbook*. NASA SERVIR. https://doi.org/10.25966/nr2c-s697
@@ -166,9 +166,9 @@ Page: [prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md](../
 - Twele, A., Cao, W., Plank, S., & Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. *International Journal of Remote Sensing, 37*(13), 2990–3004. https://doi.org/10.1080/01431161.2016.1192304
 - Bolker, B. M., Brooks, M. E., Clark, C. J., et al. (2009). Generalized linear mixed models: A practical guide for ecology and evolution. *Trends in Ecology & Evolution, 24*(3), 127–135. https://doi.org/10.1016/j.tree.2008.10.008
 
-## Prac 10: Urban sprawl detection with Sentinel-1
+## Extension E2: Urban sprawl detection with Sentinel-1
 
-Page: [prac10-urban-sprawl-detection-with-sentinel-1.md](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md)
+Page: [pracE2-urban-sprawl-detection-with-sentinel-1.md](../pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md)
 
 - Liu, X., et al. (2010). A new landscape index for quantifying urban expansion using multi-temporal remotely sensed data. *Landscape Ecology, 25*, 671–682. https://doi.org/10.1007/s10980-010-9454-5
 - Ban, Y., Jacob, A., & Gamba, P. (2015). Spaceborne SAR data for global urban mapping at 30 m resolution using a robust urban extractor. *ISPRS Journal of Photogrammetry and Remote Sensing, 103*, 28–37. https://doi.org/10.1016/j.isprsjprs.2014.08.004
@@ -177,9 +177,9 @@ Page: [prac10-urban-sprawl-detection-with-sentinel-1.md](../pracs/prac10-urban-s
 - Mullissa, A., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. *Remote Sensing, 13*(10), 1954. https://doi.org/10.3390/rs13101954
 - Pontius, R. G., & Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
 
-## Prac 11: Lidar: GEDI canopy structure and optical–SAR–lidar fusion
+## Prac 09: Lidar: GEDI canopy structure and optical–SAR–lidar fusion
 
-Page: [prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md)
+Page: [prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md](../pracs/prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md)
 
 - Dubayah, R., et al. (2020). The Global Ecosystem Dynamics Investigation: High-resolution laser ranging of the Earth's forests and topography. *Science of Remote Sensing, 1*, 100002. https://doi.org/10.1016/j.srs.2020.100002
 - Potapov, P., et al. (2021). Mapping global forest canopy height through integration of GEDI and Landsat data. *Remote Sensing of Environment, 253*, 112165. https://doi.org/10.1016/j.rse.2020.112165
@@ -191,9 +191,9 @@ Page: [prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md](../pr
 - Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881
 - Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*. Zenodo. https://doi.org/10.5281/zenodo.7254221
 
-## Prac 12: Species distribution modelling: Gouldian finch
+## Prac 10: Species distribution modelling: Gouldian finch
 
-Page: [prac12-species-distribution-modelling-gouldian-finch.md](../pracs/prac12-species-distribution-modelling-gouldian-finch.md)
+Page: [prac10-species-distribution-modelling-gouldian-finch.md](../pracs/prac10-species-distribution-modelling-gouldian-finch.md)
 
 - Crego, R. D., Stabach, J. A., & Connette, G. (2022). Implementation of species distribution models in Google Earth Engine. *Diversity and Distributions, 28*(5), 904–916. https://doi.org/10.1111/ddi.13491
 - Valavi, R., Guillera-Arroita, G., Lahoz-Monfort, J. J., & Elith, J. (2022). Predictive performance of presence-only species distribution models: A benchmark study with reproducible code. *Ecological Monographs, 92*(1), e01486. https://doi.org/10.1002/ecm.1486
@@ -207,9 +207,9 @@ Page: [prac12-species-distribution-modelling-gouldian-finch.md](../pracs/prac12-
 - Phillips, S. J., Dudík, M., Elith, J., et al. (2009). Sample selection bias and presence-only distribution models: Implications for background and pseudo-absence data. *Ecological Applications, 19*(1), 181–197. https://doi.org/10.1890/07-2153.1
 - Fielding, A. H., & Bell, J. F. (1997). A review of methods for the assessment of prediction errors in conservation presence/absence models. *Environmental Conservation, 24*(1), 38–49. https://doi.org/10.1017/S0376892997000088
 
-## Prac 13: Geospatial foundation models: validating AlphaEarth
+## Extension E3: Geospatial foundation models: validating AlphaEarth
 
-Page: [prac13-geospatial-foundation-models-validating-alphaearth.md](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md)
+Page: [pracE3-geospatial-foundation-models-validating-alphaearth.md](../pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md)
 
 - Brown, C. F., Kazmierski, M. R., Pasquarella, V. J., et al. (2025). AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data. *arXiv:2507.22291*. https://doi.org/10.48550/arXiv.2507.22291
 - Google Earth Engine (2025). *Introduction to the Satellite Embedding dataset* (tutorial). https://developers.google.com/earth-engine/tutorials/community/satellite-embedding-01-introduction

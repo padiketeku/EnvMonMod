@@ -1,14 +1,14 @@
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 12](prac12-species-distribution-modelling-gouldian-finch.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E2](pracE2-urban-sprawl-detection-with-sentinel-1.md)
 
-# Prac 13: Geospatial foundation models: validating AlphaEarth
+# Extension E3: Geospatial foundation models: validating AlphaEarth
 
-**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js) · **ULOs:** 2, 3, 4
+**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js) · **ULOs:** 2, 3, 4
 
-**Also available in:** Python [`prac13_alphaearth_foundation_model.py`](../alternatives/python/prac13_alphaearth_foundation_model.py) · R [`prac13_alphaearth_foundation_model.R`](../alternatives/r/prac13_alphaearth_foundation_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
+**Also available in:** Python [`pracE3_alphaearth_foundation_model.py`](../alternatives/python/pracE3_alphaearth_foundation_model.py) · R [`pracE3_alphaearth_foundation_model.R`](../alternatives/r/pracE3_alphaearth_foundation_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Judge a geospatial foundation model against the methods you now know: spectral classification (Prac 04), change detection (Pracs 05–06), urban SAR mapping (Prac 10) and habitat modelling (Prac 12).
+**Purpose.** Judge a geospatial foundation model against the methods you now know: spectral classification (Prac 04), change detection (Pracs 05–06), urban SAR mapping (Extension E2) and habitat modelling (Prac 10).
 
-> **Before you start.** Open [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
+> **Before you start.** Open [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
 
 > **Read first (about 15 min).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
@@ -58,7 +58,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 **Known limitation.** The labels and the cluster check use ESA WorldCover v200, which is a single 2021 map. It is used whatever `YEAR_A` and `YEAR_B` are, so where land cover changed between 2021 and `YEAR_B` the reference itself is out of date. Say so when you report accuracies.
 
-**Activity 13.1 – Validate AlphaEarth in the teaching example.**
+**Activity E3.1 – Validate AlphaEarth in the teaching example.**
 
 Map and Console labels start with the step number below (`1:` … `5:`), and each script section names its step.
 
@@ -72,9 +72,9 @@ Map and Console labels start with the step number below (`1:` … `5:`), and eac
    - Check: pixels at the reference point itself are bright (close to 1) in `4: Similarity to reference point`, because the reference vector is the average of those pixels.
 5. **Change detection.** Turn on `5: Embedding similarity 2018 vs 2024` and `5: Changed (dot < 0.7)`. Read `5: New built-up 2018→2024 (DW), ha, split by embedding change flag (1 = detected)` and `5: AREA (ha)`. Open `groups`: record the `sum` (ha) of the group with `embedding_changed` = 1 (new built-up land the embedding detected) and of the group with `embedding_changed` = 0 (missed), and the fraction detected = detected ÷ (detected + missed). The comparison is with Dynamic World new built-up land only.
    - Check: detected + missed is smaller than `5: AREA (ha)`.
-6. Start `Prac13_learning_curve_example` and `Prac13_embedding_change_example` in the **Tasks** tab if you want the files.
+6. Start `PracE3_learning_curve_example` and `PracE3_embedding_change_example` in the **Tasks** tab if you want the files.
 
-**Activity 13.2 – Validate against your own points (the group poster is an optional group exercise, not scheduled in 2027).** The accuracies in Activity 13.1 step 3 are measured against WorldCover, the same map the training labels came from. Your group checks the few-shot map against points you digitise yourselves.
+**Activity E3.2 – Validate against your own points (the group poster is an optional group exercise, not scheduled in 2027).** The accuracies in Activity E3.1 step 3 are measured against WorldCover, the same map the training labels came from. Your group checks the few-shot map against points you digitise yourselves.
 
 1. On the satellite basemap, hover over **Geometry Imports** (top left of the map) and click **+ new layer**. Choose the point tool (the placemark icon) and click about 20 points of one class inside the red `AREA outline`, on places where you are confident of the land cover.
 2. Click the settings (gear) icon next to the layer. Import it as a **FeatureCollection** (properties can only be added to a Feature or FeatureCollection import), add a property in the same dialog named `class` and give it the class number as a number: 0 trees/mangrove, 1 grass/shrub/wetland, 2 cropland, 3 built, 4 bare, 5 water. Rename the layer, e.g. `pts_trees`, and click **OK**.
@@ -84,17 +84,17 @@ Map and Console labels start with the step number below (`1:` … `5:`), and eac
    - Check: `4b: Your validation points per class` shows about 20 per class; `4b: Points with a map value (points outside AREA or on masked pixels are dropped)` equals the total number of points you drew, unless some are outside `AREA outline`; the error matrix entries add up to that number.
    - If you see `USE_MY_POINTS is true but MY_POINT_LAYERS is empty`, add your layer names to `MY_POINT_LAYERS`. The script runs normally with `USE_MY_POINTS = false`.
 
-**Activity 13.3 – Your tile** (assessment work: can be finished after class).
+**Activity E3.3 – Your tile** (assessment work: can be finished after class).
 
 1. Set `USE_MY_TILE = true` and click **Run**. Check that `Running on` shows your tile ID (the same as in prac00) and that `Years: YEAR_A (baseline), YEAR_B (later)` shows your AlphaEarth years (the same as in prac00).
-2. Repeat step 2 (clusters, with the class key) and step 5 (change detection) of Activity 13.1 for your tile, and record every number. The layer and Console names now contain your years.
+2. Repeat step 2 (clusters, with the class key) and step 5 (change detection) of Activity E3.1 for your tile, and record every number. The layer and Console names now contain your years.
    - Check: `5: AREA (ha)` is about 40,000 ha (a 20 km tile is 400 km²), and `3: Sentinel-2 scenes in the May–Sep … composite (must be > 0)` is above 0.
    - In a 20 km tile some classes may be rare or absent, so the learning curve can be based on few test points per class.
-3. Compare the change map with your Prac 05 transition matrix or Prac 06 clearing patches, and note where they agree and disagree. The exports are now `Prac13_learning_curve_mytile` and `Prac13_embedding_change_mytile`.
+3. Compare the change map with your Prac 05 transition matrix or Prac 06 clearing patches, and note where they agree and disagree. The exports are now `PracE3_learning_curve_mytile` and `PracE3_embedding_change_mytile`.
 
-> **Reading link (notes 3.2 and 1.1).** The few-shot and similarity steps (Activity 13.1, steps 3–4) test what Foody calls the promise of artificial intelligence. The learning curves show how accurate the embeddings are; Randin et al.'s process-based predictors remind you to ask what an embedding axis means.
+> **Reading link (notes 3.2 and 1.1).** The few-shot and similarity steps (Activity E3.1, steps 3–4) test what Foody calls the promise of artificial intelligence. The learning curves show how accurate the embeddings are; Randin et al.'s process-based predictors remind you to ask what an embedding axis means.
 
-**Key code** (copied from [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js), sections `RUN ON` and `6 Change detection: dot product between years (activity step 5)`; run the full script for the complete workflow):
+**Key code** (copied from [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js), sections `RUN ON` and `6 Change detection: dot product between years (activity step 5)`; run the full script for the complete workflow):
 
 ```javascript
 var YEAR_A = USE_MY_TILE ? MY_ALPHA_PAIR[0] : TEACH_YEAR_A;
@@ -117,7 +117,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 **Extension (ENV506)**
 
-1. Re-validate the few-shot map with independent points (Activity 13.2), and explain the difference from the WorldCover-based estimate.
+1. Re-validate the few-shot map with independent points (Activity E3.2), and explain the difference from the WorldCover-based estimate.
 2. In your Daly tile, compute omission and commission errors of embedding change against your Prac 06 clearing patches.
 3. Write a 300-word position statement on when an NT regulator should accept embedding-based evidence.
 
@@ -145,14 +145,14 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac13_alphaearth_foundation_model.js</strong> (306 lines)</summary>
+<summary><strong>pracE3_alphaearth_foundation_model.js</strong> (306 lines)</summary>
 
 ```javascript
-/**** Prac 13 — Validating a geospatial foundation model: AlphaEarth satellite embeddings (NT)
+/**** Extension E3 — Validating a geospatial foundation model: AlphaEarth satellite embeddings (NT)
  * Dataset: GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL — 64-band (A00–A63) unit-length embeddings, 10 m, annual 2017–2024,
  * produced by the AlphaEarth Foundations model from optical, SAR, lidar, climate and other inputs
  * (Brown et al. 2025, arXiv:2507.22291).
- * Steps of Activity 13.1: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
+ * Steps of Activity E3.1: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
  * (4) similarity search, (5) change detection — each VALIDATED against independent references.
  * Run entirely in the GEE Code Editor.
  *
@@ -190,8 +190,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World 'built' probability, 10 m, May–Oct of YEAR_A and YEAR_B (change check).
  *
- * LINKS: pracs/prac13-geospatial-foundation-models-validating-alphaearth.md
- *   Feeds Prac 13 (optional extension; extra evidence for AT4).
+ * LINKS: pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md
+ *   Feeds Extension E3 (optional extension; extra evidence for AT4).
  *
  * KEY GEE IDEAS:
  *   - Image band maths across all 64 bands (multiply then reduce('sum') = dot product per pixel).
@@ -222,14 +222,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -373,7 +373,7 @@ Map.addLayer(fewShot, {min: 0, max: 5, palette: ['#006400', '#ffbb22', '#f096ff'
 // ---------- 4b Validation against YOUR OWN points (group poster / EXT; optional) ----------
 // The accuracies above are measured against WorldCover, which is also where the training labels came from. Here you
 // test the few-shot map ('3: Few-shot map (25 labels/class, embeddings)') against points your group digitised.
-// How to make the points (see the prac page, Activity 13.2): with the Map's point tool draw about 20 points per
+// How to make the points (see the prac page, Activity E3.2): with the Map's point tool draw about 20 points per
 // class in AREA, one geometry layer per class. For each layer: settings (gear) → import as FeatureCollection →
 // add a property named class with the class number (0 trees/mangrove, 1 grass/shrub/wetland, 2 cropland,
 // 3 built, 4 bare, 5 water) → rename the layer (e.g. pts_trees). Then list the layer names in MY_POINT_LAYERS.
@@ -442,11 +442,11 @@ print('5: AREA (ha)', AREA.area(10).divide(1e4));
 // crs 'EPSG:3577' = GDA94 / Australian Albers (metres, valid for the whole NT); scale: 10 m = embedding resolution.
 // Task names end in _example (teaching area) or _mytile (your tile).
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';
-Export.table.toDrive({collection: curve, description: 'Prac13_learning_curve_' + RUN_TAG, folder: 'GEE_NT'});
-Export.image.toDrive({image: change.float(), description: 'Prac13_embedding_change_' + RUN_TAG, folder: 'GEE_NT', region: AREA,
+Export.table.toDrive({collection: curve, description: 'PracE3_learning_curve_' + RUN_TAG, folder: 'GEE_NT'});
+Export.image.toDrive({image: change.float(), description: 'PracE3_embedding_change_' + RUN_TAG, folder: 'GEE_NT', region: AREA,
   scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 
-// Q: Compare the embedding classifier with your Prac 04 Random Forest map and your Prac 12 habitat predictors: what is gained and lost?
+// Q: Compare the embedding classifier with your Prac 04 Random Forest map and your Prac 10 habitat predictors: what is gained and lost?
 // Q: How do the k-means clusters correspond to WorldCover classes? Which classes split or merge?
 // Q: At 5–10 labels per class, which approach wins: embeddings + kNN or Sentinel-2 + RF? At 100? Why?
 // Q: What fraction of new built-up land (DW) is flagged by the embedding change map? What else does it flag (fire, clearing, wet/dry year)?
@@ -460,4 +460,4 @@ Export.image.toDrive({image: change.float(), description: 'Prac13_embedding_chan
 
 ---
 
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 12](prac12-species-distribution-modelling-gouldian-finch.md)
+[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Extension E2](pracE2-urban-sprawl-detection-with-sentinel-1.md)

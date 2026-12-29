@@ -1,5 +1,5 @@
-# Prac 09 (R / rgee): floodplain inundation vs crocodile biomass across NT tidal rivers (2009–2022)
-# Optional R version of prac09_crocodile_biomass.js. You provide (from Learnline; restricted, do not share or post publicly)
+# Extension E1 (R / rgee): floodplain inundation vs crocodile biomass across NT tidal rivers (2009–2022)
+# Optional R version of pracE1_crocodile_biomass.js. You provide (from Learnline; restricted, do not share or post publicly)
 # croc-biomass-data.csv and flooded_areas_shapefiles.zip (floodplain polygons for the six river systems). Method adapted from UN-SPIDER; Tim Palmer;
 # crocodile data supplied by Cameron Baker. R extras: river fixed effects and lme4 mixed models.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
@@ -28,7 +28,7 @@ flood_map <- function(before, after, drop_db = 3) {
 area_ha <- function(mask, region, scale) ee$Image$pixelArea()$divide(1e4)$updateMask(mask)$
   reduceRegion(ee$Reducer$sum(), region, scale, maxPixels = 1e11, tileScale = 8L)$getNumber("area")
 
-# Part A: Adelaide River, as in prac09_crocodile_biomass.js: dry-season baseline Sep-Oct (Y-1, median)
+# Part A: Adelaide River, as in pracE1_crocodile_biomass.js: dry-season baseline Sep-Oct (Y-1, median)
 # vs wet season Feb-Mar (Y, darkest = minimum). Y = 2019 is a survey year.
 PART_A_YEAR <- 2019
 aoiA <- ZONES[["Adelaide"]]
@@ -57,7 +57,7 @@ metrics <- function(river, year) {
 }
 met <- do.call(dplyr::bind_rows, lapply(seq_len(nrow(croc)), function(i)
   cbind(croc[i, c("River", "Year")], metrics(croc$River[i], croc$Year[i]))))
-tab <- merge(croc, met, by = c("River", "Year")); write.csv(tab, "prac09_croc_floodplain_table.csv", row.names = FALSE)
+tab <- merge(croc, met, by = c("River", "Year")); write.csv(tab, "pracE1_croc_floodplain_table.csv", row.names = FALSE)
 
 d <- subset(tab, !is.na(jrc_seasonal_ha)); d$flood_kha <- d$jrc_seasonal_ha / 1000
 print(summary(lm(Biomass_km ~ flood_kha, d)))                 # pooled

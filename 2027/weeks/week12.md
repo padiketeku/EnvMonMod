@@ -31,7 +31,7 @@
 
 **After Week 12:**
 
-- Make-ups (approved reasons only) by Fri 29 Oct. Optional extensions for after the unit: [Prac 09](../pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md), [Prac 10](../pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) and [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md).
+- Make-ups (approved reasons only) by Fri 29 Oct. Optional extensions for after the unit: [Extension E1](../pracs/pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md), [Extension E2](../pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md) and [Extension E3](../pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md).
 
 ---
 

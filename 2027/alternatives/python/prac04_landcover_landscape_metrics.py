@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Prac 04 (Python): land cover classification (RF, CART, SVM) and landscape metrics
+# # Prac 04 (Python): land cover classification (RF, SVM) and landscape metrics
 # Optional Python version of `prac04a_landcover_classification.js` and `prac04b_landscape_metrics.js`. Python lets you finish the accuracy statistics
 # locally with scikit-learn (`pip install scikit-learn`).
 
@@ -33,7 +33,6 @@ train, test = samples.filter(ee.Filter.lt("r", 0.7)), samples.filter(ee.Filter.g
 
 # %% Train three classifiers (standardise for SVM)
 rf = ee.Classifier.smileRandomForest(numberOfTrees=200, seed=1).train(train, "class", bands)
-cart = ee.Classifier.smileCart(minLeafPopulation=5).train(train, "class", bands)
 mu = X.reduceRegion(ee.Reducer.mean(), aoi, 100, maxPixels=1e10)
 sd = X.reduceRegion(ee.Reducer.stdDev(), aoi, 100, maxPixels=1e10)
 Xz = X.subtract(ee.Image.constant(mu.values(bands)).rename(bands)).divide(ee.Image.constant(sd.values(bands)).rename(bands))
@@ -41,7 +40,7 @@ sz = Xz.addBands(labels).sampleRegions(collection=samples.select(["class", "r"])
 svm = ee.Classifier.libsvm(kernelType="RBF", gamma=0.05, cost=10).train(sz.filter(ee.Filter.lt("r", 0.7)), "class", bands)
 
 # %% Accuracy with scikit-learn
-for name, clf, ts in [("RF", rf, test), ("CART", cart, test), ("SVM", svm, sz.filter(ee.Filter.gte("r", 0.7)))]:
+for name, clf, ts in [("RF", rf, test), ("SVM", svm, sz.filter(ee.Filter.gte("r", 0.7)))]:
     df = nt.fc_to_df(ts.classify(clf).select(["class", "classification"]))
     print(f"\n=== {name} ===")
     # labels= keeps the report valid when a class has no test points in this area

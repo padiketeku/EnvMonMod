@@ -117,7 +117,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 **Activity 1.0 – Your study tile (`prac00`). Do this in the Week 2 lab, after the Week 2 lecture.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
 
 1. Open [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), save it in your Owner repository, set `STUDENT_NUMBER` (section 0, the line marked `<-- EDIT HERE`) and click **Run**.
-2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `Change-detection years (Prac 05): YEAR_A, YEAR_B`, `Focus year (Pracs 02–03)`, `Clearing period (Prac 06)`, `Fire window (Prac 07)` and the four lines for the Prac 09, 10, 12 and 13 settings (`Species (Prac 12)`, `AlphaEarth years (Prac 13)`, `Focal river system (Prac 09)`, `Urban site and years (Prac 10)`).
+2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `Change-detection years (Prac 05): YEAR_A, YEAR_B`, `Focus year (Pracs 02–03)`, `Clearing period (Prac 06)`, `Fire window (Prac 07)` and the four lines for the Prac 10 and Extension E1–E3 settings (`Species (Prac 10)`, `AlphaEarth years (Extension E3)`, `Focal river system (Extension E1)`, `Urban site and years (Extension E2)`).
 3. On the map, find the red layer `'MY TILE'` inside the blue `'Daly catchment (HydroATLAS level 5)'` outline.
 4. **Data coverage (section 5 of `prac00`).** In the Layers list turn on `'S2 orbit 131 tiles'` (orange), `'S2 orbit 31 tiles'` (purple) and `'L8 tiles'` (yellow). Record whether your red tile lies where two Sentinel-2 (or two Landsat) tile outlines overlap: overlapping tiles can repeat the same date, which matters when you count scenes or build composites later. Section 6 of the script describes an optional edit that repeats this for your tile only.
 5. **Check:** the TILE_ID has the form `DALY-` plus three digits, and every script from `prac01a` on prints the same TILE_ID after `MY ALLOCATION — student` when you set the same `STUDENT_NUMBER`.
@@ -252,7 +252,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * WHAT YOU WILL SEE:
  *   Map: the Daly catchment outline (blue), the 20 km tile grid (grey, off by default) and MY TILE (red).
- *   Console: number of tiles, your tile index and TILE_ID, your change-detection years, focus year, clearing period and fire window, and your Prac 09, 10, 12 and 13 settings,
+ *   Console: number of tiles, your tile index and TILE_ID, your change-detection years, focus year, clearing period and fire window, and your Prac 10 and Extension E1–E3 settings,
  *   an allocation code for the staff master sheet, and your tile's corner coordinates.
  *
  * DATA:
@@ -346,16 +346,16 @@ var changeYearB = changeYearA.add(changeGap);                                   
 // If you change a list here, change it identically in tools/allocation_block.js and run tools/sync_allocation.py.
 var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5-year clearing period (2019–2023 or 2020–2024)
 var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
-var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09 river system
+var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1 river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
-// Prac 10: urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
+// Extension E2: urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
 var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29));
-// Prac 12 species: staff check Atlas of Living Australia record counts (and coordinate generalisation of
+// Prac 10 species: staff check Atlas of Living Australia record counts (and coordinate generalisation of
 // sensitive species) before the cohort starts, and edit this list if needed.
 var species = pick(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
                     'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
                     'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);
-var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // Prac 13 year pair
+var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // Extension E3 year pair
 
 // ---------- 3 Print (copy these into your results log) ----------
 // print() sends each value to the Console. The values are worked out on Google's servers, so they may take
@@ -367,10 +367,10 @@ print('Change-detection years (Prac 05): YEAR_A, YEAR_B', changeYearA, changeYea
 print('Focus year (Pracs 02–03)', focusYear);
 print('Clearing period (Prac 06)', clearingStart, '→', clearingStart.add(4));   // 5 years, inclusive
 print('Fire window (Prac 07)', fireStart, '→', fireStart.add(9));   // 10 years, inclusive
-print('Species (Prac 12)', species);
-print('AlphaEarth years (Prac 13)', alphaPair);
-print('Focal river system (Prac 09)', crocRiver);
-print('Urban site and years (Prac 10)', urbanSite, urbanPair);
+print('Species (Prac 10)', species);
+print('AlphaEarth years (Extension E3)', alphaPair);
+print('Focal river system (Extension E1)', crocRiver);
+print('Urban site and years (Extension E2)', urbanSite, urbanPair);
 // TILE_ID is your tile index written with 3 digits, e.g. tile 7 → "DALY-007".
 // Your AT2/AT3 group and AT2 slot (posted by Fri 3 Sep) and your AT4 slot (booked by Fri 1 Oct) are in Learnline.
 print('AT2/AT3 group and AT4 slot', 'see Learnline (groups by Fri 3 Sep; AT4 booking by Fri 1 Oct)');
@@ -575,14 +575,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -766,14 +766,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -1034,14 +1034,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();

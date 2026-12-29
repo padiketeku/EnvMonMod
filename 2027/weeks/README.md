@@ -15,11 +15,11 @@ Classes run on **Wednesdays, 9:00 am – 1:00 pm Darwin time (ACST)**: a 1-hour 
 | [Week 5](week05.md) | Wed 18 Aug | Land cover and landscape pattern |  |
 | Break | (Wed 25 Aug) | Semester break (23–27 Aug): no classes |  |
 | [Week 6](week06.md) | Wed 1 Sep | Change detection |  |
-| [Week 7](week07.md) | Wed 8 Sep | Disturbance history and land clearing |  |
-| [Week 8](week08.md) | Wed 15 Sep | Fire regime |  |
+| [Week 7](week07.md) | Wed 8 Sep | Disturbance history and land clearing | AT2 group presentations (topics A and B) |
+| [Week 8](week08.md) | Wed 15 Sep | Fire regime | AT2 group presentations (topic C); AT2 slides and AT3 report due Fri 17 Sep |
 | [Week 9](week09.md) | Wed 22 Sep | SAR: water, floods, wetlands and mangroves |  |
-| [Week 10](week10.md) | Wed 29 Sep | Canopy structure: lidar and sensor fusion | Guest lecture (9:00 am); AT2 group presentations (first groups) |
-| [Week 11](week11.md) | Wed 6 Oct | Species distribution modelling, and preparing for AT4 | AT2 group presentations (remaining groups); AT2 slides and AT3 report due Fri 8 Oct; last teaching week |
+| [Week 10](week10.md) | Wed 29 Sep | Canopy structure: lidar and sensor fusion | Guest lecture (9:00 am) |
+| [Week 11](week11.md) | Wed 6 Oct | Species distribution modelling, and preparing for AT4 | Last teaching week |
 | [Week 12](week12.md) | Wed 13 Oct | AT4 oral examinations | AT4 oral examinations (no teaching) |
 
 ENV506: the remaining AT4 oral examinations are on **Wed 20 Oct 2027** (Week 13, no teaching; CDU exam period). Details: [assessments](../assessments/README.md).

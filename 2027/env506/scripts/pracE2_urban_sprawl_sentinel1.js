@@ -1,127 +1,4 @@
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 09](prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) · [Prac 11 →](prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md)
-
-# Prac 10: Urban sprawl detection with Sentinel-1
-
-**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`prac10_urban_sprawl_sentinel1.js`](../scripts/prac10_urban_sprawl_sentinel1.js) · **ULOs:** 1, 2, 3, 4
-
-> **Before you start.**
->
-> 1. Open the script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
-> 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history is assessment evidence).
-> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number.
-> 4. The script has a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). In this prac "my tile" means your **urban site and years** (`MY_URBAN_SITE` and `MY_URBAN_PAIR`). Leave it `false` for the class example (Darwin–Palmerston, 2016 → 2024); set it to `true` for your own site and years.
-
-**Also available in:** Python [`prac10_urban_sprawl_sentinel1.py`](../alternatives/python/prac10_urban_sprawl_sentinel1.py) · R [`prac10_urban_sprawl_sentinel1.R`](../alternatives/r/prac10_urban_sprawl_sentinel1.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
-
-**Purpose.** Map urban expansion with Sentinel-1: a **log-ratio** change warm-up, then an annual built-up time series, growth rates, expansion types and validation against independent products.
-
-## 1. Concept notes
-
-**Urban landscapes.** Urban expansion converts savanna, woodland and wetland into built surfaces. It fragments habitat (Prac 04), raises land surface temperature (Prac 03) and changes runoff. Greater Darwin has grown outward to Palmerston, the eastern suburbs and the rural Litchfield area. Planners need to know how much land has been converted, where, and in what form.
-
-**Why SAR for urban areas?** Walls and the ground form corner reflectors, so buildings produce strong **double-bounce** returns (Prac 08). Built-up areas are therefore **bright and temporally stable** in SAR, and Sentinel-1 sees through wet-season cloud.
-
-| Surface | Typical VV (dB) | Temporal stability |
-| --- | --- | --- |
-| Open water | < −18 | Stable (dark) |
-| Bare soil, grass | −15 to −10 | Varies with moisture |
-| Woodland | −10 to −7 | Moderate |
-| Built-up | > −8, often near 0 | High |
-
-**Log ratio.** Speckle is multiplicative, so change between two SAR dates is measured as a ratio. Following the Prac 08 rule, the ratio is computed from linear σ⁰ and shown in dB: LR = 10 log₁₀(σ⁰₂ / σ⁰₁). A +3 dB threshold is a linear ratio of 2.0. Large positive values mark new bright (built) surfaces.
-
-**Error sources.**
-
-- **Commission:** rock outcrops, metal-roofed sheds, slopes facing the sensor, mangrove edges.
-- **Omission:** low-density housing under trees, and buildings oriented away from the look direction.
-
-Use one orbit pass and dry-season composites to reduce both.
-
-**Landscape Expansion Index (LEI).** For each new urban patch, the LEI is the share of a buffer around it that was already urban (Liu et al., 2010): infilling (> 50 %), edge-expansion (0–50 %), or outlying/leapfrog (0 %). Leapfrog growth is the signature of sprawl. The script uses a pixel version: the share of old urban land within 100 m of each new urban pixel.
-
-```math
-\text{Annual growth rate}=\frac{\ln(A_{t_2}/A_{t_1})}{t_2-t_1}\times 100\%
-```
-
-**Years and sites in the script.** `YEAR_A` and `YEAR_B` are the first and last years: 2016 and 2024 in the class example, your `MY_URBAN_PAIR` with `USE_MY_TILE = true`. The study years `YEARS` are every second year from `YEAR_A`, plus `YEAR_B` and 2020 (the validation year: GHSL, the Global Human Settlement Layer, is published for 5-yearly epochs, and the script uses the 2020 epoch). The site rectangles are in `SITES` (section `1 Study area and years`); Katherine, Alice Springs and Nhulunbuy are drawn around **approximate** town centres.
-
-### Why these methods
-
-Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
-
-| Step | Method used here | Why this method | Main alternative | Reference |
-|---|---|---|---|---|
-| Built-up detection | Sentinel-1 VV dry-season median above a threshold (−8 dB) plus a majority filter | Buildings give strong double-bounce returns; a median and majority filter suppress speckle | Optical indices (NDBI), which confuse bare soil | Ban et al. (2015) |
-| Change between years | Log-ratio of VV backscatter, one orbit | Ratios cancel multiplicative speckle and calibration effects | Image difference | Bazi et al. (2005) |
-| SAR preparation | Analysis-ready GRD, same orbit and season every year | Keeps geometry and moisture comparable | Mixed orbits | Mullissa et al. (2021) |
-| Validation | Agreement with GHSL built-up (2020) on its 100 m grid | Independent global reference; agreement is measured at the coarser grid | Photo-interpreted points | Schiavina et al. (2023); Pontius & Millones (2011) |
-| Growth form | Infill, edge-expansion and outlying growth | Standard landscape index of urban expansion type | Area growth only | Liu et al. (2010) |
-
-**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
-## 2. Practical activities
-
-Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
-
-**Activity 10.1 – Log-ratio warm-up (15 min).**
-
-1. Leave `USE_MY_TILE = false` and click **Run**. **Check:** `Running on` shows `teaching example: Darwin–Palmerston`, and `Years: YEAR_A, YEAR_B, study years (YEARS)` shows 2016, 2024 and the list 2016, 2018, 2020, 2022, 2024. The map opens on the satellite basemap with the yellow `Study area outline`.
-2. Read `10.1: relative orbit used` and `10.1: dry-season scenes in that orbit, YEAR_A and YEAR_B (both must be above 0)`. **Record** the orbit and both counts. **Check:** both counts are above 0 (the ratio needs a median for each year). If a count is 0 (orbit `-1` means no `YEAR_B` scene at all), the 10.1 layers are empty: record this, continue with Activity 10.2, and tell your tutor.
-3. In the Layers list tick `10.1: VV log ratio YEAR_B / YEAR_A (shown in dB)` (off by default). Red = brighter in `YEAR_B`, blue = darker (ratio of dry-season medians from one relative orbit).
-4. Tick `10.1: Brightening > RATIO_T_DB (candidate new build)` (off by default; `RATIO_T_DB = 3` dB, a linear ratio of 2.0). Zoom in on red patches and compare them with the satellite basemap. **Record** two places where brightening is new housing and one where it is not.
-
-**Activity 10.2 – Annual built-up mapping.**
-
-1. Read `Descending S1 scenes per year` (one number per year in `YEARS`, in the same order). **Record** them and note the drop after Sentinel-1B failed in December 2021. **Check:** there are as many numbers as years in `YEARS`.
-2. The script builds, for each year, dry-season (May–Oct) VV/VH medians (linear σ⁰) and the temporal coefficient of variation of linear VV (`annualS1()`), then classifies built-up land with the thresholds `VV_T_DB`, `VH_T_DB` and `CV_T`, a water and slope mask, a majority filter and a minimum patch size (`builtUp()`). Once built, a pixel stays built in later years.
-3. Look at the chart `Built-up area from Sentinel-1 (km²)` and **record** the area for each year. **Check:** the bars never go down from one year to the next (the script enforces this).
-4. Read `Annual growth rate (%/yr)` and **record** it. **Check:** ln(last bar ÷ first bar) ÷ (`YEAR_B` − `YEAR_A`) × 100, worked out by hand from the chart, gives the same value.
-5. Look at `Built-up YEAR_A` (grey) and `New urban YEAR_A→YEAR_B: infill / edge / outlying` (orange infill, red edge, purple outlying). Read `New urban area by type (1 infill, 2 edge, 3 outlying), km²` and **record** the km² of each type (`type` 1, 2, 3; `sum` = km²). **Check:** the three types add up to about the last bar minus the first bar of the chart (new urban = built in `YEAR_B` but not in `YEAR_A`).
-6. Optional layers (off by default): `S1 YEAR_B (VV-VH-VV, dB)`, `Change composite: red = brighter in YEAR_B` and `GHSL built-up 2020 (validation)`.
-7. **Validation (2020).** Read the two lines that start `Agreement S1 2020 vs` (GHSL 2020 and Dynamic World 2020). Each lists `code` 0 (both say not built), 1 (reference only), 2 (Sentinel-1 only) and 3 (both say built) with its `sum` in km². **Record** them and the two `Overall agreement (%) S1 2020 vs` lines. **Worked formula:** overall agreement (%) = (km² of code 0 + km² of code 3) ÷ (km² of codes 0 + 1 + 2 + 3) × 100. **Check:** your hand calculation matches the printed percentage (to rounding). **Important:** agreement is computed on GHSL's 100 m grid (EPSG:3577), so Earth Engine also computes the Sentinel-1 map (majority filter and patch rule included) at 100 m. This is a defensible comparison with a 100 m product, but **not** a 10 m accuracy of the Sentinel-1 map. Codes 1 and 2 show omission and commission relative to each reference, which is not truth either.
-8. **Sensitivity.** Set `VV_T_DB` (section `3 Built-up classification`) to −6, then −10 dB, run each time and **record** the chart values and the growth rate. **Check:** the bars with −10 dB are not lower than with −6 dB (a lower threshold lets more pixels pass the VV test). Set it back to −8.
-9. **Your site and years (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. **Check:** `Running on` shows your `MY_URBAN_SITE`, and `Years: YEAR_A, YEAR_B, study years (YEARS)` shows your `MY_URBAN_PAIR` and the study years. **Check on the satellite basemap that the yellow `Study area outline` covers the town or suburbs**; if it does not, tell your tutor. Repeat steps 2–4 of 10.1 and steps 1–7 of 10.2 and record everything. In the **Tasks** tab click **RUN** next to `Prac10_urban_S1_mytile` (GeoTIFF: one `built_<year>` band per study year plus `expansion_type`, EPSG:3577, 10 m) and `Prac10_built_area_mytile` (CSV of km² per year).
-
-## 3. Challenge questions (knowledge check)
-
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for an optional extension.
-
-**Core**
-
-1. Why do buildings appear bright in SAR? Name two land covers that cause commission errors.
-2. Why does the log-ratio method suit SAR better than simple differencing of linear backscatter?
-3. Why use dry-season composites and a single orbit pass?
-4. Which parts of the study area grew most from `YEAR_A` to `YEAR_B`? Is growth mainly infill, edge-expansion or leapfrog?
-5. How sensitive is the built-up area to `VV_T_DB`?
-6. Why is agreement with GHSL assessed at 100 m, and what does that mean for how you report it?
-
-**Extension (ENV506)**
-
-1. Fuse Sentinel-1 with Sentinel-2 (NDVI, NDBI) in an RF classifier (the Prac 04 workflow), and quantify the accuracy gain over SAR alone.
-2. Test whether GLCM texture (`glcmTexture()` on integer-scaled VV) improves detection.
-3. Compare mapped growth with land-release areas in NT planning documents, and evaluate whether satellite monitoring could track compliance with a regional land use plan.
-
-## 4. Link to summative assessment
-
-- **Optional extension:** not required for any task. The Sentinel-1 change methods here (log ratio, annual built-up mapping) also work in your tile, for example as radar evidence in your AT4 oral.
-
-## 5. Reading
-
-- Liu, X., et al. (2010). A new landscape index for quantifying urban expansion using multi-temporal remotely sensed data. *Landscape Ecology, 25*, 671–682. https://doi.org/10.1007/s10980-010-9454-5
-- Ban, Y., Jacob, A., & Gamba, P. (2015). Spaceborne SAR data for global urban mapping at 30 m resolution using a robust urban extractor. *ISPRS Journal of Photogrammetry and Remote Sensing, 103*, 28–37. https://doi.org/10.1016/j.isprsjprs.2014.08.004
-- Bazi, Y., Bruzzone, L., & Melgani, F. (2005). An unsupervised approach based on the generalized Gaussian model to automatic change detection in multitemporal SAR images. *IEEE Transactions on Geoscience and Remote Sensing, 43*(4), 874–887. https://doi.org/10.1109/TGRS.2004.842441
-- Schiavina, M., et al. (2023). *GHSL Data Package 2023*. Publications Office of the European Union. https://doi.org/10.2760/098587
-- Mullissa, A., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. *Remote Sensing, 13*(10), 1954. https://doi.org/10.3390/rs13101954
-- Pontius, R. G., & Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
-
-## Full scripts
-
-Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
-
-<details>
-<summary><strong>prac10_urban_sprawl_sentinel1.js</strong> (307 lines)</summary>
-
-```javascript
-/**** Prac 10 — Urban sprawl detection with Sentinel-1 SAR
+/**** Extension E2 — Urban sprawl detection with Sentinel-1 SAR
  * Teaching example: Darwin–Palmerston (NT), 2016–2024. Your own site and years: set USE_MY_TILE = true.
  * Built-up surfaces give strong, stable radar returns (double-bounce from walls and ground, corner reflectors).
  * Method: annual dry-season VV/VH medians → built-up mask → new urban area → expansion type (LEI).
@@ -143,7 +20,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *       on/off in the Map's Layers list, and start the two exports in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map: Study area outline (yellow); VV log ratio YEAR_B / YEAR_A and brightening (10.1, off); S1 YEAR_B false colour
+ *   Map: Study area outline (yellow); VV log ratio YEAR_B / YEAR_A and brightening (E2.1, off); S1 YEAR_B false colour
  *   (off); change composite (off); Built-up YEAR_A (grey); New urban YEAR_A→YEAR_B coloured by type (orange infill,
  *   red edge, purple outlying); GHSL built-up 2020 (off).
  *   Console: site and years; scenes per year; relative orbit used and its scene counts; built-up area per year
@@ -157,8 +34,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - JRC/GHSL/P2023A/GHS_BUILT_S/2020 — GHSL built-up surface, 100 m, epoch 2020 (validation; epochs are 5-yearly).
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).
  *
- * LINKS: pracs/prac10-urban-sprawl-detection-with-sentinel-1.md
- *   Feeds Prac 10 (optional extension) and AT4 (radar).
+ * LINKS: pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md
+ *   Feeds Extension E2 (optional extension) and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.
@@ -189,14 +66,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -250,7 +127,7 @@ Map.setOptions('HYBRID');   // satellite basemap with place names
 Map.centerObject(AREA, 11);
 var areaKm2 = ee.Image.pixelArea().divide(1e6);   // pixel area in m² ÷ 1,000,000 = km²
 
-// ---------- SAR units convention (ENV306/506) ----------
+// ---------- SAR units convention (ENV506) ----------
 // COPERNICUS/S1_GRD_FLOAT stores backscatter (σ⁰) as LINEAR power (its twin, COPERNICUS/S1_GRD, stores the same
 // values in dB). So the data arrive in linear units: averages, medians of composites, ratios, filters, thresholds and
 // all statistics are computed in LINEAR power units; dB is used ONLY for display (map layers, chart axes).
@@ -284,7 +161,7 @@ function annualS1(year) {
   return med.addBands(cv).clip(AREA).set('year', year);
 }
 
-// ---------- Activity 10.1 warm-up: log-ratio change between two dates ----------
+// ---------- Activity E2.1 warm-up: log-ratio change between two dates ----------
 // Use ONE relative orbit so the look geometry is identical. The ratio is computed in linear units and shown in dB.
 // Take the relative orbit of the first YEAR_B dry-season scene, and keep only scenes from that orbit.
 // If YEAR_B has no dry-season scene, orbit is set to -1 (no such orbit): the counts below then print 0 instead of an error.
@@ -299,10 +176,10 @@ var ratio = vvB.divide(vvA).rename('ratio').clip(AREA);   // linear ratio σ⁰(
 var RATIO_T_DB = 3;                                                // +3 dB brightening ≈ linear ratio 2.0
 // RATIO_T_DB is a starting value — test others.
 // Display: blue = darker in YEAR_B, white = no change, red = brighter in YEAR_B (−6 to +6 dB).
-Map.addLayer(toDb(ratio), {min: -6, max: 6, palette: ['#2166ac', '#f7f7f7', '#b2182b']}, '10.1: VV log ratio YEAR_B / YEAR_A (shown in dB)', false);
-Map.addLayer(ratio.gt(dbToLin(RATIO_T_DB)).selfMask(), {palette: 'red'}, '10.1: Brightening > RATIO_T_DB (candidate new build)', false);
-print('10.1: relative orbit used', orbit);
-print('10.1: dry-season scenes in that orbit, YEAR_A and YEAR_B (both must be above 0)', s1oA.size(), s1oB.size());
+Map.addLayer(toDb(ratio), {min: -6, max: 6, palette: ['#2166ac', '#f7f7f7', '#b2182b']}, 'E2.1: VV log ratio YEAR_B / YEAR_A (shown in dB)', false);
+Map.addLayer(ratio.gt(dbToLin(RATIO_T_DB)).selfMask(), {palette: 'red'}, 'E2.1: Brightening > RATIO_T_DB (candidate new build)', false);
+print('E2.1: relative orbit used', orbit);
+print('E2.1: dry-season scenes in that orbit, YEAR_A and YEAR_B (both must be above 0)', s1oA.size(), s1oB.size());
 // Q: Which non-urban changes also brighten by > 3 dB (wet soil, crops, construction stockpiles)? Why do rules in Section 3 add stability tests?
 
 // ---------- 3 Built-up classification (threshold rules; calibrate them) ----------
@@ -415,9 +292,9 @@ Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'yellow', fi
 // toByte() stores small whole numbers compactly. crs 'EPSG:3577' = Australian Albers, equal-area (metres); scale: 10 m.
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';   // export names: letters, digits, _ and - only
 Export.image.toDrive({image: ee.Image.cat(built.map(function(b, i) { return b.rename('built_' + YEARS[i]); })).addBands(lei.unmask(0)).toByte(),
-  description: 'Prac10_urban_S1_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
+  description: 'PracE2_urban_S1_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 // Table: built-up km² per year as a CSV (start both exports in the Tasks tab).
-Export.table.toDrive({collection: builtFc, description: 'Prac10_built_area_' + RUN_TAG, folder: 'GEE_NT'});
+Export.table.toDrive({collection: builtFc, description: 'PracE2_built_area_' + RUN_TAG, folder: 'GEE_NT'});
 
 // Q: Why do buildings appear bright in SAR? Why can bare rock, mangrove edges or metal-roofed sheds cause commission errors?
 // Q: Which parts of the study area grew most between YEAR_A and YEAR_B? Is growth mainly infill, edge-expansion or outlying (leapfrog)?
@@ -428,10 +305,3 @@ Export.table.toDrive({collection: builtFc, description: 'Prac10_built_area_' + R
 // EXT: Add Sentinel-2 NDVI/NDBI and train an RF classifier on S1+S2 features; compare accuracy with S1 alone (Prac 04a workflow).
 // EXT: Add GLCM texture (linear VV quantised to 0–255, then .glcmTexture()) and test whether it improves urban detection.
 // EXT: Relate urban expansion to NT planning: compare growth areas with the zoning/land release in the Darwin Regional Land Use Plan.
-```
-
-</details>
-
----
-
-[Home](../README.md) · [Schedule](../schedule-2027.md) · [← Prac 09](prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) · [Prac 11 →](prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md)

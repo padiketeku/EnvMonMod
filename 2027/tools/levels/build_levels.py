@@ -111,17 +111,17 @@ def script_title(js, lvl):
 # What ENV506 students must do beyond the core, by prac. Written from the ENV506 requirements in
 # assessments/README.md (AT1 ENV506 bullet; AT2 ENV506 list; AT3 ENV506 items 1-4; AT4 "all six parts" and items 1-6).
 # Keep in step with those pages when the requirements change.
-REQ_506 = {n: [] for n in ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13')}
+REQ_506 = {n: [] for n in ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', 'E1', 'E2', 'E3')}
 # 2027: every ENV506 student does the same project (six elements; see the assessment details). The box therefore
 # points to section 4 of each prac page instead of listing extra assessment requirements.
 
 
 def extract_506(md):
     """(assessment requirements for ENV506, number of extension questions, ENV506 challenge scripts) for a prac page."""
-    num = re.search(r'^# Prac (\d\d)', md, re.M).group(1)
+    num = re.search(r'^# (?:Prac|Extension) ([0-9E]\d)', md, re.M).group(1)
     ext = re.search(r'\*\*Extension \(ENV506\)\*\*\n(.*?)(?=\n## )', md, re.S)
     n_ext = len(re.findall(r'^\d+\. ', ext.group(1), re.M)) if ext else 0
-    chal = sorted(set(re.findall(r'`(prac\d\d[a-z]?)`', ext.group(1)))) if ext and 'COHORT ONLY' in ext.group(1) else []
+    chal = sorted(set(re.findall(r'`(prac[0-9E]\d[a-z]?)`', ext.group(1)))) if ext and 'COHORT ONLY' in ext.group(1) else []
     return REQ_506[num], n_ext, chal
 
 
@@ -190,7 +190,7 @@ def prac_506(md):
 # -------------------------------------------------------------------------------------------- week pages
 def week_prac_links(md):
     lab = re.search(r'\*\*Laboratory:\*\*\n(.*?)\n\n', md, re.S)
-    return list(dict.fromkeys(re.findall(r'\(\.\./pracs/(prac\d\d[^)]*\.md)\)', lab.group(1)))) if lab else []
+    return list(dict.fromkeys(re.findall(r'\(\.\./pracs/(prac[0-9E]\d[^)]*\.md)\)', lab.group(1)))) if lab else []
 
 
 def week_306(md):
@@ -224,7 +224,7 @@ def week_506(md, prac_texts):
         if n_ext:
             sub.append('  - %d extension questions in section 3 (practice; not marked on their own).' % n_ext)
         if sub:
-            items.append('- [Prac %s](../pracs/%s):\n%s' % (p[4:6], p, '\n'.join(sub)))
+            items.append('- [%s %s](../pracs/%s):\n%s' % ('Extension' if p[4] == 'E' else 'Prac', p[4:6], p, '\n'.join(sub)))
     if items:
         block = '**ENV506 extra this week:**\n\n' + '\n'.join(items) + '\n\n'
         md = md.replace('**Assessment this week:**', block + '**Assessment this week:**', 1)
@@ -292,7 +292,7 @@ ULOS_506 = [
 # Which ENV506 ULOs each prac develops. ULO 3 where models are fitted and evaluated; ULO 4 (teams) and ULO 5
 # (communication) are developed through the article-review jigsaws and the assessments, not claimed for pracs.
 PRAC_ULO_506 = {'01': '1, 2', '02': '1, 2', '03': '1, 2, 3', '04': '1, 2, 3', '05': '1, 2, 3', '06': '1, 2', '07': '1, 2',
-                '08': '1, 2', '09': '2, 3', '10': '1, 2', '11': '1, 2, 3', '12': '1, 2, 3', '13': '1, 2, 3'}
+                '08': '1, 2', '09': '1, 2, 3', '10': '1, 2, 3', 'E1': '2, 3', 'E2': '1, 2', 'E3': '1, 2, 3'}
 # "This week you will" bullets: old tag -> ENV506 tag, keyed by the start of the bullet text.
 WEEK_ULO_506 = {
     'Explain why remote sensing is central to landscape ecology': '1', 'Apply the main image processing steps': '2',
@@ -321,7 +321,7 @@ ARTICLE_ULO_506 = [
 
 
 def ulo_506_prac(md):
-    num = re.search(r'^# Prac (\d\d)', md, re.M).group(1)
+    num = re.search(r'^# (?:Prac|Extension) ([0-9E]\d)', md, re.M).group(1)
     md2, n = re.subn(r'\*\*ULOs:\*\* [0-9, ]+', '**ULOs (ENV506):** ' + PRAC_ULO_506[num], md, count=1)
     assert n == 1, num
     return md2
@@ -359,7 +359,7 @@ def readme(lvl):
     return f"""{GEN_NOTE}
 # ENV{lvl} Environmental Monitoring and Modelling · Semester 2, 2027
 
-**Charles Darwin University · 12 teaching weeks, Mon 19 Jul – Fri 15 Oct 2027 (semester break 23–27 Aug) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
+**Charles Darwin University · CDU Semester 2, Mon 19 Jul – Fri 15 Oct 2027 (semester break 23–27 Aug); classes in Weeks 1–11, AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
 {who}
 

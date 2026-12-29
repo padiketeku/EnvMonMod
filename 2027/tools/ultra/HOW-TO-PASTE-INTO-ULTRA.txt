@@ -18,7 +18,7 @@ Modules, in this order:
  Assessments        Assessment details (also upload the Assessment Details Word file if you wish)
  Reference          Article review notes; Reading list; Datasets and troubleshooting
 
-Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the Week12 module (Prac 09) from your own copies. They are not in this package.
+Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the Week11 module (Extension E1) from your own copies. They are not in this package.
 
 After pasting, check one document: headings, tables, boxed notes and code should look like the .html file. Ultra keeps headings, bold, lists, links and tables; code keeps its line breaks but may lose the grey box.
 Formulas are written as plain text with subscripts (no equation editor needed).

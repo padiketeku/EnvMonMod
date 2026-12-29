@@ -1,4 +1,4 @@
-# Prac 11 (R / rgee): GEDI canopy height and optical–SAR–lidar fusion
+# Prac 09 (R / rgee): GEDI canopy height and optical–SAR–lidar fusion
 # R extra: compare sensor sets with ranger out-of-bag R² on the GEDI training table.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 library(ranger)

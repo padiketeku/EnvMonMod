@@ -1,4 +1,4 @@
-/**** Prac 11 — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)
+/**** Prac 09 — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)
  * GEDI = full-waveform spaceborne lidar on the ISS (2019–2023, resumed 2024), ~25 m footprints, 51.6°N–51.6°S.
  * Part A: explore GEDI L2A canopy height (rh98) and L4A biomass footprints along the NT rainfall gradient.
  * Part B: wall-to-wall canopy height — train Random Forest regression on GEDI footprints with
@@ -42,8 +42,8 @@
  *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).
  *
- * LINKS: pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
- *   Feeds Prac 11 and AT4 (lidar).
+ * LINKS: pracs/prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
+ *   Feeds Prac 09 and AT4 (lidar).
  *
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
@@ -86,14 +86,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -237,7 +237,7 @@ var palsar = ee.ImageCollection('JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH').filterDate(
 var sarL = palsar.select(['HH', 'HV']).pow(2).multiply(Math.pow(10, -8.3)).rename(['L_HH', 'L_HV']);   // linear γ⁰
 // False-colour SAR displays: converted to dB for display only; per-band min/max in dB.
 // NOTE: the PALSAR display uses [HV, HH, HV] and the S1 display uses [VH, VV, VH].
-//       A band cannot be shown in two colours, so duplicate it under a new name (as in Prac 10).
+//       A band cannot be shown in two colours, so duplicate it under a new name (as in Extension E2).
 // select the specific band and rename with a '2' suffix
 var sarL_HV = sarL.select('L_HV').rename('L_HV2');
 // create a separate display image with the duplicate band
@@ -355,7 +355,7 @@ Map.addLayer(heightMap, hVis, 'B: Predicted canopy height 10 m (m)');
 // Save the height map as a GeoTIFF to Google Drive (start it in the Tasks tab).
 // scale: 10 m (Sentinel-2 resolution); crs 'EPSG:3577' = GDA94 / Australian Albers (metres, valid for the whole NT).
 // The task name ends in _example (teaching area) or _mytile (your tile).
-Export.image.toDrive({image: heightMap.float(), description: 'Prac11_canopy_height_' + (USE_MY_TILE ? 'mytile' : 'example'),
+Export.image.toDrive({image: heightMap.float(), description: 'Prac09_canopy_height_' + (USE_MY_TILE ? 'mytile' : 'example'),
   folder: 'GEE_NT', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 
 //--------------------------------------------------

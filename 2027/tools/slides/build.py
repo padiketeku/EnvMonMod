@@ -5,6 +5,7 @@ from spec import W
 from pptx import Presentation
 from pptx.util import Emu
 import tts
+from renumber_2027 import renum
 
 D = lambda i: f'/tmp/decks/D{i:02d}'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
@@ -44,6 +45,25 @@ def build(w):
     raw = f'{OUT}/raw_week{w:02d}.pptx'
     merge([(D(d), k) for d, k, _ in spec['slides']], D(spec['slides'][0][0]), raw, footer, f'WEEK {w}', f'/tmp/mwork{w}')
     prs = Presentation(raw)
+    for slide in prs.slides:                                   # 2026 text -> 2027 prac numbering, before the spec edits
+        def walk(shapes):
+            for sh in shapes:
+                if sh.shape_type == 6:
+                    walk(sh.shapes)
+                if sh.has_text_frame:
+                    for p in sh.text_frame.paragraphs:
+                        for r in p.runs:
+                            r.text = renum(r.text)
+                if getattr(sh, 'has_table', False) and sh.has_table:
+                    for row in sh.table.rows:
+                        for c in row.cells:
+                            for p in c.text_frame.paragraphs:
+                                for r in p.runs:
+                                    r.text = renum(r.text)
+        walk(slide.shapes)
+        tf = slide.notes_slide.notes_text_frame
+        head, _, body = tf.text.partition('\n')
+        tf.text = head + '\n' + renum(body)
     for n, ((d, k, e), slide) in enumerate(zip(spec['slides'], prs.slides), 1):
         ts = text_shapes(slide)
         t = e.get('text', {})
@@ -113,7 +133,7 @@ def build(w):
     return out
 
 if __name__ == '__main__':
-    weeks = [int(x) for x in sys.argv[1:]] or list(range(1, 13))
+    weeks = [int(x) for x in sys.argv[1:]] or sorted(W)
     for w in weeks:
         print('built', build(w), flush=True)
     print('\n'.join(problems) if problems else 'no problems')

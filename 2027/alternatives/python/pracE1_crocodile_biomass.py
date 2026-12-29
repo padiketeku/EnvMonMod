@@ -1,6 +1,6 @@
 # %% [markdown]
-# # Prac 09 (Python): floodplain inundation vs crocodile biomass across NT tidal rivers (2009–2022)
-# Optional Python version of `prac09_crocodile_biomass.js`. The Code Editor is the main environment.
+# # Extension E1 (Python): floodplain inundation vs crocodile biomass across NT tidal rivers (2009–2022)
+# Optional Python version of `pracE1_crocodile_biomass.js`. The Code Editor is the main environment.
 # You provide (download from Learnline; restricted, do not share or post publicly): croc-biomass-data.csv
 # and flooded_areas_shapefiles.zip (floodplain polygons for the six river systems; unzip next to this file).
 # Method adapted from UN-SPIDER; Tim Palmer; crocodile data supplied by Cameron Baker.
@@ -48,7 +48,7 @@ def area_ha(mask, region, scale):
     return ee.Image.pixelArea().divide(1e4).updateMask(mask).reduceRegion(
         ee.Reducer.sum(), region, scale, maxPixels=1e11, tileScale=8).getNumber("area")
 
-# %% Part A: Adelaide River, as in prac09_crocodile_biomass.js: dry-season baseline Sep–Oct (Y-1, median)
+# %% Part A: Adelaide River, as in pracE1_crocodile_biomass.js: dry-season baseline Sep–Oct (Y-1, median)
 #    vs wet season Feb–Mar (Y, darkest = minimum). Y = 2019 is a survey year.
 PART_A_YEAR = 2019
 aoiA = ZONES["Adelaide"]
@@ -78,7 +78,7 @@ for r in croc.itertuples():
     vals = ee.Dictionary(m).getInfo() if m else {}
     rows.append({"River": r.River, "Year": r.Year, **vals})
 table = croc.merge(pd.DataFrame(rows), on=["River", "Year"])
-table.to_csv("prac09_croc_floodplain_table.csv", index=False); print(table.head())
+table.to_csv("pracE1_croc_floodplain_table.csv", index=False); print(table.head())
 
 # %% Models: pooled, river fixed effects, and a mixed model with river random intercepts
 d = table.dropna(subset=["jrc_seasonal_ha"]).copy()

@@ -1,6 +1,6 @@
 # %% [markdown]
-# # Prac 13 (Python): validating AlphaEarth satellite embeddings
-# Optional Python version of `prac13_alphaearth_foundation_model.js`.
+# # Extension E3 (Python): validating AlphaEarth satellite embeddings
+# Optional Python version of `pracE3_alphaearth_foundation_model.js`.
 # Python extra: download a sample of embeddings and explore them with scikit-learn (PCA, t-SNE, kNN curves).
 
 # %%

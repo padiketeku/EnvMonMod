@@ -3,7 +3,7 @@
 
 # Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves
 
-**Theme.** You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves: group topic C, and radar evidence for your AT4 oral.
+**Theme.** You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves: radar evidence for your AT4 oral.
 
 **This week you will:**
 
@@ -29,17 +29,17 @@
 - [Prac 08](../pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md):
   - 3 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** No deadline this week. **AT2 group presentations start next week** (Week 10 and 11 labs, slots posted in Learnline).
+**Assessment this week:** No deadline this week. AT2 and AT3 feedback is returned by Fri 1 Oct.
 
 **End-of-week checklist:**
 
 - [ ] Sentinel-1 flood map, with statistics in linear units.
-- [ ] Sentinel-1 wet-season change or inundation for your tile (Prac 08, Activity 8.2 step 8; group topic C and AT4).
+- [ ] Sentinel-1 wet-season change or inundation for your tile (Prac 08, Activity 8.2 step 8; AT4).
 
 **Get ready for next week:**
 
-- **AT2 group presentations** run in the Week 10 and 11 labs (slots posted in Learnline). Groups with topic C (water) present in Week 11.
-- [Prac 11](../pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md): read the "Read first" notes ([article review notes](../reference/article-review-notes.md) 1.3 and 3.1).
+- Book your AT4 oral slot in Learnline by Fri 1 Oct.
+- [Prac 09](../pracs/prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md): read the "Read first" notes ([article review notes](../reference/article-review-notes.md) 1.3 and 3.1).
 
 ---
 

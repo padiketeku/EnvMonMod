@@ -1,5 +1,5 @@
-/**** Prac 09 — Crocodile biomass modelling with SAR floodplain inundation (eight NT tidal rivers, 2009–2022)
- * ENV306/506 Environmental Monitoring and Modelling (2027)
+/**** Extension E1 — Crocodile biomass modelling with SAR floodplain inundation (eight NT tidal rivers, 2009–2022)
+ * ENV506 Environmental Monitoring and Modelling (2027)
  * Question: does wet-season floodplain inundation explain crocodile biomass per km of river,
  *           between rivers and between years?
  * Part A: Sentinel-1 flood-mapping workflow (one river, one wet season; teaching example: Adelaide River,
@@ -16,7 +16,7 @@
  * DATA (restricted — download from Learnline; do NOT post publicly or commit to GitHub):
  *   croc-biomass-data.csv            River, Year, Distance_surveyed, Crocodiles_seen, Total_biomass, Abundance, Biomass_km
  *   flooded_areas_shapefiles.zip     flooded_<River>_river polygons for Adelaide, Mary, Daly, Glyde, Liverpool, Blyth
- * Activity 9.0: upload the CSV (no geometry columns) and the six shapefiles as assets, then edit ROOT.
+ * Activity E1.0: upload the CSV (no geometry columns) and the six shapefiles as assets, then edit ROOT.
  *
  * WHAT THIS SCRIPT DOES:
  *   Tests whether rivers (and years) with more wet-season floodplain inundation carry more crocodile biomass per km.
@@ -41,13 +41,13 @@
  *       e. Click one uploaded asset in the Assets tab. Copy its "Table ID", e.g. projects/my-project/assets/croc-biomass-data
  *       f. In ROOT, replace the text inside the quotes with everything up to and including "assets/" —
  *          e.g. 'projects/my-project/assets/'. Keep the trailing slash. If you put the assets in a sub-folder,
- *          include it too, e.g. 'projects/my-project/assets/prac09/'. Older (legacy) accounts have IDs like
+ *          include it too, e.g. 'projects/my-project/assets/pracE1/'. Older (legacy) accounts have IDs like
  *          users/yourname/croc-biomass-data: then ROOT is 'users/yourname/'.
  *       g. Keep your assets private: never make them public; share them only with markers if asked.
  *   (3) Click Run.
  *   (4) Read the Console (tables, charts and regression results), turn layers on/off in the Map's Layers list,
  *       and start the table exports in the Tasks tab.
- *   (5) Faster re-runs: run the Prac09_table_... export to an asset once (Tasks tab), then set
+ *   (5) Faster re-runs: run the PracE1_table_... export to an asset once (Tasks tab), then set
  *       TABLE_SOURCE = 'asset' in POSTER SETTINGS. B3 and B4 then load that table instead of recomputing it.
  *
  * WHAT YOU WILL SEE:
@@ -63,8 +63,8 @@
  *   - JRC/GSW1_4/GlobalSurfaceWater ('seasonality') and JRC/GSW1_4/YearlyHistory ('waterClass') — 30 m, 1984–2021.
  *   - AU/GA/DEM_1SEC/v10/DEM-H — Geoscience Australia hydrologically enforced DEM, 1 arc-second (~30 m).
  *
- * LINKS: pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md
- *   Feeds Prac 09 (optional extension; extra evidence for AT4). Restricted data from Learnline.
+ * LINKS: pracs/pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md
+ *   Feeds Extension E1 (optional extension; extra evidence for AT4). Restricted data from Learnline.
  *
  * KEY GEE IDEAS:
  *   - Loading your own uploaded assets (FeatureCollection from an asset path).
@@ -97,14 +97,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -164,14 +164,14 @@ var BUFFER_M = 1000;      // buffer width in metres around the polygons (used on
 var LAG_YEARS = 0;        // 0, 1 or 2
 // P2 (JRC vs Sentinel-1) and P3 (all rivers pooled vs focal system) need no setting: B3 prints all of these models.
 // Table source for B3–B4: 'compute' = build the river × year table now (slow);
-// 'asset' = load the copy you exported once with the Prac09_table_..._to_asset task (fast). The asset name includes
+// 'asset' = load the copy you exported once with the PracE1_table_..._to_asset task (fast). The asset name includes
 // ZONE_TYPE and LAG_YEARS, so each combination of poster settings needs its own export.
 var TABLE_SOURCE = 'compute';   // 'compute' | 'asset'
 if (['hull', 'polygons', 'buffer'].indexOf(ZONE_TYPE) < 0) { throw new Error("ZONE_TYPE must be 'hull', 'polygons' or 'buffer'"); }
 if ([0, 1, 2].indexOf(LAG_YEARS) < 0) { throw new Error('LAG_YEARS must be 0, 1 or 2'); }
 if (['compute', 'asset'].indexOf(TABLE_SOURCE) < 0) { throw new Error("TABLE_SOURCE must be 'compute' or 'asset'"); }
 var SETTINGS_TAG = ZONE_TYPE + (ZONE_TYPE === 'buffer' ? BUFFER_M + 'm' : '') + '_lag' + LAG_YEARS;   // e.g. hull_lag0
-var TABLE_ASSET = ROOT + 'prac09_table_' + SETTINGS_TAG;
+var TABLE_ASSET = ROOT + 'pracE1_table_' + SETTINGS_TAG;
 print('Poster settings: ZONE_TYPE, BUFFER_M, LAG_YEARS, TABLE_SOURCE', ZONE_TYPE, BUFFER_M, LAG_YEARS, TABLE_SOURCE);
 
 // Sentinel-1 flood-mapping settings (Part A; reused in Part B)
@@ -211,7 +211,7 @@ var slope = ee.Terrain.slope(dem);   // slope in degrees, compared with MAX_SLOP
 var permanent = ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('seasonality').gte(PERM_MONTHS).unmask(0);
 var haImg = ee.Image.pixelArea().divide(1e4);   // pixel area in m² ÷ 10,000 = hectares
 
-// ---------- SAR units convention (ENV306/506) ----------
+// ---------- SAR units convention (ENV506) ----------
 // COPERNICUS/S1_GRD_FLOAT stores backscatter (σ⁰) as LINEAR power (its twin, COPERNICUS/S1_GRD, stores the same
 // values in dB). So the data arrive in linear units: averages, medians of composites, ratios, filters, thresholds and
 // all statistics are computed in LINEAR power units; dB is used ONLY for display (map layers, chart axes).
@@ -361,10 +361,10 @@ if (TABLE_SOURCE === 'compute') {
   // Export 1: the table as CSV to Google Drive (for Python/R, e.g. river fixed effects). selectors = columns, in order.
   // Export 2: the same table as an Earth Engine asset (TABLE_ASSET), so later runs can set TABLE_SOURCE = 'asset'.
   // Both contain restricted survey data — keep them private, like the original.
-  Export.table.toDrive({collection: table, description: 'Prac09_croc_floodplain_table_' + RUN_TAG, folder: 'GEE_NT',
+  Export.table.toDrive({collection: table, description: 'PracE1_croc_floodplain_table_' + RUN_TAG, folder: 'GEE_NT',
     selectors: ['River', 'Year', 'metric_year', 'Distance_surveyed', 'Crocodiles_seen', 'Total_biomass', 'Abundance',
                 'Biomass_km', 'zone_km2', 'jrc_seasonal_ha', 's1_peak_ha']});
-  Export.table.toAsset({collection: table, description: 'Prac09_table_' + RUN_TAG + '_to_asset', assetId: TABLE_ASSET});
+  Export.table.toAsset({collection: table, description: 'PracE1_table_' + RUN_TAG + '_to_asset', assetId: TABLE_ASSET});
 } else {
   table = ee.FeatureCollection(TABLE_ASSET);   // fails with "not found" until the _to_asset export has finished
 }

@@ -14,7 +14,7 @@ def nav(prefix, allinone=False):
     def h(name): return ('#page-' + name) if allinone else (name + '.html')
     top = [('index', 'Home'), ('weekly-guide', 'Weekly guide')] + [('week%02d' % i, 'Week %d' % i) for i in range(1, 13)] + \
           [('assessments', 'Assessments'), ('schedule-%s' % R.YEAR, 'Schedule')]
-    sub = [(R.PAGES[k], 'Prac ' + R.PAGES[k][4:6]) for k in sorted(R.PAGES) if k.startswith('pracs/')] + \
+    sub = [(R.PAGES[k], ('Extension ' if R.PAGES[k][4] == 'E' else 'Prac ') + R.PAGES[k][4:6]) for k in sorted(R.PAGES) if k.startswith('pracs/')] + \
           [('article-review-notes', 'Article review notes'), ('reading-list', 'Reading'), ('datasets-and-troubleshooting', 'Datasets')]
     a = lambda items: ''.join('<a href="%s">%s</a>' % (h(n), t) for n, t in items)
     return '<nav class="top">%s</nav><nav class="top sub"><span>Reference:</span>%s</nav>' % (a(top), a(sub))

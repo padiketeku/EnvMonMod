@@ -16,10 +16,10 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | 2 Vegetation condition and its drivers | 02, 03 | 3–4 | Is the vegetation changing (trends, seasonality), and how do rainfall, drought, heat and water use explain it? |
 | 3 Pattern and change | 04, 05 | 5–7 | What is where (land cover, landscape pattern), and what changed between dates and over decades? |
 | 4 Disturbance applications | 06, 07 | 7–8 | How much clearing and fire, and where and when? |
-| 5 Beyond optical: SAR and lidar | 08, 11 | 9–10 | How do radar and lidar see water, floods and canopy structure? |
-| 6 Modelling | 12 | 11 | Where is suitable habitat for a species, and how do we test the model honestly? |
+| 5 Beyond optical: SAR and lidar | 08, 09 | 9–10 | How do radar and lidar see water, floods and canopy structure? |
+| 6 Modelling | 10 | 11 | Where is suitable habitat for a species, and how do we test the model honestly? |
 
-Optional extensions (not timetabled; materials stay online): Prac 09 (crocodile biomass, restricted data), Prac 10 (urban sprawl with Sentinel-1) and Prac 13 (AlphaEarth foundation model).
+Optional extensions (not timetabled; materials stay online): Extension E1 (crocodile biomass, restricted data), Extension E2 (urban sprawl with Sentinel-1) and Extension E3 (AlphaEarth foundation model).
 
 ## Week by week
 
@@ -29,14 +29,14 @@ Optional extensions (not timetabled; materials stay online): Prac 09 (crocodile 
 | [Week 2](weeks/week02.md) Wed 28 Jul | Vegetation dynamics (NDVI, EVI, savanna phenology), and how to write AT1. | Your study tile: Activity 1.0 in Prac 01; Prac 01: vegetation dynamics (NDVI/EVI); Article review 1: landscape ecology and remote sensing (article review notes 1.1–1.3) |  |
 | [Week 3](weeks/week03.md) Wed 4 Aug | Vegetation condition: non-parametric trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression). | Prac 02: vegetation condition trends (Sen's slope, Mann–Kendall); Prac 02: seasonality (harmonic regression) | **AT1** report due Fri 6 Aug, 11:59 pm |
 | [Week 4](weeks/week04.md) Wed 11 Aug | Climate and hydrology drivers of vegetation: rainfall anomalies, drought indices, land surface temperature and evapotranspiration. | Prac 03: rainfall anomalies and drought indices; Prac 03: land surface temperature and evapotranspiration |  |
-| [Week 5](weeks/week05.md) Wed 18 Aug | Land cover mapping (Random Forest, CART, SVM), accuracy assessment and landscape metrics. | Prac 04: land cover mapping of your Daly tile (RF, CART, SVM); Prac 04: your own polygons, accuracy assessment and landscape metrics |  |
+| [Week 5](weeks/week05.md) Wed 18 Aug | Land cover mapping (Random Forest and SVM), accuracy assessment and landscape metrics. | Prac 04: land cover mapping of your Daly tile (Random Forest and SVM); Prac 04: your own polygons, accuracy assessment and landscape metrics; Groups for AT2 and AT3 |  |
 | **Semester break** 23–27 Aug (no class Wed 25 Aug) | | | |
-| [Week 6](weeks/week06.md) Wed 1 Sep | Change detection: post-classification comparison and transition matrices, LandTrendr and CCDC, and the uncertainty of change maps. | Prac 05: bi-temporal change and your transition matrix; AT2/AT3 groups |  |
-| [Week 7](weeks/week07.md) Wed 8 Sep | Monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire. | Prac 05: LandTrendr and CCDC; Prac 06: monitoring land clearing |  |
-| [Week 8](weeks/week08.md) Wed 15 Sep | Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management. | Prac 07: fire regime; Article review 2: land clearing and fire in northern Australia (article review notes 2.1–2.4) |  |
+| [Week 6](weeks/week06.md) Wed 1 Sep | Change detection: post-classification comparison and transition matrices, LandTrendr and CCDC, and the uncertainty of change maps. | Prac 05: bi-temporal change and your transition matrix; Group work for AT2 and AT3 |  |
+| [Week 7](weeks/week07.md) Wed 8 Sep | Monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire. | AT2 group presentations (topics A and B), in a separate room; Prac 05: LandTrendr and CCDC; Prac 06: monitoring land clearing | **AT2** group presentations (topics A and B) |
+| [Week 8](weeks/week08.md) Wed 15 Sep | Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management. | AT2 group presentations (topic C and any remaining groups), in a separate room; Prac 07: fire regime; Article review 2: land clearing and fire in northern Australia (article review notes 2.1–2.4) | **AT2** group presentations (topic C); **AT2** slides and **AT3** report due Fri 17 Sep, 11:59 pm |
 | [Week 9](weeks/week09.md) Wed 22 Sep | Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display. | Prac 08: surface water and Sentinel-1 flood mapping; Prac 08: wetlands and mangroves |  |
-| [Week 10](weeks/week10.md) Wed 29 Sep | **Guest lecture** (speaker and topic TBC), 9:00–10:00 am. Recorded lecture (watch in Learnline): lidar and canopy structure (GEDI), and sensor fusion. | AT2 group presentations (first groups), in a separate room; Prac 11: lidar canopy structure (GEDI) and sensor fusion | **AT2** group presentations (first groups) |
-| [Week 11](weeks/week11.md) Wed 6 Oct | Species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation. Then: preparing your AT4 oral. | AT2 group presentations (remaining groups), in a separate room; Prac 12: species distribution modelling | **AT2** group presentations (remaining groups); **AT2** slides and **AT3** report due Fri 8 Oct, 11:59 pm |
+| [Week 10](weeks/week10.md) Wed 29 Sep | **Guest lecture** (speaker and topic TBC), 9:00–10:00 am. Recorded lecture (watch in Learnline): lidar and canopy structure (GEDI), and sensor fusion. | Prac 09: lidar canopy structure (GEDI) and sensor fusion |  |
+| [Week 11](weeks/week11.md) Wed 6 Oct | Species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation. Then: preparing your AT4 oral. | Prac 10: species distribution modelling; Preparing your AT4 oral |  |
 | [Week 12](weeks/week12.md) Wed 13 Oct | No lecture: Weeks 12 and 13 are reserved for the AT4 oral examinations. | AT4 individual oral examinations, 9:00 am – 1:00 pm | **AT4** oral examinations (booked slots) |
 | Week 13 Wed 20 Oct | No teaching (CDU exam period) | AT4 oral examinations, 9:00 am – 1:00 pm | **AT4** oral examinations (booked slots) |
 
@@ -45,19 +45,19 @@ Optional extensions (not timetabled; materials stay online): Prac 09 (crocodile 
 | Task | Description | Weight | ULOs | Due |
 | --- | --- | --- | --- | --- |
 | AT1 Vegetation condition of your study tile: report (1000 words ± 10 %) | Individual: your tile, its NDVI time series and trend (Pracs 01–02) | 10 % | 1, 5 | Fri 6 Aug 2027, 11:59 pm (Week 3) |
-| AT2 Monitoring disturbance in the Daly: group presentation (2–3 students; PowerPoint; 30 minutes) | One topic (clearing, fire or water); each member's own-tile results; a joint management message (Pracs 05–08) | 20 % | 2, 4, 5 | Presented in the Week 10 or 11 lab; slides due Fri 8 Oct 2027, 11:59 pm |
-| AT3 Monitoring disturbance in your tile: individual report (Word; 1500 words maximum) | Your own-tile results for your group topic, with a comparison of two methods | 20 % | 2, 3, 5 | Fri 8 Oct 2027, 11:59 pm (same day as AT2) |
-| AT4 Your tile and the unit: individual oral examination (15 minutes) | Land cover, change and drivers of your tile, with radar or lidar evidence and a recommendation, then questions | 50 % | 1, 2, 3, 5 | Booked slot, Wed 13 Oct or Wed 20 Oct 2027 (Weeks 12–13) |
+| AT2 Vegetation and land cover in the Daly: group presentation (2–3 students; PowerPoint; 30 minutes) | One topic (A vegetation condition and climate, B land cover and landscape pattern, C land cover change); each member's own-tile results; a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | Presented in the Week 7 or 8 lab; slides due Fri 17 Sep 2027, 11:59 pm |
+| AT3 Vegetation and land cover in your tile: individual report (Word; 1500 words maximum) | Your own-tile results for your group topic, with a comparison of two methods | 20 % | 2, 3, 5 | Fri 17 Sep 2027, 11:59 pm (same day as AT2) |
+| AT4 Your tile and the unit: individual oral examination (15 minutes) | Land cover and change, clearing or fire, drivers, radar or lidar evidence and a recommendation for your tile, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | Booked slot, Wed 13 Oct or Wed 20 Oct 2027 (Weeks 12–13) |
 
 ## Notes for staff
 
 - Week dates follow the CDU Higher Education Semester 2 2027 dates (www.cdu.edu.au/current-students/important-dates): teaching Mon 19 Jul – Fri 15 Oct; census Wed 11 Aug; semester break 23–27 Aug; revision 18–19 Oct; exams 20–29 Oct; grades released Fri 12 Nov. Teaching ends in Week 11 (Wed 6 Oct). Week 12 (Wed 13 Oct) and Week 13 (Wed 20 Oct, exam period) hold only the AT4 orals.
 - Classes run on Wednesdays. No 2027 NT public holiday falls on a teaching Wednesday (Picnic Day is Mon 2 Aug; Darwin Show Day, Darwin region only, is Fri 23 Jul).
 - Each Wednesday is a 4-hour in-class session, 9:00 am – 1:00 pm Darwin time (ACST): lecture 9–10 am, hands-on laboratory (prac) 10 am – 1 pm. Every lecture is live except Week 10, when the guest lecture takes the slot and the Week 10 lecture is recorded.
-- Planning figure: 25 ENV506 students in 9 groups (7 of 3, 2 of 2), formed in the Week 6 lab and posted with their AT2 slots by Fri 3 Sep.
-- AT2: 30 minutes per group, one examiner in a separate room during the Week 10 lab (5 groups, 2.5 h) and Week 11 lab (4 groups, 2 h); groups with topic C (Prac 08, Week 9) present in Week 11. The other staff member teaches the lab. AT2 slides and AT3 reports are both due Fri 8 Oct; feedback for both by Fri 15 Oct.
+- Planning figure: 25 ENV506 students in 9 groups (7 of 3, 2 of 2), formed in the Week 5 lab and posted with their AT2 slots by Fri 20 Aug.
+- AT2: 30 minutes per group, one examiner in a separate room during the Week 7 lab (topics A and B, up to 5 groups, 2.5 h) and the Week 8 lab (topic C and any remaining groups); about three groups per topic. The other staff member teaches the lab (Pracs 05, 06 and 07). AT2 slides and AT3 reports are both due Fri 17 Sep; feedback for both by Fri 1 Oct, almost four weeks before the first AT4 orals.
 - AT4: 15-minute individual orals (20-minute timetable slots), booked by Fri 1 Oct. Wed 13 Oct 9:00 am – 1:00 pm, and Wed 20 Oct 9:00 am – 1:00 pm (two examiners in parallel rooms if more than 12 students book a day). Check Week 13 slots against students' exams in other units. Make-ups by Fri 29 Oct. Recording the orals for moderation is recommended (a 50 % task).
 - Article reviews: Weeks 2 and 8 in the lab; Article review 3 (notes 3.1–3.3) is optional reading.
 - Guest lecture: Week 10 lecture slot (Wed 29 Sep, 9:00–10:00 am), speaker TBC.
-- Group posters (Prac 09, 12 and 13), used in the 2026 intensive, are not scheduled in 2027; the poster recipes remain in the prac pages as optional group work.
+- Group posters (Prac 10 and Extensions E1 and E3), used in the 2026 intensive, are not scheduled in 2027; the poster recipes remain in the prac pages as optional group work.
 - Every assessment task uses the student's own study tile from prac00 and the pracs taught just before it.

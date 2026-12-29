@@ -1,4 +1,4 @@
-# Prac 10 (R / rgee): urban sprawl detection with Sentinel-1 (Darwin–Palmerston)
+# Extension E2 (R / rgee): urban sprawl detection with Sentinel-1 (Darwin–Palmerston)
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 aoi <- ee$Geometry$Rectangle(c(130.80, -12.62, 131.12, -12.33))
 YEARS <- c(2016, 2018, 2020, 2022, 2024); VV_T_DB <- -8; VH_T_DB <- -15; CV_T <- 0.5   # dB thresholds converted to linear; CV of linear VV

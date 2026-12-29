@@ -3,11 +3,11 @@
 
 # Week 5 · Wednesday 18 August 2027: Land cover and landscape pattern
 
-**Theme.** You classify land cover, test its accuracy, and turn the map into landscape metrics: the land cover part of your AT4 oral. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).
+**Theme.** You classify land cover, test its accuracy, and turn the map into landscape metrics: group topic B for AT2 and AT3, and the land cover part of your AT4 oral. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).
 
 **This week you will:**
 
-- Classify land cover with Random Forest, CART and SVM, and assess accuracy with an error matrix (ULO 2, 3).
+- Classify land cover with Random Forest and SVM, and assess accuracy with an error matrix (ULO 2, 3).
 - Calculate landscape metrics and explain how grain and metric choice change the result (ULO 1, 2).
 
 **Before class:**
@@ -15,34 +15,36 @@
 - Re-read the "Read first" box in [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md) and [article review notes](../reference/article-review-notes.md) 1.1 and 1.2 (about 10 minutes).
 - Read your AT1 feedback.
 
-**Lecture:** Land cover mapping (Random Forest, CART, SVM), accuracy assessment and landscape metrics.
+**Lecture:** Land cover mapping (Random Forest and SVM), accuracy assessment and landscape metrics.
 
 **Laboratory:**
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): land cover mapping of your Daly tile (RF, CART, SVM) | Activity 4.1 steps 1–8 (teaching example, then your tile). |
+| 1 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): land cover mapping of your Daly tile (Random Forest and SVM) | Activity 4.1 steps 1–8 (teaching example, then your tile). |
 | 2 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): your own polygons, accuracy assessment and landscape metrics | Activity 4.1 steps 9–12, then Activity 4.2. |
+| 3 | Groups for AT2 and AT3 | Meet your group of 2–3 (formed in this lab) and choose your topic: A vegetation condition and climate, B land cover and landscape pattern, or C land cover change. See AT2 and AT3 in the [assessment details](../assessments/README.md). |
 
 **ENV506 extra this week:**
 
 - [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md):
   - 4 extension questions in section 3 (practice; not marked on their own).
 
-**Assessment this week:** No deadline this week. **AT1 feedback returned by Fri 20 Aug.**
+**Assessment this week:** No deadline this week. **AT1 feedback returned by Fri 20 Aug.** Groups and AT2 slots are posted in Learnline by Fri 20 Aug.
 
 **End-of-week checklist:**
 
 - [ ] At least 30 of your own training polygons drawn in `prac04a` for your tile (Activity 4.1 step 9); keep your saved script for AT4.
 - [ ] Optional (only if you want your Prac 05a matrix trained on your own polygons): `prac04_my_polygons` exported (Activity 4.1 step 12), its Table ID pasted into `prac05a`, and the script shown running to a tutor **before the Week 6 lab**. Otherwise Prac 05a uses WorldCover points and needs no asset.
 - [ ] Random Forest map of your tile with error matrix, producer's and user's accuracy and area per class (AT4).
-- [ ] Random Forest compared with CART and SVM for your tile.
+- [ ] Random Forest compared with SVM for your tile.
 - [ ] Landscape metrics for your tile for 2017 and 2024.
+- [ ] Group joined and topic chosen (AT2 and AT3).
 
 **Get ready for next week:**
 
 - **Semester break, 23 Aug – 27 Aug: no class.**
-- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1), and you join your AT2/AT3 group.
+- The Week 6 lab (after the break) builds your transition matrix ([Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) Activity 5.1). AT2 presentations start in Week 7: topics A and B in Week 7, topic C in Week 8.
 - Optional preview: [article review notes](../reference/article-review-notes.md) 2.3 and 2.4, which explain the LandTrendr reading link.
 
 ---

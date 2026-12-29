@@ -41,7 +41,7 @@ everything they must do. Release each version only to its own students with Ultr
 
 5. Check with Student Preview, or by asking one student from each unit, that each group sees only its own folders.
 
-Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the Week12 module (Prac 09) from
+Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the Week 11 module (ENV506: Extension E1; ENV306: the Week12 module, Prac 09) from
 your own copies, released to all members (both units use them). They are not in this package.
 
 After pasting, check one document: headings, tables, boxed notes and code should look like the .html file.

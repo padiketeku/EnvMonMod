@@ -1,4 +1,4 @@
-# Prac 04 (R / rgee): RF and CART classification and landscape metrics (SVM: see the Python version or prac04a)
+# Prac 04 (R / rgee): RF classification and landscape metrics (SVM: see the Python version or prac04a)
 # R extra: confusion matrices with base R; landscapemetrics on a downloaded raster (optional).
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 
@@ -22,8 +22,7 @@ samples <- X$addBands(labels)$stratifiedSample(numPoints = 300L, classBand = "cl
 train <- samples$filter(ee$Filter$lt("r", 0.7)); test <- samples$filter(ee$Filter$gte("r", 0.7))
 
 rf   <- ee$Classifier$smileRandomForest(numberOfTrees = 200L, seed = 1L)$train(train, "class", bands)
-cart <- ee$Classifier$smileCart(minLeafPopulation = 5L)$train(train, "class", bands)
-for (nm in c("rf", "cart")) {
+for (nm in c("rf")) {
   d <- fc_df(test$classify(get(nm))$select(c("class", "classification")))
   cat("\n==", toupper(nm), "== overall accuracy:", round(mean(d$class == d$classification), 3), "\n")
   print(table(reference = d$class, predicted = d$classification))

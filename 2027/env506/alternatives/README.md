@@ -50,11 +50,11 @@ rgee depends on a working Python environment. If installation fails on a lab mac
 | 06 | `prac06_land_clearing.py` | `prac06_land_clearing.R` | Polygonize, overlay |
 | 07 | `prac07_fire_regime.py` (MCD64A1; the FireCCI51 comparison is Code Editor only) | `prac07_fire_regime.R` | Reclassify, zonal histogram |
 | 08 | `prac08_water_floods_mangroves.py` | `prac08_water_floods_mangroves.R` | Flood map layout |
-| 09 | `prac09_crocodile_biomass.py` | `prac09_crocodile_biomass.R` | Convex hull, join, DataPlotly |
-| 10 | `prac10_urban_sprawl_sentinel1.py` | `prac10_urban_sprawl_sentinel1.R` | Overlap analysis (LEI) |
-| 11 | `prac11_lidar_gedi_canopy.py` | `prac11_lidar_gedi_canopy.R` | Sample raster values |
-| 12 | `prac12_species_distribution_model.py` | `prac12_species_distribution_model.R` | Point cleaning, mapping |
-| 13 | `prac13_alphaearth_foundation_model.py` | `prac13_alphaearth_foundation_model.R` | k-means for grids |
+| 09 | `pracE1_crocodile_biomass.py` | `pracE1_crocodile_biomass.R` | Convex hull, join, DataPlotly |
+| 10 | `pracE2_urban_sprawl_sentinel1.py` | `pracE2_urban_sprawl_sentinel1.R` | Overlap analysis (LEI) |
+| 11 | `prac09_lidar_gedi_canopy.py` | `prac09_lidar_gedi_canopy.R` | Sample raster values |
+| 12 | `prac10_species_distribution_model.py` | `prac10_species_distribution_model.R` | Point cleaning, mapping |
+| 13 | `pracE3_alphaearth_foundation_model.py` | `pracE3_alphaearth_foundation_model.R` | k-means for grids |
 
 ## Assessment evidence with alternative environments
 

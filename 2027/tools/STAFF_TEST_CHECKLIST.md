@@ -1,7 +1,7 @@
 # Staff test-run checklist (Code Editor) — fix-self-learning changes
 
 None of the script changes on this branch has been run in Earth Engine. Static checks only were possible:
-`node --check` on every script (and on Prac 11/12 with each mute marker removed), a stand-in (mock) `ee` run of
+`node --check` on every script (and on Prac 09/12 with each mute marker removed), a stand-in (mock) `ee` run of
 every script with `USE_MY_TILE` false and true, `tools/sync_allocation.py --check`, `tools/sync_pages.py --check`,
 and a check that every name quoted on the pages exists in the scripts. Run each item below once before students do.
 
@@ -41,20 +41,20 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] `prac08a`: `JRC no-data area per year (km²)` has one bar per year 1984–2021.
 - [ ] `prac08b` (true): for MY_CLEARING_START 2019, dates 2022-09-01/2022-11-01 and 2023-02-01/2023-04-01 (for 2020, one year later); both image counts ≥ 1; pulse chart not empty. With false: one-orbit pulse chart still shows the Feb–Mar 2023 dip.
 
-## Prac 09–10 (needs the Learnline files uploaded as assets; keep them private)
-- [ ] `prac09` defaults: `A: Sentinel-1 scenes (baseline, wet season)` both > 0; `B2: Year data type` not String; `B2: Croc records (expect 46)` = 46; task `Prac09_table_hull_lag0_example_to_asset` completes; then `TABLE_SOURCE = 'asset'` and B3/B4 print.
-- [ ] `prac09` with `ZONE_TYPE = 'polygons'` and `'buffer'`: B1 completes without time-out.
-- [ ] `prac09` with a Liverpool or Blyth allocation (true): `Focal river system` lists 2 rivers; focal B3 lines print.
-- [ ] `prac10` (true), ideally for several pairs incl. 2016/2025 and Alice Springs/Nhulunbuy: `10.1: dry-season scenes …` both > 0; `Descending S1 scenes per year` has no zeros; `Overall agreement (%)` = (code 0 + code 3) ÷ total × 100; the site rectangle covers the town.
+## Extension E1–10 (needs the Learnline files uploaded as assets; keep them private)
+- [ ] `pracE1` defaults: `A: Sentinel-1 scenes (baseline, wet season)` both > 0; `B2: Year data type` not String; `B2: Croc records (expect 46)` = 46; task `PracE1_table_hull_lag0_example_to_asset` completes; then `TABLE_SOURCE = 'asset'` and B3/B4 print.
+- [ ] `pracE1` with `ZONE_TYPE = 'polygons'` and `'buffer'`: B1 completes without time-out.
+- [ ] `pracE1` with a Liverpool or Blyth allocation (true): `Focal river system` lists 2 rivers; focal B3 lines print.
+- [ ] `pracE2` (true), ideally for several pairs incl. 2016/2025 and Alice Springs/Nhulunbuy: `E2.1: dry-season scenes …` both > 0; `Descending S1 scenes per year` has no zeros; `Overall agreement (%)` = (code 0 + code 3) ÷ total × 100; the site rectangle covers the town.
 
-## Prac 11–13
-- [ ] `prac11`: delete all 9 markers; 16 band names; five `…: RMSE (m), R²` lines; residual layer and histogram; section 6 table renders and `n_footprints` sum ≈ the total line. With true: train/test counts > 0.
-- [ ] `prac12` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors.
-- [ ] `prac12` with an asset uploaded WITHOUT X/Y: `2: Status` shows the re-upload message rather than an error.
-- [ ] `prac13` (true): `Years` = MY_ALPHA_PAIR; Sentinel-2 scene count > 0; `5: AREA (ha)` ≈ 40,000. With two drawn point layers (`class` 0 and 3) and `USE_MY_POINTS = true`: `4b:` matrix and accuracy print; confirm a typed `class` value is stored as a number.
+## Pracs 09–10 and Extensions E1–E3
+- [ ] `prac09`: delete all 9 markers; 16 band names; five `…: RMSE (m), R²` lines; residual layer and histogram; section 6 table renders and `n_footprints` sum ≈ the total line. With true: train/test counts > 0.
+- [ ] `prac10` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors.
+- [ ] `prac10` with an asset uploaded WITHOUT X/Y: `2: Status` shows the re-upload message rather than an error.
+- [ ] `pracE3` (true): `Years` = MY_ALPHA_PAIR; Sentinel-2 scene count > 0; `5: AREA (ha)` ≈ 40,000. With two drawn point layers (`class` 0 and 3) and `USE_MY_POINTS = true`: `4b:` matrix and accuracy print; confirm a typed `class` value is stored as a number.
 
 ## Python / R alternatives (optional environments)
 - [ ] Python `nt.my_allocation(n)["tile_id"].getInfo()` equals the `prac00` TILE_ID (year picks already match the Code Editor for 400 test numbers).
 - [ ] R: `my_allocation(n)$tile_id$getInfo()` equals it too (R could not be run here at all).
-- [ ] Python `prac08` 08b and R `prac11` run without the 5000-element error (paged table fetch).
-- [ ] Python/R `prac09` Part A prints scene counts > 0 and a Feb–Mar 2019 flooded area.
+- [ ] Python `prac08` 08b and R `prac09` run without the 5000-element error (paged table fetch).
+- [ ] Python/R `pracE1` Part A prints scene counts > 0 and a Feb–Mar 2019 flooded area.

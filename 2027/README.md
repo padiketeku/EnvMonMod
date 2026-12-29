@@ -12,7 +12,7 @@ ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught togeth
 | --- | --- | --- |
 | **Optical** (passive, reflected sunlight) | Landsat 5/7/8/9, Sentinel-2, MODIS | 01–08, 13 (and as predictors in 09–12) |
 | **SAR** (active microwave, all-weather) | Sentinel-1 C-band, ALOS PALSAR-2 L-band | 08, 09, 10, 11 |
-| **Lidar** (active laser, 3-D structure) | GEDI spaceborne waveform lidar | 11 (and in the AlphaEarth inputs, Prac 13) |
+| **Lidar** (active laser, 3-D structure) | GEDI spaceborne waveform lidar | 11 (and in the AlphaEarth inputs, Extension E3) |
 
 ## Unit learning outcomes
 
@@ -55,16 +55,16 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | 1–2 | [01](pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Earth Engine, image processing fundamentals, vegetation dynamics | `prac00`, `prac01a`–`c` |
 | 3 | [02](pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md) | Vegetation condition: trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression) (AT1, AT4) | `prac02a`, `prac02b` |
 | 4 | [03](pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) | Climate and hydrology drivers: rainfall anomalies, drought indices, LST, ET (AT4) | `prac03a`–`c` |
-| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, CART, SVM) and landscape metrics (AT4) | `prac04a`, `prac04b` |
+| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, SVM) and landscape metrics (AT4) | `prac04a`, `prac04b` |
 | 6–7 | [05](pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) | Change detection: transition matrix, LandTrendr, CCDC (AT2, AT3, AT4) | `prac05a`, `prac05b` |
 | 7 | [06](pracs/prac06-monitoring-land-clearing.md) | Monitoring land clearing (AT2, AT3) | `prac06` |
 | 8 | [07](pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md) | Fire regime: severity, frequency, seasonality (AT2, AT3, AT4) | `prac07a`, `prac07b` |
 | 9 | [08](pracs/prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.md) | SAR and water: surface water, Sentinel-1 floods, wetlands, mangroves (AT2, AT3, AT4) | `prac08a`–`c` |
-| 10 | [11](pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) | Lidar: GEDI canopy structure and sensor fusion (AT4) | `prac11` |
-| 10 | [10](pracs/prac10-urban-sprawl-detection-with-sentinel-1.md) | Urban sprawl with Sentinel-1 (optional extension) | `prac10` |
-| 11 | [12](pracs/prac12-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (Week 11) | `prac12` |
-| 12 | [13](pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (optional extension) | `prac13` |
-| 12 | [09](pracs/prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) | Crocodile biomass modelling (optional extension) | `prac09` |
+| 10 | [11](pracs/prac09-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md) | Lidar: GEDI canopy structure and sensor fusion (AT4) | `prac09` |
+| 10 | [10](pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md) | Urban sprawl with Sentinel-1 (optional extension) | `pracE2` |
+| 11 | [12](pracs/prac10-species-distribution-modelling-gouldian-finch.md) | Species distribution modelling (Week 11) | `prac10` |
+| 12 | [13](pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md) | Geospatial foundation models: validating AlphaEarth (optional extension) | `pracE3` |
+| 12 | [09](pracs/pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.md) | Crocodile biomass modelling (optional extension) | `pracE1` |
 
 Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) in the Week 2 lab (Prac 01, Activity 1.0) to get your personal Daly tile, years and settings.
 
@@ -76,11 +76,11 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 
 ## How the unit is designed
 
-- **A logical sequence:** foundations, then vegetation condition and its climate drivers, then pattern and change, disturbance, SAR and lidar, and finally modelling and AI. SAR flood mapping (Prac 08) is taught before it is applied to crocodiles (Prac 09) and cities (Prac 10). AlphaEarth comes last, so it is judged against methods students already know.
+- **A logical sequence:** foundations, then vegetation condition and its climate drivers, then pattern and change, disturbance, SAR and lidar, and finally modelling and AI. SAR flood mapping (Prac 08) is taught before it is applied to crocodiles (Extension E1) and cities (Extension E2). AlphaEarth comes last, so it is judged against methods students already know.
 - **NT throughout:** every prac uses Northern Territory case studies.
-- **Three data families:** optical, SAR and lidar, combined in Prac 11 and used in AT4.
+- **Three data families:** optical, SAR and lidar, combined in Prac 09 and used in AT4.
 - **Rigorous science:** significance testing, accuracy assessment, spatial cross-validation and uncertainty run through every prac.
-- **Three assessments on your own tile:** a report on vegetation condition (AT1, Pracs 01–02); a group project in two parts submitted on the same day, a group presentation (AT2) and an individual report (AT3), on clearing, fire or water (Pracs 05–08); and a final individual oral examination (AT4) in Weeks 12–13. Teaching runs in Weeks 1–11.
+- **Three assessments on your own tile:** a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on vegetation condition, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Teaching runs in Weeks 1–11.
 - **Choice of environment:** optional Python, R and QGIS versions; the Code Editor remains the main environment.
 - **Consistent structure:** every prac has concept notes, activities, challenge questions, an assessment link and recent readings.
 
@@ -96,4 +96,4 @@ Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`
 ## Licence and data
 
 The course materials are for teaching use at CDU. Datasets belong to their providers (see the Earth Engine catalogue pages).
-**Restricted data:** the crocodile survey data (`croc-biomass-data.csv`) and the river floodplain shapefiles (`flooded_areas_shapefiles.zip`) for Prac 09 are distributed through **Learnline only**. They are not in this repository; do not commit or share them publicly. Students upload them to their own Earth Engine assets (Activity 9.0).
+**Restricted data:** the crocodile survey data (`croc-biomass-data.csv`) and the river floodplain shapefiles (`flooded_areas_shapefiles.zip`) for Extension E1 are distributed through **Learnline only**. They are not in this repository; do not commit or share them publicly. Students upload them to their own Earth Engine assets (Activity E1.0).

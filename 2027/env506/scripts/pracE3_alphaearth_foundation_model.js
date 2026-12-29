@@ -1,8 +1,8 @@
-/**** Prac 13 — Validating a geospatial foundation model: AlphaEarth satellite embeddings (NT)
+/**** Extension E3 — Validating a geospatial foundation model: AlphaEarth satellite embeddings (NT)
  * Dataset: GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL — 64-band (A00–A63) unit-length embeddings, 10 m, annual 2017–2024,
  * produced by the AlphaEarth Foundations model from optical, SAR, lidar, climate and other inputs
  * (Brown et al. 2025, arXiv:2507.22291).
- * Steps of Activity 13.1: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
+ * Steps of Activity E3.1: (1) explore, (2) unsupervised clustering, (3) few-shot classification vs spectral baseline,
  * (4) similarity search, (5) change detection — each VALIDATED against independent references.
  * Run entirely in the GEE Code Editor.
  *
@@ -40,8 +40,8 @@
  *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World 'built' probability, 10 m, May–Oct of YEAR_A and YEAR_B (change check).
  *
- * LINKS: pracs/prac13-geospatial-foundation-models-validating-alphaearth.md
- *   Feeds Prac 13 (optional extension; extra evidence for AT4).
+ * LINKS: pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md
+ *   Feeds Extension E3 (optional extension; extra evidence for AT4).
  *
  * KEY GEE IDEAS:
  *   - Image band maths across all 64 bands (multiply then reduce('sum') = dot product per pixel).
@@ -72,14 +72,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -223,7 +223,7 @@ Map.addLayer(fewShot, {min: 0, max: 5, palette: ['#006400', '#ffbb22', '#f096ff'
 // ---------- 4b Validation against YOUR OWN points (group poster / EXT; optional) ----------
 // The accuracies above are measured against WorldCover, which is also where the training labels came from. Here you
 // test the few-shot map ('3: Few-shot map (25 labels/class, embeddings)') against points your group digitised.
-// How to make the points (see the prac page, Activity 13.2): with the Map's point tool draw about 20 points per
+// How to make the points (see the prac page, Activity E3.2): with the Map's point tool draw about 20 points per
 // class in AREA, one geometry layer per class. For each layer: settings (gear) → import as FeatureCollection →
 // add a property named class with the class number (0 trees/mangrove, 1 grass/shrub/wetland, 2 cropland,
 // 3 built, 4 bare, 5 water) → rename the layer (e.g. pts_trees). Then list the layer names in MY_POINT_LAYERS.
@@ -292,11 +292,11 @@ print('5: AREA (ha)', AREA.area(10).divide(1e4));
 // crs 'EPSG:3577' = GDA94 / Australian Albers (metres, valid for the whole NT); scale: 10 m = embedding resolution.
 // Task names end in _example (teaching area) or _mytile (your tile).
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';
-Export.table.toDrive({collection: curve, description: 'Prac13_learning_curve_' + RUN_TAG, folder: 'GEE_NT'});
-Export.image.toDrive({image: change.float(), description: 'Prac13_embedding_change_' + RUN_TAG, folder: 'GEE_NT', region: AREA,
+Export.table.toDrive({collection: curve, description: 'PracE3_learning_curve_' + RUN_TAG, folder: 'GEE_NT'});
+Export.image.toDrive({image: change.float(), description: 'PracE3_embedding_change_' + RUN_TAG, folder: 'GEE_NT', region: AREA,
   scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 
-// Q: Compare the embedding classifier with your Prac 04 Random Forest map and your Prac 12 habitat predictors: what is gained and lost?
+// Q: Compare the embedding classifier with your Prac 04 Random Forest map and your Prac 10 habitat predictors: what is gained and lost?
 // Q: How do the k-means clusters correspond to WorldCover classes? Which classes split or merge?
 // Q: At 5–10 labels per class, which approach wins: embeddings + kNN or Sentinel-2 + RF? At 100? Why?
 // Q: What fraction of new built-up land (DW) is flagged by the embedding change map? What else does it flag (fire, clearing, wet/dry year)?

@@ -1,4 +1,4 @@
-# Prac 13 (R / rgee): validating AlphaEarth satellite embeddings
+# Extension E3 (R / rgee): validating AlphaEarth satellite embeddings
 # R extra: learning curves with class::knn and ranger on embeddings pulled locally.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 library(ranger); library(class)

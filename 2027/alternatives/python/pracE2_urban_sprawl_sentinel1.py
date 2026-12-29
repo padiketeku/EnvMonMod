@@ -1,6 +1,6 @@
 # %% [markdown]
-# # Prac 10 (Python): urban sprawl detection with Sentinel-1 (Darwin–Palmerston)
-# Optional Python version of `prac10_urban_sprawl_sentinel1.js`.
+# # Extension E2 (Python): urban sprawl detection with Sentinel-1 (Darwin–Palmerston)
+# Optional Python version of `pracE2_urban_sprawl_sentinel1.js`.
 
 # %%
 import ee, geemap, pandas as pd, matplotlib.pyplot as plt, math

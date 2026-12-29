@@ -1,4 +1,4 @@
-/**** Prac 10 — Urban sprawl detection with Sentinel-1 SAR
+/**** Extension E2 — Urban sprawl detection with Sentinel-1 SAR
  * Teaching example: Darwin–Palmerston (NT), 2016–2024. Your own site and years: set USE_MY_TILE = true.
  * Built-up surfaces give strong, stable radar returns (double-bounce from walls and ground, corner reflectors).
  * Method: annual dry-season VV/VH medians → built-up mask → new urban area → expansion type (LEI).
@@ -20,7 +20,7 @@
  *       on/off in the Map's Layers list, and start the two exports in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map: Study area outline (yellow); VV log ratio YEAR_B / YEAR_A and brightening (10.1, off); S1 YEAR_B false colour
+ *   Map: Study area outline (yellow); VV log ratio YEAR_B / YEAR_A and brightening (E2.1, off); S1 YEAR_B false colour
  *   (off); change composite (off); Built-up YEAR_A (grey); New urban YEAR_A→YEAR_B coloured by type (orange infill,
  *   red edge, purple outlying); GHSL built-up 2020 (off).
  *   Console: site and years; scenes per year; relative orbit used and its scene counts; built-up area per year
@@ -34,8 +34,8 @@
  *   - JRC/GHSL/P2023A/GHS_BUILT_S/2020 — GHSL built-up surface, 100 m, epoch 2020 (validation; epochs are 5-yearly).
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World land-cover probabilities, 10 m, near-real-time from 2015 (2020 used).
  *
- * LINKS: pracs/prac10-urban-sprawl-detection-with-sentinel-1.md
- *   Feeds Prac 10 (optional extension) and AT4 (radar).
+ * LINKS: pracs/pracE2-urban-sprawl-detection-with-sentinel-1.md
+ *   Feeds Extension E2 (optional extension) and AT4 (radar).
  *
  * KEY GEE IDEAS:
  *   - Filtering an ImageCollection (filterBounds, filterDate, metadata filters) and map() to convert units.
@@ -66,14 +66,14 @@ var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // ch
 var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
 var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
 var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Prac 09
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // Extension E1
 var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Prac 10
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Prac 10
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // Extension E2
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // Extension E2
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 12
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Prac 13
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 10
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // Extension E3
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -161,7 +161,7 @@ function annualS1(year) {
   return med.addBands(cv).clip(AREA).set('year', year);
 }
 
-// ---------- Activity 10.1 warm-up: log-ratio change between two dates ----------
+// ---------- Activity E2.1 warm-up: log-ratio change between two dates ----------
 // Use ONE relative orbit so the look geometry is identical. The ratio is computed in linear units and shown in dB.
 // Take the relative orbit of the first YEAR_B dry-season scene, and keep only scenes from that orbit.
 // If YEAR_B has no dry-season scene, orbit is set to -1 (no such orbit): the counts below then print 0 instead of an error.
@@ -176,10 +176,10 @@ var ratio = vvB.divide(vvA).rename('ratio').clip(AREA);   // linear ratio σ⁰(
 var RATIO_T_DB = 3;                                                // +3 dB brightening ≈ linear ratio 2.0
 // RATIO_T_DB is a starting value — test others.
 // Display: blue = darker in YEAR_B, white = no change, red = brighter in YEAR_B (−6 to +6 dB).
-Map.addLayer(toDb(ratio), {min: -6, max: 6, palette: ['#2166ac', '#f7f7f7', '#b2182b']}, '10.1: VV log ratio YEAR_B / YEAR_A (shown in dB)', false);
-Map.addLayer(ratio.gt(dbToLin(RATIO_T_DB)).selfMask(), {palette: 'red'}, '10.1: Brightening > RATIO_T_DB (candidate new build)', false);
-print('10.1: relative orbit used', orbit);
-print('10.1: dry-season scenes in that orbit, YEAR_A and YEAR_B (both must be above 0)', s1oA.size(), s1oB.size());
+Map.addLayer(toDb(ratio), {min: -6, max: 6, palette: ['#2166ac', '#f7f7f7', '#b2182b']}, 'E2.1: VV log ratio YEAR_B / YEAR_A (shown in dB)', false);
+Map.addLayer(ratio.gt(dbToLin(RATIO_T_DB)).selfMask(), {palette: 'red'}, 'E2.1: Brightening > RATIO_T_DB (candidate new build)', false);
+print('E2.1: relative orbit used', orbit);
+print('E2.1: dry-season scenes in that orbit, YEAR_A and YEAR_B (both must be above 0)', s1oA.size(), s1oB.size());
 // Q: Which non-urban changes also brighten by > 3 dB (wet soil, crops, construction stockpiles)? Why do rules in Section 3 add stability tests?
 
 // ---------- 3 Built-up classification (threshold rules; calibrate them) ----------
@@ -292,9 +292,9 @@ Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'yellow', fi
 // toByte() stores small whole numbers compactly. crs 'EPSG:3577' = Australian Albers, equal-area (metres); scale: 10 m.
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';   // export names: letters, digits, _ and - only
 Export.image.toDrive({image: ee.Image.cat(built.map(function(b, i) { return b.rename('built_' + YEARS[i]); })).addBands(lei.unmask(0)).toByte(),
-  description: 'Prac10_urban_S1_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
+  description: 'PracE2_urban_S1_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 // Table: built-up km² per year as a CSV (start both exports in the Tasks tab).
-Export.table.toDrive({collection: builtFc, description: 'Prac10_built_area_' + RUN_TAG, folder: 'GEE_NT'});
+Export.table.toDrive({collection: builtFc, description: 'PracE2_built_area_' + RUN_TAG, folder: 'GEE_NT'});
 
 // Q: Why do buildings appear bright in SAR? Why can bare rock, mangrove edges or metal-roofed sheds cause commission errors?
 // Q: Which parts of the study area grew most between YEAR_A and YEAR_B? Is growth mainly infill, edge-expansion or outlying (leapfrog)?

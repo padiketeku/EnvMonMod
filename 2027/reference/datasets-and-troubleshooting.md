@@ -27,7 +27,7 @@
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `Computation timed out` / `User memory limit exceeded` | Too many pixels in `reduceRegion` or a chart | Coarser `scale`, `tileScale: 4`, smaller area (`USE_MY_TILE = true`), or `Export` (Prac 09: run the `Prac09_table_..._to_asset` export once, then set `TABLE_SOURCE = 'asset'`) |
+| `Computation timed out` / `User memory limit exceeded` | Too many pixels in `reduceRegion` or a chart | Coarser `scale`, `tileScale: 4`, smaller area (`USE_MY_TILE = true`), or `Export` (Extension E1: run the `PracE1_table_..._to_asset` export once, then set `TABLE_SOURCE = 'asset'`) |
 | Blank or black layer | Data not scaled or wrong visualisation range | Apply scale factors; check with the Inspector; set `min` / `max` |
 | Collection `size` is 0 | Wrong dates, bounds or property | `print(collection.size())` after each filter |
 | Chart has no time axis | `system:time_start` lost in `map()` | `.copyProperties(img, ['system:time_start'])` |
@@ -40,7 +40,7 @@
 | `Collection query aborted after accumulating over 5000 elements` | A chart or `print` given more than 5,000 features or images | Print `.size()` instead, chart a smaller area or shorter period, or export the table |
 | Shapefile upload fails or only one river appears | Earth Engine takes one shapefile per upload | Unzip on your computer; upload each shapefile separately with its `.shp`, `.shx`, `.dbf`, `.prj` (and `.cpg`) files |
 | CSV upload gives points in the wrong place or none | Coordinate columns not recognised | In the upload's **Advanced options**, set the X column to the longitude column and the Y column to the latitude column |
-| Script runs but shows nothing (Prac 11, Prac 12) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
+| Script runs but shows nothing (Prac 09, Prac 10) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
 | Export task fails or runs for hours | Large area or fine scale | Use your tile, a coarser `scale`, or export to an asset first and load it |
 
 ## Earth Engine compute quota (free projects)
@@ -52,7 +52,7 @@ In the 2026 intensive many students reached the quota near the end, because two 
 - **Run the teaching example once, then switch to your tile** (`USE_MY_TILE = true`). A 20 km tile is far smaller than most teaching areas.
 - **Do not click Run after every small edit.** Make the changes you need, then run once.
 - **Turn off map layers you are not looking at.** Visible layers are computed for every new view as you pan or zoom.
-- **Export large results instead of printing or charting them**, and then load the exported asset (Prac 09 does this).
+- **Export large results instead of printing or charting them**, and then load the exported asset (Extension E1 does this).
 - **Optional sections cost compute too.** Leave optional switches (for example `RUN_PCA` in Prac 01b) and muted sections off unless you need them.
 - If your scripts become very slow, check whether you are in restricted mode before changing your code: the Code Editor shows a quota message, and your project's usage is in the Google Cloud console. Tell your tutor if it affects assessment work.
 
@@ -76,8 +76,8 @@ Prac-specific readings appear in section 5 of each prac, and together in [refere
 | `env306/`, `env506/` | The student versions: ENV306 (core only) and ENV506 (core plus everything extra for ENV506). Generated from the master pages below by `tools/levels/build_levels.py`; do not edit them directly |
 | `schedule-2027.md` | The 2027 timetable (Semester 2, Weeks 1–12, 19 Jul – 15 Oct) and assessment dates |
 | `weeks/README.md`, `weeks/week01.md` – `week12.md` | The weekly guide: what to read, the lecture, the laboratory activities, what is due and a checklist for each week |
-| `pracs/prac01-…md` – `prac13-…md` | One page per prac: concept notes, activities, challenge questions, assessment link, reading |
-| `scripts/prac00_…js` – `prac13_…js` | Code Editor scripts (the main environment), including the personal tile allocator (`prac00`) |
+| `pracs/prac01-…md` – `pracE3-…md` | One page per prac: concept notes, activities, challenge questions, assessment link, reading |
+| `scripts/prac00_…js` – `pracE3_…js` | Code Editor scripts (the main environment), including the personal tile allocator (`prac00`) |
 | `alternatives/python/`, `alternatives/r/`, `alternatives/qgis/` | Optional Python (earthengine-api + geemap), R (rgee) and QGIS versions |
 | `assessments/README.md` | The 2027 ENV506 assessment: four tasks, AT1–AT4, with rubrics (master copy; the ENV306 version in `env306/` is frozen until its assessment is set) |
 | `reference/` | Reading list; article review notes; datasets and troubleshooting |
