@@ -3,7 +3,7 @@
 
 # Prac 11: Lidar: GEDI canopy structure and optical–SAR–lidar fusion
 
-**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep; Activities 11.1–11.2; Activity 11.3 can be finished after class) · **Script:** [`prac11_lidar_gedi_canopy.js`](../scripts/prac11_lidar_gedi_canopy.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep; Activities 11.1–11.2; Activity 11.3 can be finished after class) · **Script:** [`prac11_lidar_gedi_canopy.js`](../scripts/prac11_lidar_gedi_canopy.js) · **ULOs (ENV506):** 1, 2, 3
 
 > **ENV506: what is extra for you in this prac.**
 >

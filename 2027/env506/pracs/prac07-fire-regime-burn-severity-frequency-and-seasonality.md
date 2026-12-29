@@ -3,7 +3,7 @@
 
 # Prac 07: Fire regime: burn severity, frequency and seasonality
 
-**When:** [Week 8](../weeks/week08.md) lab (Wed 15 Sep; Activities 7.1, 7.1b and 7.2) · **Scripts:** [`prac07a_dnbr_burn_severity.js`](../scripts/prac07a_dnbr_burn_severity.js), [`prac07b_fire_frequency.js`](../scripts/prac07b_fire_frequency.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 8](../weeks/week08.md) lab (Wed 15 Sep; Activities 7.1, 7.1b and 7.2) · **Scripts:** [`prac07a_dnbr_burn_severity.js`](../scripts/prac07a_dnbr_burn_severity.js), [`prac07b_fire_frequency.js`](../scripts/prac07b_fire_frequency.js) · **ULOs (ENV506):** 1, 2
 
 > **ENV506: what is extra for you in this prac.**
 >

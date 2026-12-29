@@ -3,7 +3,7 @@
 
 # Prac 13: Geospatial foundation models: validating AlphaEarth
 
-**When:** [Week 12](../weeks/week12.md): recorded lecture (introduction to geospatial foundation models; watch before the lab) and lab (Wed 13 Oct; Activities 13.1–13.2; Activity 13.3 can be finished after class); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js) · **ULOs:** 2, 3, 4
+**When:** [Week 12](../weeks/week12.md): recorded lecture (introduction to geospatial foundation models; watch before the lab) and lab (Wed 13 Oct; Activities 13.1–13.2; Activity 13.3 can be finished after class); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac13_alphaearth_foundation_model.js`](../scripts/prac13_alphaearth_foundation_model.js) · **ULOs (ENV506):** 1, 2, 3
 
 > **ENV506: what is extra for you in this prac.**
 >

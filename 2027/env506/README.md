@@ -7,6 +7,18 @@ This is the **ENV506 (postgraduate)** version of the unit pages. It contains eve
 
 ENV306 and ENV506 are taught together in the same lectures and labs, use the same scripts and study tiles, and have the same assessment dates.
 
+## Unit learning outcomes (ENV506)
+
+| ULO | Statement |
+| --- | --- |
+| 1 | Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics. |
+| 2 | Analyse and interpret complex, multi-source geospatial datasets to detect, quantify, and attribute environmental change across spatial and temporal scales. |
+| 3 | Critically evaluate modelling techniques to investigate environmental change in research and applied contexts. |
+| 4 | Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems. |
+| 5 | Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports. |
+
+Each prac page and each week page shows the ULOs it develops.
+
 ## Start here
 
 - [Weekly guide](weeks/README.md): what to do each week, Week 1 to Week 12.

@@ -3,7 +3,7 @@
 
 # Prac 09: Crocodile biomass modelling with SAR floodplain inundation
 
-**When:** [Week 12](../weeks/week12.md) lab (Wed 13 Oct; Activity 9.0, then the model); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac09_crocodile_biomass.js`](../scripts/prac09_crocodile_biomass.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 12](../weeks/week12.md) lab (Wed 13 Oct; Activity 9.0, then the model); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac09_crocodile_biomass.js`](../scripts/prac09_crocodile_biomass.js) · **ULOs (ENV506):** 2, 3
 
 > **ENV506: what is extra for you in this prac.**
 >

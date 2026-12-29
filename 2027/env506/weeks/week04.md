@@ -7,9 +7,9 @@
 
 **This week you will:**
 
-- Calculate rainfall anomalies and drought indices for your AT3 focus year (ULO 3, 4).
-- Interpret land surface temperature and evapotranspiration (ULO 2, 4).
-- Plan your AT3 magazine article: question, figures and structure (ULO 3).
+- Calculate rainfall anomalies and drought indices for your AT3 focus year (ULO 2).
+- Interpret land surface temperature and evapotranspiration (ULO 1, 2).
+- Plan your AT3 magazine article: question, figures and structure (ULO 5).
 
 **Before class:**
 

@@ -7,9 +7,9 @@
 
 **This week you will:**
 
-- Explain what a geospatial foundation model is and how embeddings work (ULO 2).
-- Compare embeddings with Sentinel-2 Random Forest classification and change detection (ULO 3, 4).
-- Test a species–habitat relationship with a multi-river model (ULO 1, 3).
+- Explain what a geospatial foundation model is and how embeddings work (ULO 1, 3).
+- Compare embeddings with Sentinel-2 Random Forest classification and change detection (ULO 2, 3).
+- Test a species–habitat relationship with a multi-river model (ULO 3).
 
 **Before class:**
 

@@ -7,9 +7,9 @@
 
 **This week you will:**
 
-- Build an NDVI time series and describe savanna phenology (ULO 4).
-- Run `prac00` and record your tile, years and AT4 settings (ULO 4).
-- Discuss how remote sensing supports landscape ecology and biodiversity monitoring (ULO 1).
+- Build an NDVI time series and describe savanna phenology (ULO 2).
+- Run `prac00` and record your tile, years and AT4 settings (ULO 2).
+- Discuss how remote sensing supports landscape ecology and biodiversity monitoring (ULO 1, 4).
 
 **Before class:**
 

@@ -7,9 +7,9 @@
 
 **This week you will:**
 
-- Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 4).
+- Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 3).
 - Explain what canopy structure means for habitat (ULO 1).
-- Map urban expansion with Sentinel-1 time series (ULO 3, 4).
+- Map urban expansion with Sentinel-1 time series (ULO 2).
 
 **Before class:**
 

@@ -25,7 +25,7 @@ Reviews 1 and 3 use a jigsaw format (Review 2 is a small-group discussion follow
 ## Article review 1: Landscape ecology and remote sensing
 
 - **When:** [Week 2](../weeks/week02.md) lab (Wed 28 Jul)
-- **Learning outcomes:** ULO 1 (landscape ecology concepts and management relevance) and ULO 2 (image management and processing principles)
+- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation) and ULO 4 (team discussion in the jigsaw)
 - **Linked pracs:** Prac 01 (Earth Engine, image processing, vegetation dynamics) and Prac 04 (land cover and landscape metrics)
 - **Focus question:** Why is remote sensing central to landscape ecology, what can it measure well, and what can it not measure? This review sets up the pattern–process–scale thinking you will use in every prac and in AT4.
 
@@ -139,7 +139,7 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 ## Article review 2: Land clearing and fire in northern Australia
 
 - **When:** [Week 8](../weeks/week08.md) lab (Wed 15 Sep): small-group discussion, then a whole-class wrap-up.
-- **Learning outcomes:** ULO 1 (landscape ecology and management) and ULO 3 (evaluating spatial technologies in policy and decision making)
+- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 4 (team discussion and professional judgement on monitoring problems)
 - **Linked pracs:** Prac 05 (change detection), Prac 06 (land clearing) and Prac 07 (fire regime, burn severity and seasonality)
 - **Focus question:** How have land clearing and fire management changed northern Australian landscapes, how do we measure these changes with satellites, and how well does the evidence support policy?
 
@@ -286,7 +286,7 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 ## Article review 3: Species–landscape relationships
 
 - **When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct)
-- **Learning outcomes:** ULO 1 (landscape ecology), ULO 3 (applying spatial technologies to management) and ULO 4 (spatial pattern analysis)
+- **Learning outcomes:** ULO 1 (concepts), ULO 3 (evaluating species distribution models) and ULO 4 (team discussion in the jigsaw)
 - **Linked pracs:** Prac 12 (species distribution modelling and spatial cross-validation), Prac 13 (AlphaEarth) and Prac 09 (crocodile biomass)
 - **Focus question:** How do landscape pattern, disturbance and habitat condition shape where species occur, and how do we model these relationships with remote sensing without fooling ourselves?
 

@@ -3,7 +3,7 @@
 
 # Prac 10: Urban sprawl detection with Sentinel-1
 
-**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep; Activities 10.1–10.2) · **Script:** [`prac10_urban_sprawl_sentinel1.js`](../scripts/prac10_urban_sprawl_sentinel1.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep; Activities 10.1–10.2) · **Script:** [`prac10_urban_sprawl_sentinel1.js`](../scripts/prac10_urban_sprawl_sentinel1.js) · **ULOs (ENV506):** 1, 2
 
 > **ENV506: what is extra for you in this prac.**
 >

@@ -3,7 +3,7 @@
 
 # ENV506 Summative assessment 2027
 
-All four tasks use each student's own 20 km tile in the Daly River Catchment. AT1 interprets land cover change, AT2 plans the AT4 analysis, and AT3 explains vegetation condition and its climate drivers; together they build the skills that AT4 applies to new questions in one integrated landscape assessment. AT4 does not reuse AT1 or AT3 work, so no analysis is marked twice. Personal tiles and years make every student's numbers unique, and check values, version history, a supervised AT1 and an ungraded AT4 verification check (viva) verify the work. Every task maps to all four ULOs. Confirm the due dates in Learnline.
+All four tasks use each student's own 20 km tile in the Daly River Catchment. AT1 interprets land cover change, AT2 plans the AT4 analysis, and AT3 explains vegetation condition and its climate drivers; together they build the skills that AT4 applies to new questions in one integrated landscape assessment. AT4 does not reuse AT1 or AT3 work, so no analysis is marked twice. Personal tiles and years make every student's numbers unique, and check values, version history, a supervised AT1 and an ungraded AT4 verification check (viva) verify the work. Confirm the due dates in Learnline.
 
 | Task | Weight | Linked pracs | Length | Due |
 | --- | --- | --- | --- | --- |

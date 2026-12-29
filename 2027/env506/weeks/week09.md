@@ -7,9 +7,9 @@
 
 **This week you will:**
 
-- Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 2).
-- Map wet-season flooding with Sentinel-1 (ULO 3, 4).
-- Track wetland and mangrove change (ULO 3, 4).
+- Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 1).
+- Map wet-season flooding with Sentinel-1 (ULO 2).
+- Track wetland and mangrove change (ULO 2).
 
 **Before class:**
 

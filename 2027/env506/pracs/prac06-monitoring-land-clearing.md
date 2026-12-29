@@ -3,7 +3,7 @@
 
 # Prac 06: Monitoring land clearing
 
-**When:** [Week 7](../weeks/week07.md) lab (Wed 1 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 7](../weeks/week07.md) lab (Wed 1 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs (ENV506):** 1, 2
 
 > **ENV506: what is extra for you in this prac.**
 >

@@ -3,7 +3,7 @@
 
 # Prac 02: Monitoring vegetation condition: trends and seasonality
 
-**When:** [Week 3](../weeks/week03.md) lab (Wed 4 Aug; trends, Activity 2.1; seasonality, Activity 2.2) · **Scripts:** [`prac02a_trend_sens_mk.js`](../scripts/prac02a_trend_sens_mk.js), [`prac02b_harmonic_regression.js`](../scripts/prac02b_harmonic_regression.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 3](../weeks/week03.md) lab (Wed 4 Aug; trends, Activity 2.1; seasonality, Activity 2.2) · **Scripts:** [`prac02a_trend_sens_mk.js`](../scripts/prac02a_trend_sens_mk.js), [`prac02b_harmonic_regression.js`](../scripts/prac02b_harmonic_regression.js) · **ULOs (ENV506):** 1, 2
 
 > **ENV506: what is extra for you in this prac.**
 >

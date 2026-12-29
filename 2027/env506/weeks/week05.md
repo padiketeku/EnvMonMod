@@ -7,8 +7,8 @@
 
 **This week you will:**
 
-- Classify land cover with Random Forest, CART and SVM, and assess accuracy with an error matrix (ULO 2, 4).
-- Calculate landscape metrics and explain how grain and metric choice change the result (ULO 1, 4).
+- Classify land cover with Random Forest, CART and SVM, and assess accuracy with an error matrix (ULO 2, 3).
+- Calculate landscape metrics and explain how grain and metric choice change the result (ULO 1, 2).
 
 **Before class:**
 

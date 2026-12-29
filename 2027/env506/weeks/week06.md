@@ -7,8 +7,8 @@
 
 **This week you will:**
 
-- Build and interpret a land cover transition matrix for your tile (ULO 2, 4).
-- Explain sources of uncertainty in remotely sensed change (ULO 2, 3).
+- Build and interpret a land cover transition matrix for your tile (ULO 2).
+- Explain sources of uncertainty in remotely sensed change (ULO 1).
 
 **Before class:**
 

@@ -3,7 +3,7 @@
 
 # Prac 12: Species distribution modelling: Gouldian finch
 
-**When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct; Activities 12.1–12.2, after article review 3 on species–landscape relationships in the same lab); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac12_species_distribution_model.js`](../scripts/prac12_species_distribution_model.js) · **ULOs:** 1, 3, 4
+**When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct; Activities 12.1–12.2, after article review 3 on species–landscape relationships in the same lab); the group poster is an optional group exercise (not scheduled in 2027) · **Script:** [`prac12_species_distribution_model.js`](../scripts/prac12_species_distribution_model.js) · **ULOs (ENV506):** 1, 2, 3
 
 > **ENV506: what is extra for you in this prac.**
 >

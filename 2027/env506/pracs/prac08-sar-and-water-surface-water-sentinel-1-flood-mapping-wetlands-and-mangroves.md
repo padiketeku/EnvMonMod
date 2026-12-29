@@ -3,7 +3,7 @@
 
 # Prac 08: SAR and water: surface water, Sentinel-1 flood mapping, wetlands and mangroves
 
-**When:** [Week 9](../weeks/week09.md) lab (Wed 22 Sep; surface water and Sentinel-1 floods, Activities 8.1–8.2; wetlands and mangroves, Activity 8.3) · **Scripts:** [`prac08a_surface_water_wetlands.js`](../scripts/prac08a_surface_water_wetlands.js), [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js), [`prac08c_mangrove_dynamics.js`](../scripts/prac08c_mangrove_dynamics.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 9](../weeks/week09.md) lab (Wed 22 Sep; surface water and Sentinel-1 floods, Activities 8.1–8.2; wetlands and mangroves, Activity 8.3) · **Scripts:** [`prac08a_surface_water_wetlands.js`](../scripts/prac08a_surface_water_wetlands.js), [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js), [`prac08c_mangrove_dynamics.js`](../scripts/prac08c_mangrove_dynamics.js) · **ULOs (ENV506):** 1, 2
 
 > **ENV506: what is extra for you in this prac.**
 >

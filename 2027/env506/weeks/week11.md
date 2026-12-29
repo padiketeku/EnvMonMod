@@ -7,9 +7,9 @@
 
 **This week you will:**
 
-- Explain how habitat condition, fire pattern and predators shape species occurrence (ULO 1).
-- Fit Random Forest and Maxent species distribution models with justified predictors (ULO 3, 4).
-- Evaluate models with spatial-block cross-validation (ULO 4).
+- Explain how habitat condition, fire pattern and predators shape species occurrence (ULO 1, 4).
+- Fit Random Forest and Maxent species distribution models with justified predictors (ULO 3).
+- Evaluate models with spatial-block cross-validation (ULO 1, 3).
 
 **Before class:**
 

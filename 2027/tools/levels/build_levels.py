@@ -199,6 +199,7 @@ def recount(md):
 
 
 def prac_506(md):
+    md = ulo_506_prac(md)
     md = md.replace(' ENV306 students: leave these blocks commented out; they do not affect the rest of the script.', '')
     box = box_506(md)
     md = re.sub(r'(\n\*\*When:\*\*[^\n]*\n)', lambda m: m.group(1) + '\n' + box + '\n', md, count=1)
@@ -230,6 +231,7 @@ def week_306(md):
 
 
 def week_506(md, prac_texts):
+    md = ulo_506_week(md)
     md = md.replace('| ENV306 students start [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md) Activity 4.1. |',
                     '| Pitches take the first part of the lab; then go on to Part 2. |')
     items = []
@@ -270,6 +272,8 @@ def assess_306(md):
 
 
 def assess_506(md):
+    assert ' Every task maps to all four ULOs.' in md
+    md = md.replace(' Every task maps to all four ULOs.', '')
     md = md.replace('# ENV306/506 Summative assessment 2027', '# ENV506 Summative assessment 2027')
     md = md.replace('| Task | Weight | Linked pracs | ENV306 length | ENV506 length | Due |', '| Task | Weight | Linked pracs | Length | Due |')
     md = md.replace('| --- | --- | --- | --- | --- | --- |', '| --- | --- | --- | --- | --- |', 1)
@@ -339,6 +343,62 @@ PHRASES_306 = [
 ]
 
 
+# ----------------------------------------------------------------------- ENV506 unit learning outcomes (2027)
+ULOS_506 = [
+    'Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.',
+    'Analyse and interpret complex, multi-source geospatial datasets to detect, quantify, and attribute environmental change across spatial and temporal scales.',
+    'Critically evaluate modelling techniques to investigate environmental change in research and applied contexts.',
+    'Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems.',
+    'Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports.',
+]
+# Which ENV506 ULOs each prac develops. ULO 3 where models are fitted and evaluated; ULO 4 (teams) and ULO 5
+# (communication) are developed through the article-review jigsaws and the assessments, not claimed for pracs.
+PRAC_ULO_506 = {'01': '1, 2', '02': '1, 2', '03': '1, 2, 3', '04': '1, 2, 3', '05': '1, 2, 3', '06': '1, 2', '07': '1, 2',
+                '08': '1, 2', '09': '2, 3', '10': '1, 2', '11': '1, 2, 3', '12': '1, 2, 3', '13': '1, 2, 3'}
+# "This week you will" bullets: old tag -> ENV506 tag, keyed by the start of the bullet text.
+WEEK_ULO_506 = {
+    'Explain why remote sensing is central to landscape ecology': '1', 'Apply the main image processing steps': '2',
+    'Build an NDVI time series': '2', 'Run `prac00`': '2', 'Discuss how remote sensing supports landscape ecology': '1, 4',
+    "Calculate Sen's slope": '2', 'Fit a harmonic seasonality model': '2, 3',
+    'Calculate rainfall anomalies': '2', 'Interpret land surface temperature': '1, 2', 'Plan your AT3 magazine article': '5',
+    'Classify land cover with Random Forest': '2, 3', 'Calculate landscape metrics': '1, 2',
+    'Build and interpret a land cover transition matrix': '2', 'Explain sources of uncertainty': '1',
+    'Map disturbance history and regrowth': '2, 3', 'Map clearing with Hansen GFC': '2',
+    'Map burn severity with dNBR': '1, 2', 'Describe fire frequency': '2',
+    'Explain how SAR sees water': '1', 'Map wet-season flooding': '2', 'Track wetland and mangrove change': '2',
+    'Measure canopy height with GEDI': '2, 3', 'Explain what canopy structure means': '1', 'Map urban expansion': '2',
+    'Explain how habitat condition, fire pattern and predators': '1, 4', 'Fit Random Forest and Maxent': '3',
+    'Evaluate models with spatial-block cross-validation': '1, 3',
+    'Explain what a geospatial foundation model is': '1, 3', 'Compare embeddings with Sentinel-2': '2, 3',
+    'Test a species–habitat relationship': '3',
+}
+ARTICLE_ULO_506 = [
+    ('- **Learning outcomes:** ULO 1 (landscape ecology concepts and management relevance) and ULO 2 (image management and processing principles)',
+     '- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation) and ULO 4 (team discussion in the jigsaw)'),
+    ('- **Learning outcomes:** ULO 1 (landscape ecology and management) and ULO 3 (evaluating spatial technologies in policy and decision making)',
+     '- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 4 (team discussion and professional judgement on monitoring problems)'),
+    ('- **Learning outcomes:** ULO 1 (landscape ecology), ULO 3 (applying spatial technologies to management) and ULO 4 (spatial pattern analysis)',
+     '- **Learning outcomes:** ULO 1 (concepts), ULO 3 (evaluating species distribution models) and ULO 4 (team discussion in the jigsaw)'),
+]
+
+
+def ulo_506_prac(md):
+    num = re.search(r'^# Prac (\d\d)', md, re.M).group(1)
+    md2, n = re.subn(r'\*\*ULOs:\*\* [0-9, ]+', '**ULOs (ENV506):** ' + PRAC_ULO_506[num], md, count=1)
+    assert n == 1, num
+    return md2
+
+
+def ulo_506_week(md):
+    def f(m):
+        text = m.group(1)
+        for k, v in WEEK_ULO_506.items():
+            if text.startswith(k):
+                return '- %s (ULO %s).' % (text, v)
+        raise AssertionError('no ENV506 ULO mapping for week bullet: ' + text[:60])
+    return re.sub(r'^- (.+?) \(ULO [0-9, ]+\)\.$', f, md, flags=re.M)
+
+
 # ------------------------------------------------------------------------------------------- start pages
 def readme(lvl):
     if lvl == '306':
@@ -352,6 +412,11 @@ def readme(lvl):
                'box, each week page lists **"ENV506 extra this week"**, and the assessment details give one complete '
                'requirement list per task.')
         extra = '\n- ENV506 challenge code in Pracs 02 and 03 is at the end of the scripts, switched off until you remove its two comment lines (see each prac page).'
+    ulos = ''
+    if lvl == '506':
+        ulos = ('## Unit learning outcomes (ENV506)\n\n| ULO | Statement |\n| --- | --- |\n' +
+                ''.join('| %d | %s |\n' % (i + 1, u) for i, u in enumerate(ULOS_506)) +
+                '\nEach prac page and each week page shows the ULOs it develops.\n\n')
     return f"""{GEN_NOTE}
 # ENV{lvl} Environmental Monitoring and Modelling · Semester 2, 2027
 
@@ -361,7 +426,7 @@ def readme(lvl):
 
 ENV306 and ENV506 are taught together in the same lectures and labs, use the same scripts and study tiles, and have the same assessment dates.
 
-## Start here
+{ulos}## Start here
 
 - [Weekly guide](weeks/README.md): what to do each week, Week 1 to Week 12.
 - [Assessment details](assessments/README.md) for ENV{lvl}.
@@ -414,6 +479,10 @@ def build(dest):
                 t = open(os.path.join(Y, 'reference', f), encoding='utf-8').read()
                 if lvl == '306' and f == 'article-review-notes.md':
                     t = article_notes_306(t)
+                elif lvl == '506' and f == 'article-review-notes.md':
+                    for a, b in ARTICLE_ULO_506:
+                        assert a in t, a
+                        t = t.replace(a, b)
                 elif lvl == '306' and f == 'reading-list.md':
                     t = '\n'.join(l for l in t.split('\n') if '(ENV506' not in l)
                 files['reference/' + f] = t
