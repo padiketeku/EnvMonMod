@@ -1,6 +1,6 @@
 # Staff test-run checklist (Code Editor) — fix-self-learning changes
 
-None of the script changes on this branch has been run in Earth Engine. Static checks only were possible:
+None of the script changes on this branch has been run in Earth Engine (this includes the December 2026 corrections: end-exclusive date windows in every script, the Prac 08b Daly Waters point, the Prac 08c cloud threshold and the E3 similarity rescaling). Static checks only were possible:
 `node --check` on every script (and on `prac08b` and `prac09` with each mute marker removed), a stand-in (mock) `ee` run of
 every script with `USE_MY_TILE` false and true, `tools/sync_allocation.py --check`, `tools/sync_pages.py --check`,
 and a check that every name quoted on the pages exists in the scripts. Run each item below once before students do.
@@ -40,9 +40,11 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] `prac07a` (true): fire year 2019 or 2020; `Pre / post check` OK; `4b: Sentinel-2 scenes per window` prints 4 counts; if any is 0, agreement/kappa prints the "not computed" message, not an error.
 - [ ] `prac07b` (true): `Years analysed` = MY_FIRE_START … +9 (ends 2019/2020); fire-regime summary percentages 0–100; FireCCI chart ends at END.
 - [ ] `prac08c`: `JRC no-data area per year (km²)` has one bar per year 1984–2021.
+- [ ] `prac08c`: with Cloud Score+ now at `cs_cdf` ≥ 0.6 (was 0.5), `Open water km², late wet vs late dry 2024` prints two non-empty areas and the layers `Water (MNDWI>0) 1 Mar–14 Apr 2024` and `… 15 Sep–31 Oct 2024` draw (the late-wet window can be cloudy: note any empty result).
 - [ ] `prac08c` (true), several tiles incl. one on the Daly floodplain and one near the mouth: the three `1b:` tile-check lines print (WorldCover groups, JRC water ha, Giri mangrove ha) and the export `Prac08c_JRC_water_area_mytile` runs. Tabulate the tile check for all tiles of the cohort and confirm every student's tile permits at least one AT4 option.
 - [ ] `prac08d` (true): on a tile without mangroves, `Mangrove area 2000 (Giri), ha` is 0 and `Mangrove status` prints the "does not suit" message without an error; on a coastal tile (if any), the dieback lines print and the export uses EPSG:3577.
 - [ ] `prac08a` (true): for MY_CLEARING_START 2019, dates 2022-09-01/2022-11-01 and 2023-02-01/2023-04-01 (for 2020, one year later); both image counts ≥ 1; pulse chart not empty. With false: one-orbit pulse chart still shows the Feb–Mar 2023 dip.
+- [ ] `prac08b` (marker 1 deleted): the Daly Waters transect site (now 133.37 E, 16.25 S) returns footprints in `A: GEDI rh98 by site`.
 - [ ] `prac08b`: delete all 9 markers; 16 band names; five `…: RMSE (m), R²` lines; residual layer and histogram; section 6 table renders and `n_footprints` sum ≈ the total line. With true: train/test counts > 0.
 
 ## Extensions E1 and E2 (E1 needs the Learnline files uploaded as assets; keep them private)
@@ -55,6 +57,7 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] `prac09` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors.
 - [ ] `prac09` with an asset uploaded WITHOUT X/Y: `2: Status` shows the re-upload message rather than an error.
 - [ ] `prac09` with `USE_MY_SPECIES = true` for each of the six assigned species (ALA downloads as in Activity 9.1): `3: Thinned presences` ≥ 30 and `5b: Number of 1 km pixels with a suitability value in AREA` ≈ 400 for several Daly tiles; if a species falls below 30, change the species list in `prac00` and `tools/allocation_block.js` before Week 1, or note that affected students use the Gouldian finch.
+- [ ] `pracE3`: with the reference vector now rescaled to unit length, `4: Similarity to reference point` is ≤ 1 everywhere and close to 1 at the reference point.
 - [ ] `pracE3` (true): `Years` = MY_ALPHA_PAIR; Sentinel-2 scene count > 0; `5: AREA (ha)` ≈ 40,000. With two drawn point layers (`class` 0 and 3) and `USE_MY_POINTS = true`: `4b:` matrix and accuracy print; confirm a typed `class` value is stored as a number.
 
 ## Python / R alternatives (optional environments)

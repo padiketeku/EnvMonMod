@@ -16,14 +16,14 @@
  *
  * WHAT YOU WILL SEE:
  *   - Map: JRC water occurrence (%), seasonality (months/year), transition class 1984→2021,
- *     and Sentinel-2 water (MNDWI > 0) for Mar–Apr and Sep–Oct 2024.
+ *     and Sentinel-2 water (MNDWI > 0) for 1 Mar – 14 Apr and 15 Sep – 31 Oct 2024.
  *   - Console: stacked column chart of seasonal and permanent water area (km²) per year, a chart and table of the
  *     no-data area (km²) per year, and open-water area (km²) for late wet vs late dry 2024.
  *
  * DATA:
  *   - JRC Global Surface Water v1.4, JRC/GSW1_4/GlobalSurfaceWater, 30 m, 1984–2021 summary layers.
  *   - JRC Yearly Water Classification History v1.4, JRC/GSW1_4/YearlyHistory, 30 m, one image per year 1984–2021.
- *   - Sentinel-2 surface reflectance, COPERNICUS/S2_SR_HARMONIZED, B3 (10 m) and B11 (20 m), Mar–Apr and Sep–Oct 2024.
+ *   - Sentinel-2 surface reflectance, COPERNICUS/S2_SR_HARMONIZED, B3 (10 m) and B11 (20 m), 1 Mar – 14 Apr and 15 Sep – 31 Oct 2024.
  *   - Cloud Score+, GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED, 10 m, matched to each Sentinel-2 image.
  *
  * LINKS: pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md
@@ -158,9 +158,9 @@ function mndwi(start, end) {
   return ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(aoi).filterDate(start, end)
     .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band to each S2 image
     .map(function(img) {
-      // Keep pixels with cs_cdf ≥ 0.5 (0 = cloudy, 1 = clear; a starting value — test others). B3 = green, B11 = SWIR1.
+      // Keep pixels with cs_cdf ≥ 0.6 (0 = cloudy, 1 = clear; the threshold used in every prac — test others). B3 = green, B11 = SWIR1.
       // No ÷ 10000 needed: a normalised difference is the same in digital numbers or reflectance.
-      return img.updateMask(img.select('cs_cdf').gte(0.5)).normalizedDifference(['B3', 'B11']).rename('MNDWI');
+      return img.updateMask(img.select('cs_cdf').gte(0.6)).normalizedDifference(['B3', 'B11']).rename('MNDWI');
     }).median().clip(aoi);   // median of the window: robust to leftover cloud and shadow
 }
 var wetMNDWI = mndwi('2024-03-01', '2024-04-15');   // late wet season, 1 Mar – 14 Apr (end date exclusive; cloud permitting)
@@ -168,8 +168,8 @@ var dryMNDWI = mndwi('2024-09-15', '2024-11-01');   // late dry season, 15 Sep �
 // Threshold 0 is a common starting value — test others (see the Otsu EXT below). selfMask hides non-water.
 var wetWater = wetMNDWI.gt(0).selfMask();
 var dryWater = dryMNDWI.gt(0).selfMask();
-Map.addLayer(wetWater, {palette: '#6baed6'}, 'Water (MNDWI>0) Mar–Apr 2024');
-Map.addLayer(dryWater, {palette: '#08306b'}, 'Water (MNDWI>0) Sep–Oct 2024');
+Map.addLayer(wetWater, {palette: '#6baed6'}, 'Water (MNDWI>0) 1 Mar–14 Apr 2024');
+Map.addLayer(dryWater, {palette: '#08306b'}, 'Water (MNDWI>0) 15 Sep–31 Oct 2024');
 
 // reduceRegion arguments given by position: reducer, geometry, scale (20 m = B11 pixel size), crs (null = default),
 // crsTransform (null), bestEffort (false), maxPixels (1e11), tileScale (4).

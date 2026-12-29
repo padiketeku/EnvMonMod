@@ -37,7 +37,7 @@ W[1] = dict(name='Remote sensing for landscape ecology and Earth Engine', slides
  (1, 10, {}),
  (1, 13, {'text': {'The Earth Engine pattern you will use all week': 'The Earth Engine pattern you will use every week'},
           'script_sub': [('Almost every script this week follows the same pattern.', 'Almost every script in this unit follows the same pattern.')]}),
- (1, 16, {}),
+ (1, 16, {'script_sub': [('The answers are in the speaker notes for the lecturer.', 'Pause the recording and try them first: the answers are in the speaker notes.')]}),
  (1, 17, {'script_sub': [('These free videos support today.', 'These free videos support this week.'),
                          ('before Day 2 if you are new to coding.', 'before Week 2 if you are new to coding.')]}),
  (1, 18, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
@@ -55,7 +55,7 @@ W[2] = dict(name='Vegetation dynamics and your study tile', slides=[
                'In the lab you run the prac zero script, which gives you your own study tile. Keep that tile: every assessment task uses it. '
                'Then you build an NDVI time series, which goes into assessment one. '
                'The first article review is self-study before class; in the lecture we pick up the questions you posted.')),
- (1, 11, {}), (1, 12, {}),
+ (1, 11, {'script_sub': [('You will also use principal components to compress many bands into a few.', 'In Activity 1.2 you also used principal components to compress many bands into a few.')]}), (1, 12, {}),
  (1, 14, {'script_sub': [('It also gives you your assessment years and other settings.', 'It also gives you your own years and other settings.'), ('Save the script in your repository and run it at the start of each session.', 'Save the script in your repository; every later script works out the same tile from your student number.')]}),
  (1, 15, {'script_sub': [('Most of what you do this week sits in the two top classes. This is also one of the readings for tomorrow\'s article review.',
                           'Most of what you do in this unit sits in the two top classes. This is also one of the readings for Article review 1.')]}),
@@ -74,7 +74,7 @@ W[3] = dict(name='Vegetation condition: trends and seasonality', slides=[
                'Week 3 is about vegetation condition. The lecture covers greening and browning, and how to measure long-term trends and seasonality. '
                "In the lab, Prac 02 measures trends with Sen's slope and the Mann Kendall test, then seasonality with harmonic regression. "
                'Your trend map for your own tile goes into assessment one. ENV506 students, your report is due this Friday.')),
- (2, 4, {}), (2, 5, {}), (2, 6, {}), (2, 7, {}), (2, 8, {}), (2, 9, {}),
+ (2, 4, {}), (2, 5, {'script_sub': [('for example by using one dry season value per year.', 'for example by using one value per year, such as the annual mean NDVI in Prac 02.')]}), (2, 6, {}), (2, 7, {}), (2, 8, {}), (2, 9, {}),
  (2, 12, {'script_sub': [('In your magazine article, do not just report greening.', 'In your AT1 report, do not just report greening.')]}), (2, 14, {}), (2, 15, {}),
  (2, 16, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (2, 17, before(['Save your trend map and greening/browning areas', 'Save amplitude and peak timing for two land covers',
@@ -90,7 +90,9 @@ W[4] = dict(name='Climate and hydrology drivers', slides=[
                'temperature and evapotranspiration. In the lab, Prac 03 applies them to your focus year. Keep your results: they are the climate drivers in your final oral, assessment four.')),
  (2, 10, {}), (2, 11, {}),
  (3, 13, {'script_sub': [("This afternoon's prac links vegetation to the surface energy balance.", "This week's prac also links vegetation to the surface energy balance."),
-                         ('ENV506 students extend this in their magazine article.', 'Both help explain the drivers of change in your tile, which your final oral discusses.')]}),
+                         ('ENV506 students extend this in their magazine article.', 'Both help explain the drivers of change in your tile, which your final oral discusses.'),
+                         ("So land surface temperature from Landsat's thermal band, computed with the method of Ermida and colleagues, and MODIS evapotranspiration, from Mu and colleagues, both help explain vegetation condition. Both help explain the drivers of change in your tile, which your final oral discusses.",
+                          "So land surface temperature, from Landsat's thermal band (Ermida and colleagues show how it is estimated) and from MODIS, and MODIS evapotranspiration, from Mu and colleagues, help explain vegetation condition and the drivers of change in your tile, which your final oral discusses.")]}),
  (2, 13, {'text': {'From prac to magazine article (AT3)': 'From pracs to the drivers in AT4',
                    "Today's outputs become the figures and story of AT3, due Fri 13 Nov.": 'Your Prac 02–03 outputs explain the drivers of change in AT4.'},
           'images': {'image-13-1.png': os.path.join(FIG, 'w4_element3_2027.png')},
@@ -115,7 +117,7 @@ W[5] = dict(name='Land cover and landscape pattern', slides=[
                'Next week is the semester break.')),
  (3, 3, {}),
  (3, 4, {'script_sub': [('A decision tree, such as CART, splits one variable at a time', 'A decision tree, the building block of random forest, splits one variable at a time')]}),
- (3, 5, {'script_sub': [('In Prac 04 you compare random forest with CART and SVM on your own tile.', 'In Prac 04 you compare random forest with SVM on your own tile.')]}), (3, 6, {}), (3, 7, {}),
+ (3, 5, {'script_sub': [('In Prac 04 you compare random forest with CART and SVM on your own tile.', 'In Prac 04 you compare random forest with SVM on your own tile.')]}), (3, 6, {}), (3, 7, {'script_sub': [('Rows are what the map says; columns are the truth.', "Rows are what the map says; columns are the truth, as in Olofsson and colleagues. Earth Engine's Console prints it the other way round, with the reference in the rows, so check which way round your matrix is."), ('Pontius and Millones argue against the kappa statistic, so we do not use it in this unit.', "Pontius and Millones argue that the kappa statistic adds little, so in this unit kappa is printed only for comparison: judge a map by its overall, user's and producer's accuracy.")]}),
  (3, 8, {'script_sub': [('In your assessments, report the adjusted area and its interval, not just the pixel count. That interval is the uncertainty you will carry into later parts of AT4.',
                          'In your AT4 oral, report the adjusted area and its interval, not just the pixel count.')]}), (3, 9, {}), (3, 10, {}),
  (3, 11, {'script_sub': [('Remember grain from Day 1.', 'Remember grain from Week 1.')]}),
@@ -163,7 +165,7 @@ W[7] = dict(name='Disturbance history and land clearing', slides=[
  (4, 6, {}), (4, 7, {'script_sub': [("like yesterday's seasonal curve", 'like the seasonal curve from Prac 02')]}),
  (4, 8, {'script_sub': [('Global products such as Hansen\'s forest loss map can confuse the two, which you explore tomorrow.',
                          'Global products such as Hansen\'s forest loss map can confuse the two, which you explore in Prac 06.')]}),
- (5, 7, {}), (5, 8, {}), (5, 9, {}),
+ (5, 7, {}), (5, 8, {}), (5, 9, {'script_sub': [('Start with woody vegetation in 2018 from Dynamic World.', 'Start with woody vegetation from Dynamic World in the first composite year: 2019 in the teaching example.')]}),
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['ENV506: AT2 presentations next Wed 15 Sep, to the class', 'Finish Prac 05 Activity 5.2 and Prac 06 for your tile',
@@ -185,7 +187,6 @@ W[8] = dict(name='AT2 group presentations', slides=[
           'script': 'ENV506 students: today every group presents AT2 to the class. Each group has fifteen minutes: ten minutes presenting, then five minutes of questions. '
                     'The examiner stops the presentation at ten minutes so that every group gets its turn, and asks each member at least one question on their own results. '
                     'Stay for the whole session, and ask the other groups questions. Submit your slides, the contribution statement and your AT3 report by Friday the seventeenth of September at 11:59 pm.'}),
- (6, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['Article review 2 (self-study): notes 2.1–2.4, then 3.3 and the Prac 07 "Read first" box', 'ENV506: AT2 slides and AT3 report due Fri 17 Sep',
                  'Week 9 lab: fire regime (Prac 07)'],
                 'Before next week, do article review two as self-study: notes 2.1 to 2.4, with the claim, a strength, a limitation and a question for each article in your results log, and post one question in the Learnline discussion board. Then read note 3.3 and the Read first box in Prac 07 on fire. ENV506 students, submit the AT2 slides, the contribution statement and your AT3 report '
@@ -203,7 +204,9 @@ W[9] = dict(name='Fire regime', slides=[
  (5, 12, {'script_sub': [('In AT4 Part 3, you compare NT season classes with Key and Benson.', 'If you present fire in your AT4 oral, say which severity classes you used and why: NT classes or Key and Benson.')]}),
  (5, 13, {}), (5, 14, {}), (5, 15, {}),
  (5, 16, {'script_sub': [('In AT4 Part 3, you check MODIS against the ESA FireCCI product and discuss what each misses.', 'If you present fire in your AT4 oral, check MODIS against the ESA FireCCI product and say what each misses.')]}),
- (5, 17, {}), (5, 18, {}),
+ (5, 17, {'text': {'Why does smooth water look dark in SAR?': 'Why does NBR use the SWIR2 band?'},
+          'script': 'Check your understanding. Why does the burn ratio use the short-wave infrared two band? NDVI drops in 2019 and recovers in 2020: fire or clearing? And why might the Key and Benson classes mislead in Territory savanna? ANSWERS: 1. Fire removes green leaves and exposes char and soil: NIR falls and SWIR2 rises, so NBR falls sharply and dNBR measures the change. 2. Most likely fire: clearing would stay low the next year. 3. They were calibrated in US forests; savanna has open canopy and grass fuels, so the same dNBR means different tree damage.'}),
+ (5, 18, {'script_sub': [("For radar, watch the ARSET introduction to SAR and ESA's short Sentinel-1 video.", "To prepare for next week's radar lecture, watch the ARSET introduction to SAR and ESA's short Sentinel-1 video.")]}),
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['Finish Prac 07 for your tile', 'Watch the recorded Week 10 lecture; read the Prac 08 "Read first" box',
                  'ENV506: book your AT4 oral slot by Fri 1 Oct'],
@@ -217,10 +220,10 @@ W[10] = dict(name='Radar and lidar: floods, canopy structure and sensor fusion',
                'Week 10 adds the two other sensor families. The live lecture slot is a guest lecture, so this recording covers both: radar, which sees water through cloud, and lidar, which measures canopy height. In the lab, Prac 08 maps a flood with Sentinel-1, explores GEDI lidar, and combines optical, radar and lidar data to map canopy height. At the end of the lab you run a tile check. Tiles differ: most are savanna woodland, some have floodplain, a few reach the coast. Part four of your AT4 oral uses the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability from next week. ENV506 students, book your AT4 oral slot by Friday.')),
  (5, 3, {}),
  (5, 4, {'script_sub': [('These four mechanisms explain most of what you see next week.', 'These four mechanisms explain most of what you see in Prac 08.')]}),
- (5, 5, {}), (6, 4, {}), (6, 5, {}), (6, 6, {}), (6, 7, {}), (6, 8, {}), (7, 6, {}), (6, 12, {}),
+ (5, 5, {}), (6, 4, {}), (6, 5, {}), (6, 6, {}), (6, 7, {}), (6, 8, {}), (7, 6, {'script_sub': [('In Activity 8.3, you combine Sentinel-1 and Sentinel-2 to map wetlands and mangroves and check them against these products.', 'In Prac 08, Activity 8.6 compares mangrove extent in 2000 and 2021 and maps the 2015 to 2016 dieback with Landsat NDVI, and Activity 8.5 maps surface water and wetlands.')]}), (6, 12, {}),
  (5, 6, {'script_sub': [('You will use GEDI on Tuesday to map canopy height.', 'You will use GEDI in Prac 08 to map canopy height.')]}),
  (7, 7, {'script_sub': [('Recall from Friday that GEDI records a waveform for each footprint.', 'Recall that GEDI records a waveform for each footprint.')]}),
- (7, 8, {}), (7, 9, {}),
+ (7, 8, {}), (7, 9, {'script_sub': [('then predict height at ten metres across your tile.', 'then predict height at ten metres across the study area, and later across your tile.')]}),
  (7, 10, {'script_sub': [('In AT4 Part 4, you show what radar and lidar add to your optical results.', 'If radar or lidar is your AT4 option, you show what it adds to your optical results.')]}), (7, 11, {}),
  (7, 12, {'text': {'Log-ratio of +6 dB: how much brighter?': 'What does rh98 measure in a GEDI footprint?'},
           'script_sub': [('A log-ratio of plus six decibels: how much brighter is the surface?', 'What does rh98 measure in a GEDI footprint?'),
@@ -271,7 +274,8 @@ W[11] = dict(name='Species distribution modelling, and preparing for AT4', slide
            'script': 'Before your oral, run through this checklist. Your numbers agree across your slides, and if a number has changed since AT2 or AT3, for example after you acted on your feedback, you can say why. Uncertainty is carried into '
                      'your recommendation. Every figure has your student ID and TILE ID. You have up to eight slides and you have rehearsed to ten minutes. And your laptop is signed in, '
                      'with your saved scripts ready to open, because the examiner will ask you to explain one step. Thank you for a great semester, and good luck.'}),
- (10, 12, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
+ (10, 12, {'text': {OLD_CREDIT: CREDIT, 'Revisit the videos listed in Days 1–9 for each method.': 'Revisit the videos listed in the Week 1–10 decks for each method.',
+                    'Assessment details and rubric: Learnline, Assessments module.': 'Assessment details and marking guides: Learnline, Assessments module.'}, 'script': REFS}),
  (8, 14, dict(before(['Your AT4 option for your tile (habitat: Prac 09 Activity 9.3)', 'ENV506: AT4 oral Wed 13 or 20 Oct (your booked slot)',
                  'Upload your AT4 slides by 9:00 am on your oral day'],
                 'Before your oral, finish the AT4 option your tile permits. If it is habitat suitability, run Prac 09 Activity 9.3 for your assigned species in your tile. ENV506 students, use your AT2 and AT3 feedback to improve your results. There are no more classes. '

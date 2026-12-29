@@ -111,7 +111,7 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 
 **Type:** Research article (expert review and ranking) **Access:** CDU Library.
 
-**Used in the pracs:** Prac 01 (Read first; Activity 1.3), Prac 02 (Read first; Activities 2.1–2.2) and Prac 08 (Read first; Activities 8.2–8.4).
+**Used in the pracs:** Prac 01 (Read first; Activity 1.3), Prac 02 (Read first; Activities 2.1–2.2) and Prac 08 (Read first; Activity 8.4).
 
 **Why we read it.** This paper asks which aspects of biodiversity can actually be monitored from space. It links remote sensing products to the essential biodiversity variable (EBV) framework and helps you judge what your satellite-based results can and cannot say about ecology.
 
@@ -300,7 +300,7 @@ Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hil
 
 **Type:** Research article **Access:** CDU Library.
 
-**Used in the pracs:** Prac 08 (Read first; Activities 8.2–8.4) and Prac 09 (Read first; Activities 9.1–9.3).
+**Used in the pracs:** Prac 08 (Read first; Activity 8.4) and Prac 09 (Read first; Activity 9.1 and model test P3).
 
 **Why we read it.** A large NT field study, carried out with Indigenous ranger groups, that links native mammal richness to habitat condition, fire, feral herbivores and predators. It shows the ecological processes behind the landscape patterns you map, in the same savannas as your study tile.
 
@@ -335,7 +335,7 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 
 **Type:** Review article **Access:** CDU Library (an open access version is also available).
 
-**Used in the pracs:** Prac 09 (Read first; Activities 9.1 and 9.3) and Extension E3 (Read first; few-shot and similarity steps).
+**Used in the pracs:** Prac 09 (Read first; Activity 9.1) and Extension E3 (Read first; few-shot and similarity steps).
 
 **Why we read it.** A review of how remote sensing data can improve species distribution models (SDMs). It explains what satellite predictors add beyond climate, which is exactly what you test when you build the Gouldian finch model in Prac 09.
 
@@ -369,7 +369,7 @@ Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J
 
 **Type:** Research article **Access:** CDU Library. The data are published in the Dryad repository (https://doi.org/10.5061/dryad.6m905qg4q).
 
-**Used in the pracs:** Prac 07 (Read first; Activity 7.2) and Prac 09 (Read first; Activities 9.1–9.3).
+**Used in the pracs:** Prac 07 (Read first; Activity 7.2) and Prac 09 (Read first; Activity 9.1 and model test P3).
 
 **Why we read it.** A 24-year study in NT national parks that links mammal decline to the spatial pattern of fire: fire size, the amount of long-unburnt vegetation and the distance to large long-unburnt patches. It connects fire mosaics that you can map from satellites (Prac 07) directly to species outcomes, which is the core idea of species–landscape relationships.
 

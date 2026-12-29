@@ -13,7 +13,7 @@
 
 **Also available in:** Python [`prac06_land_clearing.py`](../../alternatives/python/prac06_land_clearing.py) · R [`prac06_land_clearing.R`](../../alternatives/r/prac06_land_clearing.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Map historic and recent land clearing in the Daly River Catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.
+**Purpose.** Map historic and recent land clearing in the Daly River catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.
 
 > **Before you start.** Open [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top (the same number as in `prac00`). Keep a results log (a document or spreadsheet) open for every number you record.
 

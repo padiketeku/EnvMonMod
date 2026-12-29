@@ -68,7 +68,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 | Step | Method used here | Why this method | Main alternative | Reference |
 |---|---|---|---|---|
-| Annual values | One dry-season (or annual) value per year before testing for trend | Removes the seasonal cycle, which would otherwise swamp a slow trend | Test the full time series with a seasonal model (Prac 02b) | Forkel et al. (2013) |
+| Annual values | One value per year (here the annual mean NDVI) before testing for trend | Removes the seasonal cycle, which would otherwise swamp a slow trend | Test the full time series with a seasonal model (Prac 02b) | Forkel et al. (2013) |
 | Trend size | Sen's slope (median of all pairwise slopes) | Robust to outliers and does not assume normal residuals | Ordinary least-squares slope | Sen (1968) |
 | Trend significance | Mann–Kendall test | Non-parametric: tests for a monotonic trend from ranks only | t-test on the OLS slope | Mann (1945); Kendall (1975) |
 | Many pixels tested (ENV506) | Benjamini–Hochberg false discovery rate | With millions of pixels, p < 0.05 alone gives many false 'trends' | Bonferroni (far stricter) | Benjamini & Hochberg (1995) |
@@ -127,7 +127,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 1. The NT has about 1.4 million 1 km pixels. Even if no pixel had a real trend, about 5 % of them (about 70,000) would test "significant" at p < 0.05 by chance. Run **ENV506 challenge A** in `prac02a` (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.
 2. Run **ENV506 challenge B** in `prac02a` (RESTREND: the trend in NDVI residuals after removing rainfall) and compare it with the NDVI trend map. Where does a trend disappear, and where does it remain?
-3. Fit the harmonic model in `prac02b` twice, for 2014–2018 and for 2020–2024 (edit the two dates in the line `.filterDate('2014-01-01', '2025-01-01')` and the date `'2014-01-01'` in the line that sets `t`), then map the shift in `'Day of year of peak NDVI'` between the two periods.
+3. Fit the harmonic model in `prac02b` twice, for 2014–2018 and for 2020–2024. For 2014–2018, change the end date in the line `.filterDate('2014-01-01', '2025-01-01')` to `'2019-01-01'`; for 2020–2024, change its start date and the date `'2014-01-01'` in the line that sets `t` both to `'2020-01-01'`. Then map the shift in `'Day of year of peak NDVI'` between the two periods.
 4. Test for serial autocorrelation, apply pre-whitening, and discuss its effect on significance.
 
 ## 4. Link to summative assessment

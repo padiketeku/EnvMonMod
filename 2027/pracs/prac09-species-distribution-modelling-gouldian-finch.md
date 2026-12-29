@@ -6,7 +6,7 @@
 
 **Also available in:** Python [`prac09_species_distribution_model.py`](../alternatives/python/prac09_species_distribution_model.py) · R [`prac09_species_distribution_model.R`](../alternatives/r/prac09_species_distribution_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Model habitat suitability with predictors of the kinds you met in earlier pracs (climate as in Prac 03, NDVI as in Pracs 01–02, tree cover as in Prac 04, fire as in Prac 07, permanent water as in Prac 08; the script loads its own copies, at 1 km), then test it with spatial cross-validation and model comparison. Habitat suitability for your assigned species in your tile is option (e) for part 4 of your AT4 oral; unlike the radar, water and mangrove options, it suits any tile.
+**Purpose.** Model habitat suitability with predictors of the kinds you met in earlier pracs (climate as in Prac 03, NDVI as in Pracs 01–02, tree cover as in Prac 04, fire as in Prac 07, surface water as in Prac 08; the script loads its own copies, at 1 km), then test it with spatial cross-validation and model comparison. Habitat suitability for your assigned species in your tile is option (e) for part 4 of your AT4 oral; unlike the radar, water and mangrove options, it suits any tile.
 
 > **Before you start.** Open [`prac09_species_distribution_model.js`](../scripts/prac09_species_distribution_model.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top (the same number as in `prac00`). Keep a results log (a document or spreadsheet) open for every number you record. **Before the Week 11 class**, create a free Atlas of Living Australia (ALA) account and do Activity 9.1 steps 1–13 for the Gouldian finch (about 30 minutes): ALA emails the download link, which can take a while, and the upload to Earth Engine takes a few minutes more. Without the uploaded asset you cannot run the model in class. If you can, download and upload your assigned species at the same time (Activity 9.3).
 
@@ -29,7 +29,7 @@
 | Component | In this prac |
 | --- | --- |
 | Response | Presence records from the Atlas of Living Australia (ALA), with **background** points instead of true absences |
-| Predictors | Climate (WorldClim), terrain, NDVI (mean and dry season), MODIS tree cover, fire frequency, late-fire frequency, distance to permanent water |
+| Predictors | Climate (WorldClim), terrain, NDVI (mean and dry season), MODIS tree cover, fire frequency, late-fire frequency, distance to water (pixels that JRC saw as water more than 50 % of the time) |
 | Algorithms | Random Forest (probability) and Maxent (`ee.Classifier.amnhMaxent`) |
 | Evaluation | ROC curve and AUC on held-out data, random vs **spatial-block** cross-validation; variable importance |
 

@@ -81,8 +81,9 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | 3 Results | Your NDVI or EVI time series (figure) and your trend map (figure), with the area greening and browning | 300 |
 | 4 Discussion | What explains the pattern (season, rainfall, fire, clearing, thickening); the main uncertainties (cloud, resolution, length of record) | 250 |
 | References | At least five, with DOIs or stable URLs; at least three published since 2020 | — |
+| Appendix (not counted) | Links to your scripts; GenAI declaration | — |
 
-The figures, captions and references do not count towards the word limit.
+The figures, captions, references and the appendix do not count towards the word limit.
 
 ### AT1 rubric
 

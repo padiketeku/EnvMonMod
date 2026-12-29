@@ -113,10 +113,14 @@ def build(w):
             if sh.name.startswith('Slide Number') and sh.has_text_frame:
                 for r in sh._element.iter('{http://schemas.openxmlformats.org/drawingml/2006/main}t'):
                     r.text = str(n)
+        # check-your-understanding slides: the answers stay in the speaker note but are not voiced
+        s = script_of(slide); body = s.split('\n', 1)[1]
+        if 'ANSWERS:' in body and 'Pause the recording' not in body:
+            set_script(slide, body.replace('ANSWERS:', 'Pause the recording and try them first: the answers are in the speaker notes. ANSWERS:', 1))
         # re-voice
         s = script_of(slide); head, body = s.split('\n', 1)
         gender = 'female' if 'female' in head else 'male'; acc = 'GB' if 'British' in head else 'US'
-        spoken = body.split('\n\nSources:')[0].split('\n\nFigure:')[0].strip()
+        spoken = body.split('\n\nSources:')[0].split('\n\nFigure:')[0].split('ANSWERS:')[0].strip()
         mp3 = f'/tmp/vo_w{w}_{n}.mp3'
         tts.synth(spoken, (gender, acc), mp3)
         media = [r for r in slide.part.rels.values() if r.reltype.endswith('/media') or r.reltype.endswith('/audio')]

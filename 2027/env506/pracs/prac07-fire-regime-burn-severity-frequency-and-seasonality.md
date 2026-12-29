@@ -89,7 +89,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Burn severity | dNBR and RdNBR from Sentinel-2 | NBR responds to char and canopy loss; RdNBR corrects for low pre-fire cover | dNDVI; field CBI plots | Key & Benson (2006); Miller & Thode (2007); Edwards et al. (2013) |
 | Fire season | Early (before 1 Aug) vs late dry season | Late fires are more severe; the split is used in NT fire management and reporting | Monthly classes | Russell-Smith & Edwards (2006); Russell-Smith et al. (2013) |
 | Burned area | MODIS MCD64A1 (500 m) and ESA FireCCI51 (250 m) | Long consistent records; comparing two products shows their uncertainty | Landsat-derived fire scars (NAFI) | Giglio et al. (2018); Lizundia-Loiola et al. (2020) |
-| Product agreement | Cohen's kappa and percentage agreement | Measures agreement beyond chance between two maps | Quantity and allocation disagreement | Cohen (1960); Pontius & Millones (2011) |
+| Agreement of severity classes (Activity 7.1b) | Cohen's kappa and percentage agreement | Measures agreement beyond chance between two classifications of the same pixels (NT season classes vs Key & Benson) | Quantity and allocation disagreement | Cohen (1960); Pontius & Millones (2011) |
 | Fire regime | Fire frequency, share of late fires, years since last fire | The regime attributes linked to biodiversity outcomes | Fire-return interval models | Evans & Russell-Smith (2020); Einoder et al. (2023) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.

@@ -13,4 +13,4 @@ They were built from the ten 2026 day decks (`ENV306-506_DayNN_Lecture.pptx`) wi
 
 Inputs the scripts expect: the 2026 decks unzipped to `/tmp/decks/D01` … `D10`, and the Piper voice files in `/tmp/pv`. Edit the paths at the top of `build.py` and `tts.py` to change them.
 
-The speaker note of each slide holds the exact voice-over script, so the text a student hears can be checked against the slide.
+The speaker note of each slide holds the exact voice-over script, so the text a student hears can be checked against the slide. On the "Check your understanding" slides the answers follow `ANSWERS:` in the speaker note; they are not voiced (the voice-over asks students to pause and try the questions first).
