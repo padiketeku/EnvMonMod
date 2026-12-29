@@ -179,7 +179,7 @@ W[11] = dict(title='Species distribution modelling',
       f'{pr("09")}: download `croc-biomass-data.csv` and `flooded_areas_shapefiles.zip` from **Learnline** (restricted data: never post them; share only with markers).'],
  note='')
 W[12] = dict(title='Foundation models, floodplains and AT4',
- lecture='**Guest lecture** (speaker and topic to be confirmed in Learnline). Before the lab, watch the recorded Week 12 lecture on Learnline: geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and bringing AT4 together.',
+ lecture='**Guest lecture** (speaker and topic TBC). Before the lab, watch the recorded Week 12 lecture on Learnline: geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and bringing AT4 together.',
  theme='You test Google\'s AlphaEarth embeddings against the methods you now know, model crocodile biomass from floodplain inundation, and finish the checks for AT4.',
  learn=['Explain what a geospatial foundation model is and how embeddings work (ULO 2).', 'Compare embeddings with Sentinel-2 Random Forest classification and change detection (ULO 3, 4).', 'Test a species–habitat relationship with a multi-river model (ULO 1, 3).'],
  before=['Watch the recorded Week 12 lecture (Learnline) before the lab: the live lecture slot this week is the guest lecture.', 'Group B: bring your Parts 3–4 and elective results for the check-in.', f'Read {ARN} 3.2 and 1.1 for {pr("13")} (about 15 minutes).'],

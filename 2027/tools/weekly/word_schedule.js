@@ -28,7 +28,7 @@ const doc = new Document({ styles: { default: { document: { run: { font: 'Calibr
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1080, bottom: 1080, left: 1080, right: 1080 } } },
     children: [
       new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: 'Learning Schedule: 2027', font: 'Calibri', size: 40, bold: true })] }),
-      new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: 'ENV306/506 Environmental Monitoring and Modelling · Semester 2, 2027 · classes on Wednesdays (lecture and laboratory)', font: 'Calibri', size: 22 })] }),
+      new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: 'ENV306/506 Environmental Monitoring and Modelling · Semester 2, 2027 · Wednesdays: 1-hour lecture and 3-hour hands-on laboratory (4 hours in class)', font: 'Calibri', size: 22 })] }),
       new Table({ width: { size: TOTAL, type: WidthType.DXA }, columnWidths: W, rows: [head, ...body] }),
       new Paragraph({ spacing: { before: 160, after: 0 }, children: [new TextRun({ text: 'Dates follow the CDU Semester 2, 2027 calendar (teaching from 19 July; semester break 6–10 September). Week dates are the Wednesday class. Assessment weights: AT1 10 %, AT2 10 %, AT3 30 %, AT4 50 %. Full details are in Learnline and the course repository.', font: 'Calibri', size: 18, color: '595959' })] }),
     ] }] });

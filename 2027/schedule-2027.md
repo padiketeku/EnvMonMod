@@ -4,7 +4,7 @@
 
 Semester 2, 2027: teaching **Monday 19 July – Friday 15 October 2027** (12 teaching weeks), with the semester break **6–10 September 2027**. AT4 is due Friday 22 October 2027.
 
-For what to do each week, start with the [Weekly guide](weeks/README.md) (Week 1 to Week 12). Classes run on **Wednesdays**: one lecture and one laboratory (practical) each week; times and rooms are in the CDU timetable and Learnline.
+For what to do each week, start with the [Weekly guide](weeks/README.md) (Week 1 to Week 12). Classes run on **Wednesdays**: one 4-hour in-class session each week (a 1-hour lecture, then a 3-hour hands-on laboratory); times and rooms are in the CDU timetable and Learnline.
 
 ## The learning sequence
 
@@ -35,7 +35,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | [Week 9](weeks/week09.md) Wed 22 Sep | Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display. | AT4 check-in, Group A (during the lab, about 5 minutes each); Prac 08: surface water and Sentinel-1 flood mapping; Prac 08: wetlands and mangroves | AT4 check-in 1, Group A |
 | [Week 10](weeks/week10.md) Wed 29 Sep | Lidar and canopy structure (GEDI), sensor fusion, and SAR for urban growth. | AT4 check-in, Group B (during the lab, about 5 minutes each); Prac 11: lidar canopy structure (GEDI) and sensor fusion; Prac 10: urban sprawl with Sentinel-1 (elective (d)) | AT4 check-in 1, Group B |
 | [Week 11](weeks/week11.md) Wed 6 Oct | Species–landscape relationships and species distribution models: presence-only data, sampling bias and spatial validation. | AT4 check-in, Group A (during the lab, about 5 minutes each); Article review 3: species–landscape relationships (article review notes 3.1–3.3); Prac 12: species distribution modelling (elective (a)) | AT4 check-in 2, Group A |
-| [Week 12](weeks/week12.md) Wed 13 Oct | **Guest lecture** (speaker and topic to be confirmed in Learnline). Before the lab, watch the recorded Week 12 lecture on Learnline: geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and bringing AT4 together. | AT4 check-in, Group B (during the lab, about 5 minutes each), and make-up check-ins for approved absences; Prac 13: validating the AlphaEarth foundation model (elective (b)); Prac 09: crocodile biomass modelling (elective (c)) | AT4 check-in 2, Group B; confirm AT4 elective by Fri 15 Oct |
+| [Week 12](weeks/week12.md) Wed 13 Oct | **Guest lecture** (speaker and topic TBC). Before the lab, watch the recorded Week 12 lecture on Learnline: geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and bringing AT4 together. | AT4 check-in, Group B (during the lab, about 5 minutes each), and make-up check-ins for approved absences; Prac 13: validating the AlphaEarth foundation model (elective (b)); Prac 09: crocodile biomass modelling (elective (c)) | AT4 check-in 2, Group B; confirm AT4 elective by Fri 15 Oct |
 | Week 13 (week of 18 Oct) | No classes | | **AT4** due Fri 22 Oct, 11:59 pm |
 
 ## Assessment dates
@@ -51,7 +51,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 
 - Week dates follow the CDU Higher Education Semester 2 2027 dates (teaching from 19 Jul; semester break 6–10 Sep; the CDU teaching period ends 29 Oct). This unit's classes end in Week 12 (Wed 13 Oct); Week 13 has no classes so students can finish AT4 (due Fri 22 Oct).
 - Classes run on Wednesdays. No 2027 NT public holiday falls on a teaching Wednesday (Picnic Day is Mon 2 Aug; Darwin Show Day, Darwin region only, is Fri 23 Jul).
-- The weekly pattern assumes one lecture and one laboratory of about 3 hours. If the timetable gives less lab time, move the second lab part to self-paced work.
+- Each Wednesday is a 4-hour in-class session: a 1-hour lecture, then a 3-hour hands-on laboratory (prac). In Week 6, AT1 takes the last hour of the laboratory.
 - AT1 follows its prac in the same lab: the matrix is made in the first part of the Week 6 lab and the supervised answers in its last hour. Students who choose to train Prac 05a on their own polygons must show a tutor that it runs in the Week 5 lab.
 - AT4 check-ins: split the class into Groups A and B (balance size and ENV306/ENV506 numbers) and post the groups in Learnline by Fri 3 Sep (Week 7). One examiner checks one group (about 15 students × 4–5 min) during the lab while the other group works on the prac. Check-in 1 (Parts 1–2 and the fire analysis in Part 3) is in Weeks 9–10; check-in 2 (Parts 3–4, the elective (results if its prac has been taught, otherwise the choice and plan) and the synthesis plan) is in Weeks 11–12. Make-up check-ins: Week 12 lab, or online within a week (online for Group B students who miss check-in 2). Run check-ins in a separate quiet room.
 - Return AT2 proposal feedback by Fri 27 Aug (Week 6) so students can use it in AT4. Keep a checkpoint record of each student's key values for marking.

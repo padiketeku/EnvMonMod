@@ -16,7 +16,7 @@
 - Group B: bring your Parts 3–4 and elective results for the check-in.
 - Read [article review notes](../reference/article-review-notes.md) 3.2 and 1.1 for [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md) (about 15 minutes).
 
-**Lecture:** **Guest lecture** (speaker and topic to be confirmed in Learnline). Before the lab, watch the recorded Week 12 lecture on Learnline: geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and bringing AT4 together.
+**Lecture:** **Guest lecture** (speaker and topic TBC). Before the lab, watch the recorded Week 12 lecture on Learnline: geospatial foundation models (what embeddings are and how to validate them), the crocodile floodplain model, and bringing AT4 together.
 
 **Laboratory:**
 

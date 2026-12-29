@@ -24,7 +24,7 @@ for i in range(1, 13):
 R = ['[Home](../README.md) · [Schedule](../schedule-2027.md) · [Assessments](../assessments/README.md)', '',
      '# Weekly guide: twelve weeks of ENV306/506 (Semester 2, 2027)', '',
      'Start each week here. Each week page tells you what you will learn, what to read before class, the lecture topic, what to do in the laboratory (with links to the prac activities), what is due, and a checklist to finish the week. The prac pages hold the full instructions and stay available as a reference.', '',
-     'Classes run on **Wednesdays**: one lecture and one laboratory (practical). Times and rooms are in the CDU timetable and Learnline.', '',
+     'Classes run on **Wednesdays**: one 4-hour in-class session each week, a 1-hour lecture followed by a 3-hour hands-on laboratory (prac). Times and rooms are in the CDU timetable and Learnline.', '',
      '| Week | Class (Wednesday) | Focus | Due or check-in |', '| --- | --- | --- | --- |']
 dues = {4: f'AT2 due Fri {w.d(w.fri(4),False)}, 11:59 pm', 6: f'AT1 in class (Wed {w.d(w.wed(6),False)} lab)', 8: f'AT3 due Fri {w.d(w.fri(8),False)}, 11:59 pm',
         9: 'Check-in 1: Group A', 10: 'Check-in 1: Group B', 11: 'Check-in 2: Group A', 12: f'Check-in 2: Group B; confirm AT4 elective by Fri {w.d(w.fri(12),False)}'}

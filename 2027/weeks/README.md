@@ -4,7 +4,7 @@
 
 Start each week here. Each week page tells you what you will learn, what to read before class, the lecture topic, what to do in the laboratory (with links to the prac activities), what is due, and a checklist to finish the week. The prac pages hold the full instructions and stay available as a reference.
 
-Classes run on **Wednesdays**: one lecture and one laboratory (practical). Times and rooms are in the CDU timetable and Learnline.
+Classes run on **Wednesdays**: one 4-hour in-class session each week, a 1-hour lecture followed by a 3-hour hands-on laboratory (prac). Times and rooms are in the CDU timetable and Learnline.
 
 | Week | Class (Wednesday) | Focus | Due or check-in |
 | --- | --- | --- | --- |
