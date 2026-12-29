@@ -9,15 +9,15 @@
 >
 > *For your assessment:* section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
 >
-> *Ready-made ENV506 challenge code* is at the end of `prac02a` (see section 3).
+> *Ready-made ENV506 challenge code* is at the end of `prac02a`, `prac02b` (see section 3).
 >
 > *Extension questions:* 4 in section 3 (practice for your assessments; not submitted or marked on their own).
 
 > **Before you start.**
 >
 > 1. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
-> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history is assessment evidence.
-> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
+> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history helps show that the work is yours.
+> 3. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
 > 4. Both scripts have a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). Leave it `false` for the class example; set it to `true` for your own tile (assessment work).
 
 **Also available in:** Python [`prac02_05_trends_seasonality_change.py`](../../alternatives/python/prac02_05_trends_seasonality_change.py) · R [`prac02_05_trends_seasonality_change.R`](../../alternatives/r/prac02_05_trends_seasonality_change.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
@@ -125,9 +125,9 @@ Write your answers, and every number you report, in your results log. These ques
 
 > **ENV506 cohort only: ready-made challenge scripts.** The ENV506 challenges below come as complete code at the end of the script `prac02a`, inside blocks headed `ENV506 COHORT ONLY`. To run one, delete its `/* ENV506-… START` line and its `ENV506-… END */` line, then click Run. The blocks use the same area as the main script: set `USE_MY_TILE = true` in the `RUN ON` block and they run on your tile; lines marked `EDIT` are optional settings. Your marks come from interpreting the charts, tables and maps, not from the code.
 
-1. With about 1.4 million pixels, about 5 % will be "significant" by chance. Run **ENV506 challenge A** in `prac02a` (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.
+1. The NT has about 1.4 million 1 km pixels. Even if no pixel had a real trend, about 5 % of them (about 70,000) would test "significant" at p < 0.05 by chance. Run **ENV506 challenge A** in `prac02a` (Benjamini–Hochberg false-discovery-rate correction) and compare the maps and areas before and after the correction.
 2. Run **ENV506 challenge B** in `prac02a` (RESTREND: the trend in NDVI residuals after removing rainfall) and compare it with the NDVI trend map. Where does a trend disappear, and where does it remain?
-3. Fit harmonics for 2014–2018 and for 2020–2024, then map the shifts in phenology.
+3. Fit the harmonic model in `prac02b` twice, for 2014–2018 and for 2020–2024 (edit the two dates in the line `.filterDate('2014-01-01', '2025-01-01')` and the date `'2014-01-01'` in the line that sets `t`), then map the shift in `'Day of year of peak NDVI'` between the two periods.
 4. Test for serial autocorrelation, apply pre-whitening, and discuss its effect on significance.
 
 ## 4. Link to summative assessment
@@ -370,7 +370,7 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
 
 // Q: Where is the NT greening or browning? Propose landscape processes (rainfall trend, woody thickening, clearing, fire).
 // Q: Why use Sen's slope and Mann–Kendall rather than OLS regression for NDVI?
-// Q: About 5% of pixels will be "significant" by chance at α = 0.05. Why is this a problem for a map with ~1.4 million pixels?
+// Q: Even with no real trends, about 5% of pixels would test "significant" by chance at α = 0.05. Why is this a problem for a map of ~1.4 million pixels?
 // EXT: Benjamini–Hochberg false-discovery-rate correction: ready to run in ENV506 challenge A at the end of this script.
 // EXT: Autocorrelated series inflate significance. Implement pre-whitening (Yue–Pilon) or the modified MK test for one region.
 // EXT: RESTREND (trend in NDVI residuals after removing rainfall): ready to run in ENV506 challenge B at the end of this script.

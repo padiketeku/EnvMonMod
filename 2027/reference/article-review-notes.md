@@ -91,7 +91,7 @@ Ma, J., Li, J., Wu, W., & Liu, J. (2023). Global forest fragmentation change fro
 - Subtropical forests were the most fragmented, but many showed recovery; temperate and boreal forests often gained cover and became less fragmented.
 - Drivers differed between regions: cropland change and socioeconomic development (night-time lights) in some regions, and wildfire frequency in others, with wildfire reported as a strong influence in tropical Africa and Australia.
 
-**Link to the NT and this unit.** Edge density, patch density and patch area are among the metrics you calculate for your Daly tile in Prac 04 and present in AT2. The paper's approach (map land cover, compute metrics in a grid, compare two dates, then explain the change) is the same logic as your AT2–AT4 work at a much smaller extent.
+**Link to the NT and this unit.** Edge density, patch density and patch area are among the metrics you calculate for your Daly tile in Prac 04, and present in AT2 and AT3 if your group topic is B (land cover and landscape pattern). The paper's approach (map land cover, compute metrics, compare two dates, then explain the change) is the same logic as your work on land cover and change for AT4 part 1, at a much smaller extent.
 
 **Limitations to think about.** Only two dates, so short-lived changes are missed. A 5 km grid hides fine-scale fragmentation such as narrow clearing lines. A tree-height threshold for "forest" does not suit open savanna woodland well. Most importantly, the result depends on the choice of metrics: a 2025 study using connectivity-based metrics (Zou et al., see Further reading) concluded that more than half of the world's forests became more fragmented over the same period.
 
@@ -126,7 +126,7 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 - Some EBVs cannot be measured directly from space, especially genetic composition.
 - Better alignment between the EBV framework and remote sensing products would allow satellite data to fill gaps between field observations.
 
-**Link to the NT and this unit.** Most of what you measure in this unit falls in the "ecosystem structure" and "ecosystem function" classes: land cover and fragmentation (Prac 04), canopy height from GEDI (Prac 08), and vegetation condition, phenology and disturbance (Pracs 02, 06 and 07). The paper helps you frame what these results do and do not tell an ecologist, for example when you present to managers in AT3.
+**Link to the NT and this unit.** Most of what you measure in this unit falls in the "ecosystem structure" and "ecosystem function" classes: land cover and fragmentation (Prac 04), canopy height from GEDI (Prac 08), and vegetation condition, phenology and disturbance (Pracs 02, 06 and 07). The paper helps you frame what these results do and do not tell an ecologist, for example when you present a management message in AT2 or your recommendation in AT4.
 
 **Limitations to think about.** Rankings come from expert judgement, which may favour well-studied temperate and boreal systems. Feasibility and accuracy differ between ecosystems; for example, mapping canopy structure in an open savanna is harder than in a closed forest.
 
@@ -155,7 +155,7 @@ Evans, J., & Russell-Smith, J. (2020). Delivering effective savanna fire managem
 
 **Used in the pracs:** Prac 07 (Read first; Activity 7.2).
 
-**Why we read it.** An NT case study that tests whether a regional fire management program actually achieved its ecological targets. It shows how satellite fire mapping is turned into "ecological threshold" metrics, which links directly to your fire regime analysis in Prac 07 and in AT3 and AT4.
+**Why we read it.** An NT case study that tests whether a regional fire management program actually achieved its ecological targets. It shows how satellite fire mapping is turned into "ecological threshold" metrics, which links directly to your fire regime analysis in Prac 07 and, if you choose fire for part 2, in AT4.
 
 **Aim.** To document changes in the fire regime of western Arnhem Land since active, conservation-based fire management began in 2006, and to assess whether ecological fire management targets are being met.
 
@@ -168,7 +168,7 @@ Evans, J., & Russell-Smith, J. (2020). Delivering effective savanna fire managem
 - Most ecological threshold metrics improved, except those describing the maintenance of longer-unburnt habitat.
 - Defining, delivering, monitoring and evaluating heterogeneity (patchiness) targets remains a challenge.
 
-**Link to the NT and this unit.** This is the regional context for the EDS/LDS convention you compare with dNBR classes (Key & Benson) in Prac 07. It also shows why "area burnt" alone is a poor indicator, and why your AT3 and AT4 results should report frequency, seasonality and severity together.
+**Link to the NT and this unit.** This is the regional context for the EDS/LDS convention you compare with dNBR classes (Key & Benson) in Prac 07. It also shows why "area burnt" alone is a poor indicator, and why fire results in your AT4 oral should report frequency, seasonality and severity together.
 
 **Limitations to think about.** A single region with a long-running, well-resourced program, so results may not transfer to pastoral land such as much of the Daly catchment. Fire-scar mapping from coarse sensors can miss small, patchy EDS burns, which affects patchiness and longer-unburnt metrics.
 
@@ -259,7 +259,7 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 
 **Used in the pracs:** Prac 05 (Activity 5.2) and Prac 06 (Read first; Parts A and B).
 
-**Why we read it.** A recent study of land clearing in northern Australia, including the NT, that combines satellite clearing data with legal records to ask whether clearing complied with the law. It is a direct example of ULO 3: using spatial technology to evaluate policy, which you will do with your own clearing results in Prac 06 and in AT3 and AT4.
+**Why we read it.** A recent study of land clearing in northern Australia, including the NT, that combines satellite clearing data with legal records to ask whether clearing complied with the law. It is a direct example of using spatial technology to evaluate policy, which you will do with your own clearing results in Prac 06 and, if you choose clearing for part 2, in AT4.
 
 **Aim.** To assess whether land clearing in northern Australia between 2014 and 2021 complied with the state, territory and federal (EPBC Act) laws that applied to it, and how much clearing was approved, exempt or potentially non-compliant.
 
@@ -289,7 +289,7 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 
 ## Article review 3: Species–landscape relationships
 
-- **When:** self-study, before the [Week 11](../weeks/week11.md) class (Wed 6 Oct); it is the "Read first" for Prac 09, which is assessed in AT4 (part 5)
+- **When:** self-study, before the [Week 11](../weeks/week11.md) class (Wed 6 Oct); it is the "Read first" for Prac 09, which is option (e) of AT4 part 4 (habitat suitability)
 - **Learning outcomes:** ULO 1 (landscape ecology), ULO 3 (applying spatial technologies to management) and ULO 4 (spatial pattern analysis)
 - **Linked pracs:** Prac 09 (species distribution modelling and spatial cross-validation), Prac 08 (canopy structure and habitat, note 3.1), Extension E3 (AlphaEarth) and Extension E1 (crocodile biomass)
 - **Focus question:** How do landscape pattern, disturbance and habitat condition shape where species occur, and how do we model these relationships with remote sensing without fooling ourselves?
@@ -363,7 +363,7 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 
 > **Extension.** ENV506: Explain how classification error in a land cover predictor propagates into SDM predictions, and propose a way to test its effect on your Prac 09 model.
 
-### 3.3 Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., & Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology.
+### 3.3 Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia
 
 Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., & Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology. https://doi.org/10.1111/1365-2664.14482
 

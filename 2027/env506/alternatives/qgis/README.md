@@ -38,7 +38,7 @@ The Google Earth Engine Code Editor is the main environment for ENV506. The QGIS
 
 ## Cartography for your assessment tasks (AT1–AT4; all students)
 
-Use **Project → New Print Layout** for publication-quality figures: map frame, legend, scale bar, north arrow, data source text, and **your student ID and tile code** (required for the assessment). Export at 300 dpi PNG or PDF.
+Use **Project → New Print Layout** for publication-quality figures: map frame, legend, scale bar, north arrow, data source text, and **your student ID and tile ID** (required for the assessment). Export at 300 dpi PNG or PDF.
 
 ## Evidence for assessment
 

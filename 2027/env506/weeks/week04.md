@@ -33,7 +33,7 @@
 
 **End-of-week checklist:**
 
-- [ ] Rainfall anomaly and VCI/VHI for your focus year, saved for AT4.
+- [ ] Rainfall anomaly, VCI, TCI and VHI for your focus year, and ESI and annual ET, recorded for your tile (group topic A and AT4 part 3).
 
 **Get ready for next week:**
 

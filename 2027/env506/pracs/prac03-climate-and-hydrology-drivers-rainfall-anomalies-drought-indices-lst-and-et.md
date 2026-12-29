@@ -16,8 +16,8 @@
 > **Before you start.**
 >
 > 1. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
-> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history is assessment evidence.
-> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
+> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history helps show that the work is yours.
+> 3. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
 > 4. Each script has a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). Leave it `false` in class; set it to `true` for your own tile and focus year (`MY_FOCUS_YEAR`, worked out from `STUDENT_NUMBER`: the year `prac00` prints as `Focus year (Pracs 02–03)`).
 
 **Also available in:** Python [`prac03_climate_hydrology_drought.py`](../../alternatives/python/prac03_climate_hydrology_drought.py) · R [`prac03_climate_hydrology_drought.R`](../../alternatives/r/prac03_climate_hydrology_drought.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
@@ -39,8 +39,8 @@ z=\frac{P-\bar P_{1991\text{–}2020}}{\sigma_{1991\text{–}2020}}
 | Drought type | What is short | Indices used here |
 | --- | --- | --- |
 | Meteorological | Rainfall | 3-month SPI-type index (SPI = Standardised Precipitation Index; CHIRPS) |
-| Agricultural / ecological | Soil moisture, plant water | VCI, TCI, VHI, evaporative stress index |
-| Hydrological | Streams, groundwater | 12-month SPI-type index, Palmer Drought Severity Index (PDSI, TerraClimate) |
+| Agricultural / ecological | Soil moisture, plant water | VCI, TCI, VHI, evaporative stress (ESI), Palmer Drought Severity Index (PDSI, TerraClimate) |
+| Hydrological | Streams, groundwater | 12-month SPI-type index |
 
 ```math
 \mathrm{VCI}=100\frac{\mathrm{NDVI}-\mathrm{NDVI}_{min}}{\mathrm{NDVI}_{max}-\mathrm{NDVI}_{min}}\quad
@@ -53,7 +53,7 @@ VCI (Vegetation Condition Index) and TCI (Temperature Condition Index) are compu
 **Land surface temperature (LST) and evapotranspiration (ET).**
 
 - LST is the radiometric skin temperature of the surface, which differs from air temperature. Landsat thermal (100 m, resampled to 30 m) suits urban heat studies; MODIS (1 km, daily/8-day) suits regional monitoring.
-- ET links the water and energy balances. The evaporative stress index is ESI = 1 − ET/PET, where PET (potential ET) is the evaporative demand of the air.
+- ET links the water and energy balances. In this prac, evaporative stress is ESI = 1 − ET/PET, where PET (potential ET) is the evaporative demand of the air: 0 = vegetation uses all the water the air demands, near 1 = severe water stress. This is a simple ratio index; the Evaporative Stress Index of Anderson et al. (2011) is a different, standardised anomaly of ET/PET, so say which one you mean when you cite it.
 - In the Daly River, dry-season flow is sustained by groundwater from limestone aquifers, which makes ET relevant to water allocation.
 
 ### Why these methods
@@ -67,7 +67,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Soil-moisture drought | Palmer Drought Severity Index from TerraClimate | Uses temperature as well as rainfall, so it reflects water demand | SPEI | Abatzoglou et al. (2018) |
 | Vegetation stress | VCI, TCI and VHI | Scale NDVI and temperature between each pixel's own historical extremes | NDVI anomaly (z) | Kogan (1995) |
 | Land surface temperature | MODIS MOD11A2 LST (8-day, 1 km) | Validated, consistent daily-overpass product | Landsat LST (30 m, sparser in time) | Wan (2008); Ermida et al. (2020) |
-| Evapotranspiration | MODIS MOD16A2GF ET and the ratio ET/PET (ESI) | Gap-filled ET with a long record; ESI shows water stress relative to demand | SSEBop, water-balance models | Mu et al. (2011); Anderson et al. (2011) |
+| Evapotranspiration | MODIS MOD16A2GF ET and evaporative stress, ESI = 1 − ET/PET | Gap-filled ET with a long record; ESI shows water stress relative to demand | SSEBop, water-balance models | Mu et al. (2011); Anderson et al. (2011) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 
@@ -77,7 +77,7 @@ Keep a **results log** open while you work. Every "Record" step says what to cop
 
 **Activity 3.1 – Rainfall anomalies (`prac03a`).**
 
-The script sums CHIRPS rainfall for each Oct–Apr wet season from 1981/82 to 2024/25 and compares one target season with the 1991–2020 baseline. `TARGET` is the year the target wet season **starts** (October of `TARGET` to April of `TARGET + 1`).
+The script sums CHIRPS rainfall for each Oct–Apr wet season from 1981/82 to 2024/25 and compares one target season with the 1991–2020 baseline (the 29 wet seasons 1991/92 to 2019/20, which all fall within 1991–2020). `TARGET` is the year the target wet season **starts** (October of `TARGET` to April of `TARGET + 1`).
 
 1. Open `prac03a`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and click **Run**. **Check:** the Console prints `Running on` followed by `teaching example: whole Northern Territory`, and `Target wet season (Oct–Apr)` followed by `2024/2025`.
 2. Console: chart `Oct–Apr rainfall (mm), CHIRPS` (one line each for Darwin, Katherine, Tennant Creek and Alice Springs) and chart `Mean monthly rainfall 1991–2020 (mm)`. Record the wettest and driest site and the wettest month. Map: view `'Mean Oct–Apr rainfall (mm)'`, then `'Coefficient of variation (%)'`, and describe the north–south gradients (layers cover each other: untick the others, including `'2024/2025 % of mean'`). **Check:** the x-axis of the first chart runs from 1981 to 2024 (the year each season starts).
@@ -142,7 +142,7 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **AT2 and AT3, topic A (seasonality and drought):** how far your focus year departed from normal (rainfall anomaly, Activity 3.1 step 4; VCI, TCI and VHI month by month, Activity 3.2 step 4; ESI and annual ET, Activity 3.3 step 3), set against the normal seasonal cycle of your tile (Prac 02, Activity 2.2). VCI vs VHI as the drought indicator is the comparison for AT3.
-- **AT4 (oral), part 3 — drivers:** the climate evidence for the drivers part. Give a number for the link (for example a correlation or slope).
+- **AT4 (oral), part 3 — drivers:** the climate evidence for the drivers part: your focus-year rainfall anomaly and drought indices from this prac, set beside the change and the clearing or fire you found. Give a number for the link where you can, for example the rainfall–NDVI correlation from ENV506 challenge A in `prac03a`, or the slope from RESTREND (ENV506 challenge B in `prac02a`).
 
 ## 5. Reading
 

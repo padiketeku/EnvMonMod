@@ -7,8 +7,8 @@
 > **Before you start.**
 >
 > 1. Open the script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
-> 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history is assessment evidence).
-> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number.
+> 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history helps show that the work is yours).
+> 3. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number.
 > 4. The script has a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). In this prac "my tile" means your **focal river system** (`MY_CROC_RIVER`). Leave it `false` for the class example (Adelaide); set it to `true` for your own river system.
 > 5. This script needs restricted data that **you** upload as your own assets (Activity E1.0) and one edit, `ROOT`. It will not run until both are done.
 
@@ -38,7 +38,7 @@ Here u\_r is a river-specific effect (ENV506), which captures each river's unmea
 
 ### 1.3 Data you will upload
 
-1. **`croc-biomass-data.csv`** (download from **Learnline**; restricted data: never post it publicly, including in AT submissions' public repositories, and share it only with markers): 46 dry-season spotlight-survey records for eight NT tidal rivers, 2009–2022. Records per river: Adelaide 14, Mary 7, Daly 6, and 3–4 each for Liverpool, Tomkinson, Blyth, Cadell and Glyde.
+1. **`croc-biomass-data.csv`** (download from **Learnline**; restricted data: never post it publicly, for example in a public repository, and share it only with your markers): 46 dry-season spotlight-survey records for eight NT tidal rivers, 2009–2022. Records per river: Adelaide 14, Mary 7, Daly 6, and 3–4 each for Liverpool, Tomkinson, Blyth, Cadell and Glyde.
 2. **`flooded_areas_shapefiles.zip`** (download from **Learnline**; restricted): flooded-area polygons for the six river systems, namely Adelaide, Mary, Daly, Glyde, Liverpool (also used for the Tomkinson) and Blyth (also used for the Cadell). With the default `ZONE_TYPE = 'hull'`, each river's **floodplain zone** is the convex hull of its polygons (the tightest outline with no inward bends that encloses them all). Hull zone sizes are about 3,400 km² (Adelaide), 3,000 (Daly), 2,000 (Mary and Glyde), 1,300 (Blyth/Cadell) and 600 (Liverpool/Tomkinson).
 
 | CSV column | Meaning |

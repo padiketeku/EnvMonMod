@@ -11,7 +11,7 @@ the core and ENV506 students see clearly everything extra they must do (2026 tut
 
 | Script | What it makes |
 | --- | --- |
-| `build_levels.py` | `env306/` and `env506/`: prac pages, week pages, assessment details, reference pages and scripts for each unit. ENV306: no Extension (ENV506) questions, ENV506 brackets, ENV506 challenge code or `// EXT:` lines; PCA in Prac 01b off by default. ENV506: an "ENV506: what is extra for you" box on each prac page (from `REQ_506` in the script; keep it in step with the assessment details), an "ENV506 extra this week" list on each week page, and complete requirement lists in the assessment details. |
+| `build_levels.py` | `env306/` and `env506/`: prac pages, week pages, assessment details, reference pages and scripts for each unit. ENV306: no Extension (ENV506) questions, ENV506 brackets, ENV506 challenge code or `// EXT:` lines; PCA in Prac 01b off by default. ENV506: on each prac page, a box that points to section 4 of the page and to the assessment details (in 2027 every ENV506 student does the same four tasks, so `REQ_506` in the script is left empty), ENV506 ULO numbers on the prac and week pages, and an "ENV506 extra this week" list on each week page. |
 | `build_ultra_levels.py <out>` | The Learnline (Blackboard Ultra) package for the one combined ENV306/506 site: an ENV306 and an ENV506 folder in each week module, released to two course groups (instructions in the package). |
 | `build_assessment_docx.py <reference.docx> <out>` | The Assessment Details Word files (ENV306, ENV506 and the combined staff copy) from the assessment pages; `reference.docx` here gives A4 and Calibri. Set `SOFFICE_CMD` to re-save through LibreOffice for strict schema order. |
 

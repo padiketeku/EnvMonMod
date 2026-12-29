@@ -2,7 +2,7 @@
 # R extra: compare sensor sets with ranger out-of-bag R² on the GEDI training table.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 library(ranger)
-aoi <- ee$Geometry$Rectangle(c(130.90, -13.10, 131.50, -12.50))
+aoi <- ee$Geometry$Rectangle(c(131.15, -13.00, 131.90, -12.30))   # teaching example, as in the Code Editor: Adelaide and Mary River floodplains
 
 qa <- function(img) img$updateMask(img$select("quality_flag")$eq(1))$updateMask(img$select("degrade_flag")$eq(0))$
   updateMask(img$select("sensitivity")$gt(0.95))

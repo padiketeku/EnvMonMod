@@ -15,8 +15,8 @@
 >
 > 1. Set up Earth Engine and your `GEE_NT` Drive folder as in [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor).
 > 2. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script.
-> 3. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**, named `users/<your username>/...`): only you can edit it, and its version history is assessment evidence. Never edit the course (Reader) copy.
-> 4. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to your digits only, the same number you use in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile. If it prints a warning starting `⚠ STUDENT_NUMBER is still the example`, you have not changed it.
+> 3. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**, named `users/<your username>/...`): only you can edit it, and its version history helps show that the work is yours. Never edit the course (Reader) copy.
+> 4. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top of the script (the line marked `<-- EDIT HERE`) to your digits only, the same number you use in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile. If it prints a warning starting `⚠ STUDENT_NUMBER is still the example`, you have not changed it.
 
 **Also available in:** Python [`prac01_basics_image_processing_vegetation.py`](../../alternatives/python/prac01_basics_image_processing_vegetation.py) · R [`prac01_basics_image_processing_vegetation.R`](../../alternatives/r/prac01_basics_image_processing_vegetation.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -41,7 +41,7 @@ Landscape ecology studies how **spatial pattern** affects **ecological process**
 
 | Concept | Meaning | NT example |
 | --- | --- | --- |
-| Pattern–process | Spatial arrangement shapes flows of organisms, water, fire and nutrients | Patchy early dry season burns stop large late dry season fires |
+| Pattern–process | Spatial arrangement shapes flows of organisms, water, fire and nutrients | Patchy early dry season burns break up the fuel and limit the spread of large late dry season fires |
 | Scale: grain and extent | Grain is the finest unit (pixel size); extent is the total area or period studied | 10 m Sentinel-2 vs 250 m MODIS give different answers about the same savanna |
 | Hierarchy | Processes at broad scales constrain finer ones | The rainfall gradient (Darwin about 1,700 mm to Alice Springs about 300 mm) constrains woody cover |
 | Patch–corridor–matrix | Habitat patches, linear connectors, and the dominant background | Riparian monsoon forest corridors in a savanna matrix |
@@ -125,7 +125,7 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 **Activity 1.0 – Your study tile (`prac00`). Do this in the Week 2 lab, after the Week 2 lecture.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
 
 1. Open [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), save it in your Owner repository, set `STUDENT_NUMBER` (section 0, the line marked `<-- EDIT HERE`) and click **Run**.
-2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `Change-detection years (Prac 05): YEAR_A, YEAR_B`, `Focus year (Pracs 02–03)`, `Clearing period (Prac 06)`, `Fire window (Prac 07)` your species for Prac 09 and AT4 (`Species (Prac 09, AT4)`), and the three lines for the Extension E1–E3 settings (`AlphaEarth years (Extension E3)`, `Focal river system (Extension E1)`, `Urban site and years (Extension E2)`).
+2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `Change-detection years (Prac 05): YEAR_A, YEAR_B`, `Focus year (Pracs 02–03)`, `Clearing period (Prac 06)`, `Fire window (Prac 07)`, `Species (Prac 09, AT4)` (your species for Prac 09 and AT4 option (e)), and the three lines for the Extension E1–E3 settings (`AlphaEarth years (Extension E3)`, `Focal river system (Extension E1)`, `Urban site and years (Extension E2)`).
 3. On the map, find the red layer `'MY TILE'` inside the blue `'Daly catchment (HydroATLAS level 5)'` outline.
 4. **Your tile profile: what covers the ground (section 4b of `prac00`).** Tiles differ: most of the Daly is savanna woodland, but some tiles hold floodplain, rivers, cropland or towns, and a few reach the coast. Record this profile in your results log; you will use it all semester.
    - Read `Tile profile 1: land cover in your tile, ESA WorldCover 2021 (…)` (a table of `class_name`, `area_ha` and `percent`, largest first) and the chart `Your tile: % of area by WorldCover class (2021)`. Record every class above 1 %.
@@ -288,7 +288,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - coveringGrid in a chosen projection (EPSG:3577 at 20 km) to make a regular tile grid.
  *   - Server-side ee.Number / ee.List maths: values are computed on Google's servers, then shown with print().
  *   - Exporting a feature to your Assets with Export.table.toAsset (start it in the Tasks tab).
- *   - Inspect data coverage of your site and identify areas of tile overlap
+ *   - Inspecting the data coverage of your tile, and where satellite image tiles overlap (sections 5–6).
  *
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
@@ -326,7 +326,7 @@ var gridAlbers = dalyGeom.coveringGrid(proj)   // make a grid of 20 km squares t
 // a geographic coordinate system common across sensors (e.g. Landsat, Sentinel) using lat lon to describe the globe.
 var grid = gridAlbers.map(function(cell){    // .map() to again apply the function to all grid cells
   // Each cell is returned with geometry set to the WGS 84 transform (i.e. 'EPSG:4326').
-  // A tolerance of 10 is set to keep corners without adding extra points where edges curve to fit the globe. 
+  // A tolerance of 10 (metres) is set to keep corners without adding extra points where edges curve to fit the globe. 
   return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10));
 }).sort('system:index'); // retain the order we specified earlier
 
@@ -476,12 +476,12 @@ var s2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(daly).fi
 // print the first image in the 2024 S2 dataset and inspect the metadata (click drop down arrow > properties)
 print('First S2 image to inspect metadata:', s2.first());
 // First we want to know how many different orbit paths occur over the Daly ('SENSING_ORBIT_NUMBER' value in metadata)
-// aggregate_array filters on a metadata property and distinct() lets us see all unique values for that property
+// aggregate_array collects one metadata property from every image into a list; distinct() keeps each value once
 print('S2 orbits', s2.aggregate_array('SENSING_ORBIT_NUMBER').distinct()); // for the Daly we have orbits 131 and 31
 // We can also check which specific tiles cover the site
 print('S2 tiles:', s2.aggregate_array('MGRS_TILE').distinct()); // 16 S2 tiles cover the Daly
 
-// MGRS is a global gridding system that doesn't reflect satellite acquisitions, we need to check them by specific orbit
+// MGRS is a fixed global grid, not a record of what each orbit imaged, so we check the tiles orbit by orbit
 // We want to know the tiles that belong to orbit 131. We also want a list of them that we can use in later code
 // ee.List() gives us a list to use later. Filter.eq() returns only images where 'SENSING_ORBIT_NUMBER' = 131
 var tiles131 = ee.List(s2.filter(ee.Filter.eq('SENSING_ORBIT_NUMBER', 131))
@@ -501,7 +501,7 @@ var sharedTiles = tiles131.filter(ee.Filter.inList('item', tiles31));
 print('Tiles in both orbit 131 and 31:', sharedTiles); // 3 shared, that explains the 19 tiles
 
 // To visualise tile boundaries we'll use the footprint geometry for each
-// this function takes an orbit number as input and give us footprint polygon for each tile
+// this function takes an orbit number as input and gives us a footprint polygon for each tile
 function s2Footprint(orbit) {
   return function(mgrs_tile) {
     var image = s2
@@ -542,7 +542,7 @@ function IDl8(image) {
   var ID = ee.String(path).cat('_').cat(row);
   return image.set({'Tile_ID': ID});
 }
-// Filter landsat 8 imagery to the same year, site, and map the Tile_ID function over the images
+// Filter Landsat 8 imagery to the same year, site, and map the Tile_ID function over the images
 var l8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").filterBounds(daly).filterDate('2024-01-01', '2025-01-01').map(IDl8);
 // Check out original WRS values and the Tile_ID value we added to the metadata
 print('First L8 image to inspect metadata:', l8.first());
@@ -568,7 +568,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
 // Change .filterBounds(daly) to .filterBounds(TILE) in two places: where the variable s2 is defined (section 5,
 // Sentinel-2) and where the variable l8 is defined (section 5, Landsat). Note: the variable is lowercase daly.
 // Hit 'Run' after these changes and see how your tile is affected by data overlaps. 
-// NOTE: you may get some errors or empty lists, specifically for Sentinel 2 orbits no longer relevant to your tile.
+// NOTE: you may get some errors or empty lists, specifically for Sentinel-2 orbits no longer relevant to your tile.
 ```
 
 </details>
@@ -762,11 +762,12 @@ Export.image.toDrive({
 </details>
 
 <details>
-<summary><strong>prac01b_image_processing_fundamentals.js</strong> (260 lines)</summary>
+<summary><strong>prac01b_image_processing_fundamentals.js</strong> (261 lines)</summary>
 
 ```javascript
 /**** Prac 01b — Image processing fundamentals (Darwin & Adelaide River floodplain, NT)
- * LO2: image management, rectification & registration, enhancement, transformation.
+ * ENV506 Environmental Monitoring and Modelling (2027)
+ * Learning goals: image management, rectification and registration, enhancement, transformation.
  * Sections: A management · B rectification/registration · C enhancement · D filtering · E transformation
  *
  * WHAT THIS SCRIPT DOES:

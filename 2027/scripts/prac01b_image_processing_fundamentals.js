@@ -1,5 +1,6 @@
 /**** Prac 01b — Image processing fundamentals (Darwin & Adelaide River floodplain, NT)
- * LO2: image management, rectification & registration, enhancement, transformation.
+ * ENV306/506 Environmental Monitoring and Modelling (2027)
+ * Learning goals: image management, rectification and registration, enhancement, transformation.
  * Sections: A management · B rectification/registration · C enhancement · D filtering · E transformation
  *
  * WHAT THIS SCRIPT DOES:

@@ -15,12 +15,12 @@
 | SAR | ALOS PALSAR-2 yearly mosaic (L-band) | `JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH` | 25 m; 2015–present | 08 |
 | Lidar | GEDI L2A, L4A (monthly), L4B (gridded) | `LARSE/GEDI/GEDI02_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_B_002` | 25 m footprints; 1 km; 2019– | 08 |
 | Foundation model | AlphaEarth satellite embeddings | `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL` | 10 m; 2017–2024 | E3 |
-| Land cover | ESA WorldCover; Dynamic World | `ESA/WorldCover/v200`; `GOOGLE/DYNAMICWORLD/V1` | 10 m | 04, 06, E2, E3 |
+| Land cover | ESA WorldCover; Dynamic World | `ESA/WorldCover/v200`; `GOOGLE/DYNAMICWORLD/V1` | 10 m; WorldCover 2021, Dynamic World 2015–present | 00, 04–06, 08, 09, E2, E3 |
 | Forest change | Hansen GFC | `UMD/hansen/global_forest_change_2024_v1_12` (check for newer) | 30 m; 2000–2024 | 06 |
 | Built-up | GHSL built surface | `JRC/GHSL/P2023A/GHS_BUILT_S` | 100 m | E2 |
-| Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m | 08, 09, E1, E2 |
+| Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m; JRC 1984–2021, Giri c. 2000 | 00, 08, 09, E1, E2 |
 | Climate | CHIRPS; TerraClimate; WorldClim | `UCSB-CHG/CHIRPS/PENTAD`; `IDAHO_EPSCOR/TERRACLIMATE`; `WORLDCLIM/V1/BIO` | 0.05°; \~4 km; 1 km | 03, 09 |
-| Terrain and hydrology | NASADEM; DEM-H; HydroSHEDS; MERIT Hydro | `NASA/NASADEM_HGT/001`; `AU/GA/DEM_1SEC/v10/DEM-H`; `WWF/HydroSHEDS/v1/Basins/hybas_4`, `hybas_5`; `MERIT/Hydro/v1_0_1` | 30–90 m | Many |
+| Terrain and hydrology | NASADEM; DEM-H; HydroSHEDS and HydroATLAS basins; MERIT Hydro | `NASA/NASADEM_HGT/001`; `AU/GA/DEM_1SEC/v10/DEM-H`; `WWF/HydroSHEDS/v1/Basins/hybas_5`, `WWF/HydroATLAS/v1/Basins/level05` (the Daly catchment for every tile); `MERIT/Hydro/v1_0_1` | 30–90 m; basins are vectors | Many |
 | Learnline (restricted) | Crocodile survey data; river floodplain shapefiles | `croc-biomass-data.csv`; `flooded_areas_shapefiles.zip` | Table; vector | E1 |
 | Uploaded by students | Gouldian finch occurrences | [Atlas of Living Australia](https://www.ala.org.au) | Points | 09 |
 
@@ -41,7 +41,7 @@
 | `Collection query aborted after accumulating over 5000 elements` | A chart or `print` given more than 5,000 features or images | Print `.size()` instead, chart a smaller area or shorter period, or export the table |
 | Shapefile upload fails or only one river appears | Earth Engine takes one shapefile per upload | Unzip on your computer; upload each shapefile separately with its `.shp`, `.shx`, `.dbf`, `.prj` (and `.cpg`) files |
 | CSV upload gives points in the wrong place or none | Coordinate columns not recognised | In the upload's **Advanced options**, set the X column to the longitude column and the Y column to the latitude column |
-| Script runs but shows nothing (Prac 08 lidar script `prac08b`, Prac 09) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
+| Script runs but shows nothing new (Prac 08 lidar script `prac08b`, Prac 09) | Later sections are switched off by a mute marker, a line holding only `/*` | Delete the next `/*` marker line (one at a time, from the top; never the final `/* */` line), then Run. The prac page lists what each marker switches on |
 | Export task fails or runs for hours | Large area or fine scale | Use your tile, a coarser `scale`, or export to an asset first and load it |
 
 ## Earth Engine compute quota (free projects)
@@ -75,7 +75,7 @@ Prac-specific readings appear in section 5 of each prac, and together in [refere
 | --- | --- |
 | `README.md` | Unit overview, ULOs, the learning sequence, prac index, Code Editor setup |
 | `env306/`, `env506/` | The student versions: ENV306 (core only) and ENV506 (core plus everything extra for ENV506). Generated from the master pages below by `tools/levels/build_levels.py`; do not edit them directly |
-| `schedule-2027.md` | The 2027 timetable (Semester 2, Weeks 1–12, 19 Jul – 15 Oct) and assessment dates |
+| `schedule-2027.md` | The 2027 timetable (Semester 2: classes in Weeks 1–11, 21 Jul – 6 Oct; ENV506 AT4 orals on 13 and 20 Oct) and assessment dates |
 | `weeks/README.md`, `weeks/week01.md` – `week12.md` | The weekly guide: what to read, the lecture, the laboratory activities, what is due and a checklist for each week |
 | `pracs/prac01-…md` – `pracE3-…md` | One page per prac: concept notes, activities, challenge questions, assessment link, reading |
 | `scripts/prac00_…js` – `pracE3_…js` | Code Editor scripts (the main environment), including the personal tile allocator (`prac00`) |

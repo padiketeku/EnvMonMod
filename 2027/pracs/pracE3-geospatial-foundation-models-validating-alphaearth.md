@@ -8,7 +8,7 @@
 
 **Purpose.** Judge a geospatial foundation model against the methods you now know: spectral classification (Prac 04), change detection (Pracs 05–06), urban SAR mapping (Extension E2) and habitat modelling (Prac 09).
 
-> **Before you start.** Open [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
+> **Before you start.** Open [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top (the same number as in `prac00`). Keep a results log (a document or spreadsheet) open for every number you record.
 
 > **Read first (about 15 min).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
@@ -95,11 +95,14 @@ Map and Console labels start with the step number below (`1:` … `5:`), and eac
 
 > **Reading link (notes 3.2 and 1.1).** The few-shot and similarity steps (Activity E3.1, steps 3–4) test what Foody calls the promise of artificial intelligence. The learning curves show how accurate the embeddings are; Randin et al.'s process-based predictors remind you to ask what an embedding axis means.
 
-**Key code** (copied from [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js), sections `RUN ON` and `6 Change detection: dot product between years (activity step 5)`; run the full script for the complete workflow):
+**Key code** (copied from [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js), sections `RUN ON`, `2 Data (activity step 1: explore)` and `6 Change detection: dot product between years (activity step 5)`; run the full script for the complete workflow):
 
 ```javascript
 var YEAR_A = USE_MY_TILE ? MY_ALPHA_PAIR[0] : TEACH_YEAR_A;
 var YEAR_B = USE_MY_TILE ? MY_ALPHA_PAIR[1] : TEACH_YEAR_B;
+// ...
+var e = embYear(YEAR_B);    // section 2: the later year's embeddings
+// ...
 var eA = embYear(YEAR_A);
 var change = eA.multiply(e).reduce('sum').rename('dot_' + YEAR_A + '_' + YEAR_B);   // 1 = unchanged, low = changed
 ```
@@ -189,7 +192,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL — AlphaEarth embeddings, 64 bands, 10 m, annual 2017–2024 (YEAR_A and YEAR_B used).
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover, 10 m, 2021 only (labels and cluster check, whatever the years).
  *   - COPERNICUS/S2_SR_HARMONIZED — Sentinel-2 surface reflectance, 10–20 m, May–Sep of YEAR_B (spectral baseline).
- *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.
+ *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ clear-sky score (cs_cdf) for Sentinel-2.
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World 'built' probability, 10 m, May–Oct of YEAR_A and YEAR_B (change check).
  *
  * LINKS: pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md

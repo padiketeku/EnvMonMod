@@ -146,7 +146,7 @@ Write your answers, and every number you report, in your results log. These ques
 ## 4. Link to summative assessment
 
 - **AT2 and AT3, topic C (land cover change and regrowth):** your transition matrix (Activity 5.1) and LandTrendr or CCDC disturbance and regrowth (Activity 5.2); the transition matrix against LandTrendr or CCDC, or LandTrendr against CCDC, is the comparison for AT3.
-- **AT4 (oral), part 1 — land cover and change:** how your tile changed between your two years.
+- **AT4 (oral), part 1 — land cover and change:** how your tile changed between your two years (Activity 5.1), with the disturbance and regrowth history (Activity 5.2) where it helps; if your group topic was C, show how you improved this work with your AT2/AT3 feedback.
 
 ## 5. Reading
 

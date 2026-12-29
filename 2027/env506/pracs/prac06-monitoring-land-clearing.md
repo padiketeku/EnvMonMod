@@ -15,7 +15,7 @@
 
 **Purpose.** Map historic and recent land clearing in the Daly River Catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.
 
-> **Before you start.** Open [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
+> **Before you start.** Open [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top (the same number as in `prac00`). Keep a results log (a document or spreadsheet) open for every number you record.
 
 > **Read first (about 15 min).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
@@ -154,7 +154,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** clearing and regrowth in your tile over your clearing period (Part D, `USE_MY_TILE = true`), and clearing as a driver of change.
+- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 7, which uses your clearing period as its change period).
+- **AT2 and AT3:** Prac 06 is not part of the group topics; the group project uses Pracs 02–05.
 
 ## 5. Reading
 

@@ -153,15 +153,15 @@ var annual = ee.ImageCollection.fromImages(years.map(function(y) {
 print(ui.Chart.image.series(annual, aoi, ee.Reducer.mean(), 90)
   .setOptions({title: 'Mean dry-season NDVI within 2000 mangrove extent', pointSize: 4}));
 
-// Pull single years out of the annual collection: 2015 (before), 2017 (after) and 2024 (latest).
+// Pull single years out of the annual collection: YEAR_BEFORE (default 2015), YEAR_AFTER (2017) and RECOVERY_YEAR (2024).
 var ndvi2015 = annual.filter(ee.Filter.eq('year', YEAR_BEFORE)).first();   // names kept from the teaching example:
 var ndvi2017 = annual.filter(ee.Filter.eq('year', YEAR_AFTER)).first();    // "2015" = YEAR_BEFORE, "2017" = YEAR_AFTER,
 var ndvi2024 = annual.filter(ee.Filter.eq('year', RECOVERY_YEAR)).first(); // "2024" = RECOVERY_YEAR
 var dNDVI = ndvi2017.subtract(ndvi2015).rename('dNDVI');   // negative = canopy lost greenness between YEAR_BEFORE and YEAR_AFTER
-// Dieback rule: NDVI fell by more than 0.2 AND 2017 NDVI is below 0.3 (sparse or dead canopy).
+// Dieback rule: NDVI fell by more than 0.2 from YEAR_BEFORE to YEAR_AFTER AND YEAR_AFTER NDVI is below 0.3 (sparse or dead canopy).
 // These are starting values — test others and see how the area changes.
 var dieback = dNDVI.lt(-0.2).and(ndvi2017.lt(0.3)).selfMask();   // teaching thresholds — test them
-// Recovery: a dieback pixel whose 2024 NDVI is above 0.45 (a starting value for "green canopy again" — test others).
+// Recovery: a dieback pixel whose RECOVERY_YEAR NDVI is above 0.45 (a starting value for "green canopy again" — test others).
 var recovery = dieback.and(ndvi2024.gt(0.45)).selfMask();
 
 // pixelArea() gives each pixel's area in m²; dividing by 1e4 (10,000 m² per ha) gives hectares.

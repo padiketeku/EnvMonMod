@@ -37,7 +37,7 @@
  *   - GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL — AlphaEarth embeddings, 64 bands, 10 m, annual 2017–2024 (YEAR_A and YEAR_B used).
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover, 10 m, 2021 only (labels and cluster check, whatever the years).
  *   - COPERNICUS/S2_SR_HARMONIZED — Sentinel-2 surface reflectance, 10–20 m, May–Sep of YEAR_B (spectral baseline).
- *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.
+ *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ clear-sky score (cs_cdf) for Sentinel-2.
  *   - GOOGLE/DYNAMICWORLD/V1 — Dynamic World 'built' probability, 10 m, May–Oct of YEAR_A and YEAR_B (change check).
  *
  * LINKS: pracs/pracE3-geospatial-foundation-models-validating-alphaearth.md

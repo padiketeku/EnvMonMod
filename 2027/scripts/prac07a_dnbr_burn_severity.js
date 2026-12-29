@@ -14,7 +14,8 @@
  *   EDS = early dry season, fires before 1 August. Fuels are still partly green and nights are cool and humid,
  *         so fires are usually patchy and mild. Savanna burning programs light EDS fires on purpose.
  *   LDS = late dry season, fires from 1 August. Grass is fully cured and weather is hot, dry and windy,
- *         so fires are usually larger, hotter and more damaging. 1 August = day of year (DOY) 213 in a non-leap year.
+ *         so fires are usually larger, hotter and more damaging. 1 August = day of year (DOY) 213 in a non-leap year
+ *         (in a leap year such as 2020, DOY 213 is 31 July; the scripts ignore this one-day shift).
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.

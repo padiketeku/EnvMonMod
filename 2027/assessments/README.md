@@ -283,7 +283,7 @@ Figures, tables, captions, references and the appendix do not count towards the 
 **What to present** (up to 8 slides, all for your own tile):
 
 1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
-2. **Clearing or fire:** clearing and regrowth over your clearing period (Prac 06), or the fire regime over your fire window (Prac 07).
+2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
 3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
    - (a) **Radar:** Sentinel-1 wet-season inundation, with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.

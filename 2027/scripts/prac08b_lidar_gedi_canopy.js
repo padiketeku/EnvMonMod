@@ -36,7 +36,7 @@
  *   - LARSE/GEDI/GEDI04_A_002_MONTHLY — GEDI L4A aboveground biomass density (agbd, Mg/ha), ~25 m footprints, same period.
  *   - LARSE/GEDI/GEDI04_B_002 — GEDI L4B gridded mean biomass (MU, Mg/ha), 1 km, mission-period mean.
  *   - COPERNICUS/S2_SR_HARMONIZED — Sentinel-2 surface reflectance, 10–20 m, May–Sep 2021.
- *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.
+ *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ clear-sky score (cs_cdf) for Sentinel-2.
  *   - COPERNICUS/S1_GRD_FLOAT — linear σ⁰; Sentinel-1 C-band SAR, VV/VH, 10 m, May–Sep 2021.
  *   - JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH — ALOS PALSAR-2 L-band HH/HV yearly mosaic, 25 m, 2021.
  *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.
@@ -395,7 +395,7 @@ print('6: Total quality-filtered GEDI footprints in AREA', gediH.reduceRegion({r
 
 // Q: How do lidar, SAR and optical sensors "see" vegetation differently (height vs structure/moisture vs greenness)?
 // Q: How does canopy height change along the rainfall gradient? Link to savanna structure and fire.
-// Q: Which sensor combination predicts canopy height best? Why does L-band SAR help more than C-band in woodland?
+// Q: Which sensor combination predicts canopy height best? Does L-band SAR help more than C-band here, and why would it be expected to in woodland?
 // Q: Where does the model under- or over-predict (tall riparian forest, burnt areas)? Why does saturation occur?
 // EXT: GEDI geolocation error is ~10 m. How does this affect training at 10 m? Test aggregating predictors to 30 m.
 // EXT: Use GEDI L4A biomass instead of height and map aboveground biomass; discuss use for savanna carbon accounting.

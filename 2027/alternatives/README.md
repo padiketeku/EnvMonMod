@@ -1,6 +1,6 @@
 # Alternative environments: Python, R and QGIS (optional)
 
-The **Google Earth Engine Code Editor is the main environment** for ENV306/506. All teaching, demonstrations and Code Editor scripts ([`../scripts`](../scripts)) use it, and it is the default for assessment evidence. These alternatives give students options and let them combine Earth Engine with each language's statistics and GIS tools.
+The **Google Earth Engine Code Editor is the main environment** for ENV306/506. All teaching, demonstrations and Code Editor scripts ([`../scripts`](../scripts)) use it, and it is the default environment for assessment work. These alternatives give students options and let them combine Earth Engine with each language's statistics and GIS tools.
 
 | Environment | Folder | Earth Engine access | What it adds | Best for |
 | --- | --- | --- | --- | --- |
@@ -64,4 +64,4 @@ You may do your analysis for AT1–AT4 in Python, R or QGIS. Your evidence must 
   - Then replace the script's area (`aoi`) and set the years where the script says `<-- edit` or names your allocation. If the TILE_ID does not match `prac00`, use the Code Editor results (the Python year picks were tested against the Code Editor block for 400 student numbers; the R helper and the server-side tile have not been run).
 - **Python/R:** submit the notebook or script, with outputs, and its Git history or dated versions. Be ready to open and explain it in your AT4 oral. Markers may re-run the code with their own Earth Engine credentials.
 - **QGIS:** submit the Earth Engine export script, and the Processing History or graphical model.
-- The **oral tasks** (AT2, AT3) are the same for everyone.
+- The **presentation and oral tasks** (AT2 and AT4) are the same for everyone, whichever environment you use. In AT4 you open your saved code and explain one step, so bring the notebook or script you actually used.

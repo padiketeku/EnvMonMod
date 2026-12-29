@@ -14,7 +14,7 @@
 
 **Before class:**
 
-- Complete Article review 1 (self-study): read [article review notes](../reference/article-review-notes.md) 1.1–1.3 and write the claim, a strength, a limitation and a question for each article in your results log. Bring your questions to the lecture.
+- Complete Article review 1 (self-study): read the three articles with [article review notes](../reference/article-review-notes.md) 1.1–1.3 and write the claim, a strength, a limitation and a question for each article in your results log. Post one question in the Learnline discussion board and bring your questions to the lecture.
 - Read AT1 in the [assessment details](../assessments/README.md).
 
 **Lecture:** Vegetation dynamics (NDVI, EVI, savanna phenology), and how to write AT1.

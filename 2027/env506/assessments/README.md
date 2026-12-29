@@ -16,7 +16,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | Task | Description | Weight | ULOs | Length | Due |
 | ----------------- | ---------------------- | -------- | -------- | ---------- | ------------ |
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
-| **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class in the Week 8 class (Wed 15 Sep, 9:00 am – 1:00 pm); slides submitted by Fri 17 Sep 2027, 11:59 pm |
+| **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class on Wed 15 Sep (Week 8), 9:00 am – 1:00 pm; slides submitted by Fri 17 Sep 2027, 11:59 pm |
 | **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words max. | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
 | **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
 
@@ -61,7 +61,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 
 **ULOs 1, 5 · Individual · 1000 words (± 10 %, 900–1100) · Due Fri 6 Aug 2027, 11:59 pm (Week 3) · Submit in Learnline**
 
-**What it is.** A short report on the vegetation of your study tile: what the tile is like, how its greenness changes through the year, and whether it has been greening or browning. It uses the work you do in the labs of Weeks 1–3, and its feedback comes back by Fri 20 Aug, before the group work starts after the semester break.
+**What it is.** A short report on the vegetation of your study tile: what the tile is like, how its greenness changes through the year, and whether it has been greening or browning. It uses the work you do in the labs of Weeks 1–3. Its feedback comes back by Fri 20 Aug (Week 5), in time to use it in the group project (AT2 and AT3).
 
 **What to do:**
 
@@ -130,7 +130,7 @@ The figures, captions and references do not count towards the word limit.
 
 AT2 and AT3 are **one project in two formats**: your group presents it (AT2, PowerPoint), and each member writes up their own part (AT3, Word document). Both are submitted on the same day, **Fri 17 Sep 2027**, and use the pracs of Weeks 3–7.
 
-**Groups and topics.** Staff form groups of 2–3 in the Week 5 lab (Wed 18 Aug). Groups and the presentation running order are posted in Learnline by Fri 20 Aug. Each group chooses one topic (staff keep about three groups per topic), and each member analyses it in their own tile:
+**Groups and topics.** Staff form groups of 2–3 in the Week 5 lab (Wed 18 Aug). Groups and the presentation running order are posted in Learnline by Fri 20 Aug. Each group chooses one topic; if too many groups choose the same topic, staff may ask some groups to change, to keep about three groups per topic. Each member analyses the topic in their own tile:
 
 | Topic | What each member measures in their own tile | Pracs | Two methods to compare (for AT3) |
 | --- | --- | --- | --- |
@@ -188,7 +188,7 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 | HD | One integrated presentation: the same methods, figure styles and terms across members; smooth hand-overs; on time; roles clear and fair |
 | D | Well integrated, with minor inconsistencies; on time |
 | C | The parts fit together but read as separate talks; roughly on time |
-| P | Weakly integrated; well over or under time |
+| P | Weakly integrated; well under time, or stopped at 10 minutes before the main points were made |
 | F | No evident teamwork |
 
 **G4 Visual communication (15 %, ULO 5) — shared**
@@ -283,11 +283,11 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 **What to present** (up to 8 slides, all for your own tile):
 
-1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B or C, show how you improved this work with your AT2 and AT3 feedback.
-2. **Clearing or fire:** clearing and regrowth over your clearing period (Prac 06), or the fire regime over your fire window (Prac 07).
-3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to clearing or fire.
+1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
+2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
+3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
-   - (a) **Radar:** Sentinel-1 wet-season inundation, with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs floodplain or seasonal water.
+   - (a) **Radar:** Sentinel-1 wet-season inundation, with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.
    - (b) **Lidar:** GEDI canopy height by land cover class (Prac 08, Activity 8.4). Needs at least 20 % tree cover and 100 GEDI footprints.
    - (c) **Surface water and wetlands:** the JRC water history and Sentinel-2 wet- and dry-season water (Prac 08, Activity 8.5 steps 8–9). Needs at least 100 ha where water was seen.
    - (d) **Mangrove change:** mangrove extent and NDVI change (Prac 08, Activity 8.6 steps 6–7). Coastal tiles with at least 50 ha of mangrove only.
@@ -296,11 +296,11 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 You may also use any optional extension (E1–E3) as extra evidence; it is not required and earns no extra marks on its own.
 
-**Questions (5 minutes).** The examiner asks you to explain or justify one of your results or methods, to open your saved script and explain one step, and about the limitations of your work.
+**Questions (5 minutes).** The examiner asks you to: explain or justify one of your results or methods; open your saved script and explain one step; and discuss the limitations of your work.
 
 **Booking and submission.** Book one 15-minute slot in Learnline by Fri 1 Oct 2027. Week 13 (Wed 20 Oct) falls in the CDU exam period: choose a slot that does not clash with your exams in other units. Upload your slides in Learnline by 9:00 am on the day of your oral. Bring your laptop, signed in to the Code Editor with your saved scripts.
 
-**Conditions.** You may use your slides, but no notes, during the questions. With an approved reason (for example, illness), you sit the oral in a make-up slot by Fri 29 Oct 2027.
+**Conditions.** Keep your presentation to 10 minutes: the examiner stops it at 10 minutes so the questions get their full 5 minutes. You may use your slides, but no notes, during the questions. With an approved reason (for example, illness), you sit the oral in a make-up slot by Fri 29 Oct 2027.
 
 ### AT4 rubric
 
@@ -351,7 +351,7 @@ You may also use any optional extension (E1–E3) as extra evidence; it is not r
 | HD | Clear, well-paced and within time; publication-quality maps and figures |
 | D | Clear and within time; good figures |
 | C | Generally clear; figures adequate |
-| P | Hard to follow in places, or well over or under time |
+| P | Hard to follow in places; well under time, or stopped at 10 minutes before the main points were made |
 | F | Unclear; figures missing |
 
 **C6 Answers and understanding of your code (15 %, ULOs 2, 3)**
@@ -372,7 +372,7 @@ You may also use any optional extension (E1–E3) as extra evidence; it is not r
   - Every written submission (AT1, AT3) includes a GenAI declaration.
 - **Restricted data.** The crocodile survey data and floodplain shapefiles (Extension E1) come from Learnline only. Do not post them publicly; share your Earth Engine assets only with your markers.
 - **Earth Engine quota.** Plan heavy runs early in a month (see [Datasets and troubleshooting](../reference/datasets-and-troubleshooting.md#earth-engine-compute-quota-free-projects)); the quota resets at the start of each month.
-- **Extensions and special consideration** follow CDU policy; apply through Learnline before the due date.
+- **Extensions and special consideration** follow CDU policy; Learnline explains how to apply. Apply before the due date wherever you can.
 
 ---
 [Home](../README.md) · [Schedule](../schedule-2027.md) · [Weekly guide](../weeks/README.md)

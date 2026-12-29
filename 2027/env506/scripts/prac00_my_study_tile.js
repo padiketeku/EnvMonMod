@@ -44,7 +44,7 @@
  *   - coveringGrid in a chosen projection (EPSG:3577 at 20 km) to make a regular tile grid.
  *   - Server-side ee.Number / ee.List maths: values are computed on Google's servers, then shown with print().
  *   - Exporting a feature to your Assets with Export.table.toAsset (start it in the Tasks tab).
- *   - Inspect data coverage of your site and identify areas of tile overlap
+ *   - Inspecting the data coverage of your tile, and where satellite image tiles overlap (sections 5–6).
  *
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
@@ -82,7 +82,7 @@ var gridAlbers = dalyGeom.coveringGrid(proj)   // make a grid of 20 km squares t
 // a geographic coordinate system common across sensors (e.g. Landsat, Sentinel) using lat lon to describe the globe.
 var grid = gridAlbers.map(function(cell){    // .map() to again apply the function to all grid cells
   // Each cell is returned with geometry set to the WGS 84 transform (i.e. 'EPSG:4326').
-  // A tolerance of 10 is set to keep corners without adding extra points where edges curve to fit the globe. 
+  // A tolerance of 10 (metres) is set to keep corners without adding extra points where edges curve to fit the globe. 
   return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10));
 }).sort('system:index'); // retain the order we specified earlier
 
@@ -232,12 +232,12 @@ var s2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(daly).fi
 // print the first image in the 2024 S2 dataset and inspect the metadata (click drop down arrow > properties)
 print('First S2 image to inspect metadata:', s2.first());
 // First we want to know how many different orbit paths occur over the Daly ('SENSING_ORBIT_NUMBER' value in metadata)
-// aggregate_array filters on a metadata property and distinct() lets us see all unique values for that property
+// aggregate_array collects one metadata property from every image into a list; distinct() keeps each value once
 print('S2 orbits', s2.aggregate_array('SENSING_ORBIT_NUMBER').distinct()); // for the Daly we have orbits 131 and 31
 // We can also check which specific tiles cover the site
 print('S2 tiles:', s2.aggregate_array('MGRS_TILE').distinct()); // 16 S2 tiles cover the Daly
 
-// MGRS is a global gridding system that doesn't reflect satellite acquisitions, we need to check them by specific orbit
+// MGRS is a fixed global grid, not a record of what each orbit imaged, so we check the tiles orbit by orbit
 // We want to know the tiles that belong to orbit 131. We also want a list of them that we can use in later code
 // ee.List() gives us a list to use later. Filter.eq() returns only images where 'SENSING_ORBIT_NUMBER' = 131
 var tiles131 = ee.List(s2.filter(ee.Filter.eq('SENSING_ORBIT_NUMBER', 131))
@@ -257,7 +257,7 @@ var sharedTiles = tiles131.filter(ee.Filter.inList('item', tiles31));
 print('Tiles in both orbit 131 and 31:', sharedTiles); // 3 shared, that explains the 19 tiles
 
 // To visualise tile boundaries we'll use the footprint geometry for each
-// this function takes an orbit number as input and give us footprint polygon for each tile
+// this function takes an orbit number as input and gives us a footprint polygon for each tile
 function s2Footprint(orbit) {
   return function(mgrs_tile) {
     var image = s2
@@ -298,7 +298,7 @@ function IDl8(image) {
   var ID = ee.String(path).cat('_').cat(row);
   return image.set({'Tile_ID': ID});
 }
-// Filter landsat 8 imagery to the same year, site, and map the Tile_ID function over the images
+// Filter Landsat 8 imagery to the same year, site, and map the Tile_ID function over the images
 var l8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").filterBounds(daly).filterDate('2024-01-01', '2025-01-01').map(IDl8);
 // Check out original WRS values and the Tile_ID value we added to the metadata
 print('First L8 image to inspect metadata:', l8.first());
@@ -324,6 +324,6 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
 // Change .filterBounds(daly) to .filterBounds(TILE) in two places: where the variable s2 is defined (section 5,
 // Sentinel-2) and where the variable l8 is defined (section 5, Landsat). Note: the variable is lowercase daly.
 // Hit 'Run' after these changes and see how your tile is affected by data overlaps. 
-// NOTE: you may get some errors or empty lists, specifically for Sentinel 2 orbits no longer relevant to your tile. 
+// NOTE: you may get some errors or empty lists, specifically for Sentinel-2 orbits no longer relevant to your tile. 
 
 

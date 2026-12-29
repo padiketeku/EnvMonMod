@@ -8,7 +8,7 @@
 
 **Purpose.** Map burn severity with dNBR and compare it with the NT season classes, then describe fire frequency and seasonality from MCD64A1, checked against ESA FireCCI51.
 
-> **Before you start.** Open [`prac07a_dnbr_burn_severity.js`](../scripts/prac07a_dnbr_burn_severity.js) and [`prac07b_fire_frequency.js`](../scripts/prac07b_fire_frequency.js) in the Code Editor: paste each from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top of each (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
+> **Before you start.** Open [`prac07a_dnbr_burn_severity.js`](../scripts/prac07a_dnbr_burn_severity.js) and [`prac07b_fire_frequency.js`](../scripts/prac07b_fire_frequency.js) in the Code Editor: paste each from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. In each, set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top (the same number as in `prac00`). Keep a results log (a document or spreadsheet) open for every number you record.
 
 > **Read first (about 30 min).** Read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
@@ -195,7 +195,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac07a_dnbr_burn_severity.js</strong> (328 lines)</summary>
+<summary><strong>prac07a_dnbr_burn_severity.js</strong> (329 lines)</summary>
 
 ```javascript
 /**** Prac 07a — Burned area and severity with dNBR (Arnhem Land / Kakadu, NT)
@@ -214,7 +214,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   EDS = early dry season, fires before 1 August. Fuels are still partly green and nights are cool and humid,
  *         so fires are usually patchy and mild. Savanna burning programs light EDS fires on purpose.
  *   LDS = late dry season, fires from 1 August. Grass is fully cured and weather is hot, dry and windy,
- *         so fires are usually larger, hotter and more damaging. 1 August = day of year (DOY) 213 in a non-leap year.
+ *         so fires are usually larger, hotter and more damaging. 1 August = day of year (DOY) 213 in a non-leap year
+ *         (in a leap year such as 2020, DOY 213 is 31 July; the scripts ignore this one-day shift).
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.

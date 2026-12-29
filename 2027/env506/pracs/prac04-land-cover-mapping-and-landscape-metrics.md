@@ -45,7 +45,7 @@ Supervised classification assigns every pixel to a class, using training samples
 
 ### 1.2 Accuracy assessment
 
-- **Error (confusion) matrix:** rows = reference, columns = map.
+- **Error (confusion) matrix:** in Earth Engine (and in this prac's Console output) rows = reference, columns = map. Olofsson et al. (2014) put the map classes in the rows, so the formula below uses i for the **map** class and k for the **reference** class.
 - **Overall accuracy;** **producer's accuracy** = 1 − omission error; **user's accuracy** = 1 − commission error; F1.
 - Kappa is reported by convention but is widely criticised (Pontius & Millones, 2011).
 - **Good practice** (Olofsson et al., 2014): use a probability-based sample and report *area-adjusted* accuracy and area estimates with confidence intervals.
@@ -53,6 +53,8 @@ Supervised classification assigns every pixel to a class, using training samples
 ```math
 \hat{p}_{\cdot k}=\sum_i W_i\frac{n_{ik}}{n_{i\cdot}} \qquad \hat{A}_k=A_{tot}\,\hat{p}_{\cdot k} \qquad W_i=\text{mapped area proportion of class } i
 ```
+
+Here n<sub>ik</sub> is the number of sample points mapped as class i whose reference class is k, n<sub>i·</sub> is the number of sample points mapped as class i, and Â<sub>k</sub> is the estimated true area of class k.
 
 ### 1.3 Spatial pattern analysis: landscape metrics
 
@@ -581,7 +583,7 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
 
 ```javascript
 /**** Prac 04b — Spatial pattern analysis: landscape metrics for woodland habitat (Douglas–Daly, NT, or your Daly tile)
- * LO1 + LO4. Patch–corridor–matrix, fragmentation, edge, core area, isolation, heterogeneity.
+ * Topics: patch–corridor–matrix, fragmentation, edge, core area, isolation, heterogeneity.
  * Data: Google Dynamic World (10 m, 2015–present) dry-season modal land cover, YEAR_BEFORE (2017) vs YEAR_AFTER (2024).
  * Or (LC_SOURCE = 'my_prac04_map'): your own Prac 04a Random Forest map of your tile (2021, one year only).
  *

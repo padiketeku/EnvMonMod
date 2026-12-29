@@ -9,7 +9,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import cross_val_score
 import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
-aoi = ee.Geometry.Rectangle([130.90, -13.10, 131.50, -12.50])
+aoi = ee.Geometry.Rectangle([131.15, -13.00, 131.90, -12.30])   # teaching example, as in the Code Editor: Adelaide and Mary River floodplains
 
 # %% GEDI L2A rh98 (quality-filtered)
 def qa(img):

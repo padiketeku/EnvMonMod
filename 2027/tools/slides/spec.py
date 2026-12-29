@@ -171,7 +171,7 @@ W[7] = dict(name='Disturbance history and land clearing', slides=[
                 'Before next week, finish Activity 5.2 and Prac 06 for your own tile. ENV506 groups, your AT2 presentation is next Wednesday, to the class, between nine and one: fifteen minutes, ten presenting and five of questions. '
                 'AT2 slides and AT3 reports are due on Friday the seventeenth of September. Article review 2, notes 2.1 to 2.4, is self-study: do it before the Week 9 class.')),
 ])
-W[8] = dict(name='Article review 2 and AT2 presentations', slides=[
+W[8] = dict(name='AT2 group presentations', slides=[
  (5, 1, title(8, '15 September', '15 September', 'AT2 group presentations', 'All groups present to the class, 9:00 am – 1:00 pm', 'AT2')),
  (5, 2, glance([('Class', 'No lecture: the whole session is AT2', 'Wed 15 Sep'), ('ENV506', 'AT2 group presentations, to the class (9:00 am – 1:00 pm)', 'AT2'),
                 ('Due', 'ENV506: AT2 slides and AT3 report, Fri 17 Sep, 11:59 pm', 'AT2/AT3'), ('Read', 'Article review 2 (self-study) before the Week 9 class', 'Notes 2.1–2.4')],
@@ -184,11 +184,11 @@ W[8] = dict(name='Article review 2 and AT2 presentations', slides=[
                    'No generative AI · lockdown Learnline or paper': 'AT2 slides and AT3 report both due Fri 17 Sep'},
           'script': 'ENV506 students: today every group presents AT2 to the class. Each group has fifteen minutes: ten minutes presenting, then five minutes of questions. '
                     'The examiner stops the presentation at ten minutes so that every group gets its turn, and asks each member at least one question on their own results. '
-                    'Stay for the whole lab, and ask the other groups questions. Submit your slides, the contribution statement and your AT3 report by Friday the seventeenth of September at 11:59 pm.'}),
+                    'Stay for the whole session, and ask the other groups questions. Submit your slides, the contribution statement and your AT3 report by Friday the seventeenth of September at 11:59 pm.'}),
  (6, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['Article review 2 (self-study): notes 2.1–2.4, then 3.3 and the Prac 07 "Read first" box', 'ENV506: AT2 slides and AT3 report due Fri 17 Sep',
                  'Week 9 lab: fire regime (Prac 07)'],
-                'Before next week, do article review two as self-study: notes 2.1 to 2.4, with the claim, a strength, a limitation and a question for each article in your results log. Then read note 3.3 and the Read first box in Prac 07 on fire. ENV506 students, submit the AT2 slides, the contribution statement and your AT3 report '
+                'Before next week, do article review two as self-study: notes 2.1 to 2.4, with the claim, a strength, a limitation and a question for each article in your results log, and post one question in the Learnline discussion board. Then read note 3.3 and the Read first box in Prac 07 on fire. ENV506 students, submit the AT2 slides, the contribution statement and your AT3 report '
                 'by Friday the seventeenth of September at 11:59 pm. Next week you describe the fire regime of your tile.')),
 ])
 W[9] = dict(name='Fire regime', slides=[
@@ -232,7 +232,7 @@ W[10] = dict(name='Radar and lidar: floods, canopy structure and sensor fusion',
                  'Article review 3; ENV506: book your AT4 slot'],
                 'Before next week, finish the tile check and start the AT4 option your tile permits: radar, Activity 8.1 step 8; lidar, Activity 8.4; surface water, Activity 8.5; or mangroves, Activity 8.6, for coastal tiles. Do the teaching examples of Activities 8.5 and 8.6 too. '
                 'Then download the Gouldian finch records from the Atlas of Living Australia and upload them to Earth Engine, Prac 09 Activity 9.1 steps 1 to 13. Start early, because the Atlas emails the file. Without the asset you cannot run the model in class. '
-                'Do Article review 3, the notes 3.1 to 3.3. ENV506 students, book your AT4 oral slot by Friday the first of October, and read your AT2 and AT3 feedback, which comes back the same day.')),
+                'Do Article review 3 as self-study: read the three articles with notes 3.1 to 3.3, and post one question in the Learnline discussion board. ENV506 students, book your AT4 oral slot by Friday the first of October, and read your AT2 and AT3 feedback, which comes back the same day.')),
 ])
 W[11] = dict(name='Species distribution modelling, and preparing for AT4', slides=[
  (8, 1, dict(title(11, '6 October', '6 October', 'Species distribution modelling', 'Habitat suitability, spatial validation and your AT4 oral', 'Article review 3 · Prac 09 · AT4'))),
@@ -253,8 +253,8 @@ W[11] = dict(name='Species distribution modelling, and preparing for AT4', slide
  (10, 3, {'text': {'Six parts, one argument': 'AT4: five parts, one oral', 'Every part feeds the synthesis and a recommendation.': 'Every part leads to your recommendation.'},
           'images': {'image-3-1.png': os.path.join(FIG, 'elements_2027.png')},
           'script': 'ENV506 students: your final oral, assessment four, is fifteen minutes on your own tile: ten minutes presenting, five minutes of questions. Present five parts. '
-                    'One, your land cover map with its accuracy, and how your tile changed, improved with your AT2 and AT3 feedback. Two, clearing or fire in your tile. '
-                    'Three, the drivers: climate, and that clearing or fire. Four, the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability for your assigned species. Run the tile check in Prac 08 to choose, and say why it suits your tile. Five, your recommendation for land managers, and how far it can be relied on. '
+                    'One, your land cover map with its accuracy, and how your tile changed. Two, clearing or fire in your tile. '
+                    'Three, the drivers: climate, and that clearing or fire. If your group topic covered part one or part three, show how you improved that work with your AT2 and AT3 feedback. Four, the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability for your assigned species. Run the tile check in Prac 08 to choose, and say why it suits your tile. Five, your recommendation for land managers, and how far it can be relied on. '
                     'Use up to eight slides, and upload them by nine on the morning of your oral.' + FIGNOTE}),
  (10, 5, {'images': {'image-5-1.png': os.path.join(FIG, 'uncertainty_2027.png')}, 'text': {'The interval from Part 1 should still be there in Part 6. (Olofsson et al., 2014)': 'The interval from your map should still be there in your recommendation. (Olofsson et al., 2014)'},
           'script': 'Uncertainty does not disappear between parts. If your cleared area is eight hundred and sixty hectares plus or minus one hundred and twenty, that interval '
@@ -265,10 +265,10 @@ W[11] = dict(name='Species distribution modelling, and preparing for AT4', slide
           'script': 'Your oral should move from evidence to a recommendation. Summarise what parts one to four show. Say how certain each finding is, using accuracies, '
                     'confidence intervals and limitations. Where it helps, compare your tile with your group\'s tiles from AT2. Lay out the options for land managers, '
                     'make a clear recommendation, and say what should be monitored next.' + FIGNOTE}),
- (10, 11, {'text': {'Final checklist': 'AT4 checklist', 'Numbers agree across parts and figures': 'Numbers agree across slides and with your AT2–AT3 results',
+ (10, 11, {'text': {'Final checklist': 'AT4 checklist', 'Numbers agree across parts and figures': 'Numbers agree across slides; changes since AT2–AT3 explained',
                     'References current and verifiable; within word limit': 'Up to 8 slides; rehearsed to 10 minutes',
                     'No restricted data in any public repository': 'Laptop signed in; saved scripts ready to open'},
-           'script': 'Before your oral, run through this checklist. Your numbers agree across your slides and with what you presented in AT2 and AT3. Uncertainty is carried into '
+           'script': 'Before your oral, run through this checklist. Your numbers agree across your slides, and if a number has changed since AT2 or AT3, for example after you acted on your feedback, you can say why. Uncertainty is carried into '
                      'your recommendation. Every figure has your student ID and TILE ID. You have up to eight slides and you have rehearsed to ten minutes. And your laptop is signed in, '
                      'with your saved scripts ready to open, because the examiner will ask you to explain one step. Thank you for a great semester, and good luck.'}),
  (10, 12, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),

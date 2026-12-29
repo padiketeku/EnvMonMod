@@ -208,7 +208,7 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
 
 // Q: Where is the NT greening or browning? Propose landscape processes (rainfall trend, woody thickening, clearing, fire).
 // Q: Why use Sen's slope and Mann–Kendall rather than OLS regression for NDVI?
-// Q: About 5% of pixels will be "significant" by chance at α = 0.05. Why is this a problem for a map with ~1.4 million pixels?
+// Q: Even with no real trends, about 5% of pixels would test "significant" by chance at α = 0.05. Why is this a problem for a map of ~1.4 million pixels?
 // EXT: Benjamini–Hochberg false-discovery-rate correction: ready to run in ENV506 challenge A at the end of this script.
 // EXT: Autocorrelated series inflate significance. Implement pre-whitening (Yue–Pilon) or the modified MK test for one region.
 // EXT: RESTREND (trend in NDVI residuals after removing rainfall): ready to run in ENV506 challenge B at the end of this script.

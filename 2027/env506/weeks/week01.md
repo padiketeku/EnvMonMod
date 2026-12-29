@@ -35,13 +35,13 @@
 **End-of-week checklist:**
 
 - [ ] Earth Engine account and Cloud project working.
-- [ ] Prac 01 scripts saved in your **Owner** repository (version history is assessment evidence).
+- [ ] Prac 01 scripts saved in your **Owner** repository (its version history helps show the work is yours).
 - [ ] A Google Drive folder called `GEE_NT` for your exports.
 
 **Get ready for next week:**
 
 - Week 2 lab: you run `prac00` to get your personal study tile.
-- Article review 1 (self-study, before the Week 2 class): read [article review notes](../reference/article-review-notes.md) 1.1–1.3 (about 45 minutes). For each article, write in your results log its main claim, one strength, one limitation and one question.
+- Article review 1 (self-study, before the Week 2 class): read the three articles with the help of [article review notes](../reference/article-review-notes.md) 1.1–1.3 (about 2 hours in all). For each article, write in your results log its main claim, one strength, one limitation and one question.
 
 ---
 

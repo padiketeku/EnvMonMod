@@ -7,8 +7,8 @@
 > **Before you start.**
 >
 > 1. Open the script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
-> 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history is assessment evidence).
-> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number.
+> 2. Click **Save** (or **Save as**) and save it in your **Owner** repository (under **Scripts → Owner**; only you can edit it, and its version history helps show that the work is yours).
+> 3. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number.
 > 4. The script has a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). In this prac "my tile" means your **urban site and years** (`MY_URBAN_SITE` and `MY_URBAN_PAIR`). Leave it `false` for the class example (Darwin–Palmerston, 2016 → 2024); set it to `true` for your own site and years.
 
 **Also available in:** Python [`pracE2_urban_sprawl_sentinel1.py`](../alternatives/python/pracE2_urban_sprawl_sentinel1.py) · R [`pracE2_urban_sprawl_sentinel1.R`](../alternatives/r/pracE2_urban_sprawl_sentinel1.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
@@ -219,7 +219,7 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // In this prac "your own tile" means your urban site MY_URBAN_SITE and your years MY_URBAN_PAIR from MY ALLOCATION
-//. The teaching example is Darwin–Palmerston, 2016 → 2024.
+// The teaching example is Darwin–Palmerston, 2016 → 2024.
 
 // ---------- 1 Study area and years ----------
 // Site rectangles [west, south, east, north] in degrees. Darwin northern suburbs, Palmerston and Litchfield rural
@@ -398,7 +398,7 @@ agreement(dwBuilt, 'Dynamic World 2020');
 var s1_A = annualS1(YEAR_A), s1_B = annualS1(YEAR_B);
 // False colour: R = VV, G = VH, B = VV. Each band has its own dB stretch (min/max lists).
 // NOTE: SAR false-colour images often use the same band for two colours.
-//       GEE gets grumpy when you try to map the same band to two different colours for an RGB display
+//       Earth Engine will not map the same band to two different colours in an RGB display.
 //       To get around this, we'll duplicate the relevant polarisation channel and add it back to the image with a suffix. Same data, distinct band name.
 var vv = s1_B.select('VV').rename('VV2');
 var s1_Brgb = s1_B.addBands(vv);

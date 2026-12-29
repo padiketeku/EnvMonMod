@@ -108,11 +108,9 @@ def script_title(js, lvl):
 
 
 # -------------------------------------------------------------------------------------------- prac pages
-# What ENV506 students must do beyond the core, by prac. Written from the ENV506 requirements in
-# assessments/README.md (AT1 ENV506 bullet; AT2 ENV506 list; AT3 ENV506 items 1-4; AT4 "all six parts" and items 1-6).
-# Keep in step with those pages when the requirements change.
+# What ENV506 students must do beyond the core, by prac (kept empty in 2027: see the next comment).
 REQ_506 = {n: [] for n in ('01', '02', '03', '04', '05', '06', '07', '08', '09', 'E1', 'E2', 'E3')}
-# 2027: every ENV506 student does the same project (six elements; see the assessment details). The box therefore
+# 2027: every ENV506 student does the same four tasks (AT1–AT4; see the assessment details). The box therefore
 # points to section 4 of each prac page instead of listing extra assessment requirements.
 
 

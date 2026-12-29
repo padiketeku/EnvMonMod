@@ -19,7 +19,7 @@
 
 After class: the own-tile steps for **the one AT4 option your tile permits** (part 4 of the oral): radar (Activity 8.1 step 8), lidar (Activity 8.4), surface water and wetlands (Activity 8.5 steps 8–9), mangroves (Activity 8.6 steps 6–7, coastal tiles only), or habitat suitability (Prac 09, Week 11). The teaching-example steps of Activities 8.5 and 8.6 take about 20 minutes each: do them in your own time this week, whichever option you choose.
 
-> **Before you start.** Open [`prac08a_flood_sentinel1.js`](../scripts/prac08a_flood_sentinel1.js) and [`prac08b_lidar_gedi_canopy.js`](../scripts/prac08b_lidar_gedi_canopy.js) in the Code Editor and [`prac08c_surface_water_wetlands.js`](../scripts/prac08c_surface_water_wetlands.js) (you need it for the tile check in class), and [`prac08d_mangrove_dynamics.js`](../scripts/prac08d_mangrove_dynamics.js): paste each from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top of each (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
+> **Before you start.** Open [`prac08a_flood_sentinel1.js`](../scripts/prac08a_flood_sentinel1.js) and [`prac08b_lidar_gedi_canopy.js`](../scripts/prac08b_lidar_gedi_canopy.js) in the Code Editor and [`prac08c_surface_water_wetlands.js`](../scripts/prac08c_surface_water_wetlands.js) (you need it for the tile check in class), and [`prac08d_mangrove_dynamics.js`](../scripts/prac08d_mangrove_dynamics.js): paste each from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. In each, set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top (the same number as in `prac00`). Keep a results log (a document or spreadsheet) open for every number you record.
 
 > **Read first (about 15 min; watch the recorded Week 10 lecture too).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
@@ -28,7 +28,7 @@ After class: the own-tile steps for **the one AT4 option your tile permits** (pa
 >
 > **Carry these ideas into the prac:**
 >
-> - Canopy height and biomass are measures of **ecosystem structure**, the Essential Biodiversity Variable (EBV) class Skidmore ranks as most mature for monitoring from space.
+> - Canopy height and biomass are measures of **ecosystem structure**, one of the two Essential Biodiversity Variable (EBV) classes (with ecosystem function) that Skidmore et al. rank as most relevant, feasible and mature for monitoring from space.
 > - Habitat structure matters for fauna: more native mammal species persisted where habitat was in better condition, and feral cats were less common where vegetation was structurally more complex (Stobo-Wilson et al. and their companion paper). Ask which parts of that structure GEDI can and cannot see.
 
 ## 1. Concept notes
@@ -240,19 +240,19 @@ var best = fitAndTest(bands, 'Optical + SAR + terrain');
 
 ### Surface water, wetlands and mangroves (tile check in class; the rest in your own time)
 
-**Activity 8.5 – Surface water and wetlands, and the tile check (`prac08c`).** The 34-year Landsat water history, and a Sentinel-2 check of wet- and dry-season water. Step 1 is the **tile check** that tells you which AT4 option your tile permits: do it in class (12:40–1:00). Steps 2–7 on the teaching example take about 20 minutes; steps 8–9 are the surface-water option in AT4.
+**Activity 8.5 – Surface water and wetlands, and the tile check (`prac08c`).** The 38-year Landsat water history (JRC, 1984–2021), and a Sentinel-2 check of wet- and dry-season water. Step 1 is the **tile check** that tells you which AT4 option your tile permits: do it in class (12:40–1:00). Steps 2–7 on the teaching example take about 20 minutes; steps 8–9 are the surface-water option in AT4.
 
 1. **Tile check (in class).** Open `prac08c_surface_water_wetlands.js`, set `USE_MY_TILE = true` and click **Run**. `Running on` should show your tile ID. Record the three `1b:` lines: `1b: WorldCover 2021 area by class in AREA (ha; …)` (a list of `class` and `sum` in ha), `1b: Area where JRC saw water at least once 1984–2021 (ha)` and `1b: Mangrove area c. 2000, Giri (ha)`. The WorldCover numbers are the same as in your Week 2 tile profile (`prac00`, Prac 01 Activity 1.0 step 4) and your Prac 04 comparison, so this confirms what you already know about your tile. Use the table below to choose your AT4 option (part 4) and record your choice and the numbers behind it. Then set `USE_MY_TILE = false` again.
 
 | AT4 option (part 4) | Prac and activity | Your tile permits it when (rule of thumb for this unit) |
 | --- | --- | --- |
-| (a) Radar: wet-season inundation | Prac 08, Activity 8.1 step 8 | JRC saw water on at least 100 ha, or WorldCover shows water (80) or herbaceous wetland (90); the flood map must not be empty |
-| (b) Lidar: canopy height by land cover | Prac 08, Activity 8.4 | Tree cover (class 10) is at least 20 % of the tile (about 8,000 ha) and at least 100 GEDI footprints fall in the tile |
+| (a) Radar: wet-season inundation | Prac 08, Activity 8.1 step 8 | JRC saw water on at least 100 ha, or WorldCover shows water (80) or herbaceous wetland (90). Confirm later: the flood map for your tile (Activity 8.1 step 8) must not be empty |
+| (b) Lidar: canopy height by land cover | Prac 08, Activity 8.4 | Tree cover (class 10) is at least 20 % of the tile (about 8,000 ha). Confirm later: at least 100 GEDI footprints fall in the tile (`6: Total quality-filtered GEDI footprints in AREA`, Activity 8.4 step 3) |
 | (c) Surface water and wetlands | Prac 08, Activity 8.5 steps 8–9 | JRC saw water on at least 100 ha |
 | (d) Mangrove change | Prac 08, Activity 8.6 steps 6–7 | At least 50 ha of mangrove (Giri c. 2000, or WorldCover class 95): coastal tiles only |
 | (e) Habitat suitability for your species | Prac 09, Activity 9.3 | Any tile, if your species keeps at least 30 thinned presences (otherwise use the Gouldian finch) |
 
-   - Most Daly tiles are savanna woodland, so (b) and (e) suit almost every tile; (a) and (c) suit tiles with floodplain or river channels; (d) suits only the few tiles at the coast. If your tile is borderline, ask staff.
+   - The tile check cannot count GEDI footprints or map floods: for (a) and (b), check the "Confirm later" condition as soon as you run your tile, and switch option if it fails. Most Daly tiles are savanna woodland, so (b) and (e) suit almost every tile; (a) and (c) suit tiles with floodplain or river channels; (d) suits only the few tiles at the coast. If your tile is borderline, ask staff.
 
 2. With `USE_MY_TILE = false`, click **Run** (it runs on the Mary, Wildman, West and South Alligator floodplains).
 3. Turn on `Occurrence (% of time water)`, `Seasonality (months water per year)` and `Transition class 1984→2021` one at a time. Use the **Inspector** tab to click three places (a river channel, a billabong, the open floodplain) and record their occurrence and seasonality.
@@ -620,7 +620,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  *   - LARSE/GEDI/GEDI04_A_002_MONTHLY — GEDI L4A aboveground biomass density (agbd, Mg/ha), ~25 m footprints, same period.
  *   - LARSE/GEDI/GEDI04_B_002 — GEDI L4B gridded mean biomass (MU, Mg/ha), 1 km, mission-period mean.
  *   - COPERNICUS/S2_SR_HARMONIZED — Sentinel-2 surface reflectance, 10–20 m, May–Sep 2021.
- *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.
+ *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ clear-sky score (cs_cdf) for Sentinel-2.
  *   - COPERNICUS/S1_GRD_FLOAT — linear σ⁰; Sentinel-1 C-band SAR, VV/VH, 10 m, May–Sep 2021.
  *   - JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH — ALOS PALSAR-2 L-band HH/HV yearly mosaic, 25 m, 2021.
  *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.
@@ -979,7 +979,7 @@ print('6: Total quality-filtered GEDI footprints in AREA', gediH.reduceRegion({r
 
 // Q: How do lidar, SAR and optical sensors "see" vegetation differently (height vs structure/moisture vs greenness)?
 // Q: How does canopy height change along the rainfall gradient? Link to savanna structure and fire.
-// Q: Which sensor combination predicts canopy height best? Why does L-band SAR help more than C-band in woodland?
+// Q: Which sensor combination predicts canopy height best? Does L-band SAR help more than C-band here, and why would it be expected to in woodland?
 // Q: Where does the model under- or over-predict (tall riparian forest, burnt areas)? Why does saturation occur?
 // EXT: GEDI geolocation error is ~10 m. How does this affect training at 10 m? Test aggregating predictors to 30 m.
 // EXT: Use GEDI L4A biomass instead of height and map aboveground biomass; discuss use for savanna carbon accounting.
@@ -1343,15 +1343,15 @@ var annual = ee.ImageCollection.fromImages(years.map(function(y) {
 print(ui.Chart.image.series(annual, aoi, ee.Reducer.mean(), 90)
   .setOptions({title: 'Mean dry-season NDVI within 2000 mangrove extent', pointSize: 4}));
 
-// Pull single years out of the annual collection: 2015 (before), 2017 (after) and 2024 (latest).
+// Pull single years out of the annual collection: YEAR_BEFORE (default 2015), YEAR_AFTER (2017) and RECOVERY_YEAR (2024).
 var ndvi2015 = annual.filter(ee.Filter.eq('year', YEAR_BEFORE)).first();   // names kept from the teaching example:
 var ndvi2017 = annual.filter(ee.Filter.eq('year', YEAR_AFTER)).first();    // "2015" = YEAR_BEFORE, "2017" = YEAR_AFTER,
 var ndvi2024 = annual.filter(ee.Filter.eq('year', RECOVERY_YEAR)).first(); // "2024" = RECOVERY_YEAR
 var dNDVI = ndvi2017.subtract(ndvi2015).rename('dNDVI');   // negative = canopy lost greenness between YEAR_BEFORE and YEAR_AFTER
-// Dieback rule: NDVI fell by more than 0.2 AND 2017 NDVI is below 0.3 (sparse or dead canopy).
+// Dieback rule: NDVI fell by more than 0.2 from YEAR_BEFORE to YEAR_AFTER AND YEAR_AFTER NDVI is below 0.3 (sparse or dead canopy).
 // These are starting values — test others and see how the area changes.
 var dieback = dNDVI.lt(-0.2).and(ndvi2017.lt(0.3)).selfMask();   // teaching thresholds — test them
-// Recovery: a dieback pixel whose 2024 NDVI is above 0.45 (a starting value for "green canopy again" — test others).
+// Recovery: a dieback pixel whose RECOVERY_YEAR NDVI is above 0.45 (a starting value for "green canopy again" — test others).
 var recovery = dieback.and(ndvi2024.gt(0.45)).selfMask();
 
 // pixelArea() gives each pixel's area in m²; dividing by 1e4 (10,000 m² per ha) gives hectares.
