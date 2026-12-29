@@ -1,0 +1,24 @@
+ENV306/506 2027 (Semester 2) - building the course inside Blackboard Ultra (staff instructions)
+
+Each folder is one Ultra Learning Module. Each .html file is one Ultra Document. Each .txt file is a script to upload.
+
+For every .html file:
+ 1. Open the file in Chrome or Edge (double-click it).
+ 2. Click anywhere in the page, press Ctrl+A (Cmd+A on a Mac), then Ctrl+C.
+ 3. In Ultra, open the module and choose + > Create > Document. Give it the title shown in the file name.
+ 4. Click in the document's text area and press Ctrl+V. Save.
+ Tip: if a very long page pastes slowly, paste it in two halves (select from the top to a heading, paste, then the rest).
+
+For every .txt file in a Week folder:
+ + > Upload > choose the file. Students open it, select all, copy, and paste it into the Earth Engine Code Editor.
+
+Modules, in this order:
+ 00_Start_here      Welcome and course overview; Weekly guide; Schedule
+ Week01 ... Week12  One document per teaching week (the week plan followed by the prac pages that start that week), plus that week's script files. Week 2 has no prac page of its own: it continues Prac 01 and runs prac00 (both in the Week 1 module).
+ Assessments        Assessment details (also upload the Assessment Details Word file if you wish)
+ Reference          Article review notes; Reading list; Datasets and troubleshooting
+
+Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the Week12 module (Prac 09) from your own copies. They are not in this package.
+
+After pasting, check one document: headings, tables, boxed notes and code should look like the .html file. Ultra keeps headings, bold, lists, links and tables; code keeps its line breaks but may lose the grey box.
+Formulas are written as plain text with subscripts (no equation editor needed).
