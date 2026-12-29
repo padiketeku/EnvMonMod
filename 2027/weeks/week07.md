@@ -11,7 +11,7 @@
 
 **Before class:**
 
-- Read [article review notes](../reference/article-review-notes.md) 2.3 (the Prac 05 reading link) and 2.4 (the "Read first" for [Prac 06](../pracs/prac06-monitoring-land-clearing.md)); 2.1–2.2 are for Week 8.
+- Read [article review notes](../reference/article-review-notes.md) 2.3 (the Prac 05 reading link) and 2.4 (the "Read first" for [Prac 06](../pracs/prac06-monitoring-land-clearing.md)). Notes 2.1–2.2 complete Article review 2, which you do before the Week 9 class.
 
 **Lecture:** Monitoring land clearing in northern Australia: global loss maps, annual Sentinel-2 rules, and separating clearing from fire.
 
@@ -31,7 +31,7 @@
 
 **Get ready for next week:**
 
-- Week 8: the whole class (9:00 am – 1:00 pm) is the AT2 group presentations. Article review 2 (self-study, [article review notes](../reference/article-review-notes.md) 2.1–2.4) is due before the Week 9 class.
+- Week 8: the whole class (9:00 am – 1:00 pm) is the AT2 group presentations. Do Article review 2 (self-study, [article review notes](../reference/article-review-notes.md) 2.1–2.4) before the Week 9 class; it is not submitted or marked.
 
 ---
 

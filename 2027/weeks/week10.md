@@ -14,7 +14,7 @@
 **Before class:**
 
 - Watch the recorded Week 10 lecture, radar then lidar (Learnline; about 50 minutes).
-- Read [article review notes](../reference/article-review-notes.md) 1.3 and 3.1, the "Read first" box in [Prac 08](../pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md) (about 15 minutes).
+- Read [article review notes](../reference/article-review-notes.md) 1.3 and 3.1 (about 15 minutes): they are the "Read first" for [Prac 08](../pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md).
 
 **Lecture:** **Guest lecture** (speaker and topic TBC), 9:00–10:00 am. Recorded lecture in two parts (watch in Learnline before class): synthetic aperture radar (SAR), how radar sees water and land, with linear units for statistics and dB for display; then lidar (GEDI), canopy structure and why sensors are fused.
 
@@ -41,7 +41,7 @@
 **Get ready for next week:**
 
 - **Before next week's class:** do [Prac 09](../pracs/prac09-species-distribution-modelling-gouldian-finch.md) Activity 9.1 steps 1–13 (download the Gouldian finch records from the Atlas of Living Australia and upload them to Earth Engine; about 30 minutes, and ALA emails the file, so start early). Without the uploaded asset you cannot run the model in class.
-- Article review 3 (self-study, before Week 11): [article review notes](../reference/article-review-notes.md) 3.1–3.3, the "Read first" box in [Prac 09](../pracs/prac09-species-distribution-modelling-gouldian-finch.md).
+- Article review 3 (self-study, before Week 11): read the three articles with [article review notes](../reference/article-review-notes.md) 3.1–3.3, which are the "Read first" for [Prac 09](../pracs/prac09-species-distribution-modelling-gouldian-finch.md).
 
 ---
 
