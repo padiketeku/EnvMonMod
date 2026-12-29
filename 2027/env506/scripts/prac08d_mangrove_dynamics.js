@@ -117,9 +117,9 @@ var mangrove2021 = ee.ImageCollection('ESA/WorldCover/v200').first().clip(aoi).e
 // prep(): cloud-mask one Landsat Collection 2 image and convert its digital numbers to surface reflectance.
 function prep(img) {
   var qa = img.select('QA_PIXEL');   // QA_PIXEL holds per-pixel quality flags as bits
-  // Bit 3 = cloud, bit 4 = cloud shadow. (1 << 3) is 8 and (1 << 4) is 16; a result of 0 means the flag is NOT set.
-  // Keep pixels where both flags are off (clear sky).
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow. (1 << 3) is 8 and (1 << 4) is 16; a result of 0 means
+  // the flag is NOT set. Keep pixels where all three flags are off (clear sky).
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Collection 2 Level-2 scale factor (0.0000275) and offset (-0.2) convert the stored integers to reflectance (0–1).
   var sr = img.select('SR_B.').multiply(0.0000275).add(-0.2);   // 'SR_B.' is a regex: all optical SR_B1 … SR_B7 bands
   return img.addBands(sr, null, true).updateMask(mask);   // true = overwrite the original bands with the scaled ones

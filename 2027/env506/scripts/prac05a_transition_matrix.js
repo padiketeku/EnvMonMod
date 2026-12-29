@@ -130,8 +130,8 @@ Map.centerObject(AREA, 12);
 // and vegetation differences (woodland vs cleared land) are clearest.
 function prep(img) {
   var qa = img.select('QA_PIXEL');
-  // parseInt('11111', 2) = 31: checks bits 0–4 together. Keep a pixel only if all five flags are off.
-  var mask = qa.bitwiseAnd(parseInt('11111', 2)).eq(0);   // fill, dilated cloud, cirrus, cloud, shadow
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow (as in every prac). Keep pixels where all three are off.
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Select six reflectance bands and give them readable names (blue, green, ...).
   var sr = img.select(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'], ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'])
     .multiply(0.0000275).add(-0.2);   // Collection 2 scale factor and offset → surface reflectance (0–1)

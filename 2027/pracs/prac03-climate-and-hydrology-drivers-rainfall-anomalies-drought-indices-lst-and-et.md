@@ -753,7 +753,7 @@ ENV506-A END */
 </details>
 
 <details>
-<summary><strong>prac03c_lst_et.js</strong> (305 lines)</summary>
+<summary><strong>prac03c_lst_et.js</strong> (306 lines)</summary>
 
 ```javascript
 /**** Prac 03c — Land surface temperature and evapotranspiration (Northern Territory)
@@ -871,8 +871,9 @@ Map.centerObject(darwin, 11);
 // prep() is applied to every Landsat image: mask cloud, convert to °C and reflectance, add NDVI.
 function prep(img) {
   var qa = img.select('QA_PIXEL');   // bit-packed quality band
-  // Bit 3 = cloud, bit 4 = cloud shadow. (1 << 3) is 8, i.e. only bit 3 set; .eq(0) keeps pixels where the bit is off.
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow (as in every prac). (1 << 3) is 8, i.e. only bit 3 set;
+  // .eq(0) keeps pixels where the bit is off.
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Collection 2 surface temperature: × 0.00341802 + 149.0 gives kelvin; − 273.15 gives °C
   var stC = img.select('ST_B10').multiply(0.00341802).add(149.0).subtract(273.15).rename('LST_C');
   var sr = img.select(['SR_B4', 'SR_B5']).multiply(0.0000275).add(-0.2);   // red and NIR to reflectance (0–1)
@@ -1044,7 +1045,7 @@ print('ENV506-A: hotspot share of tile (%)', ee.Number(hsHa).divide(tileHa).mult
 function lsPrep(band) {
   return function(img) {
     var qa = img.select('QA_PIXEL');
-    var ok = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));   // no cloud, no shadow
+    var ok = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));   // no dilated cloud, cloud or shadow
     return img.select(band).multiply(0.00341802).add(149.0).subtract(273.15).rename('LST_C').updateMask(ok)
       .copyProperties(img, ['system:time_start']);
   };

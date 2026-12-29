@@ -335,7 +335,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac08a_flood_sentinel1.js</strong> (236 lines)</summary>
+<summary><strong>prac08a_flood_sentinel1.js</strong> (237 lines)</summary>
 
 ```javascript
 /**** Prac 08a — Flood mapping with Sentinel-1 SAR: Victoria River, Kalkarindji (NT), Feb–Mar 2023
@@ -446,7 +446,7 @@ var AFTER  = USE_MY_TILE ? [MY_WET_YEAR + '-02-01', MY_WET_YEAR + '-04-01'] : ['
 // PROBE: a 1 km circle for the VV time-series chart. Teaching example: a floodplain point near Kalkarindji.
 // Your tile: the tile centre (you may replace it with a point on a floodplain or wetland in your tile).
 var PROBE = USE_MY_TILE ? MY_TILE.centroid(10).buffer(1000) : ee.Geometry.Point([130.83, -17.45]).buffer(1000);
-var PULSE = USE_MY_TILE ? [BEFORE[0], MY_WET_YEAR + '-07-01'] : ['2022-10-01', '2023-06-30'];   // chart dates
+var PULSE = USE_MY_TILE ? [BEFORE[0], MY_WET_YEAR + '-07-01'] : ['2022-10-01', '2023-07-01'];   // chart dates (end date exclusive: Oct 2022 – Jun 2023)
 // ORBIT: null = automatic (the relative orbit of the first flood-period image), or type one of the relative orbit
 // numbers printed in 'Flood-period acquisitions' to choose it yourself.
 var ORBIT = null;   // <-- EDIT (optional)
@@ -477,6 +477,7 @@ var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT')
   .filterBounds(AREA)
   .filter(ee.Filter.eq('instrumentMode', 'IW'))                                  // standard mode over land
   .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))       // image must have a VV band
+  .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VH'))       // ... and a VH band (both are selected below)
   .select(['VV', 'VH']);   // VV = vertical send/receive (best for open water); VH = cross-polarised
 // The collection is already in linear σ⁰ (S1_GRD_FLOAT), so no dB-to-linear conversion is needed.
 
@@ -1307,9 +1308,9 @@ var mangrove2021 = ee.ImageCollection('ESA/WorldCover/v200').first().clip(aoi).e
 // prep(): cloud-mask one Landsat Collection 2 image and convert its digital numbers to surface reflectance.
 function prep(img) {
   var qa = img.select('QA_PIXEL');   // QA_PIXEL holds per-pixel quality flags as bits
-  // Bit 3 = cloud, bit 4 = cloud shadow. (1 << 3) is 8 and (1 << 4) is 16; a result of 0 means the flag is NOT set.
-  // Keep pixels where both flags are off (clear sky).
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow. (1 << 3) is 8 and (1 << 4) is 16; a result of 0 means
+  // the flag is NOT set. Keep pixels where all three flags are off (clear sky).
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Collection 2 Level-2 scale factor (0.0000275) and offset (-0.2) convert the stored integers to reflectance (0–1).
   var sr = img.select('SR_B.').multiply(0.0000275).add(-0.2);   // 'SR_B.' is a regex: all optical SR_B1 … SR_B7 bands
   return img.addBands(sr, null, true).updateMask(mask);   // true = overwrite the original bands with the scaled ones

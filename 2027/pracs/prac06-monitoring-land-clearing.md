@@ -347,7 +347,7 @@ print('A: Hansen loss total (ha) in the years summarised', lossFc.aggregate_sum(
 // prepLs takes the NIR and red band names as arguments because Landsat 5 and 8/9 number them differently.
 function prepLs(img, nir, red) {
   var qa = img.select('QA_PIXEL');
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));   // bit 3 = cloud, bit 4 = shadow; 0 = clear
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));   // bit 1 = dilated cloud, 3 = cloud, 4 = shadow; 0 = clear
   var sr = img.select('SR_B.').multiply(0.0000275).add(-0.2);   // all SR bands (regex); C2 scale × 0.0000275, offset −0.2
   return sr.normalizedDifference([nir, red]).rename('NDVI').updateMask(mask);   // NDVI is unitless, −1 to 1
 }

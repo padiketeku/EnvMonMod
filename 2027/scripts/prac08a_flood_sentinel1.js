@@ -106,7 +106,7 @@ var AFTER  = USE_MY_TILE ? [MY_WET_YEAR + '-02-01', MY_WET_YEAR + '-04-01'] : ['
 // PROBE: a 1 km circle for the VV time-series chart. Teaching example: a floodplain point near Kalkarindji.
 // Your tile: the tile centre (you may replace it with a point on a floodplain or wetland in your tile).
 var PROBE = USE_MY_TILE ? MY_TILE.centroid(10).buffer(1000) : ee.Geometry.Point([130.83, -17.45]).buffer(1000);
-var PULSE = USE_MY_TILE ? [BEFORE[0], MY_WET_YEAR + '-07-01'] : ['2022-10-01', '2023-06-30'];   // chart dates
+var PULSE = USE_MY_TILE ? [BEFORE[0], MY_WET_YEAR + '-07-01'] : ['2022-10-01', '2023-07-01'];   // chart dates (end date exclusive: Oct 2022 – Jun 2023)
 // ORBIT: null = automatic (the relative orbit of the first flood-period image), or type one of the relative orbit
 // numbers printed in 'Flood-period acquisitions' to choose it yourself.
 var ORBIT = null;   // <-- EDIT (optional)
@@ -137,6 +137,7 @@ var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT')
   .filterBounds(AREA)
   .filter(ee.Filter.eq('instrumentMode', 'IW'))                                  // standard mode over land
   .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))       // image must have a VV band
+  .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VH'))       // ... and a VH band (both are selected below)
   .select(['VV', 'VH']);   // VV = vertical send/receive (best for open water); VH = cross-polarised
 // The collection is already in linear σ⁰ (S1_GRD_FLOAT), so no dB-to-linear conversion is needed.
 

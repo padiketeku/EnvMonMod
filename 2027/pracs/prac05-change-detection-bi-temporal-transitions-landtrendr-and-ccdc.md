@@ -303,8 +303,8 @@ Map.centerObject(AREA, 12);
 // and vegetation differences (woodland vs cleared land) are clearest.
 function prep(img) {
   var qa = img.select('QA_PIXEL');
-  // parseInt('11111', 2) = 31: checks bits 0–4 together. Keep a pixel only if all five flags are off.
-  var mask = qa.bitwiseAnd(parseInt('11111', 2)).eq(0);   // fill, dilated cloud, cirrus, cloud, shadow
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow (as in every prac). Keep pixels where all three are off.
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Select six reflectance bands and give them readable names (blue, green, ...).
   var sr = img.select(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'], ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'])
     .multiply(0.0000275).add(-0.2);   // Collection 2 scale factor and offset → surface reflectance (0–1)
@@ -482,7 +482,7 @@ Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matri
 </details>
 
 <details>
-<summary><strong>prac05b_landtrendr_ccdc.js</strong> (342 lines)</summary>
+<summary><strong>prac05b_landtrendr_ccdc.js</strong> (343 lines)</summary>
 
 ```javascript
 /**** Prac 05b — Change detection: LandTrendr and CCDC (Douglas–Daly, NT, or your Daly tile)
@@ -617,16 +617,16 @@ print('Study area (ha)', AREA.area(10).divide(1e4).round());
 // common names (blue … swir2) and convert to surface reflectance, so all four sensors can be merged.
 function prepL57(img) {
   var qa = img.select('QA_PIXEL');   // quality band: each bit is a yes/no flag
-  // Bit 3 = cloud, bit 4 = cloud shadow. Keep pixels where both bits are 0 (clear).
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow. Keep pixels where all three bits are 0 (clear).
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   return img.select(['SR_B1', 'SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B7'], ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'])
     // Collection 2 scale factor and offset: reflectance = DN × 0.0000275 − 0.2 (unitless, about 0–1).
     // copyProperties keeps the image date, which is lost after maths on an image.
     .multiply(0.0000275).add(-0.2).updateMask(mask).copyProperties(img, ['system:time_start']);
 }
 function prepL89(img) {
-  var qa = img.select('QA_PIXEL');   // same QA bits as Landsat 5/7: bit 3 cloud, bit 4 shadow
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));
+  var qa = img.select('QA_PIXEL');   // same QA bits as Landsat 5/7: bit 1 dilated cloud, bit 3 cloud, bit 4 shadow
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Landsat 8/9 band numbers are shifted by one (B2 = blue), so the same names map to different bands.
   return img.select(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'], ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'])
     .multiply(0.0000275).add(-0.2).updateMask(mask).copyProperties(img, ['system:time_start']);
@@ -770,6 +770,7 @@ print(ui.Chart.feature.byFeature(probeFc, 'year', ['raw', 'fitted'])
 // starts a new curve when several observations in a row depart from the prediction (a "break").
 // CCDC is slow: ZOOM IN to a small part of AREA before you tick the CCDC layers, or export it once as an asset
 // (section 8) and set CCDC_ASSET.
+// CCDC uses 2000–2024 (end date exclusive); the LandTrendr series above runs to 2025.
 var ccdcInput = col.filterDate('2000-01-01', '2025-01-01').map(function(img) {
   var ndvi = img.normalizedDifference(['nir', 'red']).rename('ndvi');   // NDVI added as an extra band to model (unitless)
   return img.select(['green', 'red', 'nir', 'swir1', 'swir2']).addBands(ndvi);
