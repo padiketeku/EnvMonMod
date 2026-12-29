@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prac 11: Lidar: GEDI canopy structure and optical–SAR–lidar fusion · ENV306</title><style>
+:root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
+nav.top{background:var(--accent);color:#fff;padding:10px 20px;font-size:14px}nav.top a{color:#fff;margin-right:14px;text-decoration:none;white-space:nowrap}
+nav.top a:hover{text-decoration:underline}nav.sub{background:#e8eef5;padding:6px 20px;font-size:13px}nav.sub a{color:#1f4e79}nav.sub span{color:#5b6672;margin-right:10px}
+h1{color:var(--accent);font-size:1.9em;line-height:1.25;margin:.6em 0 .4em}h2{color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:1.8em}
+h3{color:var(--accent);margin-top:1.4em}h4{margin-top:1.2em}a{color:#0b5cad;text-underline-offset:3px}a code{text-decoration:none;border-bottom:1px solid #9bb8d6}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:#dce6f1}tbody tr:nth-child(even){background:var(--soft)}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);padding:1px 4px;border-radius:3px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.45}pre code{background:none;padding:0}
+pre code span a{display:none}
+details{border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:6px 12px;background:#fafbfc}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.copy{float:right;font-size:12px;margin:0 0 6px 8px;padding:3px 10px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+math[display=block]{display:block;overflow-x:auto;margin:10px 0}
+.kw{color:#a626a4}.dv,.fl,.bn{color:#986801}.st,.ss,.ch{color:#50a14f}.co{color:#7a828a;font-style:italic}.fu{color:#4078f2}.op{color:#0184bc}.cf{color:#a626a4}.at{color:#c18401}.va{color:#e45649}.ot{color:#383a42}
+li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}/*task-list*/
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+@media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
+</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
+<div class="wrap">
+<h1 id="prac-11-lidar-gedi-canopy-structure-and-opticalsarlidar-fusion">Prac 11: Lidar: GEDI canopy structure and optical–SAR–lidar fusion</h1>
+<p><strong>When:</strong> <a href="week10.html">Week 10</a> lab (Wed 29 Sep; Activities 11.1–11.2; Activity 11.3 can be finished after class) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env306/scripts/prac11_lidar_gedi_canopy.js"><code>prac11_lidar_gedi_canopy.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac11_lidar_gedi_canopy.py"><code>prac11_lidar_gedi_canopy.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac11_lidar_gedi_canopy.R"><code>prac11_lidar_gedi_canopy.R</code></a> · QGIS <a href="qgis.html">recipe</a>. The Code Editor remains the main environment.</p>
+<p><strong>Purpose.</strong> Complete the three data families: after optical (Pracs 01–07) and SAR flood mapping (Prac 08), measure vegetation height directly, then combine all three sensors.</p>
+<blockquote>
+<p><strong>Before you start.</strong> Open <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env306/scripts/prac11_lidar_gedi_canopy.js"><code>prac11_lidar_gedi_canopy.js</code></a> in the Code Editor: paste it from this page's <a href="#full-scripts">Full scripts</a> section (or from <code>scripts/</code>) into a new script, then <strong>Save as</strong> in your Owner repository. Set <code>STUDENT_NUMBER</code> at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.</p>
+</blockquote>
+<blockquote>
+<p><strong>Read first (about 15 min).</strong> Before you start, read these summary notes in the <em>Article review reading list and summary notes</em> (Learnline, and <a href="article-review-notes.html">reference/article-review-notes.md</a>):</p>
+<ul>
+<li><strong>1.3 Skidmore et al. (2021)</strong>, <em>Priority list of biodiversity metrics to observe from space</em> (ecosystem structure)</li>
+<li><strong>3.1 Stobo-Wilson et al. (2020)</strong>, drivers of mammal richness in the Top End (habitat complexity)</li>
+</ul>
+<p><strong>Carry these ideas into the prac:</strong></p>
+<ul>
+<li>Canopy height and biomass are measures of <strong>ecosystem structure</strong>, the Essential Biodiversity Variable (EBV) class Skidmore ranks as most mature for monitoring from space.</li>
+<li>Habitat structure matters for fauna: complex vegetation reduced feral cat occurrence and supported native mammals (Stobo-Wilson et al.). Ask which parts of that structure GEDI can and cannot see.</li>
+</ul>
+</blockquote>
+<h2 id="1-concept-notes">1. Concept notes</h2>
+<p><strong>Lidar</strong> times laser pulses to reconstruct <strong>3-D vegetation structure</strong>: canopy height, vertical layering, cover and, through allometry, biomass.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>Example</th>
+<th>Coverage</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Airborne (ALS)</td>
+<td>NT and Geoscience Australia surveys (ELVIS portal)</td>
+<td>Full coverage, &lt; 1 m point spacing, small areas</td>
+<td>Detailed canopy and terrain models; validation</td>
+</tr>
+<tr class="even">
+<td>Spaceborne waveform</td>
+<td>GEDI on the International Space Station (2019–2023, resumed 2024)</td>
+<td>~25 m footprints along tracks, 51.6° N–S</td>
+<td>Height (rh metrics), cover, biomass</td>
+</tr>
+<tr class="odd">
+<td>Spaceborne photon-counting</td>
+<td>ICESat-2</td>
+<td>Global tracks</td>
+<td>Height profiles (not in the GEE catalogue)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GEDI in GEE.</strong></p>
+<ul>
+<li><strong>L2A:</strong> relative-height metrics. <code>rh98</code> is the height below which 98 % of returned energy lies, a proxy for canopy top height.</li>
+<li><strong>L2B:</strong> cover and plant area index.</li>
+<li><strong>L4A:</strong> footprint aboveground biomass density (Mg/ha).</li>
+<li><strong>L4B:</strong> 1 km gridded mean biomass.</li>
+</ul>
+<p>Filter with <code>quality_flag = 1</code>, <code>degrade_flag = 0</code> and <code>sensitivity &gt; 0.95</code>.</p>
+<p><strong>Why fuse sensors?</strong> GEDI samples footprints, not every pixel. Wall-to-wall maps come from training a model on GEDI heights with predictors that cover every pixel:</p>
+<ul>
+<li><strong>optical</strong> (greenness, moisture);</li>
+<li><strong>C-band SAR</strong> (canopy volume);</li>
+<li><strong>L-band SAR</strong> (branches and trunks; less saturation);</li>
+<li><strong>terrain</strong>.</li>
+</ul>
+<p>This is the logic behind global canopy height products (Potapov et al., 2021; Lang et al., 2023), and it reuses the Random Forest workflow from Prac 04, now in regression mode.</p>
+<p><strong>Landscape relevance.</strong> Savanna structure varies along the NT rainfall gradient (Prac 03). It shapes fire behaviour (Prac 07), habitat such as hollow-bearing trees (Prac 12), and the carbon stocks used in savanna-burning accounting.</p>
+<h3 id="why-these-methods">Why these methods</h3>
+<p>Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: <em>I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method used here</th>
+<th>Why this method</th>
+<th>Main alternative</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canopy height samples</td>
+<td>GEDI L2A rh98, quality-filtered</td>
+<td>Lidar footprints measure height directly; rh98 approximates top-of-canopy height</td>
+<td>Airborne lidar (sparse coverage)</td>
+<td>Dubayah et al. (2020)</td>
+</tr>
+<tr class="even">
+<td>Wall-to-wall height</td>
+<td>Random Forest regression from optical, SAR and terrain predictors</td>
+<td>The approach of global height maps; RF captures non-linear relations</td>
+<td>Linear regression; deep learning</td>
+<td>Potapov et al. (2021); Lang et al. (2023); Breiman (2001)</td>
+</tr>
+<tr class="odd">
+<td>Woody structure</td>
+<td>ALOS PALSAR L-band HH/HV</td>
+<td>Longer wavelength penetrates the canopy and responds to woody biomass</td>
+<td>C-band only (Sentinel-1)</td>
+<td>Shimada et al. (2014)</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>Hold-out RMSE and R², residual map, comparison of predictor sets</td>
+<td>Shows accuracy and where the model fails; RF cannot predict outside the training range</td>
+<td>Spatial block cross-validation</td>
+<td>Roberts et al. (2017)</td>
+</tr>
+<tr class="odd">
+<td>Summaries</td>
+<td>Height by ESA WorldCover class</td>
+<td>Links structure to mapped land cover</td>
+<td>Your own classification</td>
+<td>Zanaga et al. (2022)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your turn:</strong> in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.</p>
+<h2 id="2-practical-activities">2. Practical activities</h2>
+<p><strong>Study area.</strong> <code>USE_MY_TILE</code> (in the <code>RUN ON</code> section) chooses it: <code>false</code> = the teaching rectangle over the <strong>Adelaide River (west) and Mary River (east) floodplains</strong> and the woodland and riparian forest around them; <code>true</code> = your own 20 km Daly tile. Floodplains carry much low vegetation (grassland, sedgeland, wetland), so many GEDI footprints are short and the height model must separate "no trees" from "short trees" as well as predict tree height. Keep this in mind when you read the accuracy numbers and the residual map.</p>
+<p><strong>How the script is paused (mute markers).</strong> The script contains nine marker lines that hold only <code>/*</code>, each between two lines of dashes. Everything below the first remaining <code>/*</code> is switched off (treated as a comment), so a plain <strong>Run</strong> shows only the first part. Delete the markers <strong>one at a time, from the top down</strong>, and click <strong>Run</strong> after each. In class your demonstrator will tell you when to delete the next one; working alone, follow the table. Do <strong>not</strong> delete the last marker, <code>/* */</code> (just above the <code>Q:</code> questions): it closes the comment.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Marker</th>
+<th>Delete the <code>/*</code> above section…</th>
+<th>Click Run, then you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(none deleted)</td>
+<td>—</td>
+<td>Console: <code>MY ALLOCATION — student</code>, <code>Running on</code>. Map: <code>AREA outline</code>, <code>A: GEDI rh98 canopy height footprints (m)</code> (on), <code>A: GEDI L4B mean biomass 1 km (Mg/ha)</code> and <code>A: GEDI L4A biomass footprints (Mg/ha)</code> (off)</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><code>2a Part A analysis: canopy height along the rainfall gradient</code></td>
+<td>Console: <code>A: GEDI rh98 by site (median, p90, n footprints)</code> and the chart <code>A: Canopy height (m) along the NT rainfall gradient</code></td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><code>2b Predictors: optical + C-band SAR + L-band SAR + terrain</code></td>
+<td>Nothing new (the Sentinel-2 composite is built, but not shown)</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><code>SAR units convention (ENV306)</code></td>
+<td>Nothing new (the Sentinel-1 composite is built, but not shown)</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><code>2c L-band SAR: ALOS PALSAR-2</code></td>
+<td>Console: <code>Palsar img</code>, <code>Palsar img + HV duplicate</code>. Map (off): <code>PALSAR-2 L-band (HV-HH-HV, dB)</code>, <code>Sentinel-1 C-band (VH-VV-VH, dB)</code></td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td><code>2d Terrain and the predictor stack</code></td>
+<td>Console: <code>Predictor Variables:</code>, <code>Predictor band names (should be 16, ending elevation, slope)</code></td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td><code>3 Training data: sample predictors at GEDI footprints</code></td>
+<td>Console: <code>GEDI footprints with predictors: train / test</code>, <code>Training rh98 range (m): min, max</code></td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td><code>3b Model comparison: which sensors predict canopy height best?</code></td>
+<td>Console: five lines ending <code>: RMSE (m), R²</code> (<code>Optical only</code>, <code>C-band SAR only (Sentinel-1)</code>, <code>L-band SAR only (PALSAR-2)</code>, <code>SAR only (C + L band)</code>, <code>Optical + SAR + terrain</code>), the charts <code>Observed GEDI rh98 vs predicted (m)</code> and <code>B: Hold-out residuals, observed − predicted (m)</code>. Map (off): <code>B: Hold-out residuals, observed − predicted (m)</code></td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td><code>4 Wall-to-wall canopy height map</code> (and <code>5 Export</code>)</td>
+<td>Map: <code>B: Predicted canopy height 10 m (m)</code>. Tasks tab: <code>Prac11_canopy_height_example</code></td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td><code>6 GEDI canopy height by land cover class in AREA (AT4 Part 4)</code></td>
+<td>Console: <code>6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)</code> with a table, and <code>6: Total quality-filtered GEDI footprints in AREA</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Activity 11.1 – Explore GEDI.</strong></p>
+<ol type="1">
+<li>Leave <code>USE_MY_TILE = false</code> in the <code>RUN ON</code> section and click <strong>Run</strong> (no markers deleted). Read <code>Running on</code>: it should say <code>teaching example: Adelaide and Mary River floodplains</code>.</li>
+<li>Zoom in on the map until you see the footprints of <code>A: GEDI rh98 canopy height footprints (m)</code> (small dots along the ISS ground tracks). Click some with the <strong>Inspector</strong> on the floodplain and some in the woodland, and note their heights. Turn on <code>A: GEDI L4A biomass footprints (Mg/ha)</code> and <code>A: GEDI L4B mean biomass 1 km (Mg/ha)</code>.
+<ul>
+<li>Check: rh98 and L4A footprints appear only inside the red <code>AREA outline</code>; the 1 km L4B layer is clipped to the NT outline.</li>
+</ul></li>
+<li>Delete marker 1 (above <code>2a Part A analysis: canopy height along the rainfall gradient</code>) and click <strong>Run</strong>. Open <code>A: GEDI rh98 by site (median, p90, n footprints)</code> and read the chart <code>A: Canopy height (m) along the NT rainfall gradient</code>. Record median, p90 and count for the four sites in your results log.
+<ul>
+<li>Check: for every site p90 is greater than or equal to the median (the 90th percentile can never be below the 50th), and <code>count</code> is the number of footprints the statistics are based on.</li>
+</ul></li>
+</ol>
+<p><strong>Activity 11.2 – Sensor fusion.</strong></p>
+<ol type="1">
+<li>Delete markers 2, 3 and 4 (in order) and click <strong>Run</strong>. Turn on <code>PALSAR-2 L-band (HV-HH-HV, dB)</code> and <code>Sentinel-1 C-band (VH-VV-VH, dB)</code> and compare floodplain, woodland and riparian forest (the predictors are linear; dB is for display only).</li>
+<li>Delete marker 5 and click <strong>Run</strong>. Open <code>Predictor band names (should be 16, ending elevation, slope)</code>.
+<ul>
+<li>Check: there are 16 names: <code>B2 B3 B4 B5 B8 B11 B12 NDVI NDMI</code>, <code>VV VH VH_VV</code>, <code>L_HH L_HV</code>, <code>elevation</code>, <code>slope</code>.</li>
+</ul></li>
+<li>Delete marker 6 and click <strong>Run</strong>. Record <code>GEDI footprints with predictors: train / test</code> and <code>Training rh98 range (m): min, max</code>.
+<ul>
+<li>Check: train is roughly 70 % and test roughly 30 % of the total (the split is random).</li>
+</ul></li>
+<li>Delete marker 7 and click <strong>Run</strong> (allow a minute or two). Record RMSE and R² from the five lines <code>Optical only: RMSE (m), R²</code>, <code>C-band SAR only (Sentinel-1): RMSE (m), R²</code>, <code>L-band SAR only (PALSAR-2): RMSE (m), R²</code>, <code>SAR only (C + L band): RMSE (m), R²</code> and <code>Optical + SAR + terrain: RMSE (m), R²</code>. <code>Optical + SAR + terrain</code> uses all 16 predictors (including elevation and slope).
+<ul>
+<li>Check: every RMSE is 0 or more and every R² is at most 1 (a negative R² means the model is worse than predicting the mean height everywhere).</li>
+</ul></li>
+<li>Read the scatter chart <code>Observed GEDI rh98 vs predicted (m)</code> (points on the 1:1 line are perfect; a flattened cloud at high values shows saturation) and the histogram <code>B: Hold-out residuals, observed − predicted (m)</code>. Turn on the map layer <code>B: Hold-out residuals, observed − predicted (m)</code> and zoom in: <strong>blue</strong> footprints are where the model <strong>under-predicts</strong> (GEDI measured taller canopy), <strong>red</strong> where it <strong>over-predicts</strong>. Look at riparian forest, open floodplain and woodland in turn, and record where blue and where red footprints cluster. You need this for challenge question 4.
+<ul>
+<li>Check: on the scatter chart, no predicted value is below the training minimum or above the training maximum from step 3 (a Random Forest regression predicts averages of training heights).</li>
+</ul></li>
+<li>Delete marker 8 and click <strong>Run</strong>. Turn on <code>B: Predicted canopy height 10 m (m)</code> and compare it with the footprints. In the <strong>Tasks</strong> tab, start <code>Prac11_canopy_height_example</code> if you want the GeoTIFF.
+<ul>
+<li>Check: map values also stay within the training range from step 3 (click a few pixels with the Inspector).</li>
+</ul></li>
+</ol>
+<p><strong>Activity 11.3 – Canopy height by land cover in your tile</strong> (assessment work: can be finished after class).</p>
+<ol type="1">
+<li>Delete marker 9 (above <code>6 GEDI canopy height by land cover class in AREA (AT4 Part 4)</code>), and make sure markers 1–8 are deleted too (otherwise section 6 is still switched off). Set <code>USE_MY_TILE = true</code> and click <strong>Run</strong>.</li>
+<li>Read <code>Running on</code>: it should show your tile ID (the same as in prac00). The red <code>AREA outline</code> is your tile.</li>
+<li>Read the table under <code>6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)</code> and <code>6: Total quality-filtered GEDI footprints in AREA</code>. Record the table in your results log: it is the AT4 Part 4 summary of GEDI canopy height by land cover class for your tile. These are measured GEDI heights (no model).
+<ul>
+<li>Check: the <code>n_footprints</code> column adds up to about <code>6: Total quality-filtered GEDI footprints in AREA</code>. A class with only a few footprints gives an unreliable mean: report <code>n_footprints</code> beside every mean.</li>
+<li>Known limitation: WorldCover is a 2021 map; GEDI footprints are from April 2019 to March 2023.</li>
+</ul></li>
+<li>The model sections also re-run for your tile (the <code>: RMSE (m), R²</code> lines and <code>B: Predicted canopy height 10 m (m)</code>); you may use them, but the table in step 3 is what AT4 Part 4 asks for. The export is now <code>Prac11_canopy_height_mytile</code>.</li>
+<li>Judge what canopy height adds to your AT4 assessment, and which GEDI products (rh98 here, or L2B; see the reading link below) would best describe habitat complexity in your tile.</li>
+</ol>
+<blockquote>
+<p><strong>Reading link (notes 1.3 and 3.1).</strong> Stobo-Wilson et al. found that habitat complexity, much of it in the ground and shrub layers, shaped feral cat occurrence and native mammal richness. GEDI rh98 describes the top of the canopy; GEDI L2B products (canopy cover, plant area index and foliage height diversity) describe the vertical profile. Use this in Activity 11.3, step 5.</p>
+</blockquote>
+<p><strong>Key code</strong> (copied from <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env306/scripts/prac11_lidar_gedi_canopy.js"><code>prac11_lidar_gedi_canopy.js</code></a>, section <code>3b Model comparison: which sensors predict canopy height best?</code>; run the full script for the complete workflow):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Compare sensor combinations — the key question of this lab</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> opticalBands <span class="op">=</span> [<span class="st">&#39;B2&#39;</span><span class="op">,</span> <span class="st">&#39;B3&#39;</span><span class="op">,</span> <span class="st">&#39;B4&#39;</span><span class="op">,</span> <span class="st">&#39;B5&#39;</span><span class="op">,</span> <span class="st">&#39;B8&#39;</span><span class="op">,</span> <span class="st">&#39;B11&#39;</span><span class="op">,</span> <span class="st">&#39;B12&#39;</span><span class="op">,</span> <span class="st">&#39;NDVI&#39;</span><span class="op">,</span> <span class="st">&#39;NDMI&#39;</span>]<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">fitAndTest</span>(opticalBands<span class="op">,</span> <span class="st">&#39;Optical only&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">fitAndTest</span>([<span class="st">&#39;VV&#39;</span><span class="op">,</span> <span class="st">&#39;VH&#39;</span><span class="op">,</span> <span class="st">&#39;VH_VV&#39;</span>]<span class="op">,</span> <span class="st">&#39;C-band SAR only (Sentinel-1)&#39;</span>)<span class="op">;</span>   <span class="co">// compare these two lines for the C- vs L-band question</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">fitAndTest</span>([<span class="st">&#39;L_HH&#39;</span><span class="op">,</span> <span class="st">&#39;L_HV&#39;</span>]<span class="op">,</span> <span class="st">&#39;L-band SAR only (PALSAR-2)&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">fitAndTest</span>([<span class="st">&#39;VV&#39;</span><span class="op">,</span> <span class="st">&#39;VH&#39;</span><span class="op">,</span> <span class="st">&#39;VH_VV&#39;</span><span class="op">,</span> <span class="st">&#39;L_HH&#39;</span><span class="op">,</span> <span class="st">&#39;L_HV&#39;</span>]<span class="op">,</span> <span class="st">&#39;SAR only (C + L band)&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">// All 16 predictors: optical + C-band + L-band + elevation + slope. This model is used for the map.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> best <span class="op">=</span> <span class="fu">fitAndTest</span>(bands<span class="op">,</span> <span class="st">&#39;Optical + SAR + terrain&#39;</span>)<span class="op">;</span></span></code></pre></div>
+<h2 id="3-challenge-questions-knowledge-check">3. Challenge questions (knowledge check)</h2>
+<p>Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 Part 4 and for revising your AT2 plan.</p>
+<p><strong>Core</strong></p>
+<ol type="1">
+<li>How do lidar, SAR and optical sensors "see" vegetation differently (height, structure and moisture, greenness)?</li>
+<li>How does canopy height change along the rainfall gradient? Link this to savanna structure and fire.</li>
+<li>Which sensor combination predicts height best? Compare <code>C-band SAR only (Sentinel-1)</code> with <code>L-band SAR only (PALSAR-2)</code>: which helps more here, and why would L-band be expected to help more than C-band in woodland?</li>
+<li>Where does the model under-predict (blue footprints in <code>B: Hold-out residuals, observed − predicted (m)</code>), for example in tall riparian forest? Explain this in terms of saturation.</li>
+</ol>
+<h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
+<ul>
+<li><strong>AT4 Part 4:</strong> summarise GEDI canopy height or biomass by land cover class in your tile.</li>
+<li><strong>AT2:</strong> every proposal must justify its choice of optical, SAR and lidar data. AT2 is due in Week 4, before this prac, so plan from this page; after this prac, revisit your sensor choice for AT4 and note the change in your response-to-feedback table.</li>
+</ul>
+<h2 id="5-reading">5. Reading</h2>
+<ul>
+<li>Dubayah, R., et al. (2020). The Global Ecosystem Dynamics Investigation: High-resolution laser ranging of the Earth's forests and topography. <em>Science of Remote Sensing, 1</em>, 100002. <a href="https://doi.org/10.1016/j.srs.2020.100002">https://doi.org/10.1016/j.srs.2020.100002</a></li>
+<li>Potapov, P., et al. (2021). Mapping global forest canopy height through integration of GEDI and Landsat data. <em>Remote Sensing of Environment, 253</em>, 112165. <a href="https://doi.org/10.1016/j.rse.2020.112165">https://doi.org/10.1016/j.rse.2020.112165</a></li>
+<li>Lang, N., Jetz, W., Schindler, K., &amp; Wegner, J. D. (2023). A high-resolution canopy height model of the Earth. <em>Nature Ecology &amp; Evolution, 7</em>, 1778–1789. <a href="https://doi.org/10.1038/s41559-023-02206-6">https://doi.org/10.1038/s41559-023-02206-6</a></li>
+<li>Tolan, J., et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. <em>Remote Sensing of Environment, 300</em>, 113888. <a href="https://doi.org/10.1016/j.rse.2023.113888">https://doi.org/10.1016/j.rse.2023.113888</a></li>
+<li>Shimada, M., et al. (2014). New global forest/non-forest maps from ALOS PALSAR data (2007–2010). <em>Remote Sensing of Environment, 155</em>, 13–31. <a href="https://doi.org/10.1016/j.rse.2014.04.014">https://doi.org/10.1016/j.rse.2014.04.014</a></li>
+<li>Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. <em>Biological Conservation, 247</em>, 108638. <a href="https://doi.org/10.1016/j.biocon.2020.108638">https://doi.org/10.1016/j.biocon.2020.108638</a> (article review notes)</li>
+<li>Breiman, L. (2001). Random forests. <em>Machine Learning, 45</em>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li>
+<li>Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography, 40</em>(8), 913–929. <a href="https://doi.org/10.1111/ecog.02881">https://doi.org/10.1111/ecog.02881</a></li>
+<li>Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). <em>ESA WorldCover 10 m 2021 v200</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221">https://doi.org/10.5281/zenodo.7254221</a></li>
+</ul>
+<h2 id="full-scripts">Full scripts</h2>
+<p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env306/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
+<details>
+<summary><strong>prac11_lidar_gedi_canopy.js</strong> (398 lines)</summary>
+
+<div class="sourceCode" id="cb2"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Prac 11 — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * GEDI = full-waveform spaceborne lidar on the ISS (2019–2023, resumed 2024), ~25 m footprints, 51.6°N–51.6°S.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * Part A: explore GEDI L2A canopy height (rh98) and L4A biomass footprints along the NT rainfall gradient.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * Part B: wall-to-wall canopy height — train Random Forest regression on GEDI footprints with</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"> *         Sentinel-2 (optical) + Sentinel-1 (C-band SAR) + ALOS PALSAR-2 (L-band SAR) predictors.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * Run entirely in the GEE Code Editor.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"> * Units: SAR statistics in linear σ⁰/γ⁰; dB for display only (see the SAR units convention below).</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT THIS SCRIPT DOES:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Asks: how tall is the NT savanna canopy, how does it change with rainfall, and which satellites best map it?</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"> *   GEDI lidar measures height only at scattered footprints. The script trains a Random Forest on those footprints</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"> *   using optical, radar and terrain layers, compares sensor combinations, and predicts a continuous height map.</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Teaching example: the Adelaide River (west) and Mary River (east) floodplains and their surrounding woodland.</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Floodplains carry much low vegetation (grass, sedge, wetland) as well as trees, so many footprints are short;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"> *   keep this in mind when you judge the height model. With USE_MY_TILE = true it runs on your own 20 km Daly tile.</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"> * HOW TO USE IT:</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (2) The only other EDIT line is USE_MY_TILE (section RUN ON): false = teaching example, true = your tile.</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"> *       You may also move the transect sites (Part A).</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (3) Click Run. The script stops at the first mute marker (see BLOCK MUTES below), so on the first Run you see</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"> *       only the study area and the GEDI layers. Delete one &quot;/*&quot; marker at a time and click Run again to add</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"> *       the next section. The model comparison can take a minute or two.</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"> *   (4) Read the Console, turn layers on/off in the Map&#39;s Layers list, and start the export in the Tasks tab.</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT YOU WILL SEE (each item appears only once the mute marker above its section has been deleted):</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Map: AREA outline; GEDI L4B 1 km biomass (off); GEDI rh98 height footprints; GEDI L4A biomass footprints (off);</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co"> *   PALSAR-2 and Sentinel-1 false colour (dB, off); hold-out residuals (off); predicted canopy height (B).</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Console: rh98 median, p90 and footprint count per transect site, with a column chart; train/test sizes;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *   RMSE (m) and R² for optical only, C-band SAR only, L-band SAR only, SAR (C + L), and optical + SAR + terrain;</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   observed vs predicted scatter plot; residual histogram; GEDI rh98 by WorldCover class in AREA (section 6).</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"> * DATA:</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - FAO/GAUL/2015/level1 — state boundaries (NT outline).</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - LARSE/GEDI/GEDI02_A_002_MONTHLY — GEDI L2A canopy height (rh98, m), ~25 m footprints, Apr 2019–Mar 2023 used.</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - LARSE/GEDI/GEDI04_A_002_MONTHLY — GEDI L4A aboveground biomass density (agbd, Mg/ha), ~25 m footprints, same period.</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - LARSE/GEDI/GEDI04_B_002 — GEDI L4B gridded mean biomass (MU, Mg/ha), 1 km, mission-period mean.</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - COPERNICUS/S2_SR_HARMONIZED — Sentinel-2 surface reflectance, 10–20 m, May–Sep 2021.</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - COPERNICUS/S1_GRD_FLOAT — linear σ⁰; Sentinel-1 C-band SAR, VV/VH, 10 m, May–Sep 2021.</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH — ALOS PALSAR-2 L-band HH/HV yearly mosaic, 25 m, 2021.</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co"> * LINKS: pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Feeds Prac 11 and AT4 Part 4.</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co"> * KEY GEE IDEAS:</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Quality-masking each image with map() before mosaicking an ImageCollection.</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - reduceRegions with combined reducers (median, percentile, count) for zonal statistics.</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - sample() to build a training table, randomColumn for a train/test split.</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - ee.Classifier.smileRandomForest in REGRESSION mode, and classify() to make a map.</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co"> * BLOCK MUTES FOR DISCUSSION OF CODE SECTIONS</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - You will see the following line throughout the script:</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="co"> * //--------------------------------------------------</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="co"> * /*</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="co"> * //--------------------------------------------------</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - These stop the script progressing for us to discuss steps and sections in class.</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Delete the &quot;/*&quot; character between the two horizontal lines to unmute the following section.</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Everything below a remaining &quot;/*&quot; is switched off (it is treated as a comment), so delete the markers in order,</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="co"> *     from the top down. The prac page lists each marker, the section it unmutes and what you should then see.</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co"> *   - Working alone (or for your tile)? Delete every marker line that holds only &quot;/*&quot;. Leave the final</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="co"> *     marker (just above the Q: questions; it also holds a closing star-slash) in place.</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="co"> * Q = question to answer in your results log.</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="co"> ****/</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="co">// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="co">// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="co">// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> STUDENT_NUMBER <span class="op">=</span> <span class="dv">123456</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT HERE</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> COHORT_SALT <span class="op">=</span> <span class="dv">2027</span><span class="op">;</span>        <span class="co">// staff only: rotates allocations between cohorts. Do not change.</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (STUDENT_NUMBER <span class="op">===</span> <span class="dv">123456</span>) {</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">&#39;⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="co">// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">pickC</span>(list<span class="op">,</span> k) { <span class="cf">return</span> list[(STUDENT_NUMBER <span class="op">*</span> k <span class="op">+</span> COHORT_SALT) <span class="op">%</span> list<span class="op">.</span><span class="at">length</span>]<span class="op">;</span> }</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">rangeC</span>(a<span class="op">,</span> b) { <span class="kw">var</span> out <span class="op">=</span> []<span class="op">;</span> <span class="cf">for</span> (<span class="kw">var</span> y <span class="op">=</span> a<span class="op">;</span> y <span class="op">&lt;=</span> b<span class="op">;</span> y<span class="op">++</span>) out<span class="op">.</span><span class="fu">push</span>(y)<span class="op">;</span> <span class="cf">return</span> out<span class="op">;</span> }</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co">// Your personal years and settings (plain numbers and text, usable anywhere in the script).</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT3_YEAR <span class="op">=</span> <span class="fu">pickC</span>(<span class="fu">rangeC</span>(<span class="dv">2005</span><span class="op">,</span> <span class="dv">2024</span>)<span class="op">,</span> <span class="dv">31</span>)<span class="op">;</span>                     <span class="co">// AT3 focus year (Pracs 02–03)</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT1_GAP <span class="op">=</span> <span class="fu">pickC</span>([<span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">8</span>]<span class="op">,</span> <span class="dv">17</span>)<span class="op">;</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT1_YEAR_A <span class="op">=</span> <span class="fu">pickC</span>(<span class="fu">rangeC</span>(<span class="dv">2014</span><span class="op">,</span> <span class="dv">2024</span> <span class="op">-</span> MY_AT1_GAP)<span class="op">,</span> <span class="dv">37</span>)<span class="op">;</span>      <span class="co">// AT1 years (Prac 05)</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_AT1_YEAR_B <span class="op">=</span> MY_AT1_YEAR_A <span class="op">+</span> MY_AT1_GAP<span class="op">;</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_CLEARING_START <span class="op">=</span> <span class="fu">pickC</span>([<span class="dv">2019</span><span class="op">,</span> <span class="dv">2020</span>]<span class="op">,</span> <span class="dv">13</span>)<span class="op">;</span>                     <span class="co">// AT4 Part 2 clearing period: START to START + 4</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_FIRE_START <span class="op">=</span> <span class="fu">pickC</span>([<span class="dv">2010</span><span class="op">,</span> <span class="dv">2011</span>]<span class="op">,</span> <span class="dv">11</span>)<span class="op">;</span>                         <span class="co">// AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_CROC_RIVER <span class="op">=</span> <span class="fu">pickC</span>([<span class="st">&#39;Adelaide&#39;</span><span class="op">,</span> <span class="st">&#39;Mary&#39;</span><span class="op">,</span> <span class="st">&#39;Daly&#39;</span><span class="op">,</span> <span class="st">&#39;Liverpool&#39;</span><span class="op">,</span> <span class="st">&#39;Blyth&#39;</span><span class="op">,</span> <span class="st">&#39;Glyde&#39;</span>]<span class="op">,</span> <span class="dv">19</span>)<span class="op">;</span>   <span class="co">// elective (c)</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_URBAN_SITE <span class="op">=</span> <span class="fu">pickC</span>([<span class="st">&#39;Palmerston&#39;</span><span class="op">,</span> <span class="st">&#39;Darwin northern suburbs&#39;</span><span class="op">,</span> <span class="st">&#39;Litchfield rural fringe&#39;</span><span class="op">,</span> <span class="st">&#39;Katherine&#39;</span><span class="op">,</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>                           <span class="st">&#39;Alice Springs&#39;</span><span class="op">,</span> <span class="st">&#39;Nhulunbuy&#39;</span>]<span class="op">,</span> <span class="dv">23</span>)<span class="op">;</span>                                  <span class="co">// elective (d)</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_URBAN_PAIR <span class="op">=</span> <span class="fu">pickC</span>([[<span class="dv">2016</span><span class="op">,</span> <span class="dv">2024</span>]<span class="op">,</span> [<span class="dv">2017</span><span class="op">,</span> <span class="dv">2025</span>]<span class="op">,</span> [<span class="dv">2018</span><span class="op">,</span> <span class="dv">2025</span>]<span class="op">,</span> [<span class="dv">2016</span><span class="op">,</span> <span class="dv">2023</span>]]<span class="op">,</span> <span class="dv">29</span>)<span class="op">;</span>        <span class="co">// elective (d)</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_SPECIES <span class="op">=</span> <span class="fu">pickC</span>([<span class="st">&#39;Gouldian finch (Erythrura gouldiae)&#39;</span><span class="op">,</span> <span class="st">&#39;Partridge pigeon (Geophaps smithii)&#39;</span><span class="op">,</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;Northern quoll (Dasyurus hallucatus)&#39;</span><span class="op">,</span> <span class="st">&#39;Black-footed tree-rat (Mesembriomys gouldii)&#39;</span><span class="op">,</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;Brush-tailed rabbit-rat (Conilurus penicillatus)&#39;</span><span class="op">,</span> <span class="st">&#39;Red goshawk (Erythrotriorchis radiatus)&#39;</span>]<span class="op">,</span> <span class="dv">43</span>)<span class="op">;</span>   <span class="co">// elective (a)</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_ALPHA_PAIR <span class="op">=</span> <span class="fu">pickC</span>([[<span class="dv">2018</span><span class="op">,</span> <span class="dv">2024</span>]<span class="op">,</span> [<span class="dv">2019</span><span class="op">,</span> <span class="dv">2024</span>]<span class="op">,</span> [<span class="dv">2018</span><span class="op">,</span> <span class="dv">2023</span>]<span class="op">,</span> [<span class="dv">2019</span><span class="op">,</span> <span class="dv">2023</span>]]<span class="op">,</span> <span class="dv">41</span>)<span class="op">;</span>        <span class="co">// elective (b)</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="co">// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google&#39;s servers).</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_DALY <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">&#39;WWF/HydroATLAS/v1/Basins/level05&#39;</span>)</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filterBounds</span>(ee<span class="op">.</span><span class="at">Geometry</span><span class="op">.</span><span class="fu">Point</span>([<span class="fl">131.25</span><span class="op">,</span> <span class="op">-</span><span class="fl">14.07</span>]))<span class="op">.</span><span class="fu">geometry</span>()<span class="op">;</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_GRID <span class="op">=</span> MY_DALY<span class="op">.</span><span class="fu">coveringGrid</span>(ee<span class="op">.</span><span class="fu">Projection</span>(<span class="st">&#39;EPSG:3577&#39;</span>)<span class="op">.</span><span class="fu">atScale</span>(<span class="dv">20000</span>))</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">map</span>(<span class="kw">function</span>(cell) {</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>    <span class="kw">var</span> inside <span class="op">=</span> cell<span class="op">.</span><span class="fu">geometry</span>()<span class="op">.</span><span class="fu">intersection</span>(MY_DALY<span class="op">,</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">area</span>(<span class="dv">100</span>)<span class="op">.</span><span class="fu">divide</span>(cell<span class="op">.</span><span class="fu">geometry</span>()<span class="op">.</span><span class="fu">area</span>(<span class="dv">100</span>))<span class="op">;</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cell<span class="op">.</span><span class="fu">set</span>(<span class="st">&#39;inside&#39;</span><span class="op">,</span> inside)<span class="op">;</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">gt</span>(<span class="st">&#39;inside&#39;</span><span class="op">,</span> <span class="fl">0.99</span>))<span class="op">.</span><span class="fu">sort</span>(<span class="st">&#39;system:index&#39;</span>)</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">map</span>(<span class="kw">function</span>(cell) { <span class="cf">return</span> cell<span class="op">.</span><span class="fu">setGeometry</span>(cell<span class="op">.</span><span class="fu">geometry</span>()<span class="op">.</span><span class="fu">transform</span>(<span class="st">&#39;EPSG:4326&#39;</span><span class="op">,</span> <span class="dv">10</span>))<span class="op">;</span> })</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">sort</span>(<span class="st">&#39;system:index&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_TILE_INDEX <span class="op">=</span> ee<span class="op">.</span><span class="fu">Number</span>(STUDENT_NUMBER)<span class="op">.</span><span class="fu">multiply</span>(<span class="dv">7919</span>)<span class="op">.</span><span class="fu">add</span>(COHORT_SALT)<span class="op">.</span><span class="fu">mod</span>(MY_GRID<span class="op">.</span><span class="fu">size</span>())<span class="op">;</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_TILE <span class="op">=</span> ee<span class="op">.</span><span class="fu">Feature</span>(MY_GRID<span class="op">.</span><span class="fu">toList</span>(MY_GRID<span class="op">.</span><span class="fu">size</span>())<span class="op">.</span><span class="fu">get</span>(MY_TILE_INDEX))<span class="op">.</span><span class="fu">geometry</span>()<span class="op">;</span>   <span class="co">// your 20 km tile</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> MY_TILE_ID <span class="op">=</span> ee<span class="op">.</span><span class="fu">String</span>(<span class="st">&#39;DALY-&#39;</span>)<span class="op">.</span><span class="fu">cat</span>(MY_TILE_INDEX<span class="op">.</span><span class="fu">int</span>()<span class="op">.</span><span class="fu">format</span>(<span class="st">&#39;%03d&#39;</span>))<span class="op">;</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;MY ALLOCATION — student&#39;</span><span class="op">,</span> STUDENT_NUMBER<span class="op">,</span> <span class="st">&#39;tile&#39;</span><span class="op">,</span> MY_TILE_ID)<span class="op">;</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="co">// ===================== </span><span class="re">END</span><span class="co"> MY ALLOCATION =====================</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- RUN ON: the teaching example, or MY TILE ----------</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="co">// false = the teaching example used in class. true = your own tile and years (assessment work).</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="co">// Nothing else needs editing to switch: every section below uses AREA and the years set here.</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> USE_MY_TILE <span class="op">=</span> <span class="kw">false</span><span class="op">;</span>   <span class="co">// &lt;-- EDIT: true for your own tile</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="co">// Teaching example: Adelaide River (west) and Mary River (east) floodplains, with the woodland around them.</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> TEACHING_AREA <span class="op">=</span> ee<span class="op">.</span><span class="at">Geometry</span><span class="op">.</span><span class="fu">Rectangle</span>([<span class="fl">131.15</span><span class="op">,</span> <span class="op">-</span><span class="fl">13.00</span><span class="op">,</span> <span class="fl">131.90</span><span class="op">,</span> <span class="op">-</span><span class="fl">12.30</span>])<span class="op">;</span></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> AREA <span class="op">=</span> USE_MY_TILE <span class="op">?</span> MY_TILE <span class="op">:</span> TEACHING_AREA<span class="op">;</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;Running on&#39;</span><span class="op">,</span> USE_MY_TILE <span class="op">?</span> MY_TILE_ID <span class="op">:</span> <span class="st">&#39;teaching example: Adelaide and Mary River floodplains&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="co">// (This prac has no year settings: GEDI 2019–2023 and the 2021 predictors are the same for everyone.)</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 1 Study area ----------</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="co">// The NT boundary (for the 1 km biomass layer) and the study area (AREA) for the modelling.</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="co">// The teaching rectangle covers floodplain (grassland, sedgeland and wetland with few trees) and the surrounding</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a><span class="co">// woodland and riparian forest, so footprints range from low floodplain vegetation to tree canopy. Because many</span></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="co">// footprints fall on low floodplain vegetation, the height model must separate &quot;no trees&quot; from &quot;short trees&quot; as</span></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a><span class="co">// well as predict tree height: keep this in mind when you read the RMSE, R² and residuals below.</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="co">// (Earlier cohorts used a Darwin–Litchfield–Adelaide River woodland rectangle, [130.90, -13.10, 131.50, -12.50].)</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> nt <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">&#39;FAO/GAUL/2015/level1&#39;</span>)<span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">eq</span>(<span class="st">&#39;ADM1_NAME&#39;</span><span class="op">,</span> <span class="st">&#39;Northern Territory&#39;</span>))<span class="op">;</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">centerObject</span>(AREA<span class="op">,</span> USE_MY_TILE <span class="op">?</span> <span class="dv">12</span> <span class="op">:</span> <span class="dv">10</span>)<span class="op">;</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(ee<span class="op">.</span><span class="fu">FeatureCollection</span>(AREA)<span class="op">.</span><span class="fu">style</span>({<span class="dt">color</span><span class="op">:</span> <span class="st">&#39;red&#39;</span><span class="op">,</span> <span class="dt">fillColor</span><span class="op">:</span> <span class="st">&#39;00000000&#39;</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span> {}<span class="op">,</span> <span class="st">&#39;AREA outline&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 2 Data: GEDI ----------</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="co">// Load GEDI height (L2A) and biomass (L4A, L4B). Footprints are stored as monthly rasters: only footprint</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="co">// pixels have values, everything else is masked. Low-quality shots are removed before use.</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="co">// L2A monthly rasterised footprints. Quality filter: quality_flag = 1, degrade_flag = 0, sensitivity &gt; 0.95.</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="co">// sensitivity &gt; 0.95 keeps shots whose laser could penetrate dense canopy and find the ground (needed for a true height).</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">qaL2A</span>(img) {</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> img<span class="op">.</span><span class="fu">updateMask</span>(img<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;quality_flag&#39;</span>)<span class="op">.</span><span class="fu">eq</span>(<span class="dv">1</span>))   <span class="co">// 1 = shot passed GEDI&#39;s quality tests</span></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">updateMask</span>(img<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;degrade_flag&#39;</span>)<span class="op">.</span><span class="fu">eq</span>(<span class="dv">0</span>))   <span class="co">// 0 = instrument not in a degraded state</span></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">updateMask</span>(img<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;sensitivity&#39;</span>)<span class="op">.</span><span class="fu">gt</span>(<span class="fl">0.95</span>))<span class="op">;</span></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a><span class="co">// rh98 = height (m) above ground at which 98 % of the returned laser energy has been received ≈ top-of-canopy height.</span></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="co">// mosaic() stacks all months into one image of footprints.</span></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> gediH <span class="op">=</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">&#39;LARSE/GEDI/GEDI02_A_002_MONTHLY&#39;</span>)<span class="op">.</span><span class="fu">filterBounds</span>(AREA)</span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filterDate</span>(<span class="st">&#39;2019-04-01&#39;</span><span class="op">,</span> <span class="st">&#39;2023-03-31&#39;</span>)<span class="op">.</span><span class="fu">map</span>(qaL2A)<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;rh98&#39;</span>)<span class="op">.</span><span class="fu">mosaic</span>()<span class="op">.</span><span class="fu">clip</span>(AREA)<span class="op">.</span><span class="fu">rename</span>(<span class="st">&#39;height&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="co">// L4A monthly biomass footprints (Mg/ha)</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="co">// agbd = aboveground biomass density in Mg/ha (1 Mg = 1 tonne). Same quality idea, with L4A&#39;s own flag.</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> gediB <span class="op">=</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">&#39;LARSE/GEDI/GEDI04_A_002_MONTHLY&#39;</span>)<span class="op">.</span><span class="fu">filterBounds</span>(AREA)</span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filterDate</span>(<span class="st">&#39;2019-04-01&#39;</span><span class="op">,</span> <span class="st">&#39;2023-03-31&#39;</span>)</span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">map</span>(<span class="kw">function</span>(img) { <span class="cf">return</span> img<span class="op">.</span><span class="fu">updateMask</span>(img<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;l4_quality_flag&#39;</span>)<span class="op">.</span><span class="fu">eq</span>(<span class="dv">1</span>))<span class="op">.</span><span class="fu">updateMask</span>(img<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;degrade_flag&#39;</span>)<span class="op">.</span><span class="fu">eq</span>(<span class="dv">0</span>))<span class="op">;</span> })</span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;agbd&#39;</span>)<span class="op">.</span><span class="fu">mosaic</span>()<span class="op">.</span><span class="fu">clip</span>(AREA)<span class="op">;</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="co">// L4B gridded 1 km mean biomass for the whole NT</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a><span class="co">// MU = mean biomass (Mg/ha) estimated from all footprints in each 1 km cell.</span></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> gedi4b <span class="op">=</span> ee<span class="op">.</span><span class="fu">Image</span>(<span class="st">&#39;LARSE/GEDI/GEDI04_B_002&#39;</span>)<span class="op">.</span><span class="fu">select</span>(<span class="st">&#39;MU&#39;</span>)<span class="op">.</span><span class="fu">clip</span>(nt)<span class="op">;</span></span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="co">// Zoom in to see individual footprints: they appear as small dots along the ISS ground tracks.</span></span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(gedi4b<span class="op">,</span> {<span class="dt">min</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">80</span><span class="op">,</span> <span class="dt">palette</span><span class="op">:</span> [<span class="st">&#39;#ffffcc&#39;</span><span class="op">,</span> <span class="st">&#39;#a1dab4&#39;</span><span class="op">,</span> <span class="st">&#39;#41b6c4&#39;</span><span class="op">,</span> <span class="st">&#39;#225ea8&#39;</span>]}<span class="op">,</span> <span class="st">&#39;A: GEDI L4B mean biomass 1 km (Mg/ha)&#39;</span><span class="op">,</span> <span class="kw">false</span>)<span class="op">;</span></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a><span class="co">// Height colours from 0 m (pale) to 30 m (dark green), reused for the predicted map below.</span></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> hVis <span class="op">=</span> {<span class="dt">min</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">30</span><span class="op">,</span> <span class="dt">palette</span><span class="op">:</span> [<span class="st">&#39;#ffffcc&#39;</span><span class="op">,</span> <span class="st">&#39;#c2e699&#39;</span><span class="op">,</span> <span class="st">&#39;#78c679&#39;</span><span class="op">,</span> <span class="st">&#39;#31a354&#39;</span><span class="op">,</span> <span class="st">&#39;#006837&#39;</span>]}<span class="op">;</span></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(gediH<span class="op">,</span> hVis<span class="op">,</span> <span class="st">&#39;A: GEDI rh98 canopy height footprints (m)&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(gediB<span class="op">,</span> {<span class="dt">min</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">120</span><span class="op">,</span> <span class="dt">palette</span><span class="op">:</span> [<span class="st">&#39;#fff7bc&#39;</span><span class="op">,</span> <span class="st">&#39;#fe9929&#39;</span><span class="op">,</span> <span class="st">&#39;#993404&#39;</span>]}<span class="op">,</span> <span class="st">&#39;A: GEDI L4A biomass footprints (Mg/ha)&#39;</span><span class="op">,</span> <span class="kw">false</span>)<span class="op">;</span></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 2a Part A analysis: canopy height along the rainfall gradient ----------</span></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="co">// Darwin → Katherine → Daly Waters → Tennant Creek. These four sites are fixed (they do not follow AREA).</span></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="co">// Four 20 km-radius circles (buffer(20000) is in metres) from the wet north to the dry south. Rainfall is mean annual.</span></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="co">var transect = ee.FeatureCollection([</span></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="co">  ee.Feature(ee.Geometry.Point([131.15, -12.50]).buffer(20000), {site: &#39;1 Darwin hinterland (~1700 mm)&#39;}),</span></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a><span class="co">  ee.Feature(ee.Geometry.Point([132.26, -14.47]).buffer(20000), {site: &#39;2 Katherine (~1100 mm)&#39;}),</span></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="co">  ee.Feature(ee.Geometry.Point([133.40, -16.60]).buffer(20000), {site: &#39;3 Daly Waters (~650 mm)&#39;}),</span></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="co">  ee.Feature(ee.Geometry.Point([134.19, -19.65]).buffer(20000), {site: &#39;4 Tennant Creek (~450 mm)&#39;})</span></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="co">]);</span></span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="co">var gediAll = ee.ImageCollection(&#39;LARSE/GEDI/GEDI02_A_002_MONTHLY&#39;).filterBounds(transect)</span></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="co">  .filterDate(&#39;2019-04-01&#39;, &#39;2023-03-31&#39;).map(qaL2A).select(&#39;rh98&#39;).mosaic();</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="co">// reduceRegions: statistics for every site at once. combine() joins reducers so one pass gives the median,</span></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="co">// the 90th percentile (tallest trees) and the number of footprints. scale: 25 m ≈ GEDI footprint size.</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a><span class="co">// Output properties are named &#39;median&#39;, &#39;p90&#39; and &#39;count&#39;.</span></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a><span class="co">var transectStats = gediAll.reduceRegions({collection: transect,</span></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="co">  reducer: ee.Reducer.median().combine(ee.Reducer.percentile([90]), null, true).combine(ee.Reducer.count(), null, true), scale: 25});</span></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;A: GEDI rh98 by site (median, p90, n footprints)&#39;, transectStats);</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a><span class="co">print(ui.Chart.feature.byFeature(transectStats, &#39;site&#39;, [&#39;median&#39;, &#39;p90&#39;]).setChartType(&#39;ColumnChart&#39;)</span></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="co">  .setOptions({title: &#39;A: Canopy height (m) along the NT rainfall gradient&#39;, vAxis: {title: &#39;rh98 (m)&#39;}}));</span></span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 2b Predictors: optical + C-band SAR + L-band SAR + terrain ----------</span></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a><span class="co">// Build one multi-band image of predictors (the X variables). All are from the 2021 dry season (or year),</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="co">// within the GEDI period, so vegetation is in a similar state to when it was measured.</span></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="co">// Sentinel-2: link each image to its Cloud Score+ image. cs_cdf is a clear-sky score (0 = cloud, 1 = clear);</span></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="co">// ≥ 0.6 is a common starting value — test others. ÷ 10000 converts the stored integers to reflectance (0–1).</span></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="co">// median() over the dry season removes leftover cloud and haze.</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="co">var csPlus = ee.ImageCollection(&#39;GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED&#39;);</span></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a><span class="co">var s2 = ee.ImageCollection(&#39;COPERNICUS/S2_SR_HARMONIZED&#39;).filterBounds(AREA).filterDate(&#39;2021-05-01&#39;, &#39;2021-09-30&#39;)</span></span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="co">  .linkCollection(csPlus, [&#39;cs_cdf&#39;])</span></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a><span class="co">  .map(function(img) { return img.updateMask(img.select(&#39;cs_cdf&#39;).gte(0.6)).divide(10000); }).median();</span></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a><span class="co">// Blue, green, red, red-edge, NIR and two SWIR bands, plus NDVI (greenness) and NDMI (canopy moisture), both unitless −1 to 1.</span></span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a><span class="co">var optical = s2.select([&#39;B2&#39;, &#39;B3&#39;, &#39;B4&#39;, &#39;B5&#39;, &#39;B8&#39;, &#39;B11&#39;, &#39;B12&#39;])</span></span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a><span class="co">  .addBands(s2.normalizedDifference([&#39;B8&#39;, &#39;B4&#39;]).rename(&#39;NDVI&#39;))</span></span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a><span class="co">  .addBands(s2.normalizedDifference([&#39;B8&#39;, &#39;B11&#39;]).rename(&#39;NDMI&#39;));</span></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- SAR units convention (ENV306) ----------</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a><span class="co">// COPERNICUS/S1_GRD_FLOAT stores backscatter (σ⁰) as LINEAR power (its twin, COPERNICUS/S1_GRD, stores the same</span></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="co">// values in dB). So the data arrive in linear units: averages, medians of composites, ratios, filters, thresholds and</span></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a><span class="co">// all statistics are computed in LINEAR power units; dB is used ONLY for display (map layers, chart axes).</span></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="co">// Thresholds quoted in dB in the literature are converted to linear with dbToLin().</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="co">// Here that means: medians and the VH/VV ratio are in linear units, and the model is trained on linear values.</span></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="co">function toDb(img) { return ee.Image(img).log10().multiply(10); }                                                    // display only</span></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a><span class="co">function dbToLin(x) { return Math.pow(10, x / 10); }   // not used in this script; kept so all SAR scripts share the same helpers</span></span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a><span class="co">// Sentinel-1 dry-season 2021: IW mode, dual-pol (VV+VH), already linear σ⁰ (S1_GRD_FLOAT), so the median is of power values.</span></span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a><span class="co">var s1 = ee.ImageCollection(&#39;COPERNICUS/S1_GRD_FLOAT&#39;).filterBounds(AREA).filterDate(&#39;2021-05-01&#39;, &#39;2021-09-30&#39;)</span></span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a><span class="co">  .filter(ee.Filter.eq(&#39;instrumentMode&#39;, &#39;IW&#39;)).filter(ee.Filter.listContains(&#39;transmitterReceiverPolarisation&#39;, &#39;VH&#39;))</span></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="co">  .select([&#39;VV&#39;, &#39;VH&#39;]).median();   // median of linear σ⁰</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a><span class="co">// VH/VV: cross-pol (volume scattering from branches and leaves) relative to co-pol. A ratio must use linear values.</span></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="co">var sarC = s1.addBands(s1.select(&#39;VH&#39;).divide(s1.select(&#39;VV&#39;)).rename(&#39;VH_VV&#39;));   // cross-pol ratio, linear</span></span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 2c L-band SAR: ALOS PALSAR-2 ----------</span></span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a><span class="co">// ALOS PALSAR-2 yearly mosaic (L-band, 25 m): γ⁰ (dB) = 10·log10(DN²) − 83  →  linear γ⁰ = DN² · 10^(−8.3)</span></span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a><span class="co">// PALSAR is stored as digital numbers (DN), not dB, so it is converted straight to linear γ⁰ with JAXA&#39;s calibration.</span></span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a><span class="co">// L-band (~24 cm wavelength) penetrates leaves and responds to trunks and branches — useful for woody structure.</span></span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a><span class="co">var palsar = ee.ImageCollection(&#39;JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH&#39;).filterDate(&#39;2021-01-01&#39;, &#39;2022-01-01&#39;).first();</span></span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a><span class="co">var sarL = palsar.select([&#39;HH&#39;, &#39;HV&#39;]).pow(2).multiply(Math.pow(10, -8.3)).rename([&#39;L_HH&#39;, &#39;L_HV&#39;]);   // linear γ⁰</span></span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a><span class="co">// False-colour SAR displays: converted to dB for display only; per-band min/max in dB.</span></span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a><span class="co">// </span><span class="al">NOTE</span><span class="co">: the PALSAR display uses [HV, HH, HV] and the S1 display uses [VH, VV, VH].</span></span>
+<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a><span class="co">//       A band cannot be shown in two colours, so duplicate it under a new name (as in Prac 10).</span></span>
+<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a><span class="co">// select the specific band and rename with a &#39;2&#39; suffix</span></span>
+<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a><span class="co">var sarL_HV = sarL.select(&#39;L_HV&#39;).rename(&#39;L_HV2&#39;);</span></span>
+<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a><span class="co">// create a separate display image with the duplicate band</span></span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a><span class="co">var sarL2 = sarL.addBands(sarL_HV);</span></span>
+<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a><span class="co">// you can check bands have populated as expected by printing both to console and comparing</span></span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;Palsar img&#39;, sarL);</span></span>
+<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;Palsar img + HV duplicate&#39;, sarL2);</span></span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a><span class="co">// same for VH polarisation on S1</span></span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a><span class="co">var s1_VH = s1.select(&#39;VH&#39;).rename(&#39;VH2&#39;);</span></span>
+<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a><span class="co">var s12 = s1.addBands(s1_VH);</span></span>
+<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a><span class="co">// converted to dB for display only; per-band min/max in dB.</span></span>
+<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a><span class="co">// applied to band duplicate images</span></span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(toDb(sarL2.select([&#39;L_HV&#39;, &#39;L_HH&#39;, &#39;L_HV2&#39;])), {min: [-25, -15, -25], max: [-10, 0, -10]}, &#39;PALSAR-2 L-band (HV-HH-HV, dB)&#39;, false);</span></span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(toDb(s12.select([&#39;VH&#39;, &#39;VV&#39;, &#39;VH2&#39;])), {min: [-25, -15, -25], max: [-10, 0, -10]}, &#39;Sentinel-1 C-band (VH-VV-VH, dB)&#39;, false);</span></span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 2d Terrain and the predictor stack ----------</span></span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a><span class="co">var dem = ee.Image(&#39;NASA/NASADEM_HGT/001&#39;).select(&#39;elevation&#39;);   // metres</span></span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a><span class="co">// Use the GEE Terrain tools to calculate slope (degrees) from the DEM</span></span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a><span class="co">var slope = ee.Terrain.slope(dem);</span></span>
+<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a><span class="co">// Stack everything into one image: optical + C-band + L-band + elevation + slope (degrees).</span></span>
+<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a><span class="co">// Band names: B2 B3 B4 B5 B8 B11 B12 NDVI NDMI | VV VH VH_VV | L_HH L_HV | elevation | slope (all different).</span></span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a><span class="co">// float() gives all bands the same data type, which sample() and export need.</span></span>
+<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="co">var predictors = optical.addBands(sarC).addBands(sarL).addBands(dem).addBands(slope.rename(&#39;slope&#39;)).clip(AREA).float();</span></span>
+<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a><span class="co">var bands = predictors.bandNames();   // server-side list of all predictor band names</span></span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;Predictor Variables:&#39;, predictors);</span></span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;Predictor band names (should be 16, ending elevation, slope)&#39;, bands);</span></span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 3 Training data: sample predictors at GEDI footprints ----------</span></span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a><span class="co">// Add the GEDI height band (the Y variable) to the predictors and sample random pixels. Pixels without a GEDI</span></span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a><span class="co">// footprint are masked, so only footprint locations end up in the table. Then split 70 % train / 30 % test.</span></span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a><span class="co">// sample(): numPixels = random pixels to try (far fewer survive, because most pixels have no footprint);</span></span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="co">// scale: 25 m ≈ footprint size; seed: 1 makes the sample repeatable; geometries: true keeps point locations;</span></span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a><span class="co">// tileScale: 4 helps avoid memory errors.</span></span>
+<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a><span class="co">var samples = predictors.addBands(gediH).sample({region: AREA, scale: 25, numPixels: 20000, seed: 1, geometries: true, tileScale: 4})</span></span>
+<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a><span class="co">  .filter(ee.Filter.notNull([&#39;height&#39;]));   // safety: drop any row without a height value</span></span>
+<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="co">samples = samples.randomColumn(&#39;r&#39;, 2);   // adds a random number 0–1 in column &#39;r&#39; (seed 2, repeatable)</span></span>
+<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a><span class="co">var train = samples.filter(ee.Filter.lt(&#39;r&#39;, 0.7)), test = samples.filter(ee.Filter.gte(&#39;r&#39;, 0.7));</span></span>
+<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;GEDI footprints with predictors: train / test&#39;, train.size(), test.size());</span></span>
+<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a><span class="co">// Self-check: a Random Forest regression predicts averages of training heights, so every predicted height</span></span>
+<span id="cb2-287"><a href="#cb2-287" aria-hidden="true" tabindex="-1"></a><span class="co">// (test predictions and the map in section 4) must lie between these two numbers.</span></span>
+<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;Training rh98 range (m): min, max&#39;, train.aggregate_min(&#39;height&#39;), train.aggregate_max(&#39;height&#39;));</span></span>
+<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 3b Model comparison: which sensors predict canopy height best? ----------</span></span>
+<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a><span class="co">// fitAndTest(): train a Random Forest regression on the training rows using the listed bands,</span></span>
+<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a><span class="co">// predict the test rows, and print RMSE (typical error, m) and R² (share of height variance explained).</span></span>
+<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a><span class="co">function fitAndTest(inputBands, name) {</span></span>
+<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a><span class="co">  // 200 trees; minLeafPopulation: 5 stops trees splitting down to single points (less overfitting); seed for repeatability.</span></span>
+<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a><span class="co">  // setOutputMode(&#39;REGRESSION&#39;) predicts a number (height) instead of a class.</span></span>
+<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a><span class="co">  var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, minLeafPopulation: 5, seed: 1})</span></span>
+<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a><span class="co">    .setOutputMode(&#39;REGRESSION&#39;).train(train, &#39;height&#39;, inputBands);</span></span>
+<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a><span class="co">  var pred = test.classify(rf, &#39;pred&#39;);   // adds the prediction to each test row as &#39;pred&#39;</span></span>
+<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a><span class="co">  // Squared error per test footprint: (observed − predicted)².</span></span>
+<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a><span class="co">  var resid = pred.map(function(f) { return f.set(&#39;sq&#39;, ee.Number(f.get(&#39;height&#39;)).subtract(f.get(&#39;pred&#39;)).pow(2)); });</span></span>
+<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a><span class="co">  var rmse = ee.Number(resid.aggregate_mean(&#39;sq&#39;)).sqrt();   // root mean squared error, in metres</span></span>
+<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a><span class="co">  // R² = 1 − (sum of squared errors ÷ total sum of squares around the mean height).</span></span>
+<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a><span class="co">  var meanH = ee.Number(test.aggregate_mean(&#39;height&#39;));</span></span>
+<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a><span class="co">  var ssTot = test.map(function(f) { return f.set(&#39;d&#39;, ee.Number(f.get(&#39;height&#39;)).subtract(meanH).pow(2)); }).aggregate_sum(&#39;d&#39;);</span></span>
+<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a><span class="co">  var r2 = ee.Number(1).subtract(ee.Number(resid.aggregate_sum(&#39;sq&#39;)).divide(ssTot));</span></span>
+<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a><span class="co">  print(name + &#39;: RMSE (m), R²&#39;, rmse, r2);</span></span>
+<span id="cb2-311"><a href="#cb2-311" aria-hidden="true" tabindex="-1"></a><span class="co">  return {rf: rf, pred: pred};   // a client-side object holding the trained model and test predictions</span></span>
+<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span>
+<span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a><span class="co">// Compare sensor combinations — the key question of this lab</span></span>
+<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a><span class="co">var opticalBands = [&#39;B2&#39;, &#39;B3&#39;, &#39;B4&#39;, &#39;B5&#39;, &#39;B8&#39;, &#39;B11&#39;, &#39;B12&#39;, &#39;NDVI&#39;, &#39;NDMI&#39;];</span></span>
+<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a><span class="co">fitAndTest(opticalBands, &#39;Optical only&#39;);</span></span>
+<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a><span class="co">fitAndTest([&#39;VV&#39;, &#39;VH&#39;, &#39;VH_VV&#39;], &#39;C-band SAR only (Sentinel-1)&#39;);   // compare these two lines for the C- vs L-band question</span></span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="co">fitAndTest([&#39;L_HH&#39;, &#39;L_HV&#39;], &#39;L-band SAR only (PALSAR-2)&#39;);</span></span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a><span class="co">fitAndTest([&#39;VV&#39;, &#39;VH&#39;, &#39;VH_VV&#39;, &#39;L_HH&#39;, &#39;L_HV&#39;], &#39;SAR only (C + L band)&#39;);</span></span>
+<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a><span class="co">// All 16 predictors: optical + C-band + L-band + elevation + slope. This model is used for the map.</span></span>
+<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a><span class="co">var best = fitAndTest(bands, &#39;Optical + SAR + terrain&#39;);</span></span>
+<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="co">// Scatter of observed vs predicted for up to 2,000 test points (limit keeps the chart fast).</span></span>
+<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a><span class="co">// Points on the 1:1 line are perfect; a flattened cloud at high values shows saturation.</span></span>
+<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="co">print(ui.Chart.feature.byFeature(best.pred.limit(2000), &#39;height&#39;, &#39;pred&#39;).setChartType(&#39;ScatterChart&#39;)</span></span>
+<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a><span class="co">  .setOptions({title: &#39;Observed GEDI rh98 vs predicted (m)&#39;, hAxis: {title: &#39;GEDI rh98&#39;}, vAxis: {title: &#39;Predicted&#39;}, pointSize: 1}));</span></span>
+<span id="cb2-326"><a href="#cb2-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-327"><a href="#cb2-327" aria-hidden="true" tabindex="-1"></a><span class="co">// Residuals of the best model at the hold-out (test) footprints: observed − predicted (m).</span></span>
+<span id="cb2-328"><a href="#cb2-328" aria-hidden="true" tabindex="-1"></a><span class="co">// Positive (blue) = the model UNDER-predicts (GEDI saw taller canopy); negative (red) = the model OVER-predicts.</span></span>
+<span id="cb2-329"><a href="#cb2-329" aria-hidden="true" tabindex="-1"></a><span class="co">var residFC = best.pred.map(function(f) {</span></span>
+<span id="cb2-330"><a href="#cb2-330" aria-hidden="true" tabindex="-1"></a><span class="co">  return f.set(&#39;resid&#39;, ee.Number(f.get(&#39;height&#39;)).subtract(f.get(&#39;pred&#39;)));</span></span>
+<span id="cb2-331"><a href="#cb2-331" aria-hidden="true" tabindex="-1"></a><span class="co">});</span></span>
+<span id="cb2-332"><a href="#cb2-332" aria-hidden="true" tabindex="-1"></a><span class="co">print(ui.Chart.feature.histogram(residFC, &#39;resid&#39;, 40)</span></span>
+<span id="cb2-333"><a href="#cb2-333" aria-hidden="true" tabindex="-1"></a><span class="co">  .setOptions({title: &#39;B: Hold-out residuals, observed − predicted (m)&#39;, hAxis: {title: &#39;residual (m)&#39;}, legend: {position: &#39;none&#39;}}));</span></span>
+<span id="cb2-334"><a href="#cb2-334" aria-hidden="true" tabindex="-1"></a><span class="co">// Each test footprint is drawn as a 30 m circle coloured by its residual (buffer() only makes it visible when zoomed in).</span></span>
+<span id="cb2-335"><a href="#cb2-335" aria-hidden="true" tabindex="-1"></a><span class="co">var residImg = ee.Image().float().paint(residFC.map(function(f) { return f.buffer(30); }), &#39;resid&#39;);</span></span>
+<span id="cb2-336"><a href="#cb2-336" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(residImg, {min: -10, max: 10, palette: [&#39;#b2182b&#39;, &#39;#f7f7f7&#39;, &#39;#2166ac&#39;]},</span></span>
+<span id="cb2-337"><a href="#cb2-337" aria-hidden="true" tabindex="-1"></a><span class="co">  &#39;B: Hold-out residuals, observed − predicted (m)&#39;, false);</span></span>
+<span id="cb2-338"><a href="#cb2-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-339"><a href="#cb2-339" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-340"><a href="#cb2-340" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-341"><a href="#cb2-341" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-342"><a href="#cb2-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-343"><a href="#cb2-343" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 4 Wall-to-wall canopy height map ----------</span></span>
+<span id="cb2-344"><a href="#cb2-344" aria-hidden="true" tabindex="-1"></a><span class="co">// Apply the best model to every pixel of the predictor stack to get a continuous canopy height map (m).</span></span>
+<span id="cb2-345"><a href="#cb2-345" aria-hidden="true" tabindex="-1"></a><span class="co">// Pixels where any predictor is missing (e.g. no cloud-free Sentinel-2 pixel) stay empty.</span></span>
+<span id="cb2-346"><a href="#cb2-346" aria-hidden="true" tabindex="-1"></a><span class="co">var heightMap = predictors.classify(best.rf).rename(&#39;canopy_height&#39;);</span></span>
+<span id="cb2-347"><a href="#cb2-347" aria-hidden="true" tabindex="-1"></a><span class="co">Map.addLayer(heightMap, hVis, &#39;B: Predicted canopy height 10 m (m)&#39;);</span></span>
+<span id="cb2-348"><a href="#cb2-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-349"><a href="#cb2-349" aria-hidden="true" tabindex="-1"></a><span class="co">// Optional comparison: Meta / WRI 1 m global canopy height (community/partner asset — check availability)</span></span>
+<span id="cb2-350"><a href="#cb2-350" aria-hidden="true" tabindex="-1"></a><span class="co">// var meta = ee.ImageCollection(&#39;projects/meta-forest-monitoring-okw37/assets/CanopyHeight&#39;).mosaic();</span></span>
+<span id="cb2-351"><a href="#cb2-351" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(meta.clip(AREA), hVis, &#39;Meta 1 m canopy height&#39;, false);</span></span>
+<span id="cb2-352"><a href="#cb2-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-353"><a href="#cb2-353" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 5 Export ----------</span></span>
+<span id="cb2-354"><a href="#cb2-354" aria-hidden="true" tabindex="-1"></a><span class="co">// Save the height map as a GeoTIFF to Google Drive (start it in the Tasks tab).</span></span>
+<span id="cb2-355"><a href="#cb2-355" aria-hidden="true" tabindex="-1"></a><span class="co">// scale: 10 m (Sentinel-2 resolution); crs &#39;EPSG:3577&#39; = GDA94 / Australian Albers (metres, valid for the whole NT).</span></span>
+<span id="cb2-356"><a href="#cb2-356" aria-hidden="true" tabindex="-1"></a><span class="co">// The task name ends in _example (teaching area) or _mytile (your tile).</span></span>
+<span id="cb2-357"><a href="#cb2-357" aria-hidden="true" tabindex="-1"></a><span class="co">Export.image.toDrive({image: heightMap.float(), description: &#39;Prac11_canopy_height_&#39; + (USE_MY_TILE ? &#39;mytile&#39; : &#39;example&#39;),</span></span>
+<span id="cb2-358"><a href="#cb2-358" aria-hidden="true" tabindex="-1"></a><span class="co">  folder: &#39;GEE_NT&#39;, region: AREA, scale: 10, crs: &#39;EPSG:3577&#39;, maxPixels: 1e11});</span></span>
+<span id="cb2-359"><a href="#cb2-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-360"><a href="#cb2-360" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-361"><a href="#cb2-361" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb2-362"><a href="#cb2-362" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-363"><a href="#cb2-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-364"><a href="#cb2-364" aria-hidden="true" tabindex="-1"></a><span class="co">// ---------- 6 GEDI canopy height by land cover class in AREA (AT4 Part 4) ----------</span></span>
+<span id="cb2-365"><a href="#cb2-365" aria-hidden="true" tabindex="-1"></a><span class="co">// Uses only real GEDI measurements (no model): the quality-filtered rh98 footprints (gediH, section 2) inside AREA,</span></span>
+<span id="cb2-366"><a href="#cb2-366" aria-hidden="true" tabindex="-1"></a><span class="co">// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the AT4 Part 4 table for your tile.</span></span>
+<span id="cb2-367"><a href="#cb2-367" aria-hidden="true" tabindex="-1"></a><span class="co">// WorldCover is a 2021 map, inside the GEDI period (2019–2023) used here.</span></span>
+<span id="cb2-368"><a href="#cb2-368" aria-hidden="true" tabindex="-1"></a><span class="co">var WC_NAMES = ee.Dictionary({&#39;10&#39;: &#39;Tree cover&#39;, &#39;20&#39;: &#39;Shrubland&#39;, &#39;30&#39;: &#39;Grassland&#39;, &#39;40&#39;: &#39;Cropland&#39;,</span></span>
+<span id="cb2-369"><a href="#cb2-369" aria-hidden="true" tabindex="-1"></a><span class="co">  &#39;50&#39;: &#39;Built-up&#39;, &#39;60&#39;: &#39;Bare / sparse vegetation&#39;, &#39;70&#39;: &#39;Snow and ice&#39;, &#39;80&#39;: &#39;Permanent water bodies&#39;,</span></span>
+<span id="cb2-370"><a href="#cb2-370" aria-hidden="true" tabindex="-1"></a><span class="co">  &#39;90&#39;: &#39;Herbaceous wetland&#39;, &#39;95&#39;: &#39;Mangroves&#39;, &#39;100&#39;: &#39;Moss and lichen&#39;});</span></span>
+<span id="cb2-371"><a href="#cb2-371" aria-hidden="true" tabindex="-1"></a><span class="co">var worldCover = ee.ImageCollection(&#39;ESA/WorldCover/v200&#39;).first().select(&#39;Map&#39;).rename(&#39;wc_class&#39;);</span></span>
+<span id="cb2-372"><a href="#cb2-372" aria-hidden="true" tabindex="-1"></a><span class="co">// Band 0 = rh98 (the values summarised), band 1 = WorldCover class (the groups). Only footprint pixels have a</span></span>
+<span id="cb2-373"><a href="#cb2-373" aria-hidden="true" tabindex="-1"></a><span class="co">// height, so only they are counted. scale: 25 m ≈ footprint size (the same as Part A).</span></span>
+<span id="cb2-374"><a href="#cb2-374" aria-hidden="true" tabindex="-1"></a><span class="co">var byClass = gediH.addBands(worldCover).reduceRegion({</span></span>
+<span id="cb2-375"><a href="#cb2-375" aria-hidden="true" tabindex="-1"></a><span class="co">  reducer: ee.Reducer.count().combine(ee.Reducer.mean(), null, true).combine(ee.Reducer.median(), null, true)</span></span>
+<span id="cb2-376"><a href="#cb2-376" aria-hidden="true" tabindex="-1"></a><span class="co">    .group({groupField: 1, groupName: &#39;wc_class&#39;}),</span></span>
+<span id="cb2-377"><a href="#cb2-377" aria-hidden="true" tabindex="-1"></a><span class="co">  geometry: AREA, scale: 25, maxPixels: 1e10, tileScale: 4});</span></span>
+<span id="cb2-378"><a href="#cb2-378" aria-hidden="true" tabindex="-1"></a><span class="co">var classTable = ee.FeatureCollection(ee.List(byClass.get(&#39;groups&#39;)).map(function(g) {</span></span>
+<span id="cb2-379"><a href="#cb2-379" aria-hidden="true" tabindex="-1"></a><span class="co">  g = ee.Dictionary(g);</span></span>
+<span id="cb2-380"><a href="#cb2-380" aria-hidden="true" tabindex="-1"></a><span class="co">  var code = ee.Number(g.get(&#39;wc_class&#39;)).int().format(&#39;%d&#39;);</span></span>
+<span id="cb2-381"><a href="#cb2-381" aria-hidden="true" tabindex="-1"></a><span class="co">  return ee.Feature(null, {wc_code: code, wc_class: WC_NAMES.get(code, &#39;unknown&#39;),</span></span>
+<span id="cb2-382"><a href="#cb2-382" aria-hidden="true" tabindex="-1"></a><span class="co">    n_footprints: g.get(&#39;count&#39;), mean_rh98_m: g.get(&#39;mean&#39;), median_rh98_m: g.get(&#39;median&#39;)});</span></span>
+<span id="cb2-383"><a href="#cb2-383" aria-hidden="true" tabindex="-1"></a><span class="co">}));</span></span>
+<span id="cb2-384"><a href="#cb2-384" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)&#39;);</span></span>
+<span id="cb2-385"><a href="#cb2-385" aria-hidden="true" tabindex="-1"></a><span class="co">print(ui.Chart.feature.byFeature(classTable, &#39;wc_class&#39;, [&#39;n_footprints&#39;, &#39;mean_rh98_m&#39;, &#39;median_rh98_m&#39;]).setChartType(&#39;Table&#39;));</span></span>
+<span id="cb2-386"><a href="#cb2-386" aria-hidden="true" tabindex="-1"></a><span class="co">// Self-check: the n_footprints column should add up to about this total (it can be slightly lower if a few</span></span>
+<span id="cb2-387"><a href="#cb2-387" aria-hidden="true" tabindex="-1"></a><span class="co">// footprints fall where WorldCover has no value, e.g. at sea).</span></span>
+<span id="cb2-388"><a href="#cb2-388" aria-hidden="true" tabindex="-1"></a><span class="co">print(&#39;6: Total quality-filtered GEDI footprints in AREA&#39;, gediH.reduceRegion({reducer: ee.Reducer.count(),</span></span>
+<span id="cb2-389"><a href="#cb2-389" aria-hidden="true" tabindex="-1"></a><span class="co">  geometry: AREA, scale: 25, maxPixels: 1e10, tileScale: 4}).get(&#39;height&#39;));</span></span>
+<span id="cb2-390"><a href="#cb2-390" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-391"><a href="#cb2-391" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-392"><a href="#cb2-392" aria-hidden="true" tabindex="-1"></a><span class="co">/* */</span></span>
+<span id="cb2-393"><a href="#cb2-393" aria-hidden="true" tabindex="-1"></a><span class="co">//--------------------------------------------------</span></span>
+<span id="cb2-394"><a href="#cb2-394" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-395"><a href="#cb2-395" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: How do lidar, SAR and optical sensors &quot;see&quot; vegetation differently (height vs structure/moisture vs greenness)?</span></span>
+<span id="cb2-396"><a href="#cb2-396" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: How does canopy height change along the rainfall gradient? Link to savanna structure and fire.</span></span>
+<span id="cb2-397"><a href="#cb2-397" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Which sensor combination predicts canopy height best? Why does L-band SAR help more than C-band in woodland?</span></span>
+<span id="cb2-398"><a href="#cb2-398" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Where does the model under- or over-predict (tall riparian forest, burnt areas)? Why does saturation occur?</span></span></code></pre></div>
+</details>
+
+<hr />
+<footer>ENV306 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env306">padiketeku/EnvMonMod</a>.</footer></div><script>
+document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=function(){var t=p.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'});};p.parentNode.insertBefore(b,p);});
+</script></body></html>

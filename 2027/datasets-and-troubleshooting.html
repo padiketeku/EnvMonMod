@@ -235,6 +235,18 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 </tbody>
 </table>
+<h2 id="earth-engine-compute-quota-free-projects">Earth Engine compute quota (free projects)</h2>
+<p>Since 27 April 2026, every non-commercial Earth Engine Cloud project has a <strong>monthly compute quota</strong>, measured in EECU-hours (Earth Engine compute units). The free Community tier is <strong>150 EECU-hours per month per project</strong>. The quota covers both interactive work (clicking <strong>Run</strong>) and exports, and it <strong>resets at the start of each calendar month</strong> (midnight US Pacific time). If you use it all, Earth Engine still works, in a <em>restricted mode</em>: your scripts and exports still run, but more slowly. Source: <a href="https://developers.google.com/earth-engine/guides/noncommercial_tiers">Earth Engine noncommercial tiers</a>.</p>
+<p>In the 2026 intensive many students reached the quota near the end, because two weeks of heavy work fell in one month. In the 2027 semester the work spreads over four months (July to October), so the quota resets three times during the unit. To make it last:</p>
+<ul>
+<li><strong>Run the teaching example once, then switch to your tile</strong> (<code>USE_MY_TILE = true</code>). A 20 km tile is far smaller than most teaching areas.</li>
+<li><strong>Do not click Run after every small edit.</strong> Make the changes you need, then run once.</li>
+<li><strong>Turn off map layers you are not looking at.</strong> Visible layers are computed for every new view as you pan or zoom.</li>
+<li><strong>Export large results instead of printing or charting them</strong>, and then load the exported asset (Prac 09 does this).</li>
+<li><strong>Optional sections cost compute too.</strong> Leave optional switches (for example <code>RUN_PCA</code> in Prac 01b) and muted sections off unless you need them.</li>
+<li>If your scripts become very slow, check whether you are in restricted mode before changing your code: the Code Editor shows a quota message, and your project's usage is in the Google Cloud console. Tell your tutor if it affects assessment work.</li>
+</ul>
+<p>Exploring beyond the pracs is encouraged; just plan heavy runs early in a month rather than in the days before a deadline.</p>
 <h2 id="core-texts">Core texts</h2>
 <ul>
 <li>Turner, M. G., &amp; Gardner, R. H. (2015). <em>Landscape ecology in theory and practice</em> (2nd ed.). Springer. <a href="https://doi.org/10.1007/978-1-4939-2794-4">https://doi.org/10.1007/978-1-4939-2794-4</a></li>
@@ -258,36 +270,40 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Unit overview, ULOs, the learning sequence, prac index, Code Editor setup</td>
 </tr>
 <tr class="even">
+<td><code>env306/</code>, <code>env506/</code></td>
+<td>The student versions: ENV306 (core only) and ENV506 (core plus everything extra for ENV506). Generated from the master pages below by <code>tools/levels/build_levels.py</code>; do not edit them directly</td>
+</tr>
+<tr class="odd">
 <td><code>schedule-2027.md</code></td>
 <td>The 2027 timetable (Semester 2, Weeks 1–12, 19 Jul – 15 Oct) and assessment dates</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>weeks/README.md</code>, <code>weeks/week01.md</code> – <code>week12.md</code></td>
 <td>The weekly guide: what to read, the lecture, the laboratory activities, what is due and a checklist for each week</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pracs/prac01-…md</code> – <code>prac13-…md</code></td>
 <td>One page per prac: concept notes, activities, challenge questions, assessment link, reading</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>scripts/prac00_…js</code> – <code>prac13_…js</code></td>
 <td>Code Editor scripts (the main environment), including the personal tile allocator (<code>prac00</code>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>alternatives/python/</code>, <code>alternatives/r/</code>, <code>alternatives/qgis/</code></td>
 <td>Optional Python (earthengine-api + geemap), R (rgee) and QGIS versions</td>
 </tr>
-<tr class="odd">
-<td><code>assessments/README.md</code></td>
-<td>AT1–AT4: separate ENV306 and ENV506 briefs; AI-resilient design</td>
-</tr>
 <tr class="even">
+<td><code>assessments/README.md</code></td>
+<td>AT1–AT4 for both units (master copy; each unit's version is in <code>env306/</code> or <code>env506/</code>); AI-resilient design</td>
+</tr>
+<tr class="odd">
 <td><code>reference/</code></td>
 <td>Reading list; article review notes; datasets and troubleshooting</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>tools/</code></td>
-<td>Staff tools: allocation and page sync, site and Ultra package builders, staff test checklist</td>
+<td>Staff tools: allocation and page sync, site and Ultra package builders, the ENV306/ENV506 builders (<code>tools/levels/</code>), staff test checklist</td>
 </tr>
 </tbody>
 </table>

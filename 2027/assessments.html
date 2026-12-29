@@ -119,6 +119,14 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>AT4 parameters:</strong> a clearing period (Part 2), a 10-year fire window (Part 3), and one setting for each elective (an assigned species, a pair of AlphaEarth years, a focal crocodile river system, and an urban site and year pair).</li>
 </ul>
 <p>Staff keep the master allocation sheet and check, before allocation, that each listed species has enough Atlas of Living Australia records.</p>
+<blockquote>
+<p><strong>Before you start any assessment: check your assigned values.</strong> In 2026 several students did part of an assignment before noticing they had not used their own assigned years or settings. Each time you start AT1, AT3 or AT4 work:</p>
+<ol type="1">
+<li>Copy your values from <code>prac00</code> into the first lines of your results log: tile ID, AT1 year pair, AT3 focus year, AT4 clearing period, fire window and elective setting.</li>
+<li>In every script you run, set <code>USE_MY_TILE = true</code> (where the script has it) and check the Console: <code>MY ALLOCATION</code> must show your student number and tile, and <code>Running on</code> must show your tile ID, not the teaching example.</li>
+<li>Check that the years each script prints are the ones in your results log.</li>
+</ol>
+</blockquote>
 <h2 id="safeguards-against-ai-generated-work">Safeguards against AI-generated work</h2>
 <p>No take-home task can be made completely "AI-proof". This design follows TEQSA's <em>Assessment reform for the age of artificial intelligence</em> (Lodge et al., 2023): assess process, personalise data, and secure key outcomes under supervision.</p>
 <table>
@@ -185,7 +193,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Viva gate (AT4):</strong> the check-ins are ungraded: they add no marks. If the student still cannot reproduce or explain their workflow after the second check-in, or the article does not match the checkpoint record, the AT4 mark is capped at 50 % of the awarded mark, with a possible integrity referral.</p>
 <p><strong>Justifying your methods (AT2–AT4):</strong> for each key method in your methods section, give one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: <em>I used [method] because [reason] (Author, year); its main limitation here is [limitation].</em> Each prac page has a <strong>Why these methods</strong> table (end of section 1) to start from, but read and cite the original source, not the table.</p>
 <p><strong>Restricted data:</strong> the crocodile survey data and floodplain shapefiles come from Learnline only. Students must not post them publicly, and should share their assets only with markers.</p>
-<p><strong>Grade bands:</strong> HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. Each criterion is marked against its descriptors and weighted as shown; for ENV506, the descriptors also cover the extra elements named in brackets.</p>
+<p><strong>Grade bands:</strong> HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %.</p>
 <h2 id="at1--critical-assessment-short-answers-10--from-pracs-0405-supervised">AT1 — Critical assessment: short answers (10 %), from Pracs 04–05, supervised</h2>
 <p><strong>Role and audience:</strong> the program manager has your transition matrix and calls you in for a briefing. Your answers form a briefing note: short, specific and honest about uncertainty.</p>
 <p><strong>Before (Prac 05, first part of the Week 6 lab):</strong> run <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac05a_transition_matrix.js"><code>prac05a_transition_matrix.js</code></a> for your tile and AT1 year pair, and export your transition matrix. By default the script builds its training points from WorldCover 2021 in the same way as Prac 04a (no assets needed); optionally it trains on your own Prac 04a polygons (<code>USE_MY_TRAINING = true</code>, checked by a tutor before the Week 6 lab). Either is acceptable; state which you used. (In your matrix: woodland = Tree cover, agriculture = Cropland, bare soil = Bare.)</p>
