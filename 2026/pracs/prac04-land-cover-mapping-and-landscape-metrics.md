@@ -62,6 +62,20 @@ Supervised classification assigns every pixel to a class, using training samples
 
 *Habitat loss* reduces PLAND. *Fragmentation per se* breaks habitat into more, smaller and more isolated patches: NP and ED rise while MPS, LPI and core area fall. Metrics depend on grain, extent, the classification and the neighbour rule. This is why landscape ecologists report the scale of analysis.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Training labels | Stratified sample of ESA WorldCover 2021 (or your own polygons) | Many labels per class at no field cost; your polygons let you check them | Field or photo-interpreted points only | Zanaga et al. (2022); Zhang & Roy (2017) |
+| Classifier | Random Forest (compared with CART and SVM) | Accurate, handles many correlated predictors, little tuning | SVM, CART, deep learning | Breiman (2001); Belgiu & Drăguţ (2016); Maxwell et al. (2018) |
+| Train/test split | 70/30 hold-out, split by polygon when you draw your own | Pixels in one polygon are near-identical; splitting them would inflate accuracy | Spatial block cross-validation | Roberts et al. (2017) |
+| Accuracy | Error matrix, overall, producer's and user's accuracy | Shows which classes are confused, not just one number | Kappa alone (not recommended) | Foody (2002); Olofsson et al. (2014); Pontius & Millones (2011) |
+| Landscape pattern | Patch counts, core area and Shannon diversity | Standard fragmentation and composition metrics, comparable with other studies | FRAGSTATS full metric set | Hesselbarth et al. (2019); Shannon (1948) |
+| Default land cover in 04b | Dynamic World (10 m, from 2015) | Annual maps for any year, so two years can be compared | Your own Prac 04a map | Brown et al. (2022) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Activity 4.1 – Classification (`prac04a`), Darwin–Litchfield and then your tile.**
@@ -186,13 +200,18 @@ Write your answers, and every number you report, in your results log. These ques
 - Belgiu, M., & Drăguţ, L. (2016). Random forest in remote sensing: A review of applications and future directions. *ISPRS Journal of Photogrammetry and Remote Sensing, 114*, 24–31. https://doi.org/10.1016/j.isprsjprs.2016.01.011
 - Maxwell, A. E., Warner, T. A., & Fang, F. (2018). Implementation of machine-learning classification in remote sensing: An applied review. *International Journal of Remote Sensing, 39*(9), 2784–2817. https://doi.org/10.1080/01431161.2018.1433343
 - Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment, 148*, 42–57. https://doi.org/10.1016/j.rse.2014.02.015
-- Pontius, R. G., & Millones, M. (2011). Death to Kappa. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
+- Pontius, R. G., & Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
 - Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. *Scientific Data, 9*, 251. https://doi.org/10.1038/s41597-022-01307-4
 - Zanaga, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*. Zenodo. https://doi.org/10.5281/zenodo.7254221
 - Hesselbarth, M. H. K., et al. (2019). landscapemetrics: An open-source R tool to calculate landscape metrics. *Ecography, 42*, 1648–1657. https://doi.org/10.1111/ecog.04617 (concepts and metric definitions)
 - Ma, J., Li, J., Wu, W., & Liu, J. (2023). Global forest fragmentation change from 2000 to 2020. *Nature Communications, 14*, 3752. https://doi.org/10.1038/s41467-023-39221-x (article review notes)
 - Foody, G. M. (2023). Remote sensing in landscape ecology. *Landscape Ecology, 38*(11), 2711–2716. https://doi.org/10.1007/s10980-023-01753-4 (article review notes)
 - Zou, Y., et al. (2025). Fragmentation increased in over half of global forests from 2000 to 2020. *Science*. https://doi.org/10.1126/science.adr6450 (read with Ma et al., 2023: same period, different metrics, opposite headline; listed in the Further reading of the article review notes)
+- Zhang, H. K., & Roy, D. P. (2017). Using the 500 m MODIS land cover product to derive a consistent continental scale 30 m Landsat land cover classification. *Remote Sensing of Environment, 197*, 15–34. https://doi.org/10.1016/j.rse.2017.05.024
+- Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
+- Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881
+- Foody, G. M. (2002). Status of land cover classification accuracy assessment. *Remote Sensing of Environment, 80*(1), 185–201. https://doi.org/10.1016/S0034-4257(01)00295-4
+- Shannon, C. E. (1948). A mathematical theory of communication. *Bell System Technical Journal, 27*(3), 379–423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
 
 ## Full scripts
 

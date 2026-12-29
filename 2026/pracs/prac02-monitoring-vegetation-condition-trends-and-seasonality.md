@@ -53,6 +53,20 @@ S counts increases minus decreases across all pairs of years, Z tests whether th
 - Rainfall variability can masquerade as trend. RESTREND (residual trend analysis) separates the climate-driven part of the signal from other drivers, and Prac 03 provides the rainfall data.
 - Annual fires cause short-lived NDVI drops, which affect means but rarely long-term trends.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Annual values | One dry-season (or annual) value per year before testing for trend | Removes the seasonal cycle, which would otherwise swamp a slow trend | Test the full time series with a seasonal model (Prac 02b) | Forkel et al. (2013) |
+| Trend size | Sen's slope (median of all pairwise slopes) | Robust to outliers and does not assume normal residuals | Ordinary least-squares slope | Sen (1968) |
+| Trend significance | Mann–Kendall test | Non-parametric: tests for a monotonic trend from ranks only | t-test on the OLS slope | Mann (1945); Kendall (1975) |
+| Many pixels tested (ENV506) | Benjamini–Hochberg false discovery rate | With millions of pixels, p < 0.05 alone gives many false 'trends' | Bonferroni (far stricter) | Benjamini & Hochberg (1995) |
+| Seasonality | Harmonic (sine and cosine) regression | Describes the seasonal cycle with a few interpretable terms: amplitude and timing | Phenology metrics from smoothed curves (e.g. TIMESAT) | Roerink et al. (2000); Zhu & Woodcock (2014) |
+| Rainfall-driven change (ENV506) | RESTREND: trend in NDVI residuals after regressing on rainfall | Separates change explained by rainfall from change due to other causes | Rain-use efficiency | Evans & Geerken (2004); Wessels et al. (2007) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 Keep a **results log** open while you work. Every "Record" step says what to copy into it.
@@ -122,6 +136,11 @@ Write your answers, and every number you report, in your results log. These ques
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B, 57*(1), 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x (ENV506 challenge A)
 - Evans, J., & Geerken, R. (2004). Discrimination between climate and human-induced dryland degradation. *Journal of Arid Environments, 57*(4), 535–554. https://doi.org/10.1016/S0140-1963(03)00121-6 (ENV506 challenge B, RESTREND)
 - Wessels, K. J., Prince, S. D., Malherbe, J., Small, J., Frost, P. E., & VanZyl, D. (2007). Can human-induced land degradation be distinguished from the effects of rainfall variability? A case study in South Africa. *Journal of Arid Environments, 68*(2), 271–297. https://doi.org/10.1016/j.jaridenv.2006.05.015 (ENV506 challenge B, RESTREND)
+- Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. *Journal of the American Statistical Association, 63*(324), 1379–1389. https://doi.org/10.1080/01621459.1968.10480934
+- Mann, H. B. (1945). Nonparametric tests against trend. *Econometrica, 13*(3), 245–259. https://doi.org/10.2307/1907187
+- Kendall, M. G. (1975). *Rank correlation methods* (4th ed.). Charles Griffin.
+- Roerink, G. J., Menenti, M., & Verhoef, W. (2000). Reconstructing cloudfree NDVI composites using Fourier analysis of time series. *International Journal of Remote Sensing, 21*(9), 1911–1917. https://doi.org/10.1080/014311600209814
+- Zhu, Z., & Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. *Remote Sensing of Environment, 144*, 152–171. https://doi.org/10.1016/j.rse.2014.01.011
 
 ## Full scripts
 

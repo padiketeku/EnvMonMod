@@ -59,6 +59,8 @@ No take-home task can be made completely "AI-proof". This design follows TEQSA's
 
 **Viva gate (AT4):** the check-ins are ungraded: they add no marks. If the student still cannot reproduce or explain their workflow after the second check-in, or the article does not match the checkpoint record, the AT4 mark is capped at 50 % of the awarded mark, with a possible integrity referral.
 
+**Justifying your methods (AT2–AT4):** for each key method in your methods section, give one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: *I used [method] because [reason] (Author, year); its main limitation here is [limitation].* Each prac page has a **Why these methods** table (end of section 1) to start from, but read and cite the original source, not the table.
+
 **Restricted data:** the crocodile survey data and floodplain shapefiles come from Learnline only. Students must not post them publicly, and should share their assets only with markers.
 
 **Grade bands:** HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. Each criterion is marked against its descriptors and weighted as shown; for ENV506, the descriptors also cover the extra elements named in brackets.

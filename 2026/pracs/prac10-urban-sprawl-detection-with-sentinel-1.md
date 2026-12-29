@@ -45,6 +45,19 @@ Use one orbit pass and dry-season composites to reduce both.
 
 **Years and sites in the script.** `YEAR_A` and `YEAR_B` are the first and last years: 2016 and 2024 in the class example, your `MY_URBAN_PAIR` with `USE_MY_TILE = true`. The study years `YEARS` are every second year from `YEAR_A`, plus `YEAR_B` and 2020 (the validation year: GHSL, the Global Human Settlement Layer, is published for 5-yearly epochs, and the script uses the 2020 epoch). The site rectangles are in `SITES` (section `1 Study area and years`); Katherine, Alice Springs and Nhulunbuy are drawn around **approximate** town centres.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Built-up detection | Sentinel-1 VV dry-season median above a threshold (−8 dB) plus a majority filter | Buildings give strong double-bounce returns; a median and majority filter suppress speckle | Optical indices (NDBI), which confuse bare soil | Ban et al. (2015) |
+| Change between years | Log-ratio of VV backscatter, one orbit | Ratios cancel multiplicative speckle and calibration effects | Image difference | Bazi et al. (2005) |
+| SAR preparation | Analysis-ready GRD, same orbit and season every year | Keeps geometry and moisture comparable | Mixed orbits | Mullissa et al. (2021) |
+| Validation | Agreement with GHSL built-up (2020) on its 100 m grid | Independent global reference; agreement is measured at the coarser grid | Photo-interpreted points | Schiavina et al. (2023); Pontius & Millones (2011) |
+| Growth form | Infill, edge-expansion and outlying growth | Standard landscape index of urban expansion type | Area growth only | Liu et al. (2010) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
@@ -100,6 +113,7 @@ Write your answers, and every number you report, in your results log. These ques
 - Bazi, Y., Bruzzone, L., & Melgani, F. (2005). An unsupervised approach based on the generalized Gaussian model to automatic change detection in multitemporal SAR images. *IEEE Transactions on Geoscience and Remote Sensing, 43*(4), 874–887. https://doi.org/10.1109/TGRS.2004.842441
 - Schiavina, M., et al. (2023). *GHSL Data Package 2023*. Publications Office of the European Union. https://doi.org/10.2760/098587
 - Mullissa, A., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. *Remote Sensing, 13*(10), 1954. https://doi.org/10.3390/rs13101954
+- Pontius, R. G., & Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
 
 ## Full scripts
 

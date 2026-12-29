@@ -40,6 +40,19 @@ The usual tools to separate them are *persistence rules* (the low NDVI must pers
 
 **Minimum mapping unit (MMU).** Patches below the MMU (here 1 ha) are dropped, which reduces noise but omits small clearing.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Historic loss | Hansen Global Forest Change v1.12 loss year | Consistent global annual tree-cover loss from 2001; the canopy threshold must be chosen | National mapping (e.g. SLATS) | Hansen et al. (2013) |
+| Recent clearing | Sentinel-2 dry-season NDVI drop + bare-soil rise + still low next year | Clearing removes canopy permanently; the persistence rule separates it from fire scars that recover | A single-date threshold (confuses fire and clearing) | Singh (1989); Tucker (1979) |
+| Where clearing can occur | Woody baseline from Dynamic World | Restricts detection to pixels that were woody before | Hansen tree cover 2000 | Brown et al. (2022) |
+| Minimum mapping unit | connectedPixelCount, patches ≥ 100 pixels (1 ha) | Removes isolated noisy pixels; the MMU changes the patch statistics, so state it | No MMU; morphological filters | Saura (2002) |
+| Reporting | Patch polygons with area and year; area per patch-size class | Evidence that can be checked against approvals and the 20 ha cut-off used in compliance studies | Pixel counts only | Thomas et al. (2024); Olofsson et al. (2014) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Part A – Historic loss (Hansen, 2001–2024; your tile: your clearing period only).**
@@ -127,6 +140,9 @@ Write your answers, and every number you report, in your results log. These ques
 - Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment, 148*, 42–57. https://doi.org/10.1016/j.rse.2014.02.015
 - Brown, C. F., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. *Scientific Data, 9*, 251. https://doi.org/10.1038/s41597-022-01307-4
 - Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor compliance and exemptions facilitate ongoing deforestation. *Conservation Biology*, e14354. https://doi.org/10.1111/cobi.14354 (article review notes)
+- Singh, A. (1989). Digital change detection techniques using remotely-sensed data. *International Journal of Remote Sensing, 10*(6), 989–1003. https://doi.org/10.1080/01431168908903939
+- Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. *Remote Sensing of Environment, 8*(2), 127–150. https://doi.org/10.1016/0034-4257(79)90013-0
+- Saura, S. (2002). Effects of minimum mapping unit on land cover data spatial configuration and composition. *International Journal of Remote Sensing, 23*(22), 4853–4880. https://doi.org/10.1080/01431160110114493
 
 ## Full scripts
 

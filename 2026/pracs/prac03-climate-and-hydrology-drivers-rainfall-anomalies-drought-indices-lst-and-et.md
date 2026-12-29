@@ -47,6 +47,20 @@ VCI (Vegetation Condition Index) and TCI (Temperature Condition Index) are compu
 - ET links the water and energy balances. The evaporative stress index is ESI = 1 − ET/PET, where PET (potential ET) is the evaporative demand of the air.
 - In the Daly River, dry-season flow is sustained by groundwater from limestone aquifers, which makes ET relevant to water allocation.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Rainfall data | CHIRPS daily rainfall (0.05°) | Satellite estimates blended with gauges; long record (1981–) needed for a 30-year baseline | Gauge interpolation (AGCD/SILO); ERA5 | Funk et al. (2015) |
+| Rainfall anomaly | Percent of mean and standardised anomaly (z) against 1991–2020 | A z-score makes wet and dry regions comparable, as standardised drought indices do | Deciles; true SPI with a gamma fit (ENV506) | McKee et al. (1993); Guttman (1999) |
+| Soil-moisture drought | Palmer Drought Severity Index from TerraClimate | Uses temperature as well as rainfall, so it reflects water demand | SPEI | Abatzoglou et al. (2018) |
+| Vegetation stress | VCI, TCI and VHI | Scale NDVI and temperature between each pixel's own historical extremes | NDVI anomaly (z) | Kogan (1995) |
+| Land surface temperature | MODIS MOD11A2 LST (8-day, 1 km) | Validated, consistent daily-overpass product | Landsat LST (30 m, sparser in time) | Wan (2008); Ermida et al. (2020) |
+| Evapotranspiration | MODIS MOD16A2GF ET and the ratio ET/PET (ESI) | Gap-filled ET with a long record; ESI shows water stress relative to demand | SSEBop, water-balance models | Mu et al. (2011); Anderson et al. (2011) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 Keep a **results log** open while you work. Every "Record" step says what to copy into it. In Session 4 (Tue) do steps 1–3 of Activities 3.1 and 3.2.
@@ -129,6 +143,9 @@ Write your answers, and every number you report, in your results log. These ques
 - Ermida, S. L., et al. (2020). Google Earth Engine open-source code for land surface temperature estimation from the Landsat series. *Remote Sensing, 12*(9), 1471. https://doi.org/10.3390/rs12091471
 - Mu, Q., Zhao, M., & Running, S. W. (2011). Improvements to a MODIS global terrestrial evapotranspiration algorithm. *Remote Sensing of Environment, 115*, 1781–1800. https://doi.org/10.1016/j.rse.2011.02.019
 - McKee, T. B., Doesken, N. J., & Kleist, J. (1993). The relationship of drought frequency and duration to time scales. *Proceedings of the 8th Conference on Applied Climatology*, 179–184. American Meteorological Society. (ENV506 gamma SPI)
+- Guttman, N. B. (1999). Accepting the standardized precipitation index: A calculation algorithm. *Journal of the American Water Resources Association, 35*(2), 311–322. https://doi.org/10.1111/j.1752-1688.1999.tb03592.x
+- Wan, Z. (2008). New refinements and validation of the MODIS land-surface temperature/emissivity products. *Remote Sensing of Environment, 112*(1), 59–74. https://doi.org/10.1016/j.rse.2006.06.026
+- Anderson, M. C., Hain, C., Wardlow, B., Pimstein, A., Mecikalski, J. R., & Kustas, W. P. (2011). Evaluation of drought indices based on thermal remote sensing of evapotranspiration over the continental United States. *Journal of Climate, 24*(8), 2025–2044. https://doi.org/10.1175/2010JCLI3812.1
 
 ## Full scripts
 

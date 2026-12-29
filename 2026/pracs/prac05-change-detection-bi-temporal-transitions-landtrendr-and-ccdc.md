@@ -35,6 +35,19 @@ Landscapes change abruptly (clearing, fire, flood) and gradually (woody thickeni
 - Annual fire lowers NBR every dry season. LandTrendr therefore uses a spike filter and a fixed dry-season window.
 - Wet/dry contrasts mean the two dates of a bi-temporal comparison must come from the same season.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| From–to change | Post-classification comparison and a transition matrix | Says which class became which, not just that something changed | Image differencing of one index | Singh (1989); Pontius et al. (2004) |
+| One model for both years | Random Forest trained on 2021 and applied to YEAR_A and YEAR_B | Same class definitions in both years; errors still compound, so report them | A separate model per year | Olofsson et al. (2014) |
+| Two-date change | dNBR (NBR before − after) | Simple, widely used measure of vegetation loss | dNDVI | Key & Benson (2006) |
+| Disturbance and regrowth history | LandTrendr temporal segmentation of annual NBR | Fits straight-line segments, so each drop (disturbance) and rise (recovery) gets a year, size and duration | CCDC; BFAST | Kennedy et al. (2010, 2018); White et al. (2017) |
+| Breaks in all observations | CCDC (harmonic models with breaks) | Uses every clear image, so it can date change within a year | LandTrendr (annual only) | Zhu & Woodcock (2014); Arévalo et al. (2020) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Activity 5.1 – Bi-temporal change and the transition matrix (`prac05a`, Session 1), needed for AT1.**
@@ -143,7 +156,11 @@ Write your answers, and every number you report, in your results log. These ques
 - Zhu, Z., & Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. *Remote Sensing of Environment, 144*, 152–171. https://doi.org/10.1016/j.rse.2014.01.011
 - Arévalo, P., Bullock, E. L., Woodcock, C. E., & Olofsson, P. (2020). A suite of tools for continuous land change monitoring in Google Earth Engine. *Frontiers in Climate, 2*, 576740. https://doi.org/10.3389/fclim.2020.576740
 - Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment, 148*, 42–57. https://doi.org/10.1016/j.rse.2014.02.015
-- Pontius, R. G., & Millones, M. (2011). Death to Kappa. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
+- Pontius, R. G., & Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
+- Singh, A. (1989). Digital change detection techniques using remotely-sensed data. *International Journal of Remote Sensing, 10*(6), 989–1003. https://doi.org/10.1080/01431168908903939
+- Pontius, R. G., Shusas, E., & McEachern, M. (2004). Detecting important categorical land changes while accounting for persistence. *Agriculture, Ecosystems & Environment, 101*(2–3), 251–268. https://doi.org/10.1016/j.agee.2003.09.008
+- Key, C. H., & Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., *FIREMON: Fire effects monitoring and inventory system* (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. https://research.fs.usda.gov/treesearch/24066
+- White, J. C., Wulder, M. A., Hermosilla, T., Coops, N. C., & Hobart, G. W. (2017). A nationwide annual characterization of 25 years of forest disturbance and recovery for Canada using Landsat time series. *Remote Sensing of Environment, 194*, 303–321. https://doi.org/10.1016/j.rse.2017.03.035
 
 ## Full scripts
 

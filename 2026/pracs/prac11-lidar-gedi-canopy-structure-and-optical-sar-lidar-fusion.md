@@ -50,6 +50,19 @@ This is the logic behind global canopy height products (Potapov et al., 2021; La
 
 **Landscape relevance.** Savanna structure varies along the NT rainfall gradient (Prac 03). It shapes fire behaviour (Prac 07), habitat such as hollow-bearing trees (Prac 12), and the carbon stocks used in savanna-burning accounting.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Canopy height samples | GEDI L2A rh98, quality-filtered | Lidar footprints measure height directly; rh98 approximates top-of-canopy height | Airborne lidar (sparse coverage) | Dubayah et al. (2020) |
+| Wall-to-wall height | Random Forest regression from optical, SAR and terrain predictors | The approach of global height maps; RF captures non-linear relations | Linear regression; deep learning | Potapov et al. (2021); Lang et al. (2023); Breiman (2001) |
+| Woody structure | ALOS PALSAR L-band HH/HV | Longer wavelength penetrates the canopy and responds to woody biomass | C-band only (Sentinel-1) | Shimada et al. (2014) |
+| Evaluation | Hold-out RMSE and R², residual map, comparison of predictor sets | Shows accuracy and where the model fails; RF cannot predict outside the training range | Spatial block cross-validation | Roberts et al. (2017) |
+| Summaries | Height by ESA WorldCover class | Links structure to mapped land cover | Your own classification | Zanaga et al. (2022) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Study area.** `USE_MY_TILE` (in the `RUN ON` section) chooses it: `false` = the teaching rectangle over the **Adelaide River (west) and Mary River (east) floodplains** and the woodland and riparian forest around them; `true` = your own 20 km Daly tile. Floodplains carry much low vegetation (grassland, sedgeland, wetland), so many GEDI footprints are short and the height model must separate "no trees" from "short trees" as well as predict tree height. Keep this in mind when you read the accuracy numbers and the residual map.
@@ -146,6 +159,9 @@ Write your answers, and every number you report, in your results log. These ques
 - Tolan, J., et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. *Remote Sensing of Environment, 300*, 113888. https://doi.org/10.1016/j.rse.2023.113888
 - Shimada, M., et al. (2014). New global forest/non-forest maps from ALOS PALSAR data (2007–2010). *Remote Sensing of Environment, 155*, 13–31. https://doi.org/10.1016/j.rse.2014.04.014
 - Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. *Biological Conservation, 247*, 108638. https://doi.org/10.1016/j.biocon.2020.108638 (article review notes)
+- Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
+- Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881
+- Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*. Zenodo. https://doi.org/10.5281/zenodo.7254221
 
 ## Full scripts
 

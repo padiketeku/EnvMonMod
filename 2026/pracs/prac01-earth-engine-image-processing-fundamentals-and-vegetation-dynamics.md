@@ -96,6 +96,20 @@ Cloud masking:
 
 NDVI saturates over dense canopy and is affected by the soil background. EVI reduces both effects. In Top End savanna, the grass layer greens up with the first monsoon rains (Dec–Jan), peaks in Feb–Mar and cures through the dry season (May–Oct). The eucalypt overstorey stays largely evergreen.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Data access and processing | Google Earth Engine: server-side processing of public archives | Runs whole Landsat/Sentinel archives without downloading them | Desktop GIS or Python on downloaded scenes | Gorelick et al. (2017) |
+| Cloud masking | Landsat: QA_PIXEL cloud and shadow bits; Sentinel-2: Cloud Score+ `cs_cdf` ≥ 0.6 | Per-pixel quality flags supplied with each product; Cloud Score+ gives a continuous clear-sky score so the threshold can be tuned | Sentinel-2 QA60 or SCL masks (often miss thin cloud and shadow) | Crawford et al. (2023); Pasquarella et al. (2023) |
+| Compositing | Per-pixel median of all clear images in a window | Robust to leftover cloud, shadow and single odd dates | Medoid or greenest-pixel composites | Flood (2013) |
+| Vegetation index | NDVI and EVI | NDVI is the long-standing greenness index; EVI saturates less in dense canopy and reduces soil and atmosphere effects | SAVI, NIRv | Tucker (1979); Huete et al. (2002) |
+| Band reduction | Principal component analysis (eigen-decomposition of the band covariance) | Packs correlated bands into a few uncorrelated components | Pick bands by hand; tasselled cap | Byrne et al. (1980); Richards (2022) |
+| Edge detection | Laplacian, Sobel and Canny edge detectors | Compares simple gradient filters with Canny, which adds smoothing and gives thin, connected edges | Digitising boundaries by hand | Canny (1986); Richards (2022) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
@@ -199,6 +213,11 @@ Write your answers, and every number you report, in your results log. These ques
 - Hutley, L. B., et al. (2011). A sub-continental scale living laboratory: Spatial patterns of savanna vegetation over a rainfall gradient in northern Australia. *Agricultural and Forest Meteorology, 151*, 1417–1428. https://doi.org/10.1016/j.agrformet.2011.03.002
 - Foody, G. M. (2023). Remote sensing in landscape ecology. *Landscape Ecology, 38*(11), 2711–2716. https://doi.org/10.1007/s10980-023-01753-4 (article review notes)
 - Skidmore, A. K., et al. (2021). Priority list of biodiversity metrics to observe from space. *Nature Ecology & Evolution, 5*, 896–906. https://doi.org/10.1038/s41559-021-01451-x (article review notes)
+- Crawford, C. J., Roy, D. P., Arab, S., et al. (2023). The 50-year Landsat collection 2 archive. *Science of Remote Sensing, 8*, 100103. https://doi.org/10.1016/j.srs.2023.100103
+- Flood, N. (2013). Seasonal composite Landsat TM/ETM+ images using the medoid (a multi-dimensional median). *Remote Sensing, 5*(12), 6481–6500. https://doi.org/10.3390/rs5126481
+- Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. *Remote Sensing of Environment, 8*(2), 127–150. https://doi.org/10.1016/0034-4257(79)90013-0
+- Byrne, G. F., Crapper, P. F., & Mayo, K. K. (1980). Monitoring land-cover change by principal component analysis of multitemporal Landsat data. *Remote Sensing of Environment, 10*(3), 175–184. https://doi.org/10.1016/0034-4257(80)90021-8
+- Canny, J. (1986). A computational approach to edge detection. *IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-8*(6), 679–698. https://doi.org/10.1109/TPAMI.1986.4767851
 
 ## Full scripts
 

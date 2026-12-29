@@ -73,6 +73,19 @@ Expect only partial agreement. Grass-layer surface fires give low dNBR in any se
 
 **Burned-area products.** MODIS MCD64A1 (500 m, monthly) records the day of burning, which supports frequency, seasonality and time-since-fire mapping. Northern Australia's operational product is NAFI fire scars ([firenorth.org.au](https://firenorth.org.au)).
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Burn severity | dNBR and RdNBR from Sentinel-2 | NBR responds to char and canopy loss; RdNBR corrects for low pre-fire cover | dNDVI; field CBI plots | Key & Benson (2006); Miller & Thode (2007); Edwards et al. (2013) |
+| Fire season | Early (before 1 Aug) vs late dry season | Late fires are more severe; the split is used in NT fire management and reporting | Monthly classes | Russell-Smith & Edwards (2006); Russell-Smith et al. (2013) |
+| Burned area | MODIS MCD64A1 (500 m) and ESA FireCCI51 (250 m) | Long consistent records; comparing two products shows their uncertainty | Landsat-derived fire scars (NAFI) | Giglio et al. (2018); Lizundia-Loiola et al. (2020) |
+| Product agreement | Cohen's kappa and percentage agreement | Measures agreement beyond chance between two maps | Quantity and allocation disagreement | Cohen (1960); Pontius & Millones (2011) |
+| Fire regime | Fire frequency, share of late fires, years since last fire | The regime attributes linked to biodiversity outcomes | Fire-return interval models | Evans & Russell-Smith (2020); Einoder et al. (2023) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Activity 7.1 – Burn severity (`prac07a`).**
@@ -166,12 +179,15 @@ Write your answers, and every number you report, in your results log. These ques
 - Edwards, A., et al. (2021). Transforming fire management in northern Australia through successful implementation of savanna burning emissions reductions projects. *Journal of Environmental Management, 290*, 112568. https://doi.org/10.1016/j.jenvman.2021.112568
 - Giglio, L., Boschetti, L., Roy, D. P., Humber, M. L., & Justice, C. O. (2018). The Collection 6 MODIS burned area mapping algorithm and product. *Remote Sensing of Environment, 217*, 72–85. https://doi.org/10.1016/j.rse.2018.08.005
 - Miller, J. D., & Thode, A. E. (2007). Quantifying burn severity in a heterogeneous landscape with a relative version of the delta Normalized Burn Ratio (dNBR). *Remote Sensing of Environment, 109*, 66–80. https://doi.org/10.1016/j.rse.2006.12.006
-- Key, C. H., & Benson, N. C. (2006). *Landscape assessment: Ground measure of severity and remote sensing of fire severity* (RMRS-GTR-164-CD). USDA Forest Service.
+- Key, C. H., & Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., *FIREMON: Fire effects monitoring and inventory system* (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. https://research.fs.usda.gov/treesearch/24066
 - Russell-Smith, J., & Edwards, A. C. (2006). Seasonality and fire severity in savanna landscapes of monsoonal northern Australia. *International Journal of Wildland Fire, 15*(4), 541–550. https://doi.org/10.1071/WF05111
 - Edwards, A. C., Maier, S. W., Hutley, L. B., Williams, R. J., & Russell-Smith, J. (2013). Spectral analysis of fire severity in north Australian tropical savannas. *Remote Sensing of Environment, 136*, 56–65. https://doi.org/10.1016/j.rse.2013.04.013
 - Edwards, A. C., Russell-Smith, J., & Maier, S. W. (2018). A comparison and validation of satellite-derived fire severity mapping techniques in fire prone north Australian savannas: Extreme fires and tree stem mortality. *Remote Sensing of Environment, 206*, 287–299. https://doi.org/10.1016/j.rse.2017.12.038
 - Evans, J., & Russell-Smith, J. (2020). Delivering effective savanna fire management for defined biodiversity conservation outcomes: An Arnhem Land case study. *International Journal of Wildland Fire, 29*(5), 386–400. https://doi.org/10.1071/WF18126 (article review notes)
 - Einoder, L. D., et al. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. *Journal of Applied Ecology*. https://doi.org/10.1111/1365-2664.14482 (article review notes)
+- Lizundia-Loiola, J., Otón, G., Ramo, R., & Chuvieco, E. (2020). A spatio-temporal active-fire clustering approach for global burned area mapping at 250 m from MODIS data. *Remote Sensing of Environment, 236*, 111493. https://doi.org/10.1016/j.rse.2019.111493
+- Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement, 20*(1), 37–46. https://doi.org/10.1177/001316446002000104
+- Pontius, R. G., & Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
 
 ## Full scripts
 

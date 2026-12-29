@@ -43,6 +43,19 @@
 - **Equilibrium:** the model assumes the species occupies all suitable habitat.
 - **Transferability:** predictions to new times or places are risky.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Model | Maxent (presence–background) | Designed for presence-only records such as ALA data | GLM/GAM with pseudo-absences | Phillips et al. (2006); Elith et al. (2011) |
+| Comparison model | Random Forest on presences and background | Strong performer in presence-only benchmarks | Boosted regression trees | Valavi et al. (2022) |
+| Sampling bias | Spatial thinning and a defined background region (or target-group background) | Clustered records near roads and towns otherwise dominate the model | No correction | Aiello-Lammens et al. (2015); Phillips et al. (2009) |
+| Evaluation | AUC on test data and on spatial blocks | Random splits overstate accuracy when records are clustered | Random k-fold only | Fielding & Bell (1997); Roberts et al. (2017) |
+| Platform | SDM in Earth Engine | Predictors and model in one place, for the whole NT | R (dismo, maxnet) | Crego et al. (2022) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Activity 12.1 – Get the records and fit the model.**
@@ -168,6 +181,9 @@ Write your answers, and every number you report, in your results log. These ques
 - Stobo-Wilson, A. M., et al. (2020). Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics. *Biological Conservation, 247*, 108638. https://doi.org/10.1016/j.biocon.2020.108638 (article review notes)
 - Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. *Remote Sensing of Environment, 239*, 111626. https://doi.org/10.1016/j.rse.2019.111626 (article review notes)
 - Einoder, L. D., et al. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. *Journal of Applied Ecology*. https://doi.org/10.1111/1365-2664.14482 (article review notes)
+- Aiello-Lammens, M. E., Boria, R. A., Radosavljevic, A., Vilela, B., & Anderson, R. P. (2015). spThin: An R package for spatial thinning of species occurrence records for use in ecological niche models. *Ecography, 38*(5), 541–545. https://doi.org/10.1111/ecog.01132
+- Phillips, S. J., Dudík, M., Elith, J., et al. (2009). Sample selection bias and presence-only distribution models: Implications for background and pseudo-absence data. *Ecological Applications, 19*(1), 181–197. https://doi.org/10.1890/07-2153.1
+- Fielding, A. H., & Bell, J. F. (1997). A review of methods for the assessment of prediction errors in conservation presence/absence models. *Environmental Conservation, 24*(1), 38–49. https://doi.org/10.1017/S0376892997000088
 
 ## Full scripts
 

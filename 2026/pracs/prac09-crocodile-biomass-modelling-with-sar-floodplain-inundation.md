@@ -58,6 +58,19 @@ Two floodplain metrics are computed for each river-year (for `metric_year` = sur
 - **JRC seasonal water** (Landsat-based, optical, 1984–2021): the area of seasonal water within each river's floodplain zone. Empty (null) for metric years after 2021.
 - **Sentinel-1 peak inundation** (SAR, from 2016): the darkest VH from January–April of the metric year against a September–October baseline of the year before, using the Part A method. Empty (null) before 2016 or when either period has no scenes.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Inundation | Sentinel-1 VH wet-season vs dry-season baseline change | Dark radar returns mark open water through cloud; a baseline removes permanently dark surfaces | Optical water indices (cloud-limited in the wet season) | Twele et al. (2016); UN-SPIDER (n.d.) |
+| Comparator | JRC Global Surface Water seasonal water | Independent long-term water record to check the radar results | None | Pekel et al. (2016) |
+| Response data | Spotlight survey biomass per river and year | Standardised NT survey method, so years and rivers are comparable | Counts not converted to biomass | Fukuda et al. (2011); Fukuda, Saalfeld, et al. (2013) |
+| Statistics | Linear regression (pooled and per river); river fixed effects or mixed models in R/Python | Pooling increases n; river terms stop differences between rivers posing as a flood effect | Correlation only | Bolker et al. (2009) |
+| SAR processing | Linear power for averaging, 3 × 3 boxcar, minimum patch size | Unbiased averages, less speckle, fewer one-pixel false floods | Speckle filters (Lee) | Flores-Anderson et al. (2019) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
@@ -162,6 +175,8 @@ Write your answers, and every number you report, in your results log. These ques
 - Fukuda, Y., & Cuff, N. (2013). Vegetation communities as nesting habitat for the saltwater crocodile in the Northern Territory of Australia. *Herpetological Conservation and Biology, 8*(3). https://www.herpconbio.org/Volume\_8/Issue\_3/Fukuda\_Cuff\_2013.pdf
 - Fukuda, Y., Saalfeld, K., et al. (2013). Standardised method of spotlight surveys for crocodiles in the tidal rivers of the Northern Territory, Australia. *Northern Territory Naturalist, 24*, 14–32. https://ntfieldnaturalists.org.au/site/assets/files/1331/ntn24\_14-32\_fukuda\_et\_al\_crocodile\_survey\_methods.pdf
 - Crabbe, R. (2024). *Habitat mapping and crocodile biomass, Northern Territory, Australia* \[Data set\]. Zenodo. https://doi.org/10.5281/zenodo.13910706
+- Twele, A., Cao, W., Plank, S., & Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. *International Journal of Remote Sensing, 37*(13), 2990–3004. https://doi.org/10.1080/01431161.2016.1192304
+- Bolker, B. M., Brooks, M. E., Clark, C. J., et al. (2009). Generalized linear mixed models: A practical guide for ecology and evolution. *Trends in Ecology & Evolution, 24*(3), 127–135. https://doi.org/10.1016/j.tree.2008.10.008
 
 ## Full scripts
 

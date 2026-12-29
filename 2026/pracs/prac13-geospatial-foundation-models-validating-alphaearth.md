@@ -39,6 +39,19 @@ Typical uses are clustering, few-shot classification, similarity search, change 
 
 **Why validate?** A land manager needs evidence for *their* landscape. NT savannas, floodplains and fire dynamics may be under-represented in training data. Embeddings are also opaque, which raises questions of transparency, reproducibility and accountability when they inform regulatory decisions. Validation means testing against independent references, comparing with a conventional baseline, and checking for failure modes.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Representation | AlphaEarth annual embeddings (64 dimensions, 10 m) | One learned summary of many sensors per pixel and year | Raw Sentinel-2 bands and indices | Brown et al. (2025) |
+| Unsupervised structure | k-means clustering | Shows what the embedding separates without any labels | Other clusterers (e.g. cascade k-means) | Lloyd (1982) |
+| Few labels | k-nearest-neighbour classifier on embeddings vs Random Forest on Sentinel-2 | Tests the claim that embeddings work with very few labels, against a standard baseline | Many-label supervised classification | Cover & Hart (1967); Breiman (2001) |
+| Similarity and change | Dot product of unit-length embeddings (cosine similarity) | Similar places point the same way; a low value between years flags change | Spectral distance | Brown et al. (2025) |
+| Validation | Accuracy against WorldCover, Dynamic World and your own points | An embedding map is only useful if checked against independent references | Visual inspection only | Olofsson et al. (2014); Zanaga et al. (2022); Brown et al. (2022) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Settings.** In the `RUN ON` section, `USE_MY_TILE = false` runs the teaching example (a rectangle over Darwin–Palmerston–Howard Springs) with `TEACH_YEAR_A = 2018` and `TEACH_YEAR_B = 2024`; `true` runs on your 20 km Daly tile with your AlphaEarth years (`MY_ALPHA_PAIR`). `YEAR_A` is the earlier year and `YEAR_B` the later one; the embeddings, the Sentinel-2 baseline (section 4, `YEAR_B`, which must be 2019–2024; all AlphaEarth year pairs satisfy this) and the change map follow these years.
@@ -120,6 +133,12 @@ Write your answers, and every number you report, in your results log. These ques
 - Jakubik, J., et al. (2023). Foundation models for generalist geospatial artificial intelligence. *arXiv:2310.18660*. https://arxiv.org/abs/2310.18660
 - Bommasani, R., et al. (2021). On the opportunities and risks of foundation models. *arXiv:2108.07258*. https://arxiv.org/abs/2108.07258
 - Randin, C. F., et al. (2020). Monitoring biodiversity in the Anthropocene using remote sensing in species distribution models. *Remote Sensing of Environment, 239*, 111626. https://doi.org/10.1016/j.rse.2019.111626 (article review notes)
+- Lloyd, S. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory, 28*(2), 129–137. https://doi.org/10.1109/TIT.1982.1056489
+- Cover, T., & Hart, P. (1967). Nearest neighbor pattern classification. *IEEE Transactions on Information Theory, 13*(1), 21–27. https://doi.org/10.1109/TIT.1967.1053964
+- Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. https://doi.org/10.1023/A:1010933404324
+- Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., & Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment, 148*, 42–57. https://doi.org/10.1016/j.rse.2014.02.015
+- Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*. Zenodo. https://doi.org/10.5281/zenodo.7254221
+- Brown, C. F., Brumby, S. P., Guzder-Williams, B., et al. (2022). Dynamic World, near real-time global 10 m land use land cover mapping. *Scientific Data, 9*, 251. https://doi.org/10.1038/s41597-022-01307-4
 
 ## Full scripts
 
