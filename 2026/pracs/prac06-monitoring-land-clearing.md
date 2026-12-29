@@ -117,7 +117,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 Part 2:** map clearing and regrowth in your Daly tile over your clearing period (from `prac00`).
+- **AT4 Part 2:** map clearing in your Daly tile over your clearing period (from `prac00`) with this prac; regrowth over the same period comes from Prac 05 (Activity 5.2 steps 4 and 7–8).
 
 ## 5. Reading
 

@@ -73,7 +73,7 @@ Either choice is acceptable for AT1. Say in AT1 which one you used, because it c
 
 **Activity 5.2 – Multi-temporal change (`prac05b`, Session 3).**
 
-The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle with years 2017 and 2024; true = your tile with your AT1 years). Optional settings: `MY_PROBE` (the point charted; default is the centre of your tile) and `CCDC_ASSET` (reuse a saved CCDC result, step 7).
+The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle with years 2017 and 2024 and change period 2019–2023; true = your tile with your AT1 years and your AT4 clearing period as the change period). Optional settings: `MY_PROBE` (the point charted; default is the centre of your tile) and `CCDC_ASSET` (reuse a saved CCDC result, step 8).
 
 *In class (teaching example):*
 
@@ -82,17 +82,19 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle 
 2. Bi-temporal change (script section **4 Warm-up: bi-temporal change (dNBR, two dates only)**): turn on `Bi-temporal dNBR 2017−2024`. Red = NBR went down (loss), green = NBR went up. Record what two dates cannot tell you.
 3. LandTrendr (section **5 LandTrendr**): look at `LandTrendr: year of greatest disturbance` and turn on `LandTrendr: magnitude`. Open the chart **LandTrendr NBR at probe (raw vs fitted)** in the Console; the pixel charted is the `Probe point (chart in Console)` layer. Record the year and size of the largest drop at the probe.
    **Check:** the fitted line in the chart changes direction only at a few years (at most `maxSegments` = 6 segments).
-4. CCDC (section **6 CCDC**): **zoom in** to a small part of the study area first (CCDC is computed for every pixel on screen), then turn on `CCDC: most recent break (year)` and `CCDC: number of breaks`. Use the **Inspector** tab to click pixels and read their values.
-5. Compare (section **7 Compare LandTrendr and CCDC**): turn on `Both detect change after 2005` and note where the two algorithms agree and disagree.
+4. Regrowth (section **5b LandTrendr regrowth (recovery) in the change period**): a falling fitted line is disturbance; a rising one (NBR up by more than `REC_T` = 0.10) is counted as regrowth. Turn on `LandTrendr: regrowth onset year (change period)` and `LandTrendr: regrowth magnitude (NBR rise)`. In the Console read `Change period (disturbance and regrowth tables)`, the table **LandTrendr disturbance and regrowth by year (ha), change period**, `Regrowth total in the change period (ha)` and `Disturbance total in the change period (ha)`, and record them. At the probe chart, find one rise and say whether it looks like regrowth after clearing or a fire scar fading (a rise within one or two years after a short drop).
+   **Check:** the table has one row per year of the change period; each total equals the sum of its column; neither total is larger than `Study area (ha)`. A pixel can appear in both columns (disturbed, then regrowing).
+5. CCDC (section **6 CCDC**): **zoom in** to a small part of the study area first (CCDC is computed for every pixel on screen), then turn on `CCDC: most recent break (year)` and `CCDC: number of breaks`. Use the **Inspector** tab to click pixels and read their values.
+6. Compare (section **7 Compare LandTrendr and CCDC**): turn on `Both detect change after 2005` and note where the two algorithms agree and disagree.
 
 *Your tile (assessment work: can be finished after class):*
 
-6. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–5 for your tile.
-   **Check:** `Running on` shows your tile ID and `Bi-temporal years: YEAR_A, YEAR_B` shows the same two years as `AT1 years: YEAR_A, YEAR_B` in `prac05a`. Compare `Bi-temporal dNBR <YEAR_A>−<YEAR_B>` with `Tree cover → Cropland` and `Any change` from Activity 5.1. Optionally set `MY_PROBE` to a `[lon, lat]` inside your tile (read it with the Inspector) to chart a pixel you are interested in.
-7. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (4-band GeoTIFF to Drive: yod, mag, last_break, n_breaks) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
+7. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–6 for your tile.
+   **Check:** `Running on` shows your tile ID, `Bi-temporal years: YEAR_A, YEAR_B` shows the same two years as `AT1 years: YEAR_A, YEAR_B` in `prac05a`, and `Change period (disturbance and regrowth tables)` shows your clearing period from `prac00`. Compare `Bi-temporal dNBR <YEAR_A>−<YEAR_B>` with `Tree cover → Cropland` and `Any change` from Activity 5.1. Optionally set `MY_PROBE` to a `[lon, lat]` inside your tile (read it with the Inspector) to chart a pixel you are interested in.
+8. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (6-band GeoTIFF to Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks), `Prac05b_disturbance_regrowth_mytile` (the step 4 table as a CSV, for AT4 Parts 2 and 3) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
    **Check:** with `CCDC_ASSET` set, the Tasks tab no longer offers `Prac05b_CCDC_asset_…`, and the CCDC layers draw from the saved asset.
 
-> **Reading link (notes 2.3 and 2.4, Edwards et al. 2018 and Thomas et al. 2024).** dNBR (step 2 of Activity 5.2) and LandTrendr respond to any disturbance, fire as well as clearing. Thomas et al. needed clearing only, so permanent clearing must be separated from fire scars that recover within a year or two. Use the recovery after each break in LandTrendr and CCDC (steps 3–4) to make that distinction in your tile.
+> **Reading link (notes 2.3 and 2.4, Edwards et al. 2018 and Thomas et al. 2024).** dNBR (step 2 of Activity 5.2) and LandTrendr respond to any disturbance, fire as well as clearing. Thomas et al. needed clearing only, so permanent clearing must be separated from fire scars that recover within a year or two. Use the recovery after each break in LandTrendr and CCDC (steps 3–5) to make that distinction in your tile.
 
 **Key code** (excerpts copied from [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js); run the full script for the complete workflow):
 
@@ -111,7 +113,7 @@ Map.addLayer(t2c, {palette: 'red'}, 'Tree cover → Cropland');
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT1 and AT4 Part 2.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT1 and AT4 Parts 2 and 3.
 
 **Core**
 
@@ -119,6 +121,7 @@ Write your answers, and every number you report, in your results log. These ques
 2. If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix?
 3. Why is NBR inverted for LandTrendr? How do the spike filter and dry-season window reduce false fire "disturbances"?
 4. Do LandTrendr and CCDC agree on when clearing happened? Why might they differ?
+5. In your regrowth table (Activity 5.2 step 4), which rises are likely to be woody regrowth and which are fire scars fading or a wet year? What evidence would separate them?
 
 **Extension (ENV506)**
 
@@ -131,7 +134,7 @@ Write your answers, and every number you report, in your results log. These ques
 - **AT1 (supervised, Thu 5 Nov, 3:30–4:30 pm):** answer unseen questions about **your own** transition matrix from Activity 5.1.
     - **ENV306:** 400–500 words.
     - **ENV506:** 500–700 words, including quantified error impact.
-- **AT4 Part 2:** LandTrendr or CCDC dates the disturbance history of your tile (Activity 5.2 steps 6–7, `USE_MY_TILE = true`).
+- **AT4 Part 2:** LandTrendr or CCDC dates the disturbance history of your tile, and LandTrendr measures regrowth per year of your clearing period (Activity 5.2 steps 7–8, `USE_MY_TILE = true`). The same table gives the year-to-year regrowth tested against climate in AT4 Part 3.
 
 ## 5. Reading
 
@@ -461,7 +464,7 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
 </details>
 
 <details>
-<summary><strong>prac05b_landtrendr_ccdc.js</strong> (282 lines)</summary>
+<summary><strong>prac05b_landtrendr_ccdc.js</strong> (342 lines)</summary>
 
 ```javascript
 /**** Prac 05b — Change detection: LandTrendr and CCDC (Douglas–Daly, NT, or your Daly tile)
@@ -469,18 +472,20 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
  * CCDC: all clear observations → harmonic models + breaks (Zhu & Woodcock 2014).
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks when, how much and how often the landscape changed between 1988 and 2024, in a Douglas–Daly teaching
- *   rectangle or (USE_MY_TILE = true) in your own 20 km tile with your AT1 years.
+ *   Asks when, how much and how often the landscape changed between 1988 and 2025, and how much regrew, in a
+ *   Douglas–Daly teaching rectangle or (USE_MY_TILE = true) in your own 20 km tile with your AT1 years and your
+ *   AT4 clearing period.
  *   It builds a cleaned Landsat 5/7/8/9 time series, maps a two-date dNBR (YEAR_A → YEAR_B), then runs two
  *   time-series change algorithms:
- *   LandTrendr (fits straight-line segments to one dry-season NBR value per year) and
+ *   LandTrendr (fits straight-line segments to one dry-season NBR value per year; falling segments = disturbance,
+ *   rising segments = regrowth) and
  *   CCDC (fits seasonal harmonic curves to every clear image and flags "breaks").
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
  *   (2) Settings (RUN ON block): USE_MY_TILE (false = teaching example, true = your tile and AT1 years);
  *       optional MY_PROBE (the point charted) and CCDC_ASSET (reuse a saved CCDC result).
- *       Optional EDIT lines: START/END years (section 3) and MAG_T (section 5).
+ *       Optional EDIT lines: MAG_T (section 5) and REC_T (section 5b).
  *   (3) Click Run. LandTrendr and CCDC are heavy — tiles can take a minute or more to draw. Zoom in before
  *       turning on the CCDC layers.
  *   (4) Read the Console (right panel) for the probe chart, turn layers on/off in the Map's Layers list,
@@ -488,9 +493,10 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
  *
  * WHAT YOU WILL SEE:
  *   - Map: study area outline and probe point, bi-temporal dNBR (YEAR_A to YEAR_B), LandTrendr year and magnitude
- *     of greatest disturbance, CCDC most recent break year and number of breaks, and where both algorithms agree
- *     after 2005.
- *   - Console: the area and years used, the study-area size, and a chart of raw vs LandTrendr-fitted NBR at the probe.
+ *     of greatest disturbance, LandTrendr regrowth onset year and magnitude in the change period, CCDC most recent
+ *     break year and number of breaks, and where both algorithms agree after 2005.
+ *   - Console: the area and years used, the study-area size, a chart of raw vs LandTrendr-fitted NBR at the probe,
+ *     and a table of disturbance and regrowth (ha) per year of the change period, with totals.
  *
  * DATA:
  *   - Landsat 5 TM Collection 2 Level 2 surface reflectance, LANDSAT/LT05/C02/T1_L2, 30 m, 1984–2011.
@@ -499,7 +505,7 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
  *   - Landsat 9 OLI-2 C2 L2, LANDSAT/LC09/C02/T1_L2, 30 m, 2021–present.
  *
  * LINKS: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md (course repository).
- *   Feeds Prac 05 and AT4 Part 2 (run with USE_MY_TILE = true).
+ *   Feeds Prac 05 and AT4 Parts 2 and 3 (run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - map() a function over an ImageCollection to mask clouds, rescale and rename bands for every image.
@@ -571,6 +577,11 @@ var YEAR_A = USE_MY_TILE ? MY_AT1_YEAR_A : 2017;   // "before"
 var YEAR_B = USE_MY_TILE ? MY_AT1_YEAR_B : 2024;   // "after"
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Douglas–Daly box');
 print('Bi-temporal years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
+// Change period for the disturbance and regrowth tables (section 5b): teaching example 2019–2023;
+// your tile = your AT4 Part 2 clearing period (MY_CLEARING_START to MY_CLEARING_START + 4) from MY ALLOCATION.
+var PERIOD_FIRST = USE_MY_TILE ? MY_CLEARING_START : 2019;
+var PERIOD_LAST = PERIOD_FIRST + 4;
+print('Change period (disturbance and regrowth tables)', PERIOD_FIRST + '–' + PERIOD_LAST);
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';   // added to export names
 // Optional: once you have exported the CCDC result as an asset (section 8), paste its full ID here
 // (Assets tab → click the asset → copy its ID) and CCDC is loaded instead of recomputed. '' = compute it.
@@ -613,7 +624,7 @@ var col = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2').map(prepL57)
 // ---------- 3 Annual dry-season NBR composites ----------
 // LandTrendr needs ONE value per pixel per year. We build a dry-season (May–Sep) median NBR composite for each year.
 // NBR (Normalised Burn Ratio) = (NIR − SWIR2) / (NIR + SWIR2); unitless, −1 to 1; high = green, dense vegetation.
-var START = 1988, END = 2024;   // EDIT: first and last year of the time series
+var START = 1988, END = 2025;   // first and last year of the time series (END 2025 so regrowth that starts in 2024 can be fitted)
 var annual = ee.ImageCollection.fromImages(ee.List.sequence(START, END).map(function(y) {
   // Images from year y AND months May–Sep (NT dry season: fewer clouds, more stable vegetation signal).
   var c = col.filter(ee.Filter.calendarRange(y, y, 'year')).filter(ee.Filter.calendarRange(5, 9, 'month'));
@@ -674,9 +685,55 @@ var MAG_T = 0.15;   // NBR units
 // MAG_T is a starting value — test others. Smaller picks up more subtle change (and more noise, e.g. fire).
 var dist = gd.updateMask(gd.select('mag').gt(MAG_T));   // keep only pixels whose biggest drop exceeds MAG_T
 var yod = dist.select('yod').add(1).clip(AREA);   // year of detection = first year after the start vertex
-// Rainbow palette: purple = early (1990), red = recent (2024).
-Map.addLayer(yod, {min: 1990, max: 2024, palette: ['#9400D3', '#4B0082', '#0000FF', '#00FF00', '#FFFF00', '#FF7F00', '#FF0000']}, 'LandTrendr: year of greatest disturbance');
+// Rainbow palette: purple = early (1990), red = recent (2025).
+Map.addLayer(yod, {min: 1990, max: 2025, palette: ['#9400D3', '#4B0082', '#0000FF', '#00FF00', '#FFFF00', '#FF7F00', '#FF0000']}, 'LandTrendr: year of greatest disturbance');
 Map.addLayer(dist.select('mag').clip(AREA), {min: MAG_T, max: 0.6, palette: ['#fee5d9', '#a50f15']}, 'LandTrendr: magnitude', false);
+
+// ---------- 5b LandTrendr regrowth (recovery) in the change period ----------
+// A RECOVERY segment is one where NBR rises (in the inverted NBR used for fitting, mag is NEGATIVE).
+// For each pixel we keep the largest recovery segment whose first year (onset = start vertex + 1, as for yod)
+// falls inside the change period, then map its onset year and size.
+var REC_T = 0.10;   // NBR units: minimum rise to count as regrowth. A starting value — test others.
+var segStart = segInfo.arraySlice(0, 0, 1), segMag = segInfo.arraySlice(0, 2, 3);
+// 1 for segments that rise by more than REC_T AND start inside the period, 0 otherwise (one value per segment).
+// (multiply = logical AND for 0/1 arrays: it works element by element on array images.)
+var isRec = segMag.lt(-REC_T).multiply(segStart.add(1).gte(PERIOD_FIRST)).multiply(segStart.add(1).lte(PERIOD_LAST));
+// Sort key: qualifying segments keep their (negative) mag, others get +99, so the largest qualifying rise sorts first.
+var recKey = segMag.multiply(isRec).add(isRec.multiply(-1).add(1).multiply(99));
+var gr = segInfo.arraySort(recKey).arraySlice(1, 0, 1).arrayProject([0]).arrayFlatten([['rstart', 'rend', 'rmag', 'rdur']]);
+// Keep only pixels whose selected segment really qualifies (a pixel with no qualifying segment gets the +99 one).
+var grOk = gr.select('rmag').lt(-REC_T).and(gr.select('rstart').add(1).gte(PERIOD_FIRST))
+  .and(gr.select('rstart').add(1).lte(PERIOD_LAST));
+var regrowth = gr.updateMask(grOk);
+var regrowthOnset = regrowth.select('rstart').add(1).rename('regrowth_onset').clip(AREA);   // first year of the rise
+var regrowthMag = regrowth.select('rmag').multiply(-1).rename('regrowth_mag').clip(AREA);   // NBR rise (positive)
+Map.addLayer(regrowthOnset, {min: PERIOD_FIRST, max: PERIOD_LAST, palette: ['#c7e9c0', '#41ab5d', '#00441b']},
+  'LandTrendr: regrowth onset year (change period)', false);
+Map.addLayer(regrowthMag, {min: REC_T, max: 0.4, palette: ['#e5f5e0', '#006d2c']}, 'LandTrendr: regrowth magnitude (NBR rise)', false);
+// Disturbance with its year of detection inside the same period, for the side-by-side table.
+var distInPeriod = yod.updateMask(yod.gte(PERIOD_FIRST).and(yod.lte(PERIOD_LAST)));
+// Area (ha) per year: grouped reducer, then one row per year of the period (0 where nothing was found).
+function haByYear(yearImg) {
+  var g = ee.Image.pixelArea().divide(1e4).updateMask(yearImg.mask()).addBands(yearImg.toInt()).reduceRegion({
+    reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'year'}), geometry: AREA, scale: 30,
+    maxPixels: 1e10, tileScale: 4});
+  return ee.FeatureCollection(ee.List(g.get('groups')).map(function(d) { return ee.Feature(null, d); }));
+}
+var recByYear = haByYear(regrowthOnset), distByYear = haByYear(distInPeriod);
+var periodYears = [];
+for (var py = PERIOD_FIRST; py <= PERIOD_LAST; py++) periodYears.push(py);   // plain JavaScript list of years
+var changeTable = ee.FeatureCollection(periodYears.map(function(y) {
+  return ee.Feature(null, {year: y,
+    disturbance_ha: ee.Number(distByYear.filter(ee.Filter.eq('year', y)).aggregate_sum('sum')).round(),
+    regrowth_ha: ee.Number(recByYear.filter(ee.Filter.eq('year', y)).aggregate_sum('sum')).round()});
+}));
+print(ui.Chart.feature.byFeature(changeTable, 'year', ['disturbance_ha', 'regrowth_ha']).setChartType('Table')
+  .setOptions({title: 'LandTrendr disturbance and regrowth by year (ha), change period'}));
+print('Regrowth total in the change period (ha)', changeTable.aggregate_sum('regrowth_ha'));
+print('Disturbance total in the change period (ha)', changeTable.aggregate_sum('disturbance_ha'));
+// Limits: NBR also rises after a fire scar fades and in a wet year, so "regrowth" here means a multi-year NBR rise,
+// not proof of woody regrowth; check suspect areas against the probe chart and the Satellite basemap.
+// A pixel counts in BOTH columns if it was disturbed and then regrew in the same period.
 
 // Raw vs fitted at the probe
 // reduceRegion with Reducer.first() at 30 m (Landsat pixel size) pulls the array for one pixel to the client.
@@ -725,13 +782,18 @@ Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outli
 Map.addLayer(probe, {color: 'blue'}, 'Probe point (chart in Console)');
 
 // ---------- 8 Export ----------
-// (a) A 4-band GeoTIFF to Google Drive: yod, mag, last_break, n_breaks. Start it in the Tasks tab.
+// (a) A 6-band GeoTIFF to Google Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks.
+// Start it in the Tasks tab. The table of disturbance and regrowth by year is exported as a CSV (b).
 // toFloat() makes all bands the same data type (required for one multi-band file).
 // scale 30 = Landsat pixel size (m); crs EPSG:3577 = Australian Albers (metres, equal-area, valid for the whole NT);
 // maxPixels raises the default pixel limit so the export does not fail.
-Export.image.toDrive({image: yod.addBands(dist.select('mag')).addBands(lastBreak).addBands(nBreaks).toFloat(),
+Export.image.toDrive({image: yod.addBands(dist.select('mag')).addBands(regrowthOnset).addBands(regrowthMag)
+    .addBands(lastBreak).addBands(nBreaks).toFloat(),
   description: 'Prac05b_LT_CCDC_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
-// (b) The full CCDC result as an Earth Engine asset, because recomputing CCDC is slow. Start it in the Tasks tab,
+// (b) The disturbance and regrowth table (section 5b) as a CSV, for AT4 Parts 2 and 3.
+Export.table.toDrive({collection: changeTable, description: 'Prac05b_disturbance_regrowth_' + RUN_TAG, folder: 'GEE_NT',
+  selectors: ['year', 'disturbance_ha', 'regrowth_ha']});
+// (c) The full CCDC result as an Earth Engine asset, because recomputing CCDC is slow. Start it in the Tasks tab,
 // wait for it to finish, then paste the asset's ID into CCDC_ASSET (RUN ON block) to reuse it.
 // pyramidingPolicy 'sample' keeps the stored break dates unchanged when the asset is viewed zoomed out.
 if (!CCDC_ASSET) {
@@ -741,6 +803,7 @@ if (!CCDC_ASSET) {
 }
 
 // Q: Which years show the most clearing according to LandTrendr? Do they match the Hansen loss years (Prac 06)?
+// Q: Where does regrowth (section 5b) follow disturbance? Is it woody regrowth, pasture, or a fire scar fading?
 // Q: Why do we invert NBR for LandTrendr?
 // Q: Annual fires lower NBR every dry season. How do spikeThreshold and the May–Sep window limit false "disturbance"?
 // EXT: Run a sensitivity analysis on maxSegments (4, 6, 8) and MAG_T (0.1, 0.15, 0.25) and report the area detected.

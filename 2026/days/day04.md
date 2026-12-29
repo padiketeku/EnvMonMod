@@ -22,7 +22,7 @@
 | 10:30–11:00 | Tea break | |
 | 11:00–12:30 | Guest talk (TBC) |  |
 | 12:30–1:30 | Lunch | |
-| 1:30–3:00 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): LandTrendr and CCDC | Activity 5.2, including the reading link on separating clearing from fire. |
+| 1:30–3:00 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): LandTrendr and CCDC | Activity 5.2 (including step 4, regrowth), and the reading link on separating clearing from fire. |
 | 3:00–3:30 | Tea break | |
 | 3:30–4:30 | **AT1 (in class): critical assessment of your own transition matrix** | No generative AI; lockdown Learnline or paper. |
 

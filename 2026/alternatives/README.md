@@ -45,7 +45,7 @@ rgee depends on a working Python environment. If installation fails on a lab mac
 | 02 | `prac02_05_trends_seasonality_change.py` (Sen/MK, harmonics) | `prac02_05_trends_seasonality_change.R` | r.series |
 | 03 | `prac03_climate_hydrology_drought.py` (rainfall, VCI/TCI/VHI, LST; MODIS ET is Code Editor only) | `prac03_climate_hydrology_drought.R` | Zonal statistics, Temporal Controller |
 | 04 | `prac04_landcover_landscape_metrics.py` | `prac04_landcover_landscape_metrics.R` | dzetsaka/SCP, r.li |
-| 05 | `prac02_05_trends_seasonality_change.py` (LandTrendr); transition matrix is Code Editor only | `prac02_05_trends_seasonality_change.R` | Raster calculator, cross-tabulation |
+| 05 | `prac02_05_trends_seasonality_change.py` (LandTrendr disturbance); the transition matrix and the LandTrendr regrowth table are Code Editor only | `prac02_05_trends_seasonality_change.R` | Raster calculator, cross-tabulation |
 | 06 | `prac06_land_clearing.py` | `prac06_land_clearing.R` | Polygonize, overlay |
 | 07 | `prac07_fire_regime.py` (MCD64A1; the FireCCI51 comparison is Code Editor only) | `prac07_fire_regime.R` | Reclassify, zonal histogram |
 | 08 | `prac08_water_floods_mangroves.py` | `prac08_water_floods_mangroves.R` | Flood map layout |
