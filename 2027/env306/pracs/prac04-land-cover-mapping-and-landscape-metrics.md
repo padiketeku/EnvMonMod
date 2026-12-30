@@ -161,6 +161,8 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly box of about 43 × 
 
 The accuracy in Activity 4.1 is measured on held-out WorldCover points or your own polygons, so it is agreement with your training labels, not a probability sample of your map, and the areas in `Mapped area by class (ha), RF` are pixel counts, which are biased wherever the map is wrong. Good practice (Olofsson et al., 2014; concept note 1.2) is to label a **stratified random sample** of points drawn from the map, and to estimate accuracy and area from it, with 95 % confidence intervals. The same script, `prac04c`, does this again for your change map (Prac 05, Activity 5.1 step 8) and your clearing (Prac 06, Part D step 2) where those are part of your assessment.
 
+> **Sample size: what this unit uses and what is recommended.** This prac uses **20 points per map class** (and 25 changed + 50 unchanged points when you reuse the script in Pracs 05 and 06), so that labelling takes about an hour. That is **below the recommended minimum**. Olofsson et al. (2014) recommend **50–100 points for each rare class** (such as change), with the rest of the sample shared out in proportion to area, so common classes get more than that; the total sample size is chosen from the precision you need (their eq. 13). In practice, plan for **at least 50 points per class**. With 20 points your confidence intervals will be wide. Report the sample size you used, state that it is below the recommended minimum, and explain what that means for how far your estimates can be trusted.
+
 1. You need the asset `prac04_landcover_mytile` (Activity 4.1 step 11). Open `prac04c`, set `STUDENT_NUMBER`, keep `MAP_SOURCE = 'landcover'`, paste the asset's ID into `MAP_ASSET` and click **Run**.
    **Check:** `Running on` shows your tile ID, and the `sum` values in `1: Mapped area (ha) per map class (stratum: sum)` add up to about 40,000 ha (pixels without a class are not counted).
 2. Read `3: Points per map class (stratum: count)` and record it: 20 points in each class on your map (fewer only if a class has fewer pixels than that). In the **Tasks** tab run `Prac04c_sample_landcover_mytile`. When it has finished, copy the ID of the asset `prac04c_sample_landcover` from the Assets tab into `SAMPLE_ASSET` and click **Run**. Your sample is now fixed: do not export it again unless you re-export your map, and then delete the old sample and label the new one.
@@ -170,7 +172,7 @@ The accuracy in Activity 4.1 is measured on held-out WorldCover points or your o
 5. When every point has a label, paste the final line and click **Run**. Record the table `5: Error matrix of sample points …`, the table `5: Area-adjusted accuracy and area (Olofsson et al. 2014), landcover` and the line `5: Overall accuracy (area-weighted) and ± 95 % CI`.
    **Check:** each row of the error matrix adds up to that class's `Points`; every accuracy lies between 0 and 1; the `Estimated area (ha)` column adds up to the `Mapped area (ha)` column, within rounding (the sample moves area between classes, it does not create any).
 6. Compare the overall accuracy with the Random Forest accuracy from Activity 4.1 (step 3 or 10), and each class's estimated area with its mapped area. A class whose estimated area is smaller than its mapped area is over-mapped (commission error); larger is under-mapped (omission error). Note which differences are larger than their 95 % CI.
-   - Limits to state when you report: the reference labels are your reading of imagery, not field data; 20 points per class gives wide confidence intervals, especially for rare classes (Olofsson et al. suggest 50 or more per class for precise estimates); and the reference date is 2021, the year of the map.
+   - Limits to state when you report: the reference labels are your reading of imagery, not field data; 20 points per class is below the 50–100 points per rare class (and more for common classes) that Olofsson et al. (2014) recommend, so the confidence intervals are wide, especially for rare classes; and the reference date is 2021, the year of the map.
 
 **Key code** (excerpts copied from [`prac04a_landcover_classification.js`](../scripts/prac04a_landcover_classification.js); run the full script for the complete workflow):
 
@@ -851,7 +853,7 @@ Export.table.toDrive({collection: mAfter.patches, description: 'Prac04b_patches_
 </details>
 
 <details>
-<summary><strong>prac04c_area_adjusted_accuracy.js</strong> (317 lines)</summary>
+<summary><strong>prac04c_area_adjusted_accuracy.js</strong> (319 lines)</summary>
 
 ```javascript
 /**** Prac 04c — Area-adjusted accuracy and area estimates from a stratified random sample (Olofsson et al. 2014)
@@ -959,8 +961,9 @@ var MAP_ASSET = 'projects/YOUR_PROJECT/assets/prac04_landcover_mytile';   // <--
 var SAMPLE_ASSET = '';   // <-- EDIT in step 2
 // Step 3: your reference labels, copied from the line the labelling panel prints. Leave [] until then.
 var MY_REF_LABELS = [];   // <-- EDIT in step 3 (paste the whole printed line in place of this one)
-// Points per map class (stratum). Olofsson et al. (2014) suggest 50 or more per class for precise estimates;
-// these defaults keep the labelling to about an hour (land cover) or 40 minutes (change, clearing).
+// Points per map class (stratum). These defaults keep the labelling to about an hour (land cover) or 40 minutes
+// (change, clearing), but they are BELOW the recommended minimum: Olofsson et al. (2014) recommend 50–100 points for
+// each rare class (such as change) and more, in proportion to area, for common classes. Report the numbers you used.
 var N_PER_CLASS = 20;    // 'landcover': points in each mapped class
 var N_CHANGED = 25;      // 'change' and 'clearing': points in the changed / cleared class
 var N_UNCHANGED = 50;    // ... and in the unchanged / not cleared class (most of the tile, so it needs more points)
@@ -1121,6 +1124,7 @@ function runCheck() {
     });
     print(ui.Chart(tab, 'Table', {title: '5: Area-adjusted accuracy and area (Olofsson et al. 2014), ' + MAP_SOURCE}));
     print('5: Overall accuracy (area-weighted) and ± 95 % CI', r2(R.OA), r2(R.OA_ci));
+    print('5: Sample size note: points per class here are below the 50–100 points per rare class (more for common classes) recommended by Olofsson et al. (2014); report this with your results.');
     R.cls.forEach(function(c) {
       if (c.n < 2) print('⚠ ' + SRC.names[c.cls] + ': fewer than 2 points, so its user\'s accuracy has no confidence interval.');
     });
