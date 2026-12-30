@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ENV306/506 Environmental Monitoring and Modelling · ENV306/506</title><style>
+:root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
+nav.top{background:var(--accent);color:#fff;padding:10px 20px;font-size:14px}nav.top a{color:#fff;margin-right:14px;text-decoration:none;white-space:nowrap}
+nav.top a:hover{text-decoration:underline}nav.sub{background:#e8eef5;padding:6px 20px;font-size:13px}nav.sub a{color:#1f4e79}nav.sub span{color:#5b6672;margin-right:10px}
+h1{color:var(--accent);font-size:1.9em;line-height:1.25;margin:.6em 0 .4em}h2{color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:1.8em}
+h3{color:var(--accent);margin-top:1.4em}h4{margin-top:1.2em}a{color:#0b5cad;text-underline-offset:3px}a code{text-decoration:none;border-bottom:1px solid #9bb8d6}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:#dce6f1}tbody tr:nth-child(even){background:var(--soft)}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);padding:1px 4px;border-radius:3px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.45}pre code{background:none;padding:0}
+pre code span a{display:none}
+details{border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:6px 12px;background:#fafbfc}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.copy{float:right;font-size:12px;margin:0 0 6px 8px;padding:3px 10px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+math[display=block]{display:block;overflow-x:auto;margin:10px 0}
+.kw{color:#a626a4}.dv,.fl,.bn{color:#986801}.st,.ss,.ch{color:#50a14f}.co{color:#7a828a;font-style:italic}.fu{color:#4078f2}.op{color:#0184bc}.cf{color:#a626a4}.at{color:#c18401}.va{color:#e45649}.ot{color:#383a42}
+li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}/*task-list*/
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+@media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
+</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a><a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a><a href="pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Extension E1</a><a href="pracE2-urban-sprawl-detection-with-sentinel-1.html">Extension E2</a><a href="pracE3-geospatial-foundation-models-validating-alphaearth.html">Extension E3</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
+<div class="wrap">
+<h1 id="env306506-environmental-monitoring-and-modelling">ENV306/506 Environmental Monitoring and Modelling</h1>
+<p><strong>Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, AT4 orals in Weeks 12–13 (9:00 am – 1:30 pm) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm</strong></p>
+<blockquote>
+<p><strong>Students: use the version for your unit.</strong> <a href="env306/index.html">ENV306 (undergraduate)</a> shows Pracs 01–09 and the ENV306 assessment. <a href="env506/index.html">ENV506 (postgraduate)</a> shows everything, with the optional Extensions E1–E3, the ENV506 challenge code, an "ENV506: what this prac gives you" box on every prac page and the ENV506 assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run <code>python3 tools/levels/build_levels.py</code>).</p>
+</blockquote>
+<blockquote>
+<p><strong>Start here each week: the <a href="weekly-guide.html">Weekly guide</a>.</strong> The week pages (classes in Weeks 1–11; AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.</p>
+</blockquote>
+<p>ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in <strong>Semester 2, 2027</strong>, from <strong>Mon 19 Jul to Fri 15 Oct 2027</strong> (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. <strong>The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of the pracs are in <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/alternatives"><code>alternatives/</code></a>; a few steps are Code Editor only.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Data family</th>
+<th>Sensors</th>
+<th>Pracs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Optical</strong> (passive, reflected sunlight)</td>
+<td>Landsat 5/7/8/9, Sentinel-2, MODIS</td>
+<td>01–09, E3 (and as reference data in E1 and E2)</td>
+</tr>
+<tr class="even">
+<td><strong>SAR</strong> (active microwave, all-weather)</td>
+<td>Sentinel-1 C-band, ALOS PALSAR-2 L-band</td>
+<td>08, E1, E2</td>
+</tr>
+<tr class="odd">
+<td><strong>Lidar</strong> (active laser, 3-D structure)</td>
+<td>GEDI spaceborne waveform lidar</td>
+<td>08 (and in the AlphaEarth inputs, Extension E3)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unit-learning-outcomes">Unit learning outcomes</h2>
+<p><strong>ENV306 (undergraduate)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>ULO</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Analyse spatial and temporal datasets to identify patterns and trends in environmental systems.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Apply appropriate modelling techniques to investigate environmental change in research and applied contexts.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Collaborate effectively with peers to complete analytical tasks and projects.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Communicate the results of environmental change analyses through maps, visualisations, and written reports to both specialist and non-specialist audiences.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ENV506 (postgraduate)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>ULO</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Analyse and interpret complex, multi-source geospatial datasets to detect, quantify, and attribute environmental change across spatial and temporal scales.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Critically evaluate modelling techniques to investigate environmental change in research and applied contexts.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports.</td>
+</tr>
+</tbody>
+</table>
+<p>ENV306 students complete the <strong>Core</strong> activities and questions. ENV506 students also complete the <strong>Extension (ENV506)</strong> items, which require critique, independent design, uncertainty quantification and synthesis with the literature. Both units do the same four assessment tasks on the same dates; ENV306 has shorter word limits and fewer references (AT1 700 and AT3 1000 words, each ± 10 %, against ENV506's 1000 and 1500 words ± 10 %; the same 15-minute AT2 and AT4, with harder questions for ENV506; AT3 at least 5 Q1 journal articles against 10) and does not see the optional Extensions E1–E3. The prac and week pages give the 2027 ULO numbers, which are the same for both units (the statements differ: see the tables above).</p>
+<h2 id="how-each-prac-is-organised">How each prac is organised</h2>
+<ol type="1">
+<li><strong>Concept notes:</strong> the theory, key formulas and NT context.</li>
+<li><strong>Practical activities:</strong> step-by-step, hands-on work in the Code Editor with a ready-to-run script.</li>
+<li><strong>Challenge questions (knowledge check):</strong> Core questions for everyone, plus Extension (ENV506) questions.</li>
+<li><strong>Link to summative assessment:</strong> which assessment tasks the prac supports.</li>
+<li><strong>Reading:</strong> recent, findable references with DOIs or stable links.</li>
+</ol>
+<p>Most scripts follow the layout <strong>1 Study area → 2 Data → 3 Processing → 4 Analysis → 5 Visualise → 6 Export</strong>. Core questions appear as <code>// Q:</code> comments and ENV506 extensions as <code>// EXT:</code>. Students save their own copy in their Code Editor <strong>Owner</strong> repository: its version history helps show that the work is yours (see <em>Academic integrity</em> in the <a href="assessments.html">assessment details</a>).</p>
+<h2 id="the-learning-sequence">The learning sequence</h2>
+<p>The course moves from tools to drivers, then to change, sensors and finally models. Each prac uses skills from the one before. The week-by-week schedule is in <a href="schedule-2027.html">schedule-2027.md</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Pracs</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Foundations</td>
+<td>01</td>
+<td>How do I get, process and read satellite images in Earth Engine?</td>
+</tr>
+<tr class="even">
+<td>2 Vegetation condition and its drivers</td>
+<td>02, 03</td>
+<td>Is the vegetation changing (trends, seasonality), and how do rainfall, drought, heat and water use explain it?</td>
+</tr>
+<tr class="odd">
+<td>3 Pattern and change</td>
+<td>04, 05</td>
+<td>What is where (land cover, landscape pattern), and what changed between dates and over decades?</td>
+</tr>
+<tr class="even">
+<td>4 Disturbance applications</td>
+<td>06, 07</td>
+<td>How much clearing and fire, and where and when?</td>
+</tr>
+<tr class="odd">
+<td>5 Beyond optical: SAR and lidar</td>
+<td>08</td>
+<td>How do radar and lidar see water, floods and canopy structure, and what does combining sensors add?</td>
+</tr>
+<tr class="even">
+<td>6 Habitat modelling</td>
+<td>09</td>
+<td>Where is habitat suitable for a threatened species, and how far can the model be trusted?</td>
+</tr>
+<tr class="odd">
+<td>Optional extensions</td>
+<td>E1–E3</td>
+<td>Crocodile habitat, urban growth with radar, and foundation models (AlphaEarth)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="practicals-in-teaching-order">Practicals in teaching order</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Week</th>
+<th>Prac</th>
+<th>Topic</th>
+<th>Scripts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1–2</td>
+<td><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">01</a></td>
+<td>Earth Engine, image processing fundamentals, vegetation dynamics; your tile profile (AT1)</td>
+<td><code>prac00</code>, <code>prac01a</code>–<code>c</code></td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">02</a></td>
+<td>Vegetation condition: trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression) (AT1, AT2, AT3)</td>
+<td><code>prac02a</code>, <code>prac02b</code></td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">03</a></td>
+<td>Climate and hydrology drivers: rainfall anomalies, drought indices, LST, ET (AT2, AT3, AT4)</td>
+<td><code>prac03a</code>–<code>c</code></td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td><a href="prac04-land-cover-mapping-and-landscape-metrics.html">04</a></td>
+<td>Land cover mapping (RF, SVM) and landscape metrics (AT2, AT3, AT4)</td>
+<td><code>prac04a</code>, <code>prac04b</code></td>
+</tr>
+<tr class="odd">
+<td>6–7</td>
+<td><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">05</a></td>
+<td>Change detection: transition matrix, LandTrendr, CCDC (AT2, AT3, AT4)</td>
+<td><code>prac05a</code>, <code>prac05b</code></td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td><a href="prac06-monitoring-land-clearing.html">06</a></td>
+<td>Monitoring land clearing (AT4)</td>
+<td><code>prac06</code></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">07</a></td>
+<td>Fire regime: severity, frequency, seasonality (AT4)</td>
+<td><code>prac07a</code>, <code>prac07b</code></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">08</a></td>
+<td>Radar and lidar: Sentinel-1 floods, GEDI canopy structure, sensor fusion; surface water, wetlands and mangroves; the tile check (AT4)</td>
+<td><code>prac08a</code>–<code>d</code></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><a href="prac09-species-distribution-modelling-gouldian-finch.html">09</a></td>
+<td>Species distribution modelling: Gouldian finch and your assigned species (an AT4 option)</td>
+<td><code>prac09</code></td>
+</tr>
+<tr class="even">
+<td>Optional</td>
+<td><a href="pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">E1</a></td>
+<td>Crocodile biomass modelling (data from Learnline only)</td>
+<td><code>pracE1</code></td>
+</tr>
+<tr class="odd">
+<td>Optional</td>
+<td><a href="pracE2-urban-sprawl-detection-with-sentinel-1.html">E2</a></td>
+<td>Urban sprawl with Sentinel-1</td>
+<td><code>pracE2</code></td>
+</tr>
+<tr class="even">
+<td>Optional</td>
+<td><a href="pracE3-geospatial-foundation-models-validating-alphaearth.html">E3</a></td>
+<td>Geospatial foundation models: validating AlphaEarth</td>
+<td><code>pracE3</code></td>
+</tr>
+</tbody>
+</table>
+<p>Code Editor scripts are in <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a>. Run <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac00_my_study_tile.js"><code>prac00_my_study_tile.js</code></a> in the Week 2 lab (Prac 01, Activity 1.0) to get your personal Daly tile, years and settings.</p>
+<ul>
+<li><strong>Summative assessment</strong> (AT1–AT4, each with its description, weight, ULOs and rubric): ENV506 <a href="assessments.html">assessments/README.md</a> (master copy); ENV306 <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env306/assessments/README.md">env306/assessments/README.md</a>, made from the master by <code>tools/levels/assessment_306.py</code>.</li>
+<li><strong>Reading list:</strong> <a href="reading-list.html">reference/reading-list.md</a></li>
+<li><strong>Article review reading list and summary notes:</strong> <a href="article-review-notes.html">reference/article-review-notes.md</a></li>
+<li><strong>Datasets and troubleshooting:</strong> <a href="datasets-and-troubleshooting.html">reference/datasets-and-troubleshooting.md</a></li>
+<li><strong>Python, R and QGIS options:</strong> <a href="alternatives.html">alternatives/README.md</a></li>
+</ul>
+<h2 id="how-the-unit-is-designed">How the unit is designed</h2>
+<ul>
+<li><strong>A logical sequence:</strong> foundations, then vegetation condition and its climate drivers, then pattern and change, disturbance, SAR and lidar, habitat modelling, and AI in the extensions. SAR flood mapping (Prac 08) is taught before it is applied to crocodiles (Extension E1) and cities (Extension E2). AlphaEarth comes last, so it is judged against methods students already know.</li>
+<li><strong>NT throughout:</strong> every prac uses Northern Territory case studies.</li>
+<li><strong>Three data families:</strong> optical, SAR and lidar, combined in Prac 08 and used in AT4. The species distribution model (Prac 09) then uses predictors from earlier pracs.</li>
+<li><strong>Rigorous science:</strong> significance testing, accuracy assessment, spatial cross-validation and uncertainty run through the pracs.</li>
+<li><strong>Four assessment tasks on your own tile (AT2 and AT3 are one group project):</strong> a report on vegetation condition (AT1, Pracs 01–02, Week 3); a group project in two parts submitted on the same day (Week 8), a group presentation (AT2) and an individual report (AT3), on seasonality and drought, land cover or land cover change (Pracs 02–05); and a final individual oral examination (AT4, Pracs 03–09) in Weeks 12–13. Classes run in Weeks 1–11.</li>
+<li><strong>Choice of environment:</strong> optional Python, R and QGIS versions; the Code Editor remains the main environment.</li>
+<li><strong>Consistent structure:</strong> every prac has concept notes, activities, challenge questions, an assessment link and recent readings.</li>
+</ul>
+<h2 id="getting-the-scripts-into-the-code-editor">Getting the scripts into the Code Editor</h2>
+<ol type="1">
+<li>Sign up for Earth Engine with a Google account and select or create a Cloud project (noncommercial and academic use is free).</li>
+<li>Open the course repository for <strong>your unit</strong> in the Code Editor (<strong>Scripts → Reader</strong>): ENV306 and ENV506 each have their own, shared by staff in Learnline (the ENV506 one also holds the Extension E1–E3 scripts and the ENV506 challenge code). Or create a new script and paste in any file from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a>. Each prac page also ends with a <strong>Full scripts</strong> section holding a copy of every script for that prac.</li>
+<li><strong>Save as</strong> your own copy in your <strong>Owner</strong> repository before editing. Its version history helps show that the work is yours.</li>
+<li>Create a Google Drive folder called <code>GEE_NT</code>. All exports go there.</li>
+<li><strong>Set your student number in every script.</strong> Every script from <code>prac01a</code> onwards has a <code>MY ALLOCATION</code> block near the top, just below the header comments. Change only <code>STUDENT_NUMBER</code> (it must be the same number you used in <code>prac00</code>); the block then works out your tile, years and settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.</li>
+<li><strong>Teaching example or your tile.</strong> Most scripts have a <code>RUN ON</code> switch, <code>var USE_MY_TILE = false;</code>. Leave it <code>false</code> to follow the class example; set it to <code>true</code> (and click <strong>Run</strong>) for your own tile, years or site. The Console line <code>Running on</code> always says which one you are looking at.</li>
+</ol>
+<h2 id="licence-and-data">Licence and data</h2>
+<p>The course materials are for teaching use at CDU. Datasets belong to their providers (see the Earth Engine catalogue pages). <strong>Restricted data:</strong> the crocodile survey data (<code>croc-biomass-data.csv</code>) and the river floodplain shapefiles (<code>flooded_areas_shapefiles.zip</code>) for Extension E1 are distributed through <strong>Learnline only</strong>. They are not in this repository; do not commit or share them publicly. Students upload them to their own Earth Engine assets (Activity E1.0).</p>
+<footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027">padiketeku/EnvMonMod</a>.</footer></div><script>
+document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=function(){var t=p.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'});};p.parentNode.insertBefore(b,p);});
+</script></body></html>

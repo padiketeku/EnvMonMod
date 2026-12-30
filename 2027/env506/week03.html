@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 3 · Wednesday 4 August 2027: Vegetation condition: trends and seasonality · ENV306/506</title><style>
+:root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
+nav.top{background:var(--accent);color:#fff;padding:10px 20px;font-size:14px}nav.top a{color:#fff;margin-right:14px;text-decoration:none;white-space:nowrap}
+nav.top a:hover{text-decoration:underline}nav.sub{background:#e8eef5;padding:6px 20px;font-size:13px}nav.sub a{color:#1f4e79}nav.sub span{color:#5b6672;margin-right:10px}
+h1{color:var(--accent);font-size:1.9em;line-height:1.25;margin:.6em 0 .4em}h2{color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:1.8em}
+h3{color:var(--accent);margin-top:1.4em}h4{margin-top:1.2em}a{color:#0b5cad;text-underline-offset:3px}a code{text-decoration:none;border-bottom:1px solid #9bb8d6}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:#dce6f1}tbody tr:nth-child(even){background:var(--soft)}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);padding:1px 4px;border-radius:3px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.45}pre code{background:none;padding:0}
+pre code span a{display:none}
+details{border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:6px 12px;background:#fafbfc}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.copy{float:right;font-size:12px;margin:0 0 6px 8px;padding:3px 10px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+math[display=block]{display:block;overflow-x:auto;margin:10px 0}
+.kw{color:#a626a4}.dv,.fl,.bn{color:#986801}.st,.ss,.ch{color:#50a14f}.co{color:#7a828a;font-style:italic}.fu{color:#4078f2}.op{color:#0184bc}.cf{color:#a626a4}.at{color:#c18401}.va{color:#e45649}.ot{color:#383a42}
+li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}/*task-list*/
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+@media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
+</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a><a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a><a href="pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Extension E1</a><a href="pracE2-urban-sprawl-detection-with-sentinel-1.html">Extension E2</a><a href="pracE3-geospatial-foundation-models-validating-alphaearth.html">Extension E3</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
+<div class="wrap">
+<h1 id="week-3--wednesday-4-august-2027-vegetation-condition-trends-and-seasonality">Week 3 · Wednesday 4 August 2027: Vegetation condition: trends and seasonality</h1>
+<p><strong>Theme.</strong> You test where vegetation is greening or browning and describe its seasonal cycle. Your trend map goes into AT1, due this Friday; the seasonal cycle is used later in group topic A.</p>
+<p><strong>This week you will:</strong></p>
+<ul>
+<li>Calculate Sen's slope and Mann–Kendall significance (ULO 2).</li>
+<li>Fit a harmonic seasonality model and interpret amplitude and timing (ULO 2, 3).</li>
+</ul>
+<p><strong>Before class:</strong></p>
+<ul>
+<li>Read the "Read first" box in <a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a>.</li>
+</ul>
+<p><strong>Lecture:</strong> Vegetation condition: non-parametric trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression).</p>
+<p><strong>Laboratory:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Activity</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a>: vegetation condition trends (Sen's slope, Mann–Kendall)</td>
+<td>Activity 2.1 (step 5, your tile, can be finished after class).</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a>: seasonality (harmonic regression)</td>
+<td>Activity 2.2 (step 4, your tile, can be finished after class).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ENV506 extra this week:</strong></p>
+<ul>
+<li><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a>:
+<ul>
+<li>ENV506 challenge code at the end of <code>prac02a</code>.</li>
+<li>4 extension questions in section 3 (practice; not marked on their own).</li>
+</ul></li>
+</ul>
+<p><strong>Assessment this week:</strong> <strong>AT1 report due Fri 6 Aug, 11:59 pm (10 %).</strong> See the <a href="assessments.html">assessment details</a>.</p>
+<p><strong>End-of-week checklist:</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Trend and significance maps clipped to your tile, with the area greening and browning.</label></li>
+<li><label><input type="checkbox" />Amplitude and peak timing for at least two land covers in your tile.</label></li>
+<li><label><input type="checkbox" />Scripts saved; figures labelled with your student ID and TILE_ID.</label></li>
+<li><label><input type="checkbox" />AT1 submitted.</label></li>
+</ul>
+<p><strong>Get ready for next week:</strong></p>
+<ul>
+<li><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a> (rainfall, drought, LST and ET): the climate drivers you will use in your AT4 oral.</li>
+</ul>
+<hr />
+<footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027">padiketeku/EnvMonMod</a>.</footer></div><script>
+document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=function(){var t=p.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'});};p.parentNode.insertBefore(b,p);});
+</script></body></html>
