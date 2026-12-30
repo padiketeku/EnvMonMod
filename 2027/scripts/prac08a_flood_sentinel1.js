@@ -161,8 +161,11 @@ print('Images used: before / after', beforeCol.size(), afterCol.size());   // bo
 // a big drop in backscatter AND a dark (water-like) after value.
 var SMOOTH = 50;   // metres; boxcar (mean) speckle filter, applied in linear units
 // Speckle = grainy noise in all SAR images. focalMean averages within a 50 m circle to reduce it.
-var before = beforeCol.select('VV').mean().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);   // mean of linear σ⁰
-var after = afterCol.select('VV').min().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);  // min = most water seen
+// Smooth EACH image first, then combine. Taking the per-pixel minimum of unsmoothed images would pick the darkest
+// speckle value, which is biased low (more images = lower minimum) and would look like flooding where nothing changed.
+function smooth(img) { return img.select('VV').focalMean(SMOOTH, 'circle', 'meters').copyProperties(img, ['system:time_start']); }
+var before = beforeCol.map(smooth).mean().clip(AREA);   // mean of smoothed linear σ⁰ (dry reference)
+var after = afterCol.map(smooth).min().clip(AREA);     // min of smoothed images = the most water seen in the flood period
 var ratio = after.divide(before).rename('ratioVV');   // linear ratio (water darkens → ratio < 1)
 
 // Both thresholds are written in dB (as in the literature) and converted to linear by dbToLin() before use.

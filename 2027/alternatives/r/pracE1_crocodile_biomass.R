@@ -20,9 +20,17 @@ s1 <- ee$ImageCollection("COPERNICUS/S1_GRD_FLOAT")$filter(ee$Filter$eq("instrum
 permanent <- ee$Image("JRC/GSW1_4/GlobalSurfaceWater")$select("seasonality")$gte(10)$unmask(0)
 slope <- ee$Terrain$slope(ee$Image("AU/GA/DEM_1SEC/v10/DEM-H")$select("elevation"))
 boxcar <- function(img) img$convolve(ee$Kernel$square(radius = 1, units = "pixels", normalize = TRUE))   # 3 x 3 mean, linear
+# As oneOrbit() in the .js: keep the relative orbit seen most often in the wet season, in both periods, and smooth
+# EACH image (the minimum of unsmoothed images picks the darkest speckle and is biased low).
+one_orbit <- function(base, wet) {
+  orbits <- wet$aggregate_array("relativeOrbitNumber_start")
+  orbit <- ee$Algorithms$If(orbits$size()$gt(0), orbits$reduce(ee$Reducer$mode()), -1)
+  f <- ee$Filter$eq("relativeOrbitNumber_start", orbit)
+  list(base = base$filter(f)$map(boxcar), wet = wet$filter(f)$map(boxcar))
+}
 flood_map <- function(before, after, drop_db = 3) {
-  # linear ratio after/before; flood = darkening of at least drop_db (never a ratio of dB values)
-  f <- boxcar(after)$divide(boxcar(before))$lt(db_to_lin(-drop_db))$where(permanent, 0)
+  # inputs already smoothed (one_orbit); linear ratio after/before; flood = darkening of at least drop_db
+  f <- after$divide(before)$lt(db_to_lin(-drop_db))$where(permanent, 0)
   f <- f$updateMask(f)
   f <- f$updateMask(f$connectedPixelCount(9L, TRUE)$gte(8))   # keep patches of at least 8 connected pixels, as in the .js
   f$updateMask(slope$lte(5))
@@ -36,7 +44,8 @@ PART_A_YEAR <- 2019
 aoiA <- ZONES[["Adelaide"]]
 baseA <- s1$filterBounds(aoiA)$filterDate(sprintf("%d-09-01", PART_A_YEAR - 1), sprintf("%d-11-01", PART_A_YEAR - 1))
 wetA  <- s1$filterBounds(aoiA)$filterDate(sprintf("%d-02-01", PART_A_YEAR), sprintf("%d-04-01", PART_A_YEAR))
-cat("Part A Sentinel-1 scenes (baseline, wet season) - both must be above 0:", baseA$size()$getInfo(), wetA$size()$getInfo(), "\n")
+pA <- one_orbit(baseA, wetA); baseA <- pA$base; wetA <- pA$wet
+cat("Part A Sentinel-1 scenes in one relative orbit (baseline, wet season) - both must be above 0:", baseA$size()$getInfo(), wetA$size()$getInfo(), "\n")
 fA <- flood_map(baseA$median()$clip(aoiA), wetA$min()$clip(aoiA))
 cat(sprintf("Feb-Mar %d flooded (ha):", PART_A_YEAR), round(area_ha(fA, aoiA, 10)$getInfo()), "\n")
 
@@ -52,6 +61,7 @@ metrics <- function(river, year) {
     col <- s1$filterBounds(region)
     b <- col$filterDate(paste0(year - 1, "-09-01"), paste0(year - 1, "-11-01"))
     a <- col$filterDate(paste0(year, "-01-01"), paste0(year, "-05-01"))
+    p <- one_orbit(b, a); b <- p$base; a <- p$wet
     if (b$size()$getInfo() > 0 && a$size()$getInfo() > 0)
       out$s1_peak_ha <- area_ha(flood_map(b$median()$clip(region), a$min()$clip(region)), region, 30)   # 30 m, as in the .js
   }

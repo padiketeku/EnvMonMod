@@ -28,10 +28,11 @@ aoi2 = ee.Geometry.Rectangle([130.40, -17.80, 131.20, -17.00])
 s1 = nt.s1_grd(aoi2, "2022-10-01", "2023-03-15")
 after_col = s1.filterDate("2023-02-25", "2023-03-15")
 orbit = after_col.first().get("relativeOrbitNumber_start")
+smooth = lambda img: img.select("VV").focalMean(50, "circle", "meters")   # smooth EACH image first (as in the .js):
+# the minimum of unsmoothed images picks the darkest speckle and is biased low
 before = s1.filterDate("2022-10-01", "2022-11-30").filter(ee.Filter.eq("relativeOrbitNumber_start", orbit)) \
-    .select("VV").mean().focalMean(50, "circle", "meters").clip(aoi2)      # linear sigma0 (nt.s1_grd)
-after = after_col.filter(ee.Filter.eq("relativeOrbitNumber_start", orbit)).select("VV").min() \
-    .focalMean(50, "circle", "meters").clip(aoi2)
+    .map(smooth).mean().clip(aoi2)                                          # linear sigma0 (nt.s1_grd)
+after = after_col.filter(ee.Filter.eq("relativeOrbitNumber_start", orbit)).map(smooth).min().clip(aoi2)
 ratio = after.divide(before)                                                # linear change ratio
 # Otsu threshold: found on the histogram of 10*log10(ratio), then converted back to linear before use
 vals = np.array(nt.fc_to_df(nt.to_db(ratio).rename("d").sample(region=aoi2, scale=30, numPixels=20000, seed=1))["d"])

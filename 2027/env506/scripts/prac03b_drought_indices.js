@@ -148,6 +148,8 @@ function condition(col, band, date, inverse) {
 var vci = condition(ndvi, 'VCI', TARGET, false).clip(AREA);   // Vegetation Condition Index (greenness)
 var tci = condition(lst, 'TCI', TARGET, true).clip(AREA);     // Temperature Condition Index (heat)
 // Vegetation Health Index: equal-weight average of VCI and TCI
+// Caveat: TCI assumes a hotter surface means water stress. That holds when water limits growth (the NT dry season,
+// the arid south); in the wet season energy limits growth more, so read TCI and VHI with caution (Karnieli et al. 2010).
 var vhi = vci.multiply(0.5).add(tci.multiply(0.5)).rename('VHI');
 
 // ---------- SPI-type index: standardised 3- and 12-month precipitation (z-score of totals) ----------

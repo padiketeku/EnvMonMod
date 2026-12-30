@@ -75,7 +75,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Comparator | JRC Global Surface Water seasonal water | Independent long-term water record to check the radar results | None | Pekel et al. (2016) |
 | Response data | Spotlight survey biomass per river and year | Standardised NT survey method, so years and rivers are comparable | Counts not converted to biomass | Fukuda et al. (2011); Fukuda, Saalfeld, et al. (2013) |
 | Statistics | Linear regression (pooled and per river); river fixed effects or mixed models in R/Python | Pooling increases n; river terms stop differences between rivers posing as a flood effect | Correlation only | Bolker et al. (2009) |
-| SAR processing | Linear power for averaging, 3 × 3 boxcar, minimum patch size | Unbiased averages, less speckle, fewer one-pixel false floods | Speckle filters (Lee) | Flores-Anderson et al. (2019) |
+| SAR processing | One relative orbit; linear power for averaging; 3 × 3 boxcar on each image before compositing; minimum patch size | Same viewing angle before and after; unbiased averages; less speckle and no low bias in the wet-season minimum; fewer one-pixel false floods | Speckle filters (Lee) | Flores-Anderson et al. (2019) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 
@@ -107,10 +107,10 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 **Part A – Sentinel-1 flood-mapping workflow (one wet season; class example Adelaide River, Sep–Oct 2018 vs Feb–Mar 2019).**
 
-The method, as in the script's `floodMap()` function: Sentinel-1 IW, DESCENDING pass, 10 m, VH (linear σ⁰ from `COPERNICUS/S1_GRD_FLOAT`, as in Prac 08). The dry-season baseline is the per-pixel median of September–October of `PART_A_YEAR` − 1 (floodplain driest); the wet season is the per-pixel minimum (darkest = most flooded) of February–March of `PART_A_YEAR`. Both get a 3 × 3 boxcar mean, then pixels that darken by at least `DROP_DB` = 3 dB (linear wet ÷ baseline < 0.50) are flagged. Permanent water (JRC seasonality ≥ 10 months), patches of fewer than 8 connected pixels (0.08 ha at 10 m) and slopes above 5° (DEM-H) are removed.
+The method, as in the script's `oneOrbit()`, `boxcar()` and `floodMap()` functions: Sentinel-1 IW, DESCENDING pass, 10 m, VH (linear σ⁰ from `COPERNICUS/S1_GRD_FLOAT`, as in Prac 08), from the one relative orbit seen most often in the wet season, so baseline and wet season share one viewing angle. Every image first gets a 3 × 3 boxcar mean (smoothing before combining avoids the low bias of taking the minimum of speckled images). The dry-season baseline is then the per-pixel median of September–October of `PART_A_YEAR` − 1 (floodplain driest); the wet season is the per-pixel minimum (darkest = most flooded) of February–March of `PART_A_YEAR`. Pixels that darken by at least `DROP_DB` = 3 dB (linear wet ÷ baseline < 0.50) are flagged. Permanent water (JRC seasonality ≥ 10 months), patches of fewer than 8 connected pixels (0.08 ha at 10 m) and slopes above 5° (DEM-H) are removed.
 
 1. Leave `USE_MY_TILE = false` and `PART_A_YEAR = 2019`. Click **Run**. **Check:** `Running on` shows `teaching example: Adelaide River`, and `A: Part A river, baseline year (Sep–Oct), wet-season year (Feb–Mar)` shows Adelaide, 2018, 2019.
-2. Read `A: Sentinel-1 scenes (baseline, wet season) — both must be above 0`. Record both numbers. **Check:** both are above 0. If either is 0, the Part A layers cannot be built: set `PART_A_YEAR` to another year between 2016 and 2022 and run again.
+2. Read `A: Sentinel-1 scenes in one relative orbit (baseline, wet season) — both must be above 0`. Record both numbers. **Check:** both are above 0. If either is 0, the Part A layers cannot be built: set `PART_A_YEAR` to another year between 2016 and 2022 and run again.
 3. In the Layers list tick `A: VH dry baseline Sep–Oct (median, dB)` and `A: VH wet season Feb–Mar (darkest, dB)` (both are off by default). Switch between them: dark = smooth surfaces such as open water.
 4. Tick `A: VH change 10·log10(wet/baseline) (dB)`. Blue = darker in the wet season (possible new water), red = brighter.
 5. Look at `A: Flooded area (wet season)` (on by default) inside `A: Floodplain zone (Part A river)`. Read `A: Flooded area in the Part A zone (ha)` and **record** it (also for the optional group poster). **Check:** it is smaller than the Part A river's zone area in `B1: Floodplain zones (km²) — note shared zones` × 100 (km² → ha).
@@ -128,6 +128,11 @@ Part B runs the same flood map for every record but at **30 m** (to keep 46 reco
    1. Look at the charts `Biomass per km vs JRC seasonal floodplain water (by river)` and `Focal river system: biomass per km by survey year`.
    2. Read the four regression lines `B3: All rivers, JRC`, `B3: All rivers, Sentinel-1`, `B3: Focal system only, JRC` and `B3: Focal system only, Sentinel-1`. For each **record** n, the slope (`scale`, kg/km per ha), the intercept (`offset`), Pearson's r (`correlation`) and p (`p-value`). **Check:** the slope and r have the same sign; n for `B3: All rivers, JRC` is at most 46.
    3. Read `B3: Focal system records: all, with JRC, with Sentinel-1` and the warning lines below it. **Rule of thumb** (not a strict cut-off): a regression on fewer than about 6 records is not meaningful; describe those points instead of relying on the slope and p.
+   4. **Interpreting B3.** These regressions show an *association*, not a cause, and the p-values are too optimistic:
+      - Records from the same river in different years are not independent (14 come from the Adelaide alone), so the pooled regression counts more independent evidence than there is. River fixed effects (P3) partly address this.
+      - Between rivers, inundation goes together with other differences (river size, salinity, nesting habitat, survey history), and biomass has been rising in most rivers since protection in 1971. Any of these can produce or hide a slope.
+      - Many combinations are tested (two predictors, focal and all rivers, three zone types, three lags). With that many tests, one "significant" p-value can arise by chance. Report every combination you ran, not only the best one.
+      - So write "biomass per km was higher where seasonal floodplain water was larger (r = …, n = …)", not "inundation increases crocodile biomass".
 5. **B4 – Optical vs SAR.** Look at the chart `JRC seasonal water vs Sentinel-1 peak inundation (2016–2021)`, which shows the records that have both metrics.
 6. **Your focal river system.** Set `USE_MY_TILE = true` and run. **Check:** `Running on` shows `my focal river system:` with your `MY_CROC_RIVER`, and `Focal river system` lists its rivers (two for Liverpool or Blyth). **Record** the focal lines of B3 (steps 4.2–4.3). The all-river lines do not change.
 
@@ -188,7 +193,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>pracE1_crocodile_biomass.js</strong> (428 lines)</summary>
+<summary><strong>pracE1_crocodile_biomass.js</strong> (447 lines)</summary>
 
 ```javascript
 /**** Extension E1 — Crocodile biomass modelling with SAR floodplain inundation (eight NT tidal rivers, 2009–2022)
@@ -368,8 +373,9 @@ var TABLE_ASSET = ROOT + 'pracE1_table_' + SETTINGS_TAG;
 print('Poster settings: ZONE_TYPE, BUFFER_M, LAG_YEARS, TABLE_SOURCE', ZONE_TYPE, BUFFER_M, LAG_YEARS, TABLE_SOURCE);
 
 // Sentinel-1 flood-mapping settings (Part A; reused in Part B)
-// VH (cross-polarised) separates open water from vegetation well. Using one pass direction (descending) keeps
-// the viewing geometry the same in before and after images, so changes reflect the ground, not the satellite.
+// VH (cross-polarised) separates open water from vegetation well. One pass direction (descending) AND one relative
+// orbit (see oneOrbit() below) keep the viewing geometry the same in before and after images, so changes reflect
+// the ground, not the satellite.
 var BAND = 'VH', PASS = 'DESCENDING', KERNEL = 3;   // boxcar window size in pixels (3 × 3)
 var DROP_DB = 3;           // flood = VH darkens by at least 3 dB: linear after ÷ before < dbToLin(−3) = 0.50
 // DROP_DB is a starting value — test others (Part A question).
@@ -423,13 +429,25 @@ var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT')
   .select(BAND);
 // The collection is already in linear σ⁰ (S1_GRD_FLOAT), so no dB-to-linear conversion is needed.
 
-// Flood map from two linear-σ⁰ images (UN-SPIDER workflow, linear-unit ratio)
-// Steps: smooth speckle → ratio after/before → threshold → remove permanent water, tiny patches and slopes.
-function floodMap(before, after) {
-  // 3 × 3 boxcar mean on LINEAR σ⁰ to reduce speckle (averaging must be done in linear power)
+// boxcar(): 3 × 3 mean on LINEAR σ⁰ to reduce speckle (averaging must be done in linear power). It is applied to
+// EACH image before the images are combined: the per-pixel minimum of unsmoothed images picks the darkest speckle
+// value, which is biased low (more images = lower minimum) and would look like flooding where nothing changed.
+function boxcar(img) {
   var r = (KERNEL - 1) / 2;   // radius 1 pixel either side of centre = a 3 × 3 window
-  var b = before.focalMean({radius: r, kernelType: 'square', units: 'pixels'});
-  var a = after.focalMean({radius: r, kernelType: 'square', units: 'pixels'});
+  return img.focalMean({radius: r, kernelType: 'square', units: 'pixels'})
+    .copyProperties(img, ['system:time_start', 'relativeOrbitNumber_start']);
+}
+// oneOrbit(): keep only the relative orbit seen most often in the wet-season images, in BOTH periods, so before and
+// after share one viewing angle. Returns [baseline, wet] collections, smoothed image by image.
+function oneOrbit(base, wet) {
+  var orbits = wet.aggregate_array('relativeOrbitNumber_start');
+  var orbit = ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1);   // −1 = no wet images
+  var f = ee.Filter.eq('relativeOrbitNumber_start', orbit);
+  return [base.filter(f).map(boxcar), wet.filter(f).map(boxcar)];
+}
+// Flood map from two smoothed linear-σ⁰ images (UN-SPIDER workflow, linear-unit ratio)
+// Steps: ratio after/before → threshold → remove permanent water, tiny patches and slopes.
+function floodMap(b, a) {
   // Change ratio in linear units: open water is specular and dark, so after ÷ before falls well below 1.
   // (A ratio of dB values is not a ratio of backscatter, so always divide linear values.)
   var ratio = a.divide(b);
@@ -463,8 +481,10 @@ Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'black', fil
 // filterBounds keeps scenes over the zone; filterDate keeps the period (the end date is exclusive).
 var baseColA = s1.filterBounds(AREA).filterDate(ee.Date.fromYMD(PART_A_YEAR - 1, 9, 1), ee.Date.fromYMD(PART_A_YEAR - 1, 11, 1));
 var wetColA  = s1.filterBounds(AREA).filterDate(ee.Date.fromYMD(PART_A_YEAR, 2, 1), ee.Date.fromYMD(PART_A_YEAR, 4, 1));
+var pairA = oneOrbit(baseColA, wetColA);   // one relative orbit, each image smoothed
+baseColA = ee.ImageCollection(pairA[0]); wetColA = ee.ImageCollection(pairA[1]);
 print('A: Part A river, baseline year (Sep–Oct), wet-season year (Feb–Mar)', FOCAL, PART_A_YEAR - 1, PART_A_YEAR);
-print('A: Sentinel-1 scenes (baseline, wet season) — both must be above 0', baseColA.size(), wetColA.size());
+print('A: Sentinel-1 scenes in one relative orbit (baseline, wet season) — both must be above 0', baseColA.size(), wetColA.size());
 // Baseline = per-pixel median (typical dry state); wet season = per-pixel minimum (darkest = most flooded moment),
 // exactly as in Part B (which uses Jan–Apr for the wet season). Both stay in linear σ⁰.
 var beforeA = baseColA.median().clip(AREA);
@@ -536,6 +556,8 @@ function addMetrics(f) {
   var base = s1.filterBounds(zone).filterDate(ee.Date.fromYMD(ys.subtract(1), 9, 1), ee.Date.fromYMD(ys.subtract(1), 11, 1));
   // Wet season: Jan–Apr of the metric year. End date (1 May) is exclusive.
   var wet  = s1.filterBounds(zone).filterDate(ee.Date.fromYMD(ys, 1, 1), ee.Date.fromYMD(ys, 5, 1));
+  var pair = oneOrbit(base, wet);   // one relative orbit in both periods, each image smoothed
+  base = ee.ImageCollection(pair[0]); wet = ee.ImageCollection(pair[1]);
   // Null if before 2016 or if either period has no images. Otherwise compare the baseline median (typical dry state)
   // with the per-pixel minimum of the wet season (darkest = most flooded moment). Both are in linear σ⁰.
   // Computed at 30 m (not 10 m) to keep 46 records × large zones fast: see MIN_CONNECTED above for what that changes.
@@ -581,6 +603,8 @@ print(ui.Chart.feature.groups(focalTable.sort('Year'), 'Year', 'Biomass_km', 'Ri
 
 // regress(): least-squares fit of Biomass_km on one inundation metric, plus Pearson correlation.
 // linearFit returns 'scale' (slope, kg/km per ha) and 'offset' (intercept). pearsonsCorrelation returns r and p-value.
+// Read these as associations, not causes. Records from one river in different years are not independent, so the
+// p-values are too small; and many combinations are tested (zones, lags, predictors), so report all of them.
 function regress(fc, xName, label) {
   var fit = fc.reduceColumns(ee.Reducer.linearFit(), [xName, 'Biomass_km']);   // [x, y] column order matters
   var cor = fc.reduceColumns(ee.Reducer.pearsonsCorrelation(), [xName, 'Biomass_km']);

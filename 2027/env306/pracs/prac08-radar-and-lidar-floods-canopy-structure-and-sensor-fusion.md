@@ -98,7 +98,7 @@ Optical indices detect open water well, but miss water under emergent vegetation
 | --- | --- | --- | --- |
 | Airborne (ALS) | NT and Geoscience Australia surveys (ELVIS portal) | Full coverage, < 1 m point spacing, small areas | Detailed canopy and terrain models; validation |
 | Spaceborne waveform | GEDI on the International Space Station (April 2019 – March 2023, then in storage; back in operation since April 2024) | \~25 m footprints along tracks, 51.6° N–S | Height (rh metrics), cover, biomass |
-| Spaceborne photon-counting | ICESat-2 | Global tracks | Height profiles (not in the GEE catalogue) |
+| Spaceborne photon-counting | ICESat-2 | Global tracks | Height profiles (downloaded from NASA NSIDC; not used in this prac) |
 
 **GEDI in GEE.**
 
@@ -131,11 +131,11 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Canopy height samples | GEDI L2A rh98, quality-filtered | Lidar footprints measure height directly; rh98 approximates top-of-canopy height | Airborne lidar (sparse coverage) | Dubayah et al. (2020) |
 | Wall-to-wall height | Random Forest regression from optical, SAR and terrain predictors | The approach of global height maps; RF captures non-linear relations | Linear regression; deep learning | Potapov et al. (2021); Lang et al. (2023); Breiman (2001) |
 | Woody structure | ALOS PALSAR L-band HH/HV | Longer wavelength penetrates the canopy and responds to woody biomass | C-band only (Sentinel-1) | Shimada et al. (2014) |
-| Evaluation | Hold-out RMSE and R², residual map, comparison of predictor sets | Shows accuracy and where the model fails; RF cannot predict outside the training range | Spatial block cross-validation | Roberts et al. (2017) |
+| Evaluation | Hold-out RMSE and R² on 5 km spatial blocks (a random split shown for comparison), residual map, comparison of predictor sets | Blocks keep test footprints away from training footprints, so the error is not flattered by spatial autocorrelation; the residual map shows where the model fails; RF cannot predict outside the training range | Full k-fold spatial block cross-validation | Roberts et al. (2017) |
 | Summaries | Height by ESA WorldCover class | Links structure to mapped land cover | Your own classification | Zanaga et al. (2022) |
 | Long-term water (8.5) | JRC Global Surface Water (1984–2021) | Validated monthly water history from the whole Landsat archive | Your own Landsat water classification | Pekel et al. (2016) |
 | Optical water index (8.5) | MNDWI with a threshold of 0 | MNDWI separates water from built-up and soil better than NDWI; 0 is the usual starting threshold | Otsu's threshold from the image histogram | Xu (2006); Otsu (1979) |
-| Mangroves (8.6) | Mangrove extent c. 2000 (Giri) vs WorldCover 2021 mangrove class, and Landsat NDVI change | Two independent extent maps give area change; an NDVI drop shows dieback like the 2015–16 Gulf event | Global Mangrove Watch time series | Giri et al. (2011); Zanaga et al. (2022); Duke et al. (2017) |
+| Mangroves (8.6) | Dieback and recovery from one consistent record (annual dry-season Landsat NDVI) inside the c. 2000 mangrove extent (Giri), plus agreement between that map and the WorldCover 2021 mangrove class | An NDVI drop in a consistent series shows dieback like the 2015–16 Gulf event; the two extent maps differ in sensor, pixel size and method, so their difference is reported as agreement, not as change | Global Mangrove Watch time series (one method, 1996–2020) | Giri et al. (2011); Zanaga et al. (2022); Duke et al. (2017); Bunting et al. (2022) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 
@@ -149,9 +149,10 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 2. Read `Running on` and `BEFORE (late dry reference) and AFTER (flood / late wet) dates` (teaching example: reference 1 Oct–29 Nov 2022, flood period 25 Feb–14 Mar 2023; `filterDate` excludes the end date).
 3. Read `Flood-period acquisitions (date, pass, relative orbit)` and record the dates and orbits. Then read `Relative orbit used (and its pass)`: by default (`ORBIT = null`) the script uses the orbit of the first flood-period image, and it keeps only that orbit for the reference, the flood composite and the chart. To choose another orbit, set `ORBIT` (RUN ON section) to one of the printed relative orbit numbers and click **Run**.
    - Check: `Images used: before / after` shows at least 1 for both.
-4. Turn on `VV before (dB)`, `VV flood period (dB)` (dark = water or smooth surface) and `VV change, 10·log10(after/before) (dB)` (blue = darker during the flood). The script smooths each composite (`SMOOTH` = 50 m) and takes the linear ratio after ÷ before.
+4. Turn on `VV before (dB)`, `VV flood period (dB)` (dark = water or smooth surface) and `VV change, 10·log10(after/before) (dB)` (blue = darker during the flood). The script smooths each image (`SMOOTH` = 50 m boxcar) before combining them, then takes the linear ratio after ÷ before.
 5. Turn on `Flood extent` and `JRC permanent water`. The flood rule is: ratio below `DIFF_T_DB` = −3 dB (linear 0.50) AND flood-period VV below `WATER_T_DB` = −16 dB (linear 0.025), outside permanent water, on slopes under 5°, in clusters of at least 8 pixels. Read `Flooded area (km²)` and record it.
    - Check: the flooded area is smaller than `Study area (km²)`.
+   - Limitation: the rule finds **open** water, which darkens. Water under trees or tall grass can instead get *brighter* (double-bounce), so it is missed, and wind-roughened water can look too bright to pass the −16 dB test. Report the result as open-water flood extent, a minimum estimate of inundation.
 6. Set `DIFF_T_DB` (section 3) to −2, click **Run** and record `Flooded area (km²)`. Repeat with −5, then set it back to −3.
    - Check: −2 dB (a smaller drop needed) gives the same or a larger area than −3 dB, and −5 dB gives the same or a smaller area.
 7. Read the chart `Mean VV at the probe, one relative orbit (mean of linear σ⁰, shown in dB)`. Look for the dip during the flood and record its date. The chart uses only the relative orbit printed in step 3, so all points share one viewing geometry.
@@ -164,8 +165,11 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 function toDb(img) { return ee.Image(img).log10().multiply(10); }                                                    // display only
 function dbToLin(x) { return Math.pow(10, x / 10); }   // client-side: converts one dB NUMBER (not an image) to linear
 // ...
-var before = beforeCol.select('VV').mean().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);   // mean of linear σ⁰
-var after = afterCol.select('VV').min().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);  // min = most water seen
+// Smooth EACH image first, then combine. Taking the per-pixel minimum of unsmoothed images would pick the darkest
+// speckle value, which is biased low (more images = lower minimum) and would look like flooding where nothing changed.
+function smooth(img) { return img.select('VV').focalMean(SMOOTH, 'circle', 'meters').copyProperties(img, ['system:time_start']); }
+var before = beforeCol.map(smooth).mean().clip(AREA);   // mean of smoothed linear σ⁰ (dry reference)
+var after = afterCol.map(smooth).min().clip(AREA);     // min of smoothed images = the most water seen in the flood period
 var ratio = after.divide(before).rename('ratioVV');   // linear ratio (water darkens → ratio < 1)
 // ...
 var DIFF_T_DB = -3;    // a 3 dB drop ...
@@ -187,8 +191,8 @@ var flood = ratio.lt(dbToLin(DIFF_T_DB)).and(after.lt(dbToLin(WATER_T_DB)));   /
 | 3 | `SAR units convention (ENV306)` | Nothing new (the Sentinel-1 composite is built, but not shown) |
 | 4 | `2c L-band SAR: ALOS PALSAR-2` | Console: `Palsar img`, `Palsar img + HV duplicate`. Map (off): `PALSAR-2 L-band (HV-HH-HV, dB)`, `Sentinel-1 C-band (VH-VV-VH, dB)` |
 | 5 | `2d Terrain and the predictor stack` | Console: `Predictor Variables:`, `Predictor band names (should be 16, ending elevation, slope)` |
-| 6 | `3 Training data: sample predictors at GEDI footprints` | Console: `GEDI footprints with predictors: train / test`, `Training rh98 range (m): min, max` |
-| 7 | `3b Model comparison: which sensors predict canopy height best?` | Console: five lines ending `: RMSE (m), R²` (`Optical only`, `C-band SAR only (Sentinel-1)`, `L-band SAR only (PALSAR-2)`, `SAR only (C + L band)`, `Optical + SAR + terrain`), the charts `Observed GEDI rh98 vs predicted (m)` and `B: Hold-out residuals, observed − predicted (m)`. Map (off): `B: Hold-out residuals, observed − predicted (m)` |
+| 6 | `3 Training data: sample predictors at GEDI footprints` | Console: `GEDI footprints with predictors: train / test (5 km blocks)`, `Training rh98 range (m): min, max` |
+| 7 | `3b Model comparison: which sensors predict canopy height best?` | Console: six lines ending `: RMSE (m), R²` (`Optical only`, `C-band SAR only (Sentinel-1)`, `L-band SAR only (PALSAR-2)`, `SAR only (C + L band)`, `Optical + SAR + terrain`, then `Optical + SAR + terrain, RANDOM split (optimistic, comparison only)`), the charts `Observed GEDI rh98 vs predicted (m)` and `B: Hold-out residuals, observed − predicted (m)`. Map (off): `B: Hold-out residuals, observed − predicted (m)` |
 | 8 | `4 Wall-to-wall canopy height map` (and `5 Export`) | Map: `B: Predicted canopy height 10 m (m)`. Tasks tab: `Prac08b_canopy_height_example` |
 | 9 | `6 GEDI canopy height by land cover class in AREA (AT4 lidar)` | Console: `6: GEDI rh98 by WorldCover class in AREA (table below: n_footprints, mean_rh98_m, median_rh98_m)` with a table, and `6: Total quality-filtered GEDI footprints in AREA` |
 
@@ -205,9 +209,9 @@ var flood = ratio.lt(dbToLin(DIFF_T_DB)).and(after.lt(dbToLin(WATER_T_DB)));   /
 1. Delete markers 2, 3 and 4 (in order) and click **Run**. Turn on `PALSAR-2 L-band (HV-HH-HV, dB)` and `Sentinel-1 C-band (VH-VV-VH, dB)` and compare floodplain, woodland and riparian forest (the predictors are linear; dB is for display only).
 2. Delete marker 5 and click **Run**. Open `Predictor band names (should be 16, ending elevation, slope)`.
    - Check: there are 16 names: `B2 B3 B4 B5 B8 B11 B12 NDVI NDMI`, `VV VH VH_VV`, `L_HH L_HV`, `elevation`, `slope`.
-3. Delete marker 6 and click **Run**. Record `GEDI footprints with predictors: train / test` and `Training rh98 range (m): min, max`.
-   - Check: train is roughly 70 % and test roughly 30 % of the total (the split is random).
-4. Delete marker 7 and click **Run** (allow a minute or two). Record RMSE and R² from the five lines `Optical only: RMSE (m), R²`, `C-band SAR only (Sentinel-1): RMSE (m), R²`, `L-band SAR only (PALSAR-2): RMSE (m), R²`, `SAR only (C + L band): RMSE (m), R²` and `Optical + SAR + terrain: RMSE (m), R²`. `Optical + SAR + terrain` uses all 16 predictors (including elevation and slope).
+3. Delete marker 6 and click **Run**. Record `GEDI footprints with predictors: train / test (5 km blocks)` and `Training rh98 range (m): min, max`.
+   - Check: train and test together equal the number of footprints sampled, and test is roughly 20–40 % of the total. The split is by 5 km blocks, not by footprint: GEDI footprints lie about 60 m apart along each track, so a random split would put test footprints next to training footprints and make the error look smaller than it is. Blocks hold different numbers of footprints, so the share is not exactly 30 %.
+4. Delete marker 7 and click **Run** (allow a minute or two). Record RMSE and R² from the five lines `Optical only: RMSE (m), R²`, `C-band SAR only (Sentinel-1): RMSE (m), R²`, `L-band SAR only (PALSAR-2): RMSE (m), R²`, `SAR only (C + L band): RMSE (m), R²` and `Optical + SAR + terrain: RMSE (m), R²`. `Optical + SAR + terrain` uses all 16 predictors (including elevation and slope). Then record the sixth line, `Optical + SAR + terrain, RANDOM split (optimistic, comparison only)`: the same model scored on a random split of footprints. Report the block-split figures; the difference between the two lines shows how much a random split flatters the model.
    - Check: every RMSE is 0 or more and every R² is at most 1 (a negative R² means the model is worse than predicting the mean height everywhere).
 5. Read the scatter chart `Observed GEDI rh98 vs predicted (m)` (points on the 1:1 line are perfect; a flattened cloud at high values shows saturation) and the histogram `B: Hold-out residuals, observed − predicted (m)`. Turn on the map layer `B: Hold-out residuals, observed − predicted (m)` and zoom in: **blue** footprints are where the model **under-predicts** (GEDI measured taller canopy), **red** where it **over-predicts**. Look at riparian forest, open floodplain and woodland in turn, and record where blue and where red footprints cluster. You need this for challenge question 6.
    - Check: on the scatter chart, no predicted value is below the training minimum or above the training maximum from step 3 (a Random Forest regression predicts averages of training heights).
@@ -269,13 +273,16 @@ var best = fitAndTest(bands, 'Optical + SAR + terrain');
 **Activity 8.6 – Mangrove change (`prac08d`).** An optical case study of the 2015–16 Gulf of Carpentaria dieback (steps 1–5, about 20 minutes), then the mangrove option (d) in AT4 for coastal tiles (steps 6–7).
 
 1. Open `prac08d_mangrove_dynamics.js` and click **Run** (`USE_MY_TILE = false`: the Roper River mouth to Limmen Bight coast).
-2. Turn on `Mangroves 2000 (Giri)` and `Mangroves 2021 (WorldCover)`. Read `Mangrove area 2000 (Giri), ha` and `Mangrove area 2021 (WorldCover), ha` and record both.
+2. Turn on `Mangroves 2000 (Giri)`, `Mangroves 2021 (WorldCover)` and `Map agreement (both / Giri only / WorldCover only)`. Read `Mangrove area 2000 (Giri), ha`, `Mangrove area 2021 (WorldCover), ha` and the three `Map agreement (ha)` lines, and record all five.
+   - Check: `mapped by both maps` plus `Giri 2000 only` equals the Giri 2000 area, to within a few percent (the agreement is counted on a 30 m grid).
+   - The two maps were made from different sensors (Landsat 30 m; Sentinel-1 and -2 at 10 m), on different dates and with different methods. `Giri 2000 only` and `WorldCover 2021 only` therefore mix real change with mapping differences: do not report the difference between the two areas as mangrove loss or gain. Change is measured in steps 3–4 with one consistent record, Landsat NDVI.
 3. Read the chart `Mean dry-season NDVI within 2000 mangrove extent` (2014–2024) and record the year with the lowest NDVI.
 4. Turn on `dNDVI 2015→2017`, `Dieback (NDVI rule)` and `Recovered by 2024`. Read `Dieback 2015→2017 (NDVI rule), ha` and `Of which NDVI > 0.45 by 2024, ha` and record both.
    - Check: the recovered area is no larger than the dieback area, and the dieback area is no larger than the 2000 mangrove area (dieback is only mapped inside the 2000 mangroves).
+   - Limits: an NDVI drop can also come from tidal water or haze left in a composite, and mangroves that established after 2000 are outside the mask. The dry-season median reduces the first; say both in AT4.
 5. Is dieback concentrated on the seaward fringe or the landward saltpan edge? Record your answer for challenge question 9.
 6. **Your tile** (after class; only if the tile check found at least 50 ha of mangrove). Set `USE_MY_TILE = true` and click **Run**. Read `Mangrove status`: if it says the option does not suit your tile, choose another option. Otherwise record the step 2–4 numbers for your tile. You may change `YEAR_BEFORE`, `YEAR_AFTER` and `RECOVERY_YEAR` (section 1) to years that matter for your tile, all within 2014–2024 and in that order; the labels follow your years. Say why you chose them. Start the export `Prac08d_mangrove_dieback_mytile`.
-7. For AT4, report the mangrove area in 2000 and 2021 (and why two different maps limit the comparison), the NDVI trend, and any dieback and recovery in your tile.
+7. For AT4, report the NDVI trend and any dieback and recovery in your tile (the change results), then the agreement between the 2000 and 2021 maps and why it is not a change estimate.
 
 ## 3. Challenge questions (knowledge check)
 
@@ -298,7 +305,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral), part 4 — the option your tile permits:** one result for your tile from the options in the table in Activity 8.5 step 1. From this prac: (a) radar, Sentinel-1 wet-season inundation with statistics in linear units (Activity 8.1 step 8); (b) lidar, GEDI canopy height by land cover class (Activity 8.4); (c) surface water and wetlands (Activity 8.5 steps 8–9); (d) mangrove change, coastal tiles only (Activity 8.6 steps 6–7). Option (e), habitat suitability, is in Prac 09. Say why the option suits your tile and what it adds to your optical results.
+- **AT4 (oral), part 4 — the option your tile permits:** one result for your tile from the options in the table in Activity 8.5 step 1. From this prac: (a) radar, Sentinel-1 wet-season open-water inundation with statistics in linear units (Activity 8.1 step 8); (b) lidar, GEDI canopy height by land cover class (Activity 8.4); (c) surface water and wetlands (Activity 8.5 steps 8–9); (d) mangrove change, coastal tiles only: dieback and recovery from Landsat NDVI, with the agreement between the 2000 and 2021 maps (Activity 8.6 steps 6–7). Option (e), habitat suitability, is in Prac 09. Say why the option suits your tile and what it adds to your optical results.
 
 ## 5. Reading
 
@@ -329,7 +336,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac08a_flood_sentinel1.js</strong> (227 lines)</summary>
+<summary><strong>prac08a_flood_sentinel1.js</strong> (230 lines)</summary>
 
 ```javascript
 /**** Prac 08a — Flood mapping with Sentinel-1 SAR: Victoria River, Kalkarindji (NT), Feb–Mar 2023
@@ -489,8 +496,11 @@ print('Images used: before / after', beforeCol.size(), afterCol.size());   // bo
 // a big drop in backscatter AND a dark (water-like) after value.
 var SMOOTH = 50;   // metres; boxcar (mean) speckle filter, applied in linear units
 // Speckle = grainy noise in all SAR images. focalMean averages within a 50 m circle to reduce it.
-var before = beforeCol.select('VV').mean().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);   // mean of linear σ⁰
-var after = afterCol.select('VV').min().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);  // min = most water seen
+// Smooth EACH image first, then combine. Taking the per-pixel minimum of unsmoothed images would pick the darkest
+// speckle value, which is biased low (more images = lower minimum) and would look like flooding where nothing changed.
+function smooth(img) { return img.select('VV').focalMean(SMOOTH, 'circle', 'meters').copyProperties(img, ['system:time_start']); }
+var before = beforeCol.map(smooth).mean().clip(AREA);   // mean of smoothed linear σ⁰ (dry reference)
+var after = afterCol.map(smooth).min().clip(AREA);     // min of smoothed images = the most water seen in the flood period
 var ratio = after.divide(before).rename('ratioVV');   // linear ratio (water darkens → ratio < 1)
 
 // Both thresholds are written in dB (as in the literature) and converted to linear by dbToLin() before use.
@@ -564,7 +574,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
 </details>
 
 <details>
-<summary><strong>prac08b_lidar_gedi_canopy.js</strong> (393 lines)</summary>
+<summary><strong>prac08b_lidar_gedi_canopy.js</strong> (409 lines)</summary>
 
 ```javascript
 /**** Prac 08b — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)
@@ -586,7 +596,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
  *   (2) The only other EDIT line is USE_MY_TILE (section RUN ON): false = teaching example, true = your tile.
- *       You may also move the transect sites (Part A).
+ *       You may also move the transect sites (Part A) and change the block size BLOCK_M (section 3, optional).
  *   (3) Click Run. The script stops at the first mute marker (see BLOCK MUTES below), so on the first Run you see
  *       only the study area and the GEDI layers. Delete one "/*" marker at a time and click Run again to add
  *       the next section. The model comparison can take a minute or two.
@@ -595,8 +605,9 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  * WHAT YOU WILL SEE (each item appears only once the mute marker above its section has been deleted):
  *   Map: AREA outline; GEDI L4B 1 km biomass (off); GEDI rh98 height footprints; GEDI L4A biomass footprints (off);
  *   PALSAR-2 and Sentinel-1 false colour (dB, off); hold-out residuals (off); predicted canopy height (B).
- *   Console: rh98 median, p90 and footprint count per transect site, with a column chart; train/test sizes;
- *   RMSE (m) and R² for optical only, C-band SAR only, L-band SAR only, SAR (C + L), and optical + SAR + terrain;
+ *   Console: rh98 median, p90 and footprint count per transect site, with a column chart; train/test sizes (blocks);
+ *   RMSE (m) and R² for optical only, C-band SAR only, L-band SAR only, SAR (C + L), and optical + SAR + terrain
+ *   (all on a 5 km spatial-block split), then optical + SAR + terrain on a random split for comparison;
  *   observed vs predicted scatter plot; residual histogram; GEDI rh98 by WorldCover class in AREA (section 6).
  *
  * DATA:
@@ -617,7 +628,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
  *   - reduceRegions with combined reducers (median, percentile, count) for zonal statistics.
- *   - sample() to build a training table, randomColumn for a train/test split.
+ *   - sample() to build a training table, and a train/test split by spatial blocks (with a random split for comparison).
  *   - ee.Classifier.smileRandomForest in REGRESSION mode, and classify() to make a map.
  *
  * BLOCK MUTES FOR DISCUSSION OF CODE SECTIONS
@@ -838,15 +849,25 @@ print('Predictor band names (should be 16, ending elevation, slope)', bands);
 
 // ---------- 3 Training data: sample predictors at GEDI footprints ----------
 // Add the GEDI height band (the Y variable) to the predictors and sample random pixels. Pixels without a GEDI
-// footprint are masked, so only footprint locations end up in the table. Then split 70 % train / 30 % test.
+// footprint are masked, so only footprint locations end up in the table.
 // sample(): numPixels = random pixels to try (far fewer survive, because most pixels have no footprint);
 // scale: 25 m ≈ footprint size; seed: 1 makes the sample repeatable; geometries: true keeps point locations;
 // tileScale: 4 helps avoid memory errors.
 var samples = predictors.addBands(gediH).sample({region: AREA, scale: 25, numPixels: 20000, seed: 1, geometries: true, tileScale: 4})
   .filter(ee.Filter.notNull(['height']));   // safety: drop any row without a height value
-samples = samples.randomColumn('r', 2);   // adds a random number 0–1 in column 'r' (seed 2, repeatable)
-var train = samples.filter(ee.Filter.lt('r', 0.7)), test = samples.filter(ee.Filter.gte('r', 0.7));
-print('GEDI footprints with predictors: train / test', train.size(), test.size());
+// Train / test split by 5 km SPATIAL BLOCKS (about 70 % / 30 % of blocks). GEDI footprints lie about 60 m apart
+// along each track, so a random split puts test footprints next to training footprints with almost the same
+// canopy, and the test error looks better than it is. Here every footprint in a 5 km block goes to the same set.
+// Block number: x and y in metres (Australian Albers) ÷ 5000, rounded down. Set: (7·bx + 13·by) mod 10, made
+// positive; 0, 1 or 2 = test (3 in 10 blocks), 3–9 = train. Same idea as the spatial blocks in Prac 09.
+var BLOCK_M = 5000;   // EDIT (optional): block size in metres
+samples = samples.map(function(f) {
+  var xy = f.geometry().transform('EPSG:3577', 1).coordinates();
+  var bx = ee.Number(xy.get(0)).divide(BLOCK_M).floor(), by = ee.Number(xy.get(1)).divide(BLOCK_M).floor();
+  return f.set('blockSet', bx.multiply(7).add(by.multiply(13)).mod(10).abs());
+}).randomColumn('r', 2);   // 'r' (random 0–1, seed 2) is used only for the random-split comparison in 3b
+var train = samples.filter(ee.Filter.gte('blockSet', 3)), test = samples.filter(ee.Filter.lt('blockSet', 3));
+print('GEDI footprints with predictors: train / test (5 km blocks)', train.size(), test.size());
 // Self-check: a Random Forest regression predicts averages of training heights, so every predicted height
 // (test predictions and the map in section 4) must lie between these two numbers.
 print('Training rh98 range (m): min, max', train.aggregate_min('height'), train.aggregate_max('height'));
@@ -858,18 +879,19 @@ print('Training rh98 range (m): min, max', train.aggregate_min('height'), train.
 // ---------- 3b Model comparison: which sensors predict canopy height best? ----------
 // fitAndTest(): train a Random Forest regression on the training rows using the listed bands,
 // predict the test rows, and print RMSE (typical error, m) and R² (share of height variance explained).
-function fitAndTest(inputBands, name) {
+function fitAndTest(inputBands, name, trainSet, testSet) {
+  trainSet = trainSet || train; testSet = testSet || test;   // default: the spatial-block split above
   // 200 trees; minLeafPopulation: 5 stops trees splitting down to single points (less overfitting); seed for repeatability.
   // setOutputMode('REGRESSION') predicts a number (height) instead of a class.
   var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, minLeafPopulation: 5, seed: 1})
-    .setOutputMode('REGRESSION').train(train, 'height', inputBands);
-  var pred = test.classify(rf, 'pred');   // adds the prediction to each test row as 'pred'
+    .setOutputMode('REGRESSION').train(trainSet, 'height', inputBands);
+  var pred = testSet.classify(rf, 'pred');   // adds the prediction to each test row as 'pred'
   // Squared error per test footprint: (observed − predicted)².
   var resid = pred.map(function(f) { return f.set('sq', ee.Number(f.get('height')).subtract(f.get('pred')).pow(2)); });
   var rmse = ee.Number(resid.aggregate_mean('sq')).sqrt();   // root mean squared error, in metres
   // R² = 1 − (sum of squared errors ÷ total sum of squares around the mean height).
-  var meanH = ee.Number(test.aggregate_mean('height'));
-  var ssTot = test.map(function(f) { return f.set('d', ee.Number(f.get('height')).subtract(meanH).pow(2)); }).aggregate_sum('d');
+  var meanH = ee.Number(testSet.aggregate_mean('height'));
+  var ssTot = testSet.map(function(f) { return f.set('d', ee.Number(f.get('height')).subtract(meanH).pow(2)); }).aggregate_sum('d');
   var r2 = ee.Number(1).subtract(ee.Number(resid.aggregate_sum('sq')).divide(ssTot));
   print(name + ': RMSE (m), R²', rmse, r2);
   return {rf: rf, pred: pred};   // a client-side object holding the trained model and test predictions
@@ -882,6 +904,10 @@ fitAndTest(['L_HH', 'L_HV'], 'L-band SAR only (PALSAR-2)');
 fitAndTest(['VV', 'VH', 'VH_VV', 'L_HH', 'L_HV'], 'SAR only (C + L band)');
 // All 16 predictors: optical + C-band + L-band + elevation + slope. This model is used for the map.
 var best = fitAndTest(bands, 'Optical + SAR + terrain');
+// The same model scored on a RANDOM 70/30 split of footprints, for comparison only. Expect a lower RMSE and a
+// higher R² than the block split: that gap is how much the random split flatters the model. Report the block figures.
+fitAndTest(bands, 'Optical + SAR + terrain, RANDOM split (optimistic, comparison only)',
+  samples.filter(ee.Filter.lt('r', 0.7)), samples.filter(ee.Filter.gte('r', 0.7)));
 
 // Scatter of observed vs predicted for up to 2,000 test points (limit keeps the chart fast).
 // Points on the 1:1 line are perfect; a flattened cloud at high values shows saturation.
@@ -1153,7 +1179,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08c_JRC_water_a
 </details>
 
 <details>
-<summary><strong>prac08d_mangrove_dynamics.js</strong> (201 lines)</summary>
+<summary><strong>prac08d_mangrove_dynamics.js</strong> (221 lines)</summary>
 
 ```javascript
 /**** Prac 08d — Mangrove dynamics: the 2015–16 Gulf of Carpentaria dieback (Limmen Bight, NT)
@@ -1165,6 +1191,9 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08c_JRC_water_a
  *   Asks: how much mangrove died in the 2015–16 event near Limmen Bight, and has any of it recovered?
  *   Builds one dry-season (Jun–Oct) median NDVI image per year (2014–2024) from Landsat 8/9, inside the
  *   2000 mangrove extent. It flags dieback as a large NDVI drop from 2015 to 2017, then checks NDVI in 2024.
+ *   Change is measured with ONE consistent record (Landsat NDVI). The 2000 (Giri) and 2021 (WorldCover) mangrove
+ *   maps were made with different sensors, pixel sizes and methods, so the script reports how far they AGREE,
+ *   not the difference between them as a change in area.
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
@@ -1175,9 +1204,11 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08c_JRC_water_a
  *       and start the export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Console: a chart of mean dry-season NDVI per year inside the 2000 mangroves; mangrove areas (ha) for
- *   2000 and 2021; dieback area 2015→2017 (ha); dieback area that is green again by 2024 (ha).
- *   Map: Mangroves 2000, Mangroves 2021 (off), dNDVI 2015→2017, Dieback (magenta), Recovered by 2024 (off).
+ *   Console: a chart of mean dry-season NDVI per year inside the 2000 mangroves; mangrove areas (ha) in the
+ *   2000 and 2021 maps; their agreement (ha mapped by both, by Giri only, by WorldCover only); dieback area
+ *   2015→2017 (ha); dieback area that is green again by 2024 (ha).
+ *   Map: Mangroves 2000, Mangroves 2021 (off), Map agreement (off), dNDVI 2015→2017, Dieback (magenta),
+ *   Recovered by 2024 (off).
  *
  * DATA:
  *   - LANDSAT/MANGROVE_FORESTS — Giri et al. (2011) global mangrove map, 30 m, circa 2000.
@@ -1255,8 +1286,9 @@ if (!(2014 <= YEAR_BEFORE && YEAR_BEFORE < YEAR_AFTER && YEAR_AFTER < RECOVERY_Y
 }
 
 // ---------- 2 Data ----------
-// Two independent mangrove maps (before and after the event) plus Landsat 8/9 for yearly NDVI.
+// Two independently made mangrove maps (c. 2000 and 2021) plus Landsat 8/9 for yearly NDVI.
 // Using a mask from BEFORE the dieback (2000) means dead mangroves are still inside the area we measure.
+// Limitation: mangroves that established after 2000 are outside the mask, so they are not analysed.
 // Pre-dieback mangrove extent: Giri et al. (2011), Landsat 2000
 // The collection is stored as tiles: filterBounds keeps tiles touching the aoi, mosaic() joins them into one image,
 // and selfMask() hides the 0 (not mangrove) pixels so only mangroves remain.
@@ -1332,6 +1364,16 @@ print('Mangrove status', ee.Algorithms.If(m2000.lt(50),
   'Under 50 ha of mangrove in this area: the mangrove option does not suit it. Choose another AT4 option (prac08c tile check).',
   'OK: enough mangrove for the analysis.'));
 print('Mangrove area 2021 (WorldCover), ha', sumHa(mangrove2021));
+// Map agreement at 30 m (WorldCover's 10 m pixels are counted as mangrove in a 30 m cell if any of them is).
+// The two maps differ in sensor, pixel size, date and method, so 'Giri only' and 'WorldCover only' mix real
+// change with mapping differences. Do NOT report (2021 area − 2000 area) as mangrove loss or gain.
+var wc30 = ee.ImageCollection('ESA/WorldCover/v200').first().eq(95)
+  .reduceResolution({reducer: ee.Reducer.max(), maxPixels: 16}).reproject(ee.Projection('EPSG:4326').atScale(30));
+var giri = mangrove2000.unmask(0).gt(0), wc = wc30.unmask(0).gt(0);
+var agree = giri.multiply(1).add(wc.multiply(2)).selfMask().clip(aoi);   // 1 = Giri only, 2 = WorldCover only, 3 = both
+print('Map agreement (ha): mapped by both maps', sumHa(agree.eq(3).selfMask()));
+print('Map agreement (ha): Giri 2000 only', sumHa(agree.eq(1).selfMask()));
+print('Map agreement (ha): WorldCover 2021 only', sumHa(agree.eq(2).selfMask()));
 print('Dieback ' + PERIOD + ' (NDVI rule), ha', sumHa(dieback));
 print('Of which NDVI > 0.45 by ' + RECOVERY_YEAR + ', ha', sumHa(recovery));
 
@@ -1339,6 +1381,8 @@ print('Of which NDVI > 0.45 by ' + RECOVERY_YEAR + ', ha', sumHa(recovery));
 // Add layers to the Map. The last argument false means "added but switched off" — tick it in the Layers list.
 Map.addLayer(mangrove2000, {palette: '#1b7837'}, 'Mangroves 2000 (Giri)');
 Map.addLayer(mangrove2021, {palette: '#a6dba0'}, 'Mangroves 2021 (WorldCover)', false);
+// Agreement colours: dark green = both maps; orange = Giri 2000 only; blue = WorldCover 2021 only.
+Map.addLayer(agree, {min: 1, max: 3, palette: ['#e08214', '#4393c3', '#1b7837']}, 'Map agreement (both / Giri only / WorldCover only)', false);
 // dNDVI colours: dark red = large NDVI loss, white = little change, blue = NDVI gain.
 Map.addLayer(dNDVI, {min: -0.5, max: 0.2, palette: ['#67001f', '#f4a582', '#f7f7f7', '#4393c3']}, 'dNDVI ' + PERIOD);
 Map.addLayer(dieback, {palette: '#ff00ff'}, 'Dieback (NDVI rule)');
@@ -1354,8 +1398,10 @@ Export.image.toDrive({image: dNDVI.addBands(dieback.unmask(0).rename('dieback'))
   crs: USE_MY_TILE ? 'EPSG:3577' : 'EPSG:32753', maxPixels: 1e11});
 
 // Q: Where along the coast is dieback concentrated: the seaward fringe or the landward edge next to saltpans? Why?
-// Q: Compare the Giri 2000 and WorldCover 2021 areas. List reasons (other than dieback) they differ.
-// Hint: think about pixel size (30 m vs 10 m), mapping method and accuracy, and real change over 21 years.
+// Q: Compare the Giri 2000 and WorldCover 2021 maps using the agreement areas. List reasons (other than real change)
+// they differ. Hint: think about pixel size (30 m vs 10 m), mapping method and accuracy, and image dates and tides.
+// Q: An NDVI drop can also come from tidal water or haze in the composite. How would you confirm that a dieback
+// pixel is dead mangrove (for example, very high-resolution imagery, or NDVI staying low for several years)?
 // Q: Is there evidence of recovery by 2024?
 ```
 
