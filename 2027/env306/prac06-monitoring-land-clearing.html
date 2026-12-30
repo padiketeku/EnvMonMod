@@ -160,6 +160,10 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ul>
 <li>Check: <code>A: Hansen loss total (ha) in the years summarised</code> and <code>B: Sentinel-2 clearing total (ha), all detected years</code> are both smaller than <code>Study area (ha)</code>.</li>
 </ul></li>
+<li><strong>Area-adjusted clearing</strong> (required if clearing is part 2 of your AT4 oral; otherwise optional; about 40 minutes). The Sentinel-2 total is a pixel count from fixed rules. Run the task <code>Prac06_patches_asset_mytile</code> (the asset <code>Prac06_clearing_patches_mytile</code>), then use <code>prac04c</code> exactly as in Prac 04, Activity 4.3 steps 1–5, with <code>MAP_SOURCE = 'clearing'</code> and this asset in <code>MAP_ASSET</code>. The sample has 25 points in the cleared patches and 50 elsewhere in your tile. For each point decide whether woody vegetation inside the square was cleared during your clearing period, by comparing <code>Ref: Sentinel-2 Jun–Sep &lt;year before&gt;</code> with <code>Ref: Sentinel-2 Jun–Sep &lt;year after&gt;</code>. A fire scar that has re-grown, or land that was already cleared before the period, is <code>Not cleared</code>. Record <code>5: Cleared area (ha): mapped …; estimated … ± …</code> and the user's and producer's accuracy of <code>Cleared</code>.
+<ul>
+<li>Check: the mapped cleared area is close to <code>B: Sentinel-2 clearing total (ha), all detected years</code> (the patches are the same pixels, drawn as polygons).</li>
+</ul></li>
 </ol>
 <blockquote>
 <p><strong>Reading link (notes 2.4, Thomas et al. 2024).</strong> The persistence rule (<code>PERSIST</code>, NDVI still below 0.35 the next year) is how you separate permanent clearing from fire scars, the limitation flagged in the notes. Thomas et al. assessed only clearing larger than 20 ha: step 4 of Part B prints how much of your tile's clearing is in patches of 1–20 ha that such a study would miss. Your exported patches (step 6) are the kind of evidence that can be compared with permits and threatened species habitat.</p>
@@ -200,7 +204,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT4 (oral), part 2 — clearing (or fire, Prac 07):</strong> the clearing in your tile over your clearing period (Part D, <code>USE_MY_TILE = true</code>: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).</li>
+<li><strong>AT4 (oral), part 2 — clearing (or fire, Prac 07):</strong> the clearing in your tile over your clearing period (Part D, <code>USE_MY_TILE = true</code>: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland, and the area-adjusted cleared area with its 95 % confidence interval from Part D step 2), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).</li>
 <li><strong>AT2 and AT3:</strong> Prac 06 is not part of the group topics; the group project uses Pracs 02–05.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
