@@ -198,7 +198,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <div class="sourceCode" id="cb4"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Prac 02a — Non-parametric trend analysis: Sen&#39;s slope and Mann–Kendall (Northern Territory)</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Variable: annual mean NDVI (MODIS MOD13A3, 1 km), 2001–2024. Swap in rainfall, LST or fire frequency.</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * Mann–Kendall S statistic computed pairwise (after the GEE &quot;non-parametric trend&quot; tutorial);</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * variance formula ignores ties (fine for continuous NDVI — see EXT).</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"> * variance formula ignores ties (fine for continuous NDVI, where exact ties are rare).</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT THIS SCRIPT DOES:</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Asks &quot;Where in the NT has vegetation greenness gone up or down since 2001?&quot; For every 1 km pixel it makes a</span></span>
