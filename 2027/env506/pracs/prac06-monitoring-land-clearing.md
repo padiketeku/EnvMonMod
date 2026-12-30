@@ -3,7 +3,7 @@
 
 # Prac 06: Monitoring land clearing
 
-**When:** [Week 7](../weeks/week07.md) lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs (ENV506):** 1, 2
+**When:** [Week 7](../weeks/week07.md) lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile; Part D step 2, the area-adjusted clearing, if clearing is your AT4 option) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs (ENV506):** 1, 2
 
 > **ENV506: what this prac gives you.**
 >
@@ -57,6 +57,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Recent clearing | Sentinel-2 dry-season NDVI drop + bare-soil rise + still low next year | Clearing removes canopy permanently; the persistence rule separates it from fire scars that recover | A single-date threshold (confuses fire and clearing) | Singh (1989); Tucker (1979) |
 | Where clearing can occur | Woody baseline from Dynamic World | Restricts detection to pixels that were woody before | Hansen tree cover 2000 | Brown et al. (2022) |
 | Minimum mapping unit | connectedPixelCount, patches ≥ 100 pixels (1 ha) | Removes isolated noisy pixels; the MMU changes the patch statistics, so state it | No MMU; morphological filters | Saura (2002) |
+| Area of clearing (Part D step 2) | Stratified random sample of cleared and not-cleared land (`prac04c`), labelled from Sentinel-2 before and after; area-weighted estimators with 95 % confidence intervals | Rule-based clearing maps miss some clearing and include some fire scars; a sample estimates the real cleared area and its uncertainty | The Sentinel-2 pixel count only | Olofsson et al. (2014) |
 | Reporting | Patch polygons with area and year; area per patch-size class | Evidence that can be checked against approvals and the 20 ha cut-off used in compliance studies | Pixel counts only | Thomas et al. (2024); Olofsson et al. (2014) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
@@ -147,6 +148,7 @@ Write your answers, and every number you report, in your results log. These ques
 3. Compare Hansen and Sentinel-2 results for the same years (your clearing period). Where do they disagree, and why (resolution, definitions, thresholds)?
 4. What replaced the woodland in the three largest patches (cropping, pasture, mining, infrastructure)?
 5. (Part C) How much of the permit PLC21/02 area does each method find, and in which years? Give two reasons why neither finds all of it.
+6. (Part D step 2, if you did it) Is the estimated cleared area larger or smaller than the Sentinel-2 total, and what does the error matrix say about missed clearing and fire scars?
 
 **Extension (ENV506)**
 

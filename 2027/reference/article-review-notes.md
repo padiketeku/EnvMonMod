@@ -285,7 +285,7 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 2. The NT assessed most clearing but approved almost all of it. What does this suggest about the limits of monitoring alone?
 3. How would you make sure that a clearing event mapped in your tile is permanent clearing and not fire or temporary canopy loss (Prac 05 and Prac 06)?
 
-> **Extension.** ENV506: Using Olofsson et al. (2014), explain how an area-adjusted accuracy assessment of the clearing map would change the confidence in the 1.5 million ha figure, and what you would report alongside such an estimate in a policy brief.
+> **Extension.** ENV506: Using Olofsson et al. (2014) and your own area-adjusted clearing (Prac 06 Part D step 2, if you did it), explain how an area-adjusted accuracy assessment of the clearing map would change the confidence in the 1.5 million ha figure, and what you would report alongside such an estimate in a policy brief.
 
 ## Article review 3: Species–landscape relationships
 

@@ -147,7 +147,7 @@ W[6] = dict(name='Change detection', slides=[
                'LandTrendr and CCDC follow in the Week 7 lab.')),
  (4, 3, {'script_sub': [('You will use both approaches today.', 'You will use both approaches, this week and next.')]}),
  (4, 4, {'script_sub': [("This afternoon's assessment asks you to judge your own matrix critically.", 'Judge your own matrix critically before you use it.')]}),
- (4, 5, {'script_sub': [('For assessment one, think about which transitions you trust and why.', 'Before you present your matrix in your AT4 oral, decide which transitions you trust, and why.')]}), (4, 9, {}),
+ (4, 5, {'script_sub': [('For assessment one, think about which transitions you trust and why.', 'Before you present your matrix in your AT4 oral, decide which transitions you trust, and why. If your group topic is C, Activity 5.1 step 8 checks your change map against a random sample of points, which shows how much of the mapped change is real.')]}), (4, 9, {}),
  (4, 11, {'text': {'LandTrendr or CCDC: which uses every clear image?': 'Two 85 % maps with independent errors: how accurate is the change map?'},
           'script_sub': [('Which method, LandTrendr or CCDC, uses every clear image?', 'If each of two maps is eighty-five percent accurate and their errors are independent, about how accurate is the change map?'),
                          ('2. CCDC uses every clear observation; LandTrendr uses one composite value per year.', '2. About 72 % (0.85 × 0.85), and worse for rare transitions, where false change can outnumber real change.')]}), (4, 12, {}),
@@ -167,7 +167,7 @@ W[7] = dict(name='Disturbance history and land clearing', slides=[
  (4, 6, {}), (4, 7, {'script_sub': [("like yesterday's seasonal curve", 'like the seasonal curve from Prac 02')]}),
  (4, 8, {'script_sub': [('Global products such as Hansen\'s forest loss map can confuse the two, which you explore tomorrow.',
                          'Global products such as Hansen\'s forest loss map can confuse the two, which you explore in Prac 06.')]}),
- (5, 7, {}), (5, 8, {}), (5, 9, {'script_sub': [('Start with woody vegetation in 2018 from Dynamic World.', 'Start with woody vegetation from Dynamic World in the first composite year: 2019 in the teaching example.'), ('In the extension, you tune', 'In the ENV506 extension, you tune')]}),
+ (5, 7, {'script_sub': [('Notice the twenty hectare limit: smaller clearings were not assessed, and your prac maps clearings down to one hectare.', 'Notice the twenty hectare limit: smaller clearings were not assessed, and your prac maps clearings down to one hectare. If clearing is part two of your AT4 oral, Part D step 2 of Prac 06 estimates your cleared area from a random sample of points, with a confidence interval.')]}), (5, 8, {}), (5, 9, {'script_sub': [('Start with woody vegetation in 2018 from Dynamic World.', 'Start with woody vegetation from Dynamic World in the first composite year: 2019 in the teaching example.'), ('In the extension, you tune', 'In the ENV506 extension, you tune')]}),
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['AT2 presentations next Wed 15 Sep, to the class', 'Finish Prac 05 Activity 5.2 and Prac 06 for your tile',
@@ -258,12 +258,12 @@ W[11] = dict(name='Species distribution modelling, and preparing for AT4', slide
  (10, 3, {'text': {'Six parts, one argument': 'AT4: five parts, one oral', 'Every part feeds the synthesis and a recommendation.': 'Every part leads to your recommendation.'},
           'images': {'image-3-1.png': os.path.join(FIG, 'elements_2027.png')},
           'script': 'Your final oral, assessment four, is fifteen minutes on your own tile: ten minutes presenting, five minutes of questions. ENV506 students get one extra question that asks them to evaluate an alternative method or dataset. Present five parts. '
-                    'One, your land cover map with its accuracy, and how your tile changed. Two, clearing or fire in your tile. '
+                    'One, your land cover map with its area-adjusted accuracy and class areas from Activity 4.3, and how your tile changed. Two, clearing or fire in your tile. '
                     'Three, the drivers: climate, with your focus-year rainfall anomaly and at least one drought index, and that clearing or fire. If your group topic covered part one or part three, show how you improved that work with your AT2 and AT3 feedback. Four, the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability for your assigned species. Run the tile check in Prac 08 to choose, and say why it suits your tile. Five, your recommendation for land managers, and how far it can be relied on. '
                     'Use up to eight slides, and upload them by nine on the morning of your oral.' + FIGNOTE}),
  (10, 5, {'images': {'image-5-1.png': os.path.join(FIG, 'uncertainty_2027.png')}, 'text': {'The interval from Part 1 should still be there in Part 6. (Olofsson et al., 2014)': 'The interval from your map should still be there in your recommendation. (Olofsson et al., 2014)'},
           'script': 'Uncertainty does not disappear between parts. If your cleared area is eight hundred and sixty hectares plus or minus one hundred and twenty, that interval '
-                    'should still be visible when you give your recommendation. Olofsson and colleagues show how to estimate area with confidence intervals. '
+                    'should still be visible when you give your recommendation. Olofsson and colleagues show how to estimate area with confidence intervals; the Prac 04c script gives you these intervals for your land cover map and, where you use them, your change and clearing maps. '
                     'A recommendation that ignores uncertainty is weaker than one that says how sure you are.\n\nSources: Olofsson et al., 2014' + FIGNOTE}),
  (10, 7, {'script_sub': [('Check every map before you submit.', 'Check every map before your oral.')]}),
  (10, 8, {'images': {'image-8-1.png': os.path.join(FIG, 'evidence_2027.png')},
