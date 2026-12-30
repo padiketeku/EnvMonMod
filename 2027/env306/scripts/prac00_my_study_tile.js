@@ -29,7 +29,7 @@
  *   surface type, water and mangrove areas: section 4b) and your tile's corner coordinates.
  *
  * DATA:
- *   'WWF/HydroATLAS/v1/Basins/level05 — HydroATLAS level-5 river basins (vector polygons, derived from ~15 arc-second
+ *   WWF/HydroATLAS/v1/Basins/level05 — HydroATLAS level-5 river basins (vector polygons, derived from ~15 arc-second
  *   (~500 m) elevation data; static, no time period). Only used to get the Daly catchment outline.
  *   ESA/WorldCover/v200 — ESA WorldCover land cover, 10 m, 2021 (tile profile, section 4b).
  *   JRC/GSW1_4/GlobalSurfaceWater ('occurrence') — 30 m, 1984–2021 (tile profile).

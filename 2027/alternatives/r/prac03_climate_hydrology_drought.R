@@ -15,7 +15,8 @@ base <- seasons$filter(ee$Filter$rangeContains("season_start", 1991, 2019))
 z <- seasons$filter(ee$Filter$eq("season_start", 2024))$first()$subtract(base$mean())$
   divide(base$reduce(ee$Reducer$stdDev()))$clip(NT)
 
-sites <- list(Darwin = c(130.84, -12.46), Katherine = c(132.26, -14.47), `Alice Springs` = c(133.88, -23.70))
+sites <- list(Darwin = c(130.84, -12.46), Katherine = c(132.26, -14.47), `Tennant Creek` = c(134.19, -19.65),
+              `Alice Springs` = c(133.88, -23.70))   # the four towns of prac03a
 rain <- bind_rows(lapply(names(sites), function(n)
   series_df(seasons, ee$Geometry$Point(sites[[n]])$buffer(10000), 5566, prop = "season_start") %>% mutate(site = n)))
 ggplot(rain, aes(time, wet_mm, colour = site)) + geom_line() + geom_point(size = 0.8) +
@@ -53,7 +54,7 @@ darwin <- ee$Geometry$Rectangle(c(130.80, -12.52, 131.05, -12.33))
 comp <- ee$ImageCollection("LANDSAT/LC08/C02/T1_L2")$merge(ee$ImageCollection("LANDSAT/LC09/C02/T1_L2"))$
   filterBounds(darwin)$filterDate("2021-01-01", "2025-01-01")$filter(ee$Filter$calendarRange(9, 11, "month"))$
   map(function(img) {
-    q <- img$select("QA_PIXEL"); m <- q$bitwiseAnd(8)$eq(0)$And(q$bitwiseAnd(16)$eq(0))
+    q <- img$select("QA_PIXEL"); m <- q$bitwiseAnd(2)$eq(0)$And(q$bitwiseAnd(8)$eq(0))$And(q$bitwiseAnd(16)$eq(0))   # bits 1, 3, 4
     st <- img$select("ST_B10")$multiply(0.00341802)$add(149)$subtract(273.15)$rename("LST_C")
     sr <- img$select(c("SR_B4", "SR_B5"))$multiply(0.0000275)$add(-0.2)
     st$addBands(sr$normalizedDifference(c("SR_B5", "SR_B4"))$rename("NDVI"))$updateMask(m)

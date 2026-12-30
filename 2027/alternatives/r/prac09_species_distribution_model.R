@@ -3,13 +3,15 @@
 # R extras: ALA CSV via read.csv (or the galah package); AUC with pROC.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 library(pROC)
-NT <- nt_boundary(); region <- NT$geometry(); SCALE <- 1000
+NT <- nt_boundary(); SCALE <- 1000
 
 occ_df <- read.csv("gouldian_finch_ALA.csv")
 occ_df <- occ_df[!is.na(occ_df$decimalLongitude), ]
 if ("coordinateUncertaintyInMeters" %in% names(occ_df))
   occ_df <- occ_df[is.na(occ_df$coordinateUncertaintyInMeters) | occ_df$coordinateUncertaintyInMeters < 1000, ]
-occ <- sf_as_ee(st_as_sf(occ_df[, c("decimalLongitude", "decimalLatitude")], coords = 1:2, crs = 4326))$filterBounds(region)
+occ <- sf_as_ee(st_as_sf(occ_df[, c("decimalLongitude", "decimalLatitude")], coords = 1:2, crs = 4326))$filterBounds(NT$geometry())
+# Modelling region, as in the Code Editor version: the records' bounding box + 150 km, clipped to the NT
+region <- occ$geometry()$bounds(100)$buffer(150000)$intersection(NT$geometry(), ee$ErrorMargin(1))
 
 bio <- ee$Image("WORLDCLIM/V1/BIO"); dem <- ee$Image("NASA/NASADEM_HGT/001")$select("elevation")
 mod13 <- ee$ImageCollection("MODIS/061/MOD13A3")$filterDate("2015-01-01", "2025-01-01")$select("NDVI")
@@ -31,7 +33,7 @@ X <- ee$Image$cat(list(
 bands <- unlist(X$bandNames()$getInfo())
 
 pres <- X$sampleRegions(collection = occ$map(function(f) f$set("pa", 1)), properties = list("pa"), scale = SCALE, geometries = TRUE)
-bg <- X$sample(region = region, scale = SCALE, numPixels = 10000L, seed = 11L, geometries = TRUE)$limit(5000L)$map(function(f) f$set("pa", 0))
+bg <- X$sample(region = region, scale = SCALE, numPixels = 10000L, seed = 11L, geometries = TRUE)$randomColumn("bgr", 11L)$limit(5000L, "bgr")$map(function(f) f$set("pa", 0))
 d <- st_transform(ee_as_sf(pres$merge(bg), maxFeatures = 20000), 3577) %>% na.omit()
 xy <- st_coordinates(d)
 d$cell <- paste(xy[, 1] %/% SCALE, xy[, 2] %/% SCALE); d$block <- paste(xy[, 1] %/% 50000, xy[, 2] %/% 50000)

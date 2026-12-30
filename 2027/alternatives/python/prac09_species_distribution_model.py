@@ -8,14 +8,16 @@ import ee, geemap, pandas as pd, geopandas as gpd, numpy as np, matplotlib.pyplo
 from sklearn.metrics import roc_auc_score, roc_curve
 import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
-NT = nt.nt_boundary(); region = NT.geometry(); SCALE = 1000
+NT = nt.nt_boundary(); SCALE = 1000
 
 # %% Occurrences from an ALA CSV download (decimalLongitude / decimalLatitude)
 occ_df = pd.read_csv("gouldian_finch_ALA.csv").dropna(subset=["decimalLongitude", "decimalLatitude"])
 if "coordinateUncertaintyInMeters" in occ_df:
     occ_df = occ_df[occ_df["coordinateUncertaintyInMeters"].fillna(0) < 1000]
 occ = geemap.gdf_to_ee(gpd.GeoDataFrame(occ_df[["decimalLongitude", "decimalLatitude"]],
-      geometry=gpd.points_from_xy(occ_df.decimalLongitude, occ_df.decimalLatitude), crs=4326)).filterBounds(region)
+      geometry=gpd.points_from_xy(occ_df.decimalLongitude, occ_df.decimalLatitude), crs=4326)).filterBounds(NT.geometry())
+# Modelling region, as in the Code Editor version: the records' bounding box + 150 km, clipped to the NT
+region = occ.geometry().bounds(100).buffer(150000).intersection(NT.geometry(), ee.ErrorMargin(1))
 
 # %% Predictors (the same 12 predictors and band names as the Code Editor version)
 bio = ee.Image("WORLDCLIM/V1/BIO"); dem = ee.Image("NASA/NASADEM_HGT/001").select("elevation")
@@ -38,7 +40,7 @@ bands = X.bandNames()
 
 # %% Presence (thinned by distinct cell) + background, sampled in GEE then pulled locally
 pres = X.sampleRegions(collection=occ.map(lambda f: f.set("pa", 1)), properties=["pa"], scale=SCALE, geometries=True)
-bg = X.sample(region=region, scale=SCALE, numPixels=10000, seed=11, geometries=True).limit(5000).map(lambda f: f.set("pa", 0))
+bg = X.sample(region=region, scale=SCALE, numPixels=10000, seed=11, geometries=True).randomColumn("bgr", 11).limit(5000, "bgr").map(lambda f: f.set("pa", 0))
 gdf = geemap.ee_to_gdf(pres.merge(bg)).dropna()
 gdf = gdf.to_crs(3577); gdf["cell"] = (gdf.geometry.x // SCALE).astype(int).astype(str) + "_" + (gdf.geometry.y // SCALE).astype(int).astype(str)
 gdf = pd.concat([gdf[gdf.pa == 1].drop_duplicates("cell"), gdf[gdf.pa == 0]])

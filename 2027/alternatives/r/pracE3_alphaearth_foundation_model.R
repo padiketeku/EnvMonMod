@@ -17,6 +17,7 @@ s2 <- s2_sr(aoi, paste0(YEAR_B, "-05-01"), paste0(YEAR_B, "-10-01"))$median()$se
 pool <- na.omit(fc_df(eB$addBands(s2)$addBands(labels)$stratifiedSample(numPoints = 400L, classBand = "class",
                                                                          region = aoi, scale = 10, seed = 7L, tileScale = 4L)))
 set.seed(9); te_i <- sample(nrow(pool), round(0.4 * nrow(pool))); te <- pool[te_i, ]; trp <- pool[-te_i, ]
+trp <- trp[sample(nrow(trp)), ]   # shuffle, so slice_head(n) per class is a random n (as limit(n, "r") in the .js)
 S2B <- c("B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12")
 curve <- do.call(rbind, lapply(c(5, 10, 25, 50, 100), function(n) {
   tr <- trp %>% group_by(class) %>% slice_head(n = n) %>% ungroup()

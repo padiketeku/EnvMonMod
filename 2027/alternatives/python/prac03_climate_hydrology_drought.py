@@ -67,7 +67,7 @@ m
 darwin = ee.Geometry.Rectangle([130.80, -12.52, 131.05, -12.33])
 def lst_ndvi(img):
     q = img.select("QA_PIXEL")
-    mask = q.bitwiseAnd(1 << 3).eq(0).And(q.bitwiseAnd(1 << 4).eq(0))
+    mask = q.bitwiseAnd(1 << 1).eq(0).And(q.bitwiseAnd(1 << 3).eq(0)).And(q.bitwiseAnd(1 << 4).eq(0))   # bits 1, 3, 4, as in every prac
     st = img.select("ST_B10").multiply(0.00341802).add(149.0).subtract(273.15).rename("LST_C")
     sr = img.select(["SR_B4", "SR_B5"]).multiply(0.0000275).add(-0.2)
     return st.addBands(sr.normalizedDifference(["SR_B5", "SR_B4"]).rename("NDVI")).updateMask(mask)

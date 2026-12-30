@@ -266,7 +266,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   surface type, water and mangrove areas: section 4b) and your tile's corner coordinates.
  *
  * DATA:
- *   'WWF/HydroATLAS/v1/Basins/level05 — HydroATLAS level-5 river basins (vector polygons, derived from ~15 arc-second
+ *   WWF/HydroATLAS/v1/Basins/level05 — HydroATLAS level-5 river basins (vector polygons, derived from ~15 arc-second
  *   (~500 m) elevation data; static, no time period). Only used to get the Daly catchment outline.
  *   ESA/WorldCover/v200 — ESA WorldCover land cover, 10 m, 2021 (tile profile, section 4b).
  *   JRC/GSW1_4/GlobalSurfaceWater ('occurrence') — 30 m, 1984–2021 (tile profile).
@@ -575,7 +575,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
  * Learning goals: ee objects, filtering, cloud masking, scaling, reducers, charts, export.
  *
  * WHAT THIS SCRIPT DOES:
- *   Builds cloud-free dry-season 2024 images of a 20 km area around Darwin from Landsat 8/9 and Sentinel-2,
+ *   Builds cloud-free dry-season 2024 images of a circle of 20 km radius around Darwin from Landsat 8/9 and Sentinel-2,
  *   calculates NDVI (a greenness index), summarises it with a mean and standard deviation, and exports it.
  *   It is a tour of the basic Earth Engine workflow: find data → clean it → combine it → summarise → export.
  *
@@ -655,7 +655,7 @@ var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
 print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
 // ---------- 1 Study area ----------
-// Define where we are working: the NT boundary (for context) and a 20 km circle around Darwin (for analysis).
+// Define where we are working: the NT boundary (for context) and a circle of 20 km radius around Darwin (for analysis).
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1')
   .filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));   // keep only the feature whose name is Northern Territory
 var darwin = ee.Geometry.Point([130.8456, -12.4634]);   // [longitude, latitude] in degrees — GEE always uses lon first
@@ -729,7 +729,7 @@ var rgb = {bands: ['red', 'green', 'blue'], min: 0, max: 0.3};   // stretch refl
 Map.addLayer(lsComposite, rgb, 'Landsat 8/9 true colour');
 Map.addLayer(s2Composite, rgb, 'Sentinel-2 true colour');
 Map.addLayer(ndvi, {min: 0, max: 0.8, palette: ['#a6611a', '#f5f5f5', '#018571']}, 'NDVI');   // brown → white → green
-// The point the 20 km circle is built around (130.8456 E, 12.4634 S = Darwin city centre). Use it as your
+// The point the 20 km-radius circle is built around (130.8456 E, 12.4634 S = Darwin city centre). Use it as your
 // "CBD" Inspector check: click on or next to it with the Inspector tab open.
 Map.addLayer(darwin, {color: 'yellow'}, 'Darwin CBD point');
 
@@ -781,7 +781,7 @@ Export.image.toDrive({
  *   Console: scene counts, cloud cover, path/row, scene metadata and projection, geometric RMSE, mean offset,
  *   2nd/98th percentiles, eigenvalues, proportion of variance and eigenvectors.
  *   Checks: 'Landsat 9 scenes in 2024' must be more than 0 and the clearest scene's CLOUD_COVER below 5; the offset
- *   (offset_m) is in metres and cannot be negative; the six 'Proportion of variance' values add up to 1 and the first
+ *   (offset_m) is in metres and cannot be negative; with RUN_PCA = true, the six 'Proportion of variance' values add up to 1 and the first
  *   (PC1) is the largest, because eigen() lists the eigenvalues from largest to smallest.
  *
  * DATA:

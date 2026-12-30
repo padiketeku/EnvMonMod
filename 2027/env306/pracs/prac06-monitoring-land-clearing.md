@@ -523,7 +523,7 @@ if (!USE_MY_TILE) {
     ee.Number(clearFc.aggregate_sum('area_ha')).subtract(s2InHa).round());
 }
 
-// ---------- 6 Export ----------
+// ---------- Export (Parts A and B) ----------
 // Three exports — start each in the Tasks tab. Names end in 'example' or 'mytile' so the two runs do not overwrite each other.
 var RUN_TAG = USE_MY_TILE ? 'mytile' : 'example';
 // 1) Hansen loss year as a GeoTIFF: Int16 keeps the file small; scale 30 m;

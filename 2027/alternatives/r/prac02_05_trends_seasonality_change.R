@@ -73,4 +73,4 @@ gd <- seg$arraySort(seg$arraySlice(0L, 2L, 3L)$multiply(-1))$arraySlice(1L, 0L, 
   arrayProject(list(0L))$arrayFlatten(list(list("start", "end", "mag")))
 yod <- gd$select("start")$add(1)$updateMask(gd$select("mag")$gt(0.15))$clip(aoi3)
 Map$centerObject(aoi3, 11)
-Map$addLayer(yod, list(min = 1990, max = 2024, palette = c("#9400D3", "#0000FF", "#00FF00", "#FFFF00", "#FF0000")), "Year of disturbance")
+Map$addLayer(yod, list(min = 1990, max = 2025, palette = c("#9400D3", "#0000FF", "#00FF00", "#FFFF00", "#FF0000")), "Year of disturbance")

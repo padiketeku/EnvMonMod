@@ -87,5 +87,5 @@ best = seg.arraySort(seg.arraySlice(0, 2, 3).multiply(-1)).arraySlice(1, 0, 1)
 gd = best.arrayProject([0]).arrayFlatten([["start", "end", "mag"]])
 yod = gd.select("start").add(1).updateMask(gd.select("mag").gt(0.15)).clip(aoi3)
 m = geemap.Map(center=[-13.88, 131.25], zoom=11)
-m.addLayer(yod, {"min": 1990, "max": 2024, "palette": ["#9400D3", "#0000FF", "#00FF00", "#FFFF00", "#FF0000"]}, "Year of disturbance")
+m.addLayer(yod, {"min": 1990, "max": 2025, "palette": ["#9400D3", "#0000FF", "#00FF00", "#FFFF00", "#FF0000"]}, "Year of disturbance")
 m

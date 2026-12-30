@@ -163,7 +163,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
 /**** Prac 02a — Non-parametric trend analysis: Sen's slope and Mann–Kendall (Northern Territory)
  * Variable: annual mean NDVI (MODIS MOD13A3, 1 km), 2001–2024. Swap in rainfall, LST or fire frequency.
  * Mann–Kendall S statistic computed pairwise (after the GEE "non-parametric trend" tutorial);
- * variance formula ignores ties (fine for continuous NDVI — see EXT).
+ * variance formula ignores ties (fine for continuous NDVI, where exact ties are rare).
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks "Where in the NT has vegetation greenness gone up or down since 2001?" For every 1 km pixel it makes a

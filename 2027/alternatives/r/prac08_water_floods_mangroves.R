@@ -4,7 +4,7 @@ source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 km2 <- ee$Image$pixelArea()$divide(1e6)
 
 # JRC seasonal vs permanent water (Kakadu / Mary River floodplains), every third year 1990–2020 (fewer requests;
-# use 1990:2021 for every year, as in the .js)
+# use 1984:2021 for every year, as in the .js)
 aoi <- ee$Geometry$Rectangle(c(131.60, -12.95, 132.70, -12.10))
 yearly <- ee$ImageCollection("JRC/GSW1_4/YearlyHistory")
 water <- bind_rows(lapply(seq(1990L, 2021L, 3L), function(y) {
@@ -35,5 +35,5 @@ ls <- landsat89(aoi3, "2014-01-01", "2025-01-01")
 ann <- ee$ImageCollection(lapply(2014:2024, function(y)
   ls$filter(ee$Filter$calendarRange(y, y, "year"))$filter(ee$Filter$calendarRange(6, 10, "month"))$median()$
     normalizedDifference(c("nir", "red"))$rename("NDVI")$updateMask(mang)$set("system:time_start", ee$Date$fromYMD(y, 8, 1)$millis())))
-mg <- series_df(ann, aoi3, 30)
+mg <- series_df(ann, aoi3, 90)   # 90 m, as in prac08d (30 m over this large box is slow)
 ggplot(mg, aes(date, NDVI)) + geom_line() + geom_point() + labs(title = "Mangrove NDVI, Limmen Bight") + theme_minimal()

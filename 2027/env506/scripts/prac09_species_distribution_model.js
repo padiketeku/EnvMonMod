@@ -257,7 +257,8 @@ presence = presence.map(addCell).distinct('cell');   // keep one presence per 1 
 print('3: Thinned presences (one per 1 km cell)', presence.size());
 
 // Background, chosen by BACKGROUND (SETTINGS):
-//  'random': up to 10,000 random 1 km pixels in the modelling region (seed 11 = repeatable), keep 5,000, tag pa = 0.
+//  'random': up to 10,000 random 1 km pixels in the modelling region (seed 11 = repeatable), keep a random 5,000
+//            (sample() returns points grouped by place, so the first 5,000 would not be a random subset), tag pa = 0.
 //  'targetGroup': the records in TARGET_GROUP_ASSET inside the modelling region, thinned to one per 1 km cell like
 //                 the presences, at most 5,000 (a random 5,000 if there are more), tag pa = 0.
 var background;
@@ -269,7 +270,7 @@ if (BACKGROUND === 'targetGroup') {
 } else {
   if (BACKGROUND !== 'random') { print('⚠ BACKGROUND must be \'random\' or \'targetGroup\'. Using random.'); }
   background = predictors.sample({region: region, scale: SCALE, numPixels: 10000, seed: 11, geometries: true, tileScale: 4})
-    .limit(5000).map(function(f) { return f.set('pa', 0); });
+    .randomColumn('bgr', 11).limit(5000, 'bgr').map(function(f) { return f.set('pa', 0); });
 }
 print('3: Background points (' + (BACKGROUND === 'targetGroup' ? 'target group' : 'random') + ')', background.size());
 

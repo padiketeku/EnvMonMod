@@ -21,7 +21,7 @@
  *   Console: scene counts, cloud cover, path/row, scene metadata and projection, geometric RMSE, mean offset,
  *   2nd/98th percentiles, eigenvalues, proportion of variance and eigenvectors.
  *   Checks: 'Landsat 9 scenes in 2024' must be more than 0 and the clearest scene's CLOUD_COVER below 5; the offset
- *   (offset_m) is in metres and cannot be negative; the six 'Proportion of variance' values add up to 1 and the first
+ *   (offset_m) is in metres and cannot be negative; with RUN_PCA = true, the six 'Proportion of variance' values add up to 1 and the first
  *   (PC1) is the largest, because eigen() lists the eigenvalues from largest to smallest.
  *
  * DATA:

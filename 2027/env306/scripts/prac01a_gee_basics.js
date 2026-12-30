@@ -3,7 +3,7 @@
  * Learning goals: ee objects, filtering, cloud masking, scaling, reducers, charts, export.
  *
  * WHAT THIS SCRIPT DOES:
- *   Builds cloud-free dry-season 2024 images of a 20 km area around Darwin from Landsat 8/9 and Sentinel-2,
+ *   Builds cloud-free dry-season 2024 images of a circle of 20 km radius around Darwin from Landsat 8/9 and Sentinel-2,
  *   calculates NDVI (a greenness index), summarises it with a mean and standard deviation, and exports it.
  *   It is a tour of the basic Earth Engine workflow: find data → clean it → combine it → summarise → export.
  *
@@ -77,7 +77,7 @@ var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
 print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
 // ---------- 1 Study area ----------
-// Define where we are working: the NT boundary (for context) and a 20 km circle around Darwin (for analysis).
+// Define where we are working: the NT boundary (for context) and a circle of 20 km radius around Darwin (for analysis).
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1')
   .filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));   // keep only the feature whose name is Northern Territory
 var darwin = ee.Geometry.Point([130.8456, -12.4634]);   // [longitude, latitude] in degrees — GEE always uses lon first
@@ -151,7 +151,7 @@ var rgb = {bands: ['red', 'green', 'blue'], min: 0, max: 0.3};   // stretch refl
 Map.addLayer(lsComposite, rgb, 'Landsat 8/9 true colour');
 Map.addLayer(s2Composite, rgb, 'Sentinel-2 true colour');
 Map.addLayer(ndvi, {min: 0, max: 0.8, palette: ['#a6611a', '#f5f5f5', '#018571']}, 'NDVI');   // brown → white → green
-// The point the 20 km circle is built around (130.8456 E, 12.4634 S = Darwin city centre). Use it as your
+// The point the 20 km-radius circle is built around (130.8456 E, 12.4634 S = Darwin city centre). Use it as your
 // "CBD" Inspector check: click on or next to it with the Inspector tab open.
 Map.addLayer(darwin, {color: 'yellow'}, 'Darwin CBD point');
 

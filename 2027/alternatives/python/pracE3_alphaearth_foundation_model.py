@@ -26,7 +26,8 @@ labels = wc.remap([10, 20, 30, 40, 50, 60, 80, 90, 95], [0, 1, 1, 2, 3, 4, 5, 1,
 s2 = nt.s2_sr(aoi, f"{YEAR_B}-05-01", f"{YEAR_B}-10-01").median().select(["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"])
 pool = nt.fc_to_df(eB.addBands(s2).addBands(labels).stratifiedSample(
     numPoints=400, classBand="class", region=aoi, scale=10, seed=7, tileScale=4)).dropna()
-test = pool.sample(frac=0.4, random_state=9); trainpool = pool.drop(test.index)
+test = pool.sample(frac=0.4, random_state=9)
+trainpool = pool.drop(test.index).sample(frac=1, random_state=9)   # shuffled, so head(n) per class is a random n (as limit(n, "r") in the .js)
 S2B = ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B11", "B12"]
 rows = []
 for n in [5, 10, 25, 50, 100]:
