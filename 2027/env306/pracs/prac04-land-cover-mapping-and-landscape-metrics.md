@@ -7,7 +7,7 @@
 
 **Also available in:** Python [`prac04_landcover_landscape_metrics.py`](../../alternatives/python/prac04_landcover_landscape_metrics.py) · R [`prac04_landcover_landscape_metrics.R`](../../alternatives/r/prac04_landcover_landscape_metrics.R) · QGIS [recipe](../alternatives/qgis/README.md). The area-adjusted accuracy (`prac04c`, Activity 4.3) is Code Editor only. The Code Editor remains the main environment.
 
-**Purpose.** Classify land cover with Random Forest and SVM, assess accuracy, and quantify landscape pattern with metrics, first for a teaching area and then for your own Daly tile.
+**Purpose.** Classify land cover with Random Forest and SVM, assess accuracy (and estimate area-adjusted accuracy and class areas from a random sample, Activity 4.3), and quantify landscape pattern with metrics, first for a teaching area and then for your own Daly tile.
 
 > **Before you start.**
 >

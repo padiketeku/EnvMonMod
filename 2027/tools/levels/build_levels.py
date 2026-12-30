@@ -359,7 +359,7 @@ WEEK_ULO_506 = {
     'Build an NDVI time series': '2', 'Run `prac00`': '2', 'Profile your tile': '1', 'Discuss how remote sensing supports landscape ecology': '1, 4',
     "Calculate Sen's slope": '2', 'Fit a harmonic seasonality model': '2, 3',
     'Calculate rainfall anomalies': '2', 'Interpret land surface temperature': '1, 2', 'Plan the figures your project needs': '4, 5', 'Present how your tile has changed and why': '1, 2, 5', 'Justify your methods and explain your own code': '2, 3',
-    'Classify land cover with Random Forest': '2, 3', 'Calculate landscape metrics': '1, 2',
+    'Classify land cover with Random Forest': '2, 3', 'Estimate area-adjusted accuracy': '1, 2', 'Calculate landscape metrics': '1, 2',
     'Build and interpret a land cover transition matrix': '2', 'Explain sources of uncertainty': '1',
     'Map disturbance history and regrowth': '2, 3', 'Map clearing with Hansen GFC': '2',
     'Map burn severity with dNBR': '1, 2', 'Describe fire frequency': '2',

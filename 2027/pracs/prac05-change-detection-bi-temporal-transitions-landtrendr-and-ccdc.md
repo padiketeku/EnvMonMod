@@ -4,7 +4,7 @@
 
 **When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1, for group topic C and AT4) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs:** 1, 2, 3 
 
-**Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix (`prac05a`) is Code Editor only.
+**Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix (`prac05a`) and the area-adjusted change (`prac04c`, step 8) are Code Editor only.
 
 **Purpose.** Detect change between two dates in your own tile (your transition matrix), then over decades with LandTrendr and CCDC.
 
@@ -43,6 +43,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 |---|---|---|---|---|
 | From–to change | Post-classification comparison and a transition matrix | Says which class became which, not just that something changed | Image differencing of one index | Singh (1989); Pontius et al. (2004) |
 | One model for both years | Random Forest trained on 2021 and applied to YEAR_A and YEAR_B | Same class definitions in both years; errors still compound, so report them | A separate model per year | Olofsson et al. (2014) |
+| Area of change (5.1 step 8) | Stratified random sample of the change map (`prac04c`), labelled from the Landsat composites; area-weighted estimators with 95 % confidence intervals | Change maps over-state change where either year is misclassified; a sample estimates the real change area and its uncertainty | Mapped (pixel-count) change only | Olofsson et al. (2014) |
 | Two-date change | dNBR (NBR before − after) | Simple, widely used measure of vegetation loss | dNDVI | Key & Benson (2006) |
 | Disturbance and regrowth history | LandTrendr temporal segmentation of annual NBR | Fits straight-line segments, so each drop (disturbance) and rise (recovery) gets a year, size and duration | CCDC; BFAST | Kennedy et al. (2010, 2018); White et al. (2017) |
 | Breaks in all observations | CCDC (harmonic models with breaks) | Uses every clear image, so it can date change within a year | LandTrendr (annual only) | Zhu & Woodcock (2014); Arévalo et al. (2020) |
@@ -86,7 +87,7 @@ Either choice is acceptable. Say which one you used (in AT2 and AT3 if your grou
 - **Labels from another map, or from your own reading of the imagery.** With WorldCover (default) the training labels are another map, not field data, so the hold-out accuracy measures agreement with WorldCover, not true accuracy. With your own polygons the accuracy measures agreement with your own labels; pixels inside one polygon are very similar, so even with the split by polygon the accuracy is usually optimistic.
 - **Label date.** The labels describe 2021, so the Random Forest is trained on the 2021 composite and then applied unchanged to YEAR_A and YEAR_B. This assumes each class looks the same in every year; rainfall, fire, green-up and the sensor mix (Landsat 9 data begin in late 2021, so earlier composites are Landsat 8 only) can break that assumption. The hold-out accuracy is for 2021 only.
 - **Mixed pixels.** A 30 m Landsat pixel can contain several 10 m WorldCover classes. Keeping only points in single-class 3 × 3 windows reduces this label error but does not remove it, and it leaves out the mixed edges where much real change happens. Your own polygons have the same problem at their edges.
-- **Compounding errors.** Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated.
+- **Compounding errors.** Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated. Step 8 measures how much, for your own map.
 
 **Activity 5.2 – Multi-temporal change (`prac05b`, Week 7 lab).**
 
@@ -135,7 +136,7 @@ Write your answers, and every number you report, in your results log. These ques
 **Core**
 
 1. Give two reasons a bi-temporal comparison can show "change" where none occurred.
-2. If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix?
+2. If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix? If you did Activity 5.1 step 8, compare the estimated change area with the mapped change area.
 3. Why is NBR inverted for LandTrendr? How do the spike filter and dry-season window reduce false fire "disturbances"?
 4. Do LandTrendr and CCDC agree on when clearing happened? Why might they differ?
 5. In your regrowth table (Activity 5.2 step 4), which rises are likely to be woody regrowth and which are fire scars fading or a wet year? What evidence would separate them?
