@@ -1,8 +1,9 @@
 # Prac 03 (R / rgee): rainfall anomalies, drought indices (VCI, TCI, VHI), Darwin LST
+# Optional R version of prac03a, prac03b and the Darwin LST part of prac03c (MODIS ET: Code Editor only).
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 NT <- nt_boundary()
 
-# 2.1 Wet-season totals and anomalies (CHIRPS) ----------------------------------------
+# Prac 03a: Wet-season totals and anomalies (CHIRPS) ----------------------------------------
 chirps <- ee$ImageCollection("UCSB-CHG/CHIRPS/PENTAD")$select("precipitation")
 seasons <- ee$ImageCollection$fromImages(ee$List$sequence(1981, 2024)$map(ee_utils_pyfunc(function(y) {
   y <- ee$Number(y)
@@ -22,7 +23,7 @@ ggplot(rain, aes(time, wet_mm, colour = site)) + geom_line() + geom_point(size =
 Map$setCenter(133, -19, 5)
 Map$addLayer(z, list(min = -2, max = 2, palette = c("#b2182b", "#f7f7f7", "#2166ac")), "2024/25 z-score")
 
-# 2.2 VCI / TCI / VHI for October 2019 -------------------------------------------------
+# Prac 03b: VCI / TCI / VHI for October 2019 -------------------------------------------------
 ndvi <- ee$ImageCollection("MODIS/061/MOD13A3")$filterDate("2001-01-01", "2025-01-01")$
   map(function(i) i$select("NDVI")$multiply(0.0001)$copyProperties(i, list("system:time_start")))
 lst8 <- ee$ImageCollection("MODIS/061/MOD11A2")$filterDate("2001-01-01", "2025-01-01")$select("LST_Day_1km")
@@ -47,7 +48,7 @@ print(ee$Image$pixelArea()$divide(1e6)$updateMask(vhi$lt(40))$
 ci <- list(min = 0, max = 100, palette = c("#a50026", "#f46d43", "#fee08b", "#d9ef8b", "#66bd63", "#006837"))
 Map$addLayer(vci, ci, "VCI") + Map$addLayer(vhi, ci, "VHI")
 
-# 2.3 Darwin LST vs NDVI ---------------------------------------------------------------
+# Prac 03c: Darwin LST vs NDVI ---------------------------------------------------------------
 darwin <- ee$Geometry$Rectangle(c(130.80, -12.52, 131.05, -12.33))
 comp <- ee$ImageCollection("LANDSAT/LC08/C02/T1_L2")$merge(ee$ImageCollection("LANDSAT/LC09/C02/T1_L2"))$
   filterBounds(darwin)$filterDate("2021-01-01", "2025-01-01")$filter(ee$Filter$calendarRange(9, 11, "month"))$

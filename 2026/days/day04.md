@@ -12,7 +12,7 @@
 
 **Before class:**
 
-- Check that your Prac 04 training polygons are saved as an asset, and have your AT1 year pair from `prac00` ready.
+- Have your `STUDENT_NUMBER` ready: `prac05a` takes your tile and AT1 years from MY ALLOCATION automatically. By default it needs no asset. If you chose to train on your own Prac 04a polygons, have the Table ID of `prac04_my_polygons` ready and make sure a tutor has seen it run.
 
 **Today's sessions:**
 
@@ -22,7 +22,7 @@
 | 10:30–11:00 | Tea break | |
 | 11:00–12:30 | Guest talk (TBC) |  |
 | 12:30–1:30 | Lunch | |
-| 1:30–3:00 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): LandTrendr and CCDC | Activity 5.2, including the reading link on separating clearing from fire. |
+| 1:30–3:00 | [Prac 05](../pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md): LandTrendr and CCDC | Activity 5.2 (including step 4, regrowth), and the reading link on separating clearing from fire. |
 | 3:00–3:30 | Tea break | |
 | 3:30–4:30 | **AT1 (in class): critical assessment of your own transition matrix** | No generative AI; lockdown Learnline or paper. |
 
@@ -30,7 +30,7 @@
 
 **End-of-day checklist:**
 
-- [ ] Transition matrix exported (hectares, five classes).
+- [ ] Transition matrix exported (hectares, 7 classes: Tree cover, Shrub/grass, Cropland, Built-up, Bare, Water, Mangrove).
 - [ ] AT1 completed in class.
 - [ ] LandTrendr or CCDC disturbance map for your tile (AT4 Part 2).
 - [ ] AT2 proposal nearly finished: due tomorrow, 11:59 pm.

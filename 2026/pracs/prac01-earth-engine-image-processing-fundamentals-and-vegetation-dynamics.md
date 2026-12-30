@@ -2,7 +2,14 @@
 
 # Prac 01: Earth Engine, image processing fundamentals and vegetation dynamics
 
-**When:** Mon 2 Nov 2026, Sessions 1–3 · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2, 4
+**When:** Mon 2 Nov 2026, Sessions 1–3; Activity 1.0 (`prac00`) in Session 4, after the Assignment 2 briefing · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2, 4
+
+> **Before you start.**
+>
+> 1. Set up Earth Engine and your `GEE_NT` Drive folder as in [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor).
+> 2. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script.
+> 3. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**, named `users/<your username>/...`): only you can edit it, and its version history is assessment evidence. Never edit the course (Reader) copy.
+> 4. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to your digits only, the same number you use in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile. If it prints a warning starting `⚠ STUDENT_NUMBER is still the example`, you have not changed it.
 
 **Also available in:** Python [`prac01_basics_image_processing_vegetation.py`](../alternatives/python/prac01_basics_image_processing_vegetation.py) · R [`prac01_basics_image_processing_vegetation.R`](../alternatives/r/prac01_basics_image_processing_vegetation.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -89,56 +96,89 @@ Cloud masking:
 
 NDVI saturates over dense canopy and is affected by the soil background. EVI reduces both effects. In Top End savanna, the grass layer greens up with the first monsoon rains (Dec–Jan), peaks in Feb–Mar and cures through the dry season (May–Oct). The eucalypt overstorey stays largely evergreen.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Data access and processing | Google Earth Engine: server-side processing of public archives | Runs whole Landsat/Sentinel archives without downloading them | Desktop GIS or Python on downloaded scenes | Gorelick et al. (2017) |
+| Cloud masking | Landsat: QA_PIXEL cloud and shadow bits; Sentinel-2: Cloud Score+ `cs_cdf` ≥ 0.6 | Per-pixel quality flags supplied with each product; Cloud Score+ gives a continuous clear-sky score so the threshold can be tuned | Sentinel-2 QA60 or SCL masks (often miss thin cloud and shadow) | Crawford et al. (2023); Pasquarella et al. (2023) |
+| Compositing | Per-pixel median of all clear images in a window | Robust to leftover cloud, shadow and single odd dates | Medoid or greenest-pixel composites | Flood (2013) |
+| Vegetation index | NDVI and EVI | NDVI is the long-standing greenness index; EVI saturates less in dense canopy and reduces soil and atmosphere effects | SAVI, NIRv | Tucker (1979); Huete et al. (2002) |
+| Band reduction | Principal component analysis (eigen-decomposition of the band covariance) | Packs correlated bands into a few uncorrelated components | Pick bands by hand; tasselled cap | Byrne et al. (1980); Richards (2022) |
+| Edge detection | Laplacian, Sobel and Canny edge detectors | Compares simple gradient filters with Canny, which adds smoothing and gives thin, connected edges | Digitising boundaries by hand | Canny (1986); Richards (2022) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
-**Activity 1.0 – Your study tile (5 min).** Run [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js) with your student number. Record your TILE\_ID, years and AT4 parameters; you will use them in AT1–AT4.
+Keep a **results log** (a document or spreadsheet) open while you work. Every "Record" step says what to copy into it.
+
+**Activity 1.0 – Your study tile (`prac00`). Do this in Session 4 (3:30), straight after the Assignment 2 briefing.** It comes first on this page because Activity 1.3 step 5 and every later prac use the tile it gives you; Activities 1.1–1.3 steps 1–4 do not need it.
+
+1. Open [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), save it in your Owner repository, set `STUDENT_NUMBER` (section 0, the line marked `<-- EDIT HERE`) and click **Run**.
+2. Read the Console. Record in your results log: `Your TILE_ID (label every figure with it and your student ID)`, `AT1 transition years (Prac 05): YEAR_A, YEAR_B`, `AT3 focus year (Pracs 02–03)`, `AT4 Part 2 clearing period (Prac 06)`, `AT4 Part 3 fire window (Prac 07)` and the four `AT4 elective` lines.
+3. On the map, find the red layer `'MY TILE'` inside the blue `'Daly catchment (HydroATLAS level 5)'` outline.
+4. **Data coverage (section 5 of `prac00`).** In the Layers list turn on `'S2 orbit 131 tiles'` (orange), `'S2 orbit 31 tiles'` (purple) and `'L8 tiles'` (yellow). Record whether your red tile lies where two Sentinel-2 (or two Landsat) tile outlines overlap: overlapping tiles can repeat the same date, which matters when you count scenes or build composites later. Section 6 of the script describes an optional edit that repeats this for your tile only.
+5. **Check:** the TILE_ID has the form `DALY-` plus three digits, and every script from `prac01a` on prints the same TILE_ID after `MY ALLOCATION — student` when you set the same `STUDENT_NUMBER`.
 
 **Activity 1.1 – GEE basics (`prac01a`).**
 
-1. Load Landsat 8/9 and Sentinel-2 for Darwin for the 2024 dry season, cloud-mask and scale them, and print the scene counts.
-2. Build median composites, compute NDVI, and use the Inspector over mangroves, the CBD and savanna.
-3. Run `reduceRegion` and the histogram, then export a GeoTIFF to `GEE_NT`.
+1. Open `prac01a`, set `STUDENT_NUMBER`, click **Run**.
+2. Console: read `Number of Landsat scenes` and `Number of Sentinel-2 scenes` and record both. **Check:** both are more than 0 (0 means no images were found and the composites below will be empty).
+3. Map: look at `'Landsat 8/9 true colour'`, `'Sentinel-2 true colour'` and `'NDVI'` in turn (layers cover each other: untick the others to see one). Open the **Inspector** tab and, with `'NDVI'` ticked (the Inspector reports the layers that are switched on), click each place below. Record its NDVI value and the lon/lat the Inspector shows.
+   - **CBD:** the yellow `'Darwin CBD point'`.
+   - **Mangroves:** the dense, very dark green bands along the tidal creeks and shores of Darwin Harbour. To find them, switch the basemap to **Satellite** (top right of the map) and untick the image layers for a moment.
+   - **Savanna:** open woodland inside the circle, away from buildings and the harbour: grey-green speckled tree cover on pale or brown ground.
 
-> **Reading link (notes 1.1, Foody 2023).** Steps 1–2 of Activity 1.1 use the "analysis-ready" data Foody describes, yet scaling and cloud masking are exactly the specialist steps he says do not disappear: leave out the Collection 2 scale factor and every NDVI value is wrong.
+   **Check:** every NDVI value lies between −1 and 1.
+4. Console: read `NDVI mean and SD (Darwin, 2024 dry season)` and record `NDVI_mean` and `NDVI_stdDev`. **Check:** `NDVI_mean` lies between −1 and 1 and `NDVI_stdDev` is more than 0.
+5. Console: look at the chart `NDVI histogram, Darwin 20 km buffer`. **Check:** the bars lie between −1 and 1.
+6. Tasks tab: click **RUN** next to `Prac01a_NDVI_Darwin_2024`. **Check:** a GeoTIFF with that name appears in your `GEE_NT` Drive folder when the task finishes.
 
-**Activity 1.2 – Image processing fundamentals (`prac01b`).**
+> **Reading link (notes 1.1, Foody 2023).** Steps 1–4 of Activity 1.1 use the "analysis-ready" data Foody describes, yet scaling and cloud masking are exactly the specialist steps he says do not disappear: leave out the Collection 2 scale factor and every NDVI value is wrong.
 
-1. **Management:** query cloud cover, path/row, tier and `GEOMETRIC_RMSE_MODEL`, and compare Tier 1 and Tier 2 counts.
-2. **Rectification and registration:** reproject to EPSG:7852, measure the Landsat 9 → Sentinel-2 offset with `displacement()`, and correct it.
-3. **Enhancement:** compare no stretch, a linear stretch, a 2–98 % stretch, histogram equalisation, and false-colour and SWIR composites.
-4. **Filtering:** compare low-pass, median, Laplacian, Sobel and Canny outputs.
-5. **Transformation:** compute the tasseled cap and PCA, and read the eigenvalues and eigenvectors.
+**Activity 1.2 – Image processing fundamentals (`prac01b`).** Most layers start switched off; their names start with the section letter (A–E).
+
+1. **Management (section A).** Open `prac01b`, set `STUDENT_NUMBER`, click **Run**. Record `Landsat 9 scenes in 2024`, `Tier 2 scenes (excluded from analysis)`, the values printed by `Path/row`, and `Geometric RMSE (model, m)`. Expand `Clearest scene metadata` → properties and record `CLOUD_COVER` and `DATE_ACQUIRED`. **Check:** `Landsat 9 scenes in 2024` is more than 0 and the clearest scene's `CLOUD_COVER` is below 5 (the script only keeps scenes under 5 %).
+2. **Rectification and registration (section B).** Read `Native projection of SR_B4` and `B: Reprojected image — CRS and pixel size` and record both CRS codes. Read `Mean Landsat→S2 offset (m)` and record `offset_m`. Turn on `'B: L9 vs S2 offset (m)'` (white = small offset, red = large) and `'B: L9 red registered to S2'`. **Check:** `offset_m` is in metres and cannot be negative; the reprojected image reports `EPSG:7852`.
+3. **Enhancement (section C).** Compare `'C: No stretch (0–1)'`, `'C: Linear stretch 0–0.3'`, `'C: 2–98% stretch'`, `'C: Histogram-equalised false colour (NIR-R-G)'`, `'C: False colour NIR-R-G'`, `'C: SWIR2-NIR-R'` and `'C: NDVI pseudocolour'`. Record which one best separates floodplain, mangrove and savanna. **Check:** in `2nd/98th percentiles` each `_p2` value is smaller than the matching `_p98` value.
+4. **Filtering (section D).** Compare `'D: Low-pass 5×5 mean'`, `'D: Median 5×5'`, `'D: High-pass Laplacian'`, `'D: Sobel edges'` and `'D: Canny edges'` (zoom in to a road or river edge). Record one place where Sobel and Canny agree and one where they differ. **Check:** Canny shows thin red lines only (1 = edge; non-edge pixels are hidden).
+5. **Transformation (section E).** Turn on `'E: NDWI (blue = open water)'`, `'E: NBR (red = recent burns)'`, `'E: Tasseled cap (B-G-W)'` and `'E: PCA 1-2-3'`. In the Console read `Eigenvalues (variance per PC)`, `Proportion of variance` and `Eigenvectors (rows = PCs, cols = bands)`. Record the first value of `Proportion of variance` × 100 (the % of variance in PC1) and the PC1 and PC2 eigenvector rows. **Check:** the six `Proportion of variance` values add up to 1 and the first (PC1) is the largest. Finally, in the Tasks tab click **RUN** next to `Prac01b_TC_PCA`.
 
 > **Reading link (notes 1.1, Foody 2023).** Steps 2–3 of Activity 1.2 are more examples of specialist knowledge. A one-pixel offset between Landsat and Sentinel-2 would show up as false change along every edge, and a stretch changes only the display, never the data you analyse.
 
 **Activity 1.3 – Vegetation dynamics (`prac01c`).**
 
-1. Chart MODIS NDVI for 2001–2025 at Howard Springs, a Douglas–Daly paddock and Alice Springs.
-2. Build the monthly climatology, compare NDVI and EVI, and chart Sentinel-2 EVI at 10 m.
-3. Map wet- and dry-season NDVI across the NT.
-4. Repeat step 1 with a point inside **your tile**.
+1. Open `prac01c`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` (in the block `RUN ON: the teaching example, or MY TILE`) and click **Run**. **Check:** the Console prints `Running on` followed by `teaching example: Howard Springs, Douglas-Daly, Alice Springs`.
+2. Console: chart `MODIS NDVI 2001–2025` (one line per site) and chart `NDVI seasonal cycle (2001–2025 mean)`. From the seasonal cycle, record the peak and lowest NDVI months for each site and compare Howard Springs with concept note 1.5. **Check:** the first chart has three lines, one per site name; the seasonal-cycle chart has 12 points (months 1–12) per site.
+3. Console: charts `Howard Springs: NDVI vs EVI` and `Sentinel-2 EVI 2018–2025`. Record which index (NDVI or EVI) has the larger values at Howard Springs. **Check:** `Sentinel-2 images used in the EVI chart (a chart fails above 5000)` is below 5000.
+4. Map: compare `'NDVI wet season Jan–Mar 2024'` and `'NDVI dry season May–Sep 2024'` (untick the dry-season layer to see the wet one). Record where the biggest wet–dry difference is.
+5. **Your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The Console prints `Running on` with your TILE_ID, the map shows `'My tile outline'`, and every chart except `Howard Springs: NDVI vs EVI` gets an extra line, `My tile centre` (the centre point of your tile). Record your tile's peak and lowest NDVI months from `NDVI seasonal cycle (2001–2025 mean)` and compare them with Howard Springs. Click **RUN** next to `Prac01c_MODIS_NDVI_EVI_sites_mytile` in the Tasks tab to save the table. **Check:** the red `'Sites'` point for `My tile centre` sits in the middle of `'My tile outline'`.
 
-> **Reading link (notes 1.3, Skidmore et al. 2021).** The NDVI and EVI curves in Activity 1.3 measure ecosystem function (productivity and phenology), one of the EBV classes Skidmore ranks as most feasible from space. For each curve, note what it tells you about the ecosystem and what it cannot tell you, such as which species are present.
+> **Reading link (notes 1.3, Skidmore et al. 2021).** The NDVI and EVI curves in Activity 1.3 measure ecosystem function (productivity and phenology), one of the classes Skidmore ranks as most feasible from space. For each curve, note what it tells you about the ecosystem and what it cannot tell you, such as which species are present.
 
-**Key code** (an excerpt from [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js); run the full script for the complete workflow):
+**Key code** (copied from section 2 of [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js); run the full script for the complete workflow):
 
 ```javascript
-// Scale and cloud-mask Landsat 8/9 surface reflectance, then map NDVI around Darwin
-var aoi = ee.Geometry.Point([130.8456, -12.4634]).buffer(20000);
 function prepLandsat(img) {
-  var qa = img.select('QA_PIXEL');
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));   // cloud, cloud shadow
-  var sr = img.select('SR_B.').multiply(0.0000275).add(-0.2);              // Collection 2 scale factors
-  return img.addBands(sr, null, true).updateMask(mask);
+  var qa = img.select('QA_PIXEL');   // quality band: each bit (0/1 flag) records one condition for the pixel
+  // bit 1 dilated cloud, 3 cloud, 4 cloud shadow
+  // 1 << n is the number with only bit n switched on. bitwiseAnd(...).eq(0) is true where that flag is OFF (clear).
+  var mask = qa.bitwiseAnd(1 << 1).eq(0)
+    .and(qa.bitwiseAnd(1 << 3).eq(0))
+    .and(qa.bitwiseAnd(1 << 4).eq(0));   // keep a pixel only if it is not dilated cloud, cloud or shadow
+  // Landsat stores reflectance as integers; multiply by 0.0000275 and add −0.2 to get reflectance (about 0–1).
+  var sr = img.select('SR_B.').multiply(0.0000275).add(-0.2);   // 'SR_B.' = every band named SR_B + one character
+  return img.addBands(sr, null, true).updateMask(mask)   // true = overwrite the original bands with the scaled ones
+    .select(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'],
+            ['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);   // rename to common names shared with Sentinel-2
 }
-var ls = ee.ImageCollection('LANDSAT/LC09/C02/T1_L2').filterBounds(aoi)
-  .filterDate('2024-05-01', '2024-09-30').map(prepLandsat).median().clip(aoi);
-var ndvi = ls.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI');
-Map.centerObject(aoi, 10);
-Map.addLayer(ndvi, {min: 0, max: 0.8, palette: ['brown', 'white', 'green']}, 'NDVI, dry season 2024');
 ```
 
 ## 3. Challenge questions (knowledge check)
+
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT1 and AT2.
 
 **Core (ENV306 and ENV506)**
 
@@ -173,16 +213,21 @@ Map.addLayer(ndvi, {min: 0, max: 0.8, palette: ['brown', 'white', 'green']}, 'ND
 - Hutley, L. B., et al. (2011). A sub-continental scale living laboratory: Spatial patterns of savanna vegetation over a rainfall gradient in northern Australia. *Agricultural and Forest Meteorology, 151*, 1417–1428. https://doi.org/10.1016/j.agrformet.2011.03.002
 - Foody, G. M. (2023). Remote sensing in landscape ecology. *Landscape Ecology, 38*(11), 2711–2716. https://doi.org/10.1007/s10980-023-01753-4 (article review notes)
 - Skidmore, A. K., et al. (2021). Priority list of biodiversity metrics to observe from space. *Nature Ecology & Evolution, 5*, 896–906. https://doi.org/10.1038/s41559-021-01451-x (article review notes)
+- Crawford, C. J., Roy, D. P., Arab, S., et al. (2023). The 50-year Landsat collection 2 archive. *Science of Remote Sensing, 8*, 100103. https://doi.org/10.1016/j.srs.2023.100103
+- Flood, N. (2013). Seasonal composite Landsat TM/ETM+ images using the medoid (a multi-dimensional median). *Remote Sensing, 5*(12), 6481–6500. https://doi.org/10.3390/rs5126481
+- Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. *Remote Sensing of Environment, 8*(2), 127–150. https://doi.org/10.1016/0034-4257(79)90013-0
+- Byrne, G. F., Crapper, P. F., & Mayo, K. K. (1980). Monitoring land-cover change by principal component analysis of multitemporal Landsat data. *Remote Sensing of Environment, 10*(3), 175–184. https://doi.org/10.1016/0034-4257(80)90021-8
+- Canny, J. (1986). A computational approach to edge detection. *IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-8*(6), 679–698. https://doi.org/10.1109/TPAMI.1986.4767851
 
 ## Full scripts
 
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac00_my_study_tile.js</strong> (266 lines)</summary>
+<summary><strong>prac00_my_study_tile.js</strong> (280 lines)</summary>
 
 ```javascript
-/**** Prac 00 — My study tile and years (run this first, in Prac 01, Session 4)
+/**** Prac 00 — My study tile and years (run on Day 1: Prac 01, Activity 1.0, Session 4, before any own-tile work)
  * ENV306/506 Environmental Monitoring and Modelling (2026)
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
@@ -195,12 +240,15 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   a river and an urban site. Nothing is random: the same student number always gives the same answers.
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository (File > Save as).
+ *   (1) Save a copy in your Owner repository (Save as).
  *   (2) Edit ONE line only: STUDENT_NUMBER in section 0 (look for the line marked "EDIT HERE").
+ *       (Section 6 suggests an optional extra edit for exploring data coverage on your tile.)
  *       Type your digits only — for s123456 type 123456. Do not change COHORT_SALT.
  *   (3) Click Run.
- *   (4) Read the Console (right panel) and copy every printed value into your AT2 proposal.
- *       Turn layers on/off in the Map's Layers list. Optionally start the "Prac00_my_tile" export in the Tasks tab.
+ *   (4) Read the Console (right panel) and copy every printed value into your AT2 proposal and results log.
+ *       Turn layers on/off in the Map's Layers list.
+ *   (5) Later scripts work out the same tile and years from your student number (their MY ALLOCATION block),
+ *       so you do not need to export or paste anything. The "Prac00_my_tile" export in the Tasks tab is optional.
  *
  * WHAT YOU WILL SEE:
  *   Map: the Daly catchment outline (blue), the 20 km tile grid (grey, off by default) and MY TILE (red).
@@ -212,7 +260,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   (~500 m) elevation data; static, no time period). Only used to get the Daly catchment outline.
  *
  * LINKS:
- *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Session 4).
+ *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Activity 1.0).
  *   Assessment: AT1–AT4 (your personal tile, years and AT4 settings).
  *
  * KEY GEE IDEAS:
@@ -253,9 +301,9 @@ var gridAlbers = dalyGeom.coveringGrid(proj)   // make a grid of 20 km squares t
   .sort('system:index');   // put the tiles in a fixed order, so "tile number 5" always means the same square
 
 // The Australian Albers projection lets us confidently establish equal 20 km cells.
-// However, our cells inheret the projected coordinate system describing a flattened surface covering Australia.
-// To ensure our cells can be accuratley positioned on the globe from corner coordinates we transform the grid to WGS84,
-// a geographic coordinate system common across sensors (e.g. Landsat, Sentinel) using lat lon to descibe the globe.
+// However, our cells inherit the projected coordinate system describing a flattened surface covering Australia.
+// To ensure our cells can be accurately positioned on the globe from corner coordinates we transform the grid to WGS84,
+// a geographic coordinate system common across sensors (e.g. Landsat, Sentinel) using lat lon to describe the globe.
 var grid = gridAlbers.map(function(cell){    // .map() to again apply the function to all grid cells
   // Each cell is returned with geometry set to the WGS 84 transform (i.e. 'EPSG:4326').
   // A tolerance of 10 is set to keep corners without adding extra points where edges curve to fit the globe. 
@@ -286,8 +334,18 @@ var at1Gap = ee.Number(pick([5, 6, 7, 8], 17));   // number of years between you
 var at1YearA = ee.Number(pick(ee.List.sequence(2014, ee.Number(2024).subtract(at1Gap)), 37));   // Landsat 8/9 era
 // YEAR_A is chosen from 2014 up to (2024 − gap), so that YEAR_B = YEAR_A + gap is never later than 2024.
 var at1YearB = at1YearA.add(at1Gap);                                                               // ≤ 2024
-var clearingStart = ee.Number(pick([2016, 2017, 2018, 2019], 13));   // first year of your 5-year clearing period
-var fireStart = ee.Number(pick([2003, 2005, 2007, 2009, 2011, 2013], 11));   // first year of your 10-year fire window
+// The lists below were changed in Dec 2026 so every personal period fits the data the pracs use:
+//   clearing period 2019–2023 or 2020–2024 = Sentinel-2 surface-reflectance detection years (Prac 06; composites
+//   to 2025) and Hansen GFC v1.12 loss years (to 2024);
+//   fire windows end 2019–2020 = inside FireCCI51 (to Dec 2020) and contain 2019 or 2020, years with global Sentinel-2
+//   surface reflectance for burn severity (Prac 07; ESA's global Level-2A production began Dec 2018);
+//   AlphaEarth pairs lie in 2018–2024 (embeddings 2017–2024).
+// Staff reproducing a 2026 allocation made before this change: the 2026 lists were
+//   clearing [2016, 2017, 2018, 2019]; fire [2003, 2005, 2007, 2009, 2011, 2013];
+//   AlphaEarth [[2017, 2024], [2018, 2024], [2017, 2023], [2019, 2024]] (same multipliers).
+// If you change a list here, change it identically in tools/allocation_block.js and run tools/sync_allocation.py.
+var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5-year clearing period (2019–2023 or 2020–2024)
+var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
 var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c) river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
 // Elective (d): urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
@@ -297,7 +355,7 @@ var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2
 var species = pick(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
                     'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
                     'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);
-var alphaPair = ee.List(pick([[2017, 2024], [2018, 2024], [2017, 2023], [2019, 2024]], 41));   // elective (b) year pair
+var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // elective (b) year pair
 
 // ---------- 3 Print (copy these into your AT2 proposal) ----------
 // print() sends each value to the Console. The values are worked out on Google's servers, so they may take
@@ -331,19 +389,19 @@ Map.addLayer(grid.style({color: '#999999', fillColor: '00000000', width: 1}), {}
 Map.addLayer(ee.FeatureCollection([tile]).style({color: 'red', fillColor: 'ff000022', width: 3}), {}, 'MY TILE');
 Map.setOptions('HYBRID');   // satellite basemap with labels
 
-// Save TILE for other scripts: Export the tile as an asset (optional), or copy its corner coordinates.
+// Later scripts recompute your tile from STUDENT_NUMBER, so nothing needs saving. The corners and export are optional extras.
 print('Your tile corners (paste into later scripts as ee.Geometry.Polygon)', TILE.coordinates());   // lon, lat pairs
-print('Note you have 5 coordinates for 4 corners. The first is the same as the last to close the the tile polygon');
+print('Note: 5 coordinates for 4 corners. The first is the same as the last, to close the tile polygon.');
 // This export does not run by itself: open the Tasks tab and click RUN next to "Prac00_my_tile".
-// It saves your tile as a table called "my_tile" in your Assets, which later scripts can load.
+// It saves your tile as a table called "my_tile" in your Assets (optional: no prac script needs it).
 Export.table.toAsset({collection: ee.FeatureCollection([tile]), description: 'Prac00_my_tile', assetId: 'my_tile'});
 
 // ---------- 5 Inspect Data Coverage ----------
 
 // Satellite imagery is acquired over multiple orbits and often delivered as individual tiles.
 // To ensure full coverage, tiles often have areas of overlap which can hold exact duplicates of the neighbouring tile.
-// These areas of overlap can cause issues for landscape-scale anaylsis.
-// Knowing where they are and how they affect your site is the first step in solving these problems. 
+// These areas of overlap can cause issues for landscape-scale analysis.
+// Knowing where they are and how they affect your site is the first step in solving these problems.
 // The below code will highlight the geometric footprints of Landsat and Sentinel-2 imagery over the Daly.
 // In prep for your assignments, we'll help identify any problem areas for your TILE and the steps needed to correct them. 
 
@@ -428,7 +486,7 @@ var l8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").filterBounds(daly).filterD
 print('First L8 image to inspect metadata:', l8.first());
 // Check how many tiles we have and their names - NOTE: Orbit is WRS_PATH so we don't need to filter to orbit for Landsat
 var l8tiles = ee.List(l8.aggregate_array('Tile_ID').distinct());
-print(l8tiles, 'l8 tiles');
+print('L8 tiles', l8tiles);
 
 // To visualise tile boundaries we'll use the footprint geometry for each image
 // this function takes a single Tile_ID and returns the footprint of the first image for that tile
@@ -445,7 +503,8 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
 
 // ---------- 6 Inspect YOUR TILE Coverage ---------- 
 // How do potential tile overlaps affect YOUR TILE?
-// You can simply change .filterBounds() regions from 'Daly' to 'TILE' on lines 169 for s2 and 242 for L8.
+// Change .filterBounds(daly) to .filterBounds(TILE) in two places: where the variable s2 is defined (section 5,
+// Sentinel-2) and where the variable l8 is defined (section 5, Landsat). Note: the variable is lowercase daly.
 // Hit 'Run' after these changes and see how your tile is affected by data overlaps. 
 // NOTE: you may get some errors or empty lists, specifically for Sentinel 2 orbits no longer relevant to your tile.
 ```
@@ -453,7 +512,7 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
 </details>
 
 <details>
-<summary><strong>prac01a_gee_basics.js</strong> (131 lines)</summary>
+<summary><strong>prac01a_gee_basics.js</strong> (180 lines)</summary>
 
 ```javascript
 /**** Prac 01a — Google Earth Engine basics (Northern Territory)
@@ -467,13 +526,15 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines are needed. Later, try changing the dates or the buffer distance (section 1) yourself.
+ *   (2) Set STUDENT_NUMBER (MY ALLOCATION block); nothing else needs editing. Later, try changing the buffer distance (section 1) or the dates (section 2) yourself.
  *   (3) Click Run.
  *   (4) Read the Console (right panel), turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map: NT boundary, Landsat 8/9 and Sentinel-2 true-colour composites, and an NDVI layer (brown = bare, green = vegetated).
+ *   Map: NT boundary, Landsat 8/9 and Sentinel-2 true-colour composites, an NDVI layer (brown = bare, green = vegetated)
+ *   and a yellow 'Darwin CBD point'.
  *   Console: number of Landsat and Sentinel-2 scenes, NDVI mean and SD, and an NDVI histogram chart.
+ *   Checks: both scene counts must be more than 0; NDVI_mean must lie between −1 and 1 and NDVI_stdDev must be more than 0.
  *
  * DATA:
  *   FAO/GAUL/2015/level1 — state/territory boundaries (vector, 2015).
@@ -494,6 +555,50 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
 // ---------- 1 Study area ----------
 // Define where we are working: the NT boundary (for context) and a 20 km circle around Darwin (for analysis).
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1')
@@ -569,6 +674,9 @@ var rgb = {bands: ['red', 'green', 'blue'], min: 0, max: 0.3};   // stretch refl
 Map.addLayer(lsComposite, rgb, 'Landsat 8/9 true colour');
 Map.addLayer(s2Composite, rgb, 'Sentinel-2 true colour');
 Map.addLayer(ndvi, {min: 0, max: 0.8, palette: ['#a6611a', '#f5f5f5', '#018571']}, 'NDVI');   // brown → white → green
+// The point the 20 km circle is built around (130.8456 E, 12.4634 S = Darwin city centre). Use it as your
+// "CBD" Inspector check: click on or next to it with the Inspector tab open.
+Map.addLayer(darwin, {color: 'yellow'}, 'Darwin CBD point');
 
 // Histogram = how many pixels fall in each NDVI range. scale 30 m keeps it quick (coarser than the 10 m data).
 print(ui.Chart.image.histogram({image: ndvi, region: aoi, scale: 30, maxPixels: 1e9})
@@ -592,7 +700,7 @@ Export.image.toDrive({
 </details>
 
 <details>
-<summary><strong>prac01b_image_processing_fundamentals.js</strong> (203 lines)</summary>
+<summary><strong>prac01b_image_processing_fundamentals.js</strong> (256 lines)</summary>
 
 ```javascript
 /**** Prac 01b — Image processing fundamentals (Darwin & Adelaide River floodplain, NT)
@@ -606,7 +714,7 @@ Export.image.toDrive({
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines are needed. You can change the aoi rectangle or the year if you want to explore.
+ *   (2) Set STUDENT_NUMBER (MY ALLOCATION block); nothing else needs editing. You can change the aoi rectangle or the year if you want to explore.
  *   (3) Click Run.
  *   (4) Read the Console (right panel), turn layers on/off in the Map's Layers list (most start off — the
  *       layer names start with the section letter A–E), and start the export in the Tasks tab.
@@ -616,6 +724,9 @@ Export.image.toDrive({
  *   filtered images and edges, tasseled cap and PCA composites.
  *   Console: scene counts, cloud cover, path/row, scene metadata and projection, geometric RMSE, mean offset,
  *   2nd/98th percentiles, eigenvalues, proportion of variance and eigenvectors.
+ *   Checks: 'Landsat 9 scenes in 2024' must be more than 0 and the clearest scene's CLOUD_COVER below 5; the offset
+ *   (offset_m) is in metres and cannot be negative; the six 'Proportion of variance' values add up to 1 and the first
+ *   (PC1) is the largest, because eigen() lists the eigenvalues from largest to smallest.
  *
  * DATA:
  *   LANDSAT/LC09/C02/T1_L2 — Landsat 9 Collection 2 Tier 1 surface reflectance, 30 m; 2024.
@@ -635,6 +746,50 @@ Export.image.toDrive({
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
 var aoi = ee.Geometry.Rectangle([130.85, -12.75, 131.35, -12.35]);   // Darwin rural area to Adelaide River
 // Rectangle corners are [west lon, south lat, east lon, north lat] in degrees.
 Map.centerObject(aoi, 10);
@@ -732,16 +887,21 @@ var nir = img.select('nir');
 var lowPass = nir.convolve(ee.Kernel.square({radius: 2, units: 'pixels', normalize: true}));
 var highPass = nir.convolve(ee.Kernel.laplacian8({normalize: false}));   // Laplacian: near 0 in flat areas, large at edges
 var median = nir.focalMedian({radius: 2, units: 'pixels'});   // 5 × 5 median: smooths but keeps edges sharper than a mean
-// Sobel kernel = gradient in the x (east–west) direction only; abs() drops the sign so all edges are positive.
-//var sobel = nir.convolve(ee.Kernel.sobel()).abs();
+// Sobel edge filter: two 3 × 3 kernels written out in full with ee.Kernel.fixed(width, height, weights, x, y, normalize).
+// x = 1, y = 1 puts the centre of the kernel on the pixel being calculated.
+// sobelX measures the change from west to east (it finds north–south edges); sobelY the change from north to south.
+var sobelX = ee.Kernel.fixed(3, 3, [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], 1, 1, false);
+var sobelY = ee.Kernel.fixed(3, 3, [[-1, -2, -1], [0, 0, 0], [1, 2, 1]], 1, 1, false);
+// Edge strength = √(gx² + gy²) (hypot), so edges in every direction are positive and the sign does not matter.
+var sobel = nir.convolve(sobelX).hypot(nir.convolve(sobelY)).rename('sobel');
 // Canny edge detector: threshold = minimum gradient to count as an edge (a starting value — test others);
-// sigma = amount of Gaussian smoothing first (in pixels).
-//var canny = ee.Algorithms.CannyEdgeDetector({image: nir, threshold: 0.05, sigma: 1});
+// sigma = amount of Gaussian smoothing first (in pixels). Output: 1 on an edge, 0 elsewhere.
+var canny = ee.Algorithms.CannyEdgeDetector(nir, 0.05, 1);   // (image, threshold, sigma)
 Map.addLayer(lowPass, {min: 0, max: 0.4}, 'D: Low-pass 5×5 mean', false);
 Map.addLayer(highPass, {min: -0.05, max: 0.05}, 'D: High-pass Laplacian', false);
 Map.addLayer(median, {min: 0, max: 0.4}, 'D: Median 5×5', false);
-//Map.addLayer(sobel, {min: 0, max: 0.3}, 'D: Sobel edges (x-gradient)', false);
-//Map.addLayer(canny.selfMask(), {palette: 'red'}, 'D: Canny edges', false);   // selfMask hides non-edge (0) pixels
+Map.addLayer(sobel, {min: 0, max: 0.3}, 'D: Sobel edges', false);
+Map.addLayer(canny.selfMask(), {palette: ['red']}, 'D: Canny edges', false);   // selfMask hides non-edge (0) pixels
 
 // ===================== E. IMAGE TRANSFORMATION =====================
 // Transformations combine bands into new ones that highlight one property (water, burn, greenness) or
@@ -774,6 +934,7 @@ var centered = img.subtract(ee.Image.constant(meanDict.values(bandNames)));   //
 var arrays = centered.toArray();   // one 6-value array per pixel
 var covar = arrays.reduceRegion({reducer: ee.Reducer.centeredCovariance(), geometry: aoi, scale: 60, maxPixels: 1e9});   // 6 × 6
 // eigen() returns a 6 × 7 array: column 0 = eigenvalues, columns 1–6 = eigenvectors (one row per PC).
+// The rows are sorted by eigenvalue, largest first, so row 1 is PC1.
 var eigens = ee.Array(covar.get('array')).eigen();
 var eigenValues = eigens.slice(1, 0, 1);
 var eigenVectors = eigens.slice(1, 1);
@@ -803,11 +964,11 @@ Export.image.toDrive({image: tc.addBands(pcs.select(['PC1', 'PC2', 'PC3'])).floa
 </details>
 
 <details>
-<summary><strong>prac01c_vegetation_dynamics_ndvi_evi.js</strong> (138 lines)</summary>
+<summary><strong>prac01c_vegetation_dynamics_ndvi_evi.js</strong> (207 lines)</summary>
 
 ```javascript
 /**** Prac 01c — NDVI and EVI time series (Northern Territory)
- * Sites: Howard Springs savanna (OzFlux tower) vs a cleared paddock in the Douglas–Daly.
+ * Sites: Howard Springs savanna (OzFlux tower), a cleared paddock in the Douglas–Daly, and Alice Springs (arid).
  * Data: MODIS MOD13Q1 (250 m, 16-day, 2000–present) and Sentinel-2 (10 m, 2017–present).
  *
  * WHAT THIS SCRIPT DOES:
@@ -817,15 +978,18 @@ Export.image.toDrive({image: tc.addBands(pcs.select(['PC1', 'PC2', 'PC3'])).floa
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines are required, but the first Q asks you to move the Douglas–Daly point (section 1).
+ *   (2) Set STUDENT_NUMBER (MY ALLOCATION block). For your own tile set USE_MY_TILE = true (RUN ON block):
+ *       every chart except 'Howard Springs: NDVI vs EVI', and the export, then also show a fourth site, 'My tile centre'. The first Q asks you to move
+ *       the Douglas–Daly point (section 1, TEACHING_SITES).
  *   (3) Click Run.
  *   (4) Read the charts in the Console (right panel) — click the arrow icon on a chart to open it full size and
  *       download CSV. Turn layers on/off in the Map's Layers list, and start the export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
  *   Charts: MODIS NDVI 2001–2025 per site; NDVI vs EVI at Howard Springs; mean monthly NDVI cycle per site;
- *   Sentinel-2 EVI 2018–2025 for the two Top End sites.
- *   Map: site points, and NT NDVI for the 2024 wet season (Jan–Mar) and dry season (May–Sep).
+ *   Sentinel-2 EVI 2018–2025 for the Top End sites (all sites except Alice Springs, so 'My tile centre' is
+ *   included when USE_MY_TILE = true).
+ *   Map: site points ('Sites'; plus 'My tile outline' when USE_MY_TILE = true), and NT NDVI for the 2024 wet season (Jan–Mar) and dry season (May–Sep).
  *
  * DATA:
  *   MODIS/061/MOD13Q1 — MODIS Terra vegetation indices, 250 m, 16-day; 2001–2025 used.
@@ -846,17 +1010,78 @@ Export.image.toDrive({image: tc.addBands(pcs.select(['PC1', 'PC2', 'PC3'])).floa
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// In this script AREA is the set of chart sites. true adds a fourth site, 'My tile centre' (the centre point of
+// MY_TILE), to every chart except 'Howard Springs: NDVI vs EVI' and to the export; the three teaching sites stay
+// so you can compare with them.
+
 // ---------- 1 Study area ----------
 // Three contrasting sites, stored as points with a "name" property (used to label chart lines).
-var sites = ee.FeatureCollection([
+var TEACHING_SITES = ee.FeatureCollection([
   ee.Feature(ee.Geometry.Point([131.1501, -12.4952]), {name: 'Howard Springs savanna'}),   // [lon, lat]
   ee.Feature(ee.Geometry.Point([131.1900, -13.8300]), {name: 'Douglas-Daly farmland'}),
   ee.Feature(ee.Geometry.Point([133.8800, -23.7000]), {name: 'Alice Springs (arid)'})
 ]);
+var MY_TILE_SITE = ee.Feature(MY_TILE.centroid(1), {name: 'My tile centre'});   // centre of your 20 km tile
+var AREA = USE_MY_TILE ? TEACHING_SITES.merge(ee.FeatureCollection([MY_TILE_SITE])) : TEACHING_SITES;
+var sites = AREA;   // every chart, map and export below uses "sites"
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Howard Springs, Douglas-Daly, Alice Springs');
 Map.centerObject(sites, 6);
+if (USE_MY_TILE) {
+  Map.addLayer(ee.FeatureCollection([ee.Feature(MY_TILE)]).style({color: 'red', fillColor: '00000000', width: 2}),
+    {}, 'My tile outline');
+}
 Map.addLayer(sites, {color: 'red'}, 'Sites');
 // Q: Move the Douglas-Daly point onto a pivot or cleared paddock using the satellite basemap.
-// Hint: click the map to read coordinates in the Inspector tab, then edit the numbers for Douglas-Daly above.
+// Hint: click the map to read coordinates in the Inspector tab, then edit the numbers for 'Douglas-Daly farmland'
+// in TEACHING_SITES above.
 
 // ---------- 2 Data: MODIS ----------
 // Load MODIS 16-day vegetation indices, drop poor-quality pixels and convert NDVI/EVI to real values.
@@ -870,7 +1095,7 @@ var modis = ee.ImageCollection('MODIS/061/MOD13Q1')
       .copyProperties(img, ['system:time_start']);   // keep the date so charts can plot against time
   });
 
-// ---------- 4 Analysis / 5 Visualise ----------
+// ---------- 3 MODIS charts ----------
 // Chart the MODIS time series at each site. Each chart takes the mean of the pixels at the point (scale 250 m).
 var chartNdvi = ui.Chart.image.seriesByRegion({
   // one line per site: seriesProperty 'name' labels the lines; xProperty sets the x-axis to the image date
@@ -897,12 +1122,16 @@ print(ui.Chart.image.seriesByRegion({
   scale: 250, xProperty: 'month', seriesProperty: 'name'
 }).setOptions({title: 'NDVI seasonal cycle (2001–2025 mean)', hAxis: {title: 'Month'}}));
 
-// ---------- 2b Data: Sentinel-2 EVI at 10 m ----------
+// ---------- 4 Sentinel-2 EVI at 10 m ----------
 // The same idea at much finer detail (10 m vs 250 m), but with a shorter record.
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
+var topEndSites = sites.filter(ee.Filter.neq('name', 'Alice Springs (arid)'));   // the chart's sites
 var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
-  .filterBounds(sites)
+  .filterBounds(topEndSites)
   .filterDate('2018-01-01', '2026-01-01')
+  // Scenes that are mostly cloud add nothing after masking; dropping them keeps the chart under Earth Engine's
+  // 5,000-image limit for charts.
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 50))
   .linkCollection(csPlus, ['cs_cdf'])   // attach the Cloud Score+ band to each image
   .map(function(img) {
     // Keep pixels with cs_cdf ≥ 0.6 (0 = cloudy, 1 = clear) — a starting value, test others. ÷ 10 000 → reflectance.
@@ -914,12 +1143,13 @@ var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
     return ndvi.addBands(evi).copyProperties(img, ['system:time_start']);
   });
 print(ui.Chart.image.seriesByRegion({
-  // Alice Springs is left out (filter neq = "not equal") to keep the chart to the two Top End sites.
-  imageCollection: s2, regions: sites.filter(ee.Filter.neq('name', 'Alice Springs (arid)')),
+  // Alice Springs is left out (filter neq = "not equal") to keep the chart to the Top End sites.
+  imageCollection: s2, regions: topEndSites,
   reducer: ee.Reducer.mean(), band: 'EVI', scale: 10, seriesProperty: 'name'
 }).setOptions({title: 'Sentinel-2 EVI 2018–2025', pointSize: 2, lineWidth: 0}));   // points only: gaps are cloud
+print('Sentinel-2 images used in the EVI chart (a chart fails above 5000)', s2.size());
 
-// Map: dry-season NDVI 2024 across the NT (MODIS)
+// ---------- 5 Map: wet- and dry-season NDVI 2024 across the NT (MODIS) ----------
 // Median of the 16-day images in each season; median ignores leftover cloud better than mean.
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));
 var dry2024 = modis.filterDate('2024-05-01', '2024-09-30').select('NDVI').median().clip(nt);
@@ -936,7 +1166,7 @@ Export.table.toDrive({
     return img.reduceRegions(sites, ee.Reducer.mean(), 250)   // mean value at each site for this image (250 m pixels)
       .map(function(f) { return f.set('date', img.date().format('YYYY-MM-dd')); });   // add the date as text
   }).flatten(),   // turn the collection of tables (one per image) into one long table
-  description: 'Prac01c_MODIS_NDVI_EVI_sites', folder: 'GEE_NT', fileFormat: 'CSV'
+  description: 'Prac01c_MODIS_NDVI_EVI_sites_' + (USE_MY_TILE ? 'mytile' : 'example'), folder: 'GEE_NT', fileFormat: 'CSV'
 });
 
 // Q: Describe the seasonal cycle at Howard Springs. When is peak greenness, and why?

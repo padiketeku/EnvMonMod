@@ -1,0 +1,60 @@
+# Staff test-run checklist (Code Editor) — fix-self-learning changes
+
+None of the script changes on this branch has been run in Earth Engine. Static checks only were possible:
+`node --check` on every script (and on Prac 11/12 with each mute marker removed), a stand-in (mock) `ee` run of
+every script with `USE_MY_TILE` false and true, `tools/sync_allocation.py --check`, `tools/sync_pages.py --check`,
+and a check that every name quoted on the pages exists in the scripts. Run each item below once before students do.
+
+Use a real student number (not 123456) in `STUDENT_NUMBER`, and note it with the results. For every script, run
+first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the Console, and the stated condition holds.
+
+## All scripts
+- [ ] The Console prints `MY ALLOCATION — student <n> tile DALY-xxx`, and the tile ID is the same as `prac00` prints for that number.
+- [ ] With `STUDENT_NUMBER = 123456` the ⚠ warning line prints.
+
+## Prac 01
+- [ ] `prac01b`: layers `D: Sobel edges` and `D: Canny edges` draw.
+- [ ] `prac01c`: `Sentinel-2 images used in the EVI chart …` is below 5000 and the chart draws; with `true`, three charts gain `My tile centre`, and the point sits inside `My tile outline`.
+
+## Prac 02–03
+- [ ] `prac02a` (true): `Size of AREA (km²)` ≈ 400. Also run with both ENV506 blocks uncommented (whole-NT run finishes?).
+- [ ] `prac02b`: `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 1` prints a number (no time-out) on the teaching area; clicking the map draws an observed-vs-fit chart.
+- [ ] `prac03a` (true): `Target wet season (Oct–Apr)` = (MY_AT3_YEAR−1)/MY_AT3_YEAR; `Target season, mean over AREA …` prints four values.
+- [ ] `prac03b`: teaching-example SPI-3 map looks as before; set `TEACHING_MONTH = 12` and check SPA3/SPA12 run; with a student whose MY_AT3_YEAR = 2024, note `TerraClimate PDSI images for TARGET month` (0 = Oct 2024 not yet in EE).
+- [ ] `prac03c`: Part B charts show 2003–2024 (MOD16A2GF); `B: mean over AREA — ESI (Sep–Oct) and annual ET (mm), 2023` prints; ENV506-A runs with true.
+
+## Prac 04–05
+- [ ] `prac04a` (true): `Study area (ha)` ≈ 40,000; `Total mapped area (ha), RF` close to it; run task `Prac04a_RF_landcover_asset_mytile`.
+- [ ] `prac04a`: draw FeatureCollections `tree` and `water` (property `class`), set `USE_MY_POLYGONS = true`: `Training labels from` says polygons; all four accuracy blocks print 7 × 7 matrices.
+- [ ] Code Editor UI labels used on the Prac 04/13 pages still match: Geometry Imports, + new layer, gear icon, Import as FeatureCollection, + Property, Draw a shape.
+- [ ] `prac04b` (defaults): both metric dictionaries include `mean_Shannon_H` (0–1.95), no time-out; then `LC_SOURCE = 'my_prac04_map'` with the asset from the step above.
+- [ ] `prac04a` (true + `USE_MY_POLYGONS = true`): task `Prac04a_my_polygons_asset` appears; run it; the asset `prac04_my_polygons` has one feature per polygon with `class` 0–6.
+- [ ] `prac05a` with `USE_MY_TRAINING = true` and that asset's Table ID: `Training data from` names the asset; polygons-per-class line matches; points per class > 0 for every drawn class; 7 × 7 hold-out matrix prints. With the placeholder ID still containing YOUR_PROJECT: the ⚠ line prints and WorldCover is used.
+- [ ] `prac05a` (default): training points per class ≤ 300; purity filter does not time out; matrix 7 × 7; table draws; `Column total` row_total ≈ classified area ≈ tile area; persistence + gross change = 100; CSV has 9 columns in order.
+- [ ] `prac05b` regrowth (both settings): layers `LandTrendr: regrowth onset year (change period)` and `… regrowth magnitude` draw; the table `LandTrendr disturbance and regrowth by year (ha), change period` has 5 rows, totals ≤ study area; spot-check a few regrowth pixels with the probe chart (set MY_PROBE) to confirm a rising fitted segment; CSV task `Prac05b_disturbance_regrowth_…` completes. END is now 2025: confirm the 2025 dry-season composite has images.
+- [ ] `prac05b` (true): `Change period` = the student's clearing period; `Bi-temporal years` = prac05a AT1 years; probe chart draws; the 6-band export (`.toFloat()`) completes; run `Prac05b_CCDC_asset_mytile`, then set `CCDC_ASSET` and check the CCDC layers draw.
+
+## Prac 06–08
+- [ ] `prac06`: Hansen v1.12 (`global_forest_change_2024_v1_12`) loads; teaching example loss years 2001–2024. With true, test one student with MY_CLEARING_START 2019 and one with 2020: Hansen years = START…START+4; composites START−1…START+5 (2025 composite must have scenes); every scene count > 0; `Study area (ha)` ≈ 40,000; the two `B: Share (%)` lines add to 100; `B: 10 largest patches` lon ≈ 130–133, lat ≈ −13 to −16. With false: note whether patch statistics time out.
+- [ ] `prac07a` (true): fire year 2019 or 2020; `Pre / post check` OK; `4b: Sentinel-2 scenes per window` prints 4 counts; if any is 0, agreement/kappa prints the "not computed" message, not an error.
+- [ ] `prac07b` (true): `Years analysed` = MY_FIRE_START … +9 (ends 2019/2020); fire-regime summary percentages 0–100; FireCCI chart ends at END.
+- [ ] `prac08a`: `JRC no-data area per year (km²)` has one bar per year 1984–2021.
+- [ ] `prac08b` (true): for MY_CLEARING_START 2019, dates 2022-09-01/2022-11-01 and 2023-02-01/2023-04-01 (for 2020, one year later); both image counts ≥ 1; pulse chart not empty. With false: one-orbit pulse chart still shows the Feb–Mar 2023 dip.
+
+## Prac 09–10 (needs the Learnline files uploaded as assets; keep them private)
+- [ ] `prac09` defaults: `A: Sentinel-1 scenes (baseline, wet season)` both > 0; `B2: Year data type` not String; `B2: Croc records (expect 46)` = 46; task `Prac09_table_hull_lag0_example_to_asset` completes; then `TABLE_SOURCE = 'asset'` and B3/B4 print.
+- [ ] `prac09` with `ZONE_TYPE = 'polygons'` and `'buffer'`: B1 completes without time-out.
+- [ ] `prac09` with a Liverpool or Blyth allocation (true): `Focal river system` lists 2 rivers; focal B3 lines print.
+- [ ] `prac10` (true), ideally for several pairs incl. 2016/2025 and Alice Springs/Nhulunbuy: `10.1: dry-season scenes …` both > 0; `Descending S1 scenes per year` has no zeros; `Overall agreement (%)` = (code 0 + code 3) ÷ total × 100; the site rectangle covers the town.
+
+## Prac 11–13
+- [ ] `prac11`: delete all 9 markers; 16 band names; five `…: RMSE (m), R²` lines; residual layer and histogram; section 6 table renders and `n_footprints` sum ≈ the total line. With true: train/test counts > 0.
+- [ ] `prac12` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors.
+- [ ] `prac12` with an asset uploaded WITHOUT X/Y: `2: Status` shows the re-upload message rather than an error.
+- [ ] `prac13` (true): `Years` = MY_ALPHA_PAIR; Sentinel-2 scene count > 0; `5: AREA (ha)` ≈ 40,000. With two drawn point layers (`class` 0 and 3) and `USE_MY_POINTS = true`: `4b:` matrix and accuracy print; confirm a typed `class` value is stored as a number.
+
+## Python / R alternatives (optional environments)
+- [ ] Python `nt.my_allocation(n)["tile_id"].getInfo()` equals the `prac00` TILE_ID (year picks already match the Code Editor for 400 test numbers).
+- [ ] R: `my_allocation(n)$tile_id$getInfo()` equals it too (R could not be run here at all).
+- [ ] Python `prac08` 08b and R `prac11` run without the 5000-element error (paged table fetch).
+- [ ] Python/R `prac09` Part A prints scene counts > 0 and a Feb–Mar 2019 flooded area.

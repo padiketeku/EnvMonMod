@@ -43,11 +43,11 @@ rgee depends on a working Python environment. If installation fails on a lab mac
 | --- | --- | --- | --- |
 | 01 | `prac01_basics_image_processing_vegetation.py` | `prac01_basics_image_processing_vegetation.R` | Georeferencer, i.pca, i.tasscap |
 | 02 | `prac02_05_trends_seasonality_change.py` (Sen/MK, harmonics) | `prac02_05_trends_seasonality_change.R` | r.series |
-| 03 | `prac03_climate_hydrology_drought.py` | `prac03_climate_hydrology_drought.R` | Zonal statistics, Temporal Controller |
+| 03 | `prac03_climate_hydrology_drought.py` (rainfall, VCI/TCI/VHI, LST; MODIS ET is Code Editor only) | `prac03_climate_hydrology_drought.R` | Zonal statistics, Temporal Controller |
 | 04 | `prac04_landcover_landscape_metrics.py` | `prac04_landcover_landscape_metrics.R` | dzetsaka/SCP, r.li |
-| 05 | `prac02_05_trends_seasonality_change.py` (LandTrendr); transition matrix is Code Editor only | `prac02_05_trends_seasonality_change.R` | Raster calculator, cross-tabulation |
+| 05 | `prac02_05_trends_seasonality_change.py` (LandTrendr disturbance); the transition matrix and the LandTrendr regrowth table are Code Editor only | `prac02_05_trends_seasonality_change.R` | Raster calculator, cross-tabulation |
 | 06 | `prac06_land_clearing.py` | `prac06_land_clearing.R` | Polygonize, overlay |
-| 07 | `prac07_fire_regime.py` | `prac07_fire_regime.R` | Reclassify, zonal histogram |
+| 07 | `prac07_fire_regime.py` (MCD64A1; the FireCCI51 comparison is Code Editor only) | `prac07_fire_regime.R` | Reclassify, zonal histogram |
 | 08 | `prac08_water_floods_mangroves.py` | `prac08_water_floods_mangroves.R` | Flood map layout |
 | 09 | `prac09_crocodile_biomass.py` | `prac09_crocodile_biomass.R` | Convex hull, join, DataPlotly |
 | 10 | `prac10_urban_sprawl_sentinel1.py` | `prac10_urban_sprawl_sentinel1.R` | Overlap analysis (LEI) |
@@ -59,6 +59,10 @@ rgee depends on a working Python environment. If installation fails on a lab mac
 
 You may complete AT2, AT3 and AT4 in Python, R or QGIS. Your evidence must remain **re-runnable**:
 
+- **Your tile and years:** the Python and R files run on the teaching examples. To use your own allocation, call the helper in `nt_common`, which reproduces the Code Editor's MY ALLOCATION block exactly (same lists, same multipliers, same 20 km grid):
+  - Python: `A = nt.my_allocation(123456)` (your digits), then `aoi = A["tile"]`; `A["tile_id"].getInfo()` must equal the TILE_ID `prac00` printed. Years and settings are plain values: `A["at3_year"]`, `A["at1_year_a"]`, `A["at1_year_b"]`, `A["clearing_start"]`, `A["fire_start"]`, `A["croc_river"]`, `A["urban_site"]`, `A["urban_pair"]`, `A["species"]`, `A["alpha_pair"]`.
+  - R: `A <- my_allocation(123456)`, then `aoi <- A$tile`; `A$tile_id$getInfo()` must equal your TILE_ID. The same names as Python, with `$`.
+  - Then replace the script's area (`aoi`) and set the years where the script says `<-- edit` or names your allocation. If the TILE_ID does not match `prac00`, use the Code Editor results (the Python year picks were tested against the Code Editor block for 400 student numbers; the R helper and the server-side tile have not been run).
 - **Python/R:** submit the notebook or script, with outputs, and its Git history or dated versions. Report the three **check values**. Markers re-run the code with their own Earth Engine credentials.
 - **QGIS:** submit the Earth Engine export script, the Processing History or graphical model, and the check values.
 - The **viva** (AT4) and **supervised AT1** are the same for everyone.

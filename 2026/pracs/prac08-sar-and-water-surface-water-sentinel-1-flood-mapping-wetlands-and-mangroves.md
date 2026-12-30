@@ -2,15 +2,17 @@
 
 # Prac 08: SAR and water: surface water, Sentinel-1 flood mapping, wetlands and mangroves
 
-**When:** Mon 9 Nov 2026, Session 2 (surface water and Sentinel-1 floods, after the SAR and lidar introduction) and Tue 10 Nov 2026, Session 4 (wetlands and mangroves) · **Scripts:** [`prac08a_surface_water_wetlands.js`](../scripts/prac08a_surface_water_wetlands.js), [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js), [`prac08c_mangrove_dynamics.js`](../scripts/prac08c_mangrove_dynamics.js) · **ULOs:** 1, 2, 3, 4
+**When:** Mon 9 Nov 2026, Session 2 (surface water and Sentinel-1 floods) and Tue 10 Nov 2026, Session 4 (wetlands and mangroves) · **Scripts:** [`prac08a_surface_water_wetlands.js`](../scripts/prac08a_surface_water_wetlands.js), [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js), [`prac08c_mangrove_dynamics.js`](../scripts/prac08c_mangrove_dynamics.js) · **ULOs:** 1, 2, 3, 4
 
 **Also available in:** Python [`prac08_water_floods_mangroves.py`](../alternatives/python/prac08_water_floods_mangroves.py) · R [`prac08_water_floods_mangroves.R`](../alternatives/r/prac08_water_floods_mangroves.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
 **Purpose.** This is the first SAR prac. It teaches Sentinel-1 flood mapping, which is then applied to crocodile habitat (Prac 09) and urban areas (Prac 10).
 
+> **Before you start.** Open [`prac08a_surface_water_wetlands.js`](../scripts/prac08a_surface_water_wetlands.js), [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js) and [`prac08c_mangrove_dynamics.js`](../scripts/prac08c_mangrove_dynamics.js) in the Code Editor: paste each from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top of each (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
+
 ## 1. Concept notes
 
-### SAR fundamentals (introduced on Mon 9 Nov, Session 1)
+### SAR fundamentals (introduced on Fri 6 Nov, 9:00)
 
 SAR is an *active* microwave sensor. It records backscatter (σ⁰) and works through cloud, smoke and darkness, which makes it essential in the NT wet season.
 
@@ -21,6 +23,17 @@ SAR is an *active* microwave sensor. It records backscatter (σ⁰) and works th
 | Scattering | Specular (calm water → dark); surface; volume; double-bounce (flooded vegetation, buildings → bright) | Open water is darkest because the signal reflects away from the sensor |
 | Geometry | Side-looking; ascending vs descending passes | Keep one pass throughout a time series |
 | Speckle | Granular "salt and pepper" noise | Smooth with a moving window (boxcar filter), at the cost of spatial detail |
+
+**SAR words used in this prac (plain-language glossary).**
+
+- **σ⁰ (sigma nought, backscatter):** how much of the radar pulse comes back to the satellite from each square metre of ground. Calm water sends little back (dark); rough or structured surfaces send more (bright).
+- **dB (decibel):** a logarithmic scale for σ⁰, σ⁰(dB) = 10·log10(σ⁰ linear). Easy to look at (the VV map layers here are stretched from −25 to 0 dB), but not for averaging.
+- **VV:** the radar sends and receives vertically polarised waves. Best for open water.
+- **VH:** sends vertical, receives horizontal (cross-polarised). Sensitive to vegetation volume.
+- **IW (Interferometric Wide swath):** Sentinel-1's standard mode over land, about 250 km wide at 10 m pixels.
+- **GRD (Ground Range Detected):** the processed Sentinel-1 product used here: backscatter intensity projected onto the ground, without phase.
+- **Ascending / descending pass:** the satellite crosses the area travelling roughly north (ascending, evening) or south (descending, morning), so it looks at the ground from opposite sides.
+- **Relative orbit:** the number of the repeating track the image was taken from. Images from the same relative orbit share the same viewing angle and direction, so their backscatter can be compared fairly.
 
 **SAR units in this unit: dB to look, linear to compute.** Earth Engine holds Sentinel-1 in two versions of the same scenes: `COPERNICUS/S1_GRD` in dB (negative values) and `COPERNICUS/S1_GRD_FLOAT` in linear power. Backscatter is a power, and dB is a logarithm of it, so averaging or filtering dB values gives the wrong answer (the mean of −10 dB and −20 dB is −15 dB in dB, but −12.6 dB in power). Every script therefore loads the linear `S1_GRD_FLOAT` collection, does all calculations in linear σ⁰, and uses dB only for map layers and chart axes:
 
@@ -55,51 +68,77 @@ Optical indices detect open water well, but miss water under emergent vegetation
 
 **Mangroves.** Mangroves are intertidal forests that store blue carbon and protect coasts. In summer 2015–16, about 7,400 ha died along about 1,000 km of Gulf of Carpentaria coast from the Roper River (NT) to Karumba (Qld), with about 5,500 ha of that loss in the NT. The likely causes were drought, extreme heat and a temporary sea-level drop of up to 20 cm during a strong El Niño (Duke et al., 2017).
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Long-term water | JRC Global Surface Water (1984–2021) | Validated monthly water history from the whole Landsat archive | Your own Landsat water classification | Pekel et al. (2016) |
+| Optical water index | MNDWI with an Otsu threshold | MNDWI separates water from built-up and soil better than NDWI; Otsu picks the threshold from the image histogram | A fixed threshold (0) | Xu (2006); Otsu (1979) |
+| Flood mapping | Sentinel-1 VV change, after/before ratio, one relative orbit | Radar sees through cloud; open water is dark; one orbit keeps the viewing geometry the same | Single-image thresholding | Twele et al. (2016); Tiwari et al. (2020); Torres et al. (2012) |
+| Speckle and units | Boxcar (focal mean) in linear power; dB only for display | Speckle averages out in linear units; averaging dB values is biased | Lee or refined Lee filter | Lee (1980); Mullissa et al. (2021) |
+| Mangroves | Mangrove extent c. 2000 (Giri) vs WorldCover 2021 mangrove class, and Landsat NDVI change | Two independent extent maps give area change; an NDVI drop shows dieback like the 2015–16 Gulf event | Global Mangrove Watch time series | Giri et al. (2011); Zanaga et al. (2022); Duke et al. (2017) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
 
 **Activity 8.1 – Surface water and wetlands (`prac08a`).**
 
-1. Map JRC occurrence, seasonality and transitions on the Mary, Wildman and Alligator River floodplains.
-2. Chart seasonal vs permanent water per year.
-3. Map MNDWI water at the end of the wet and dry seasons in 2024, and compare the areas.
+1. Open `prac08a_surface_water_wetlands.js` and click **Run** (no settings to change; it runs on the Mary, Wildman, West and South Alligator floodplains).
+2. Turn on `Occurrence (% of time water)`, `Seasonality (months water per year)` and `Transition class 1984→2021` one at a time. Use the **Inspector** tab to click three places (a river channel, a billabong, the open floodplain) and record their occurrence and seasonality.
+3. Read the chart `JRC water area per year (km²)` (light = seasonal, dark = permanent). Record the years with the most and least seasonal water.
+4. Read the chart `JRC no-data area per year (km²)` and the table printed under it. Record the years with a large no-data area: water in those years is under-counted.
+   - Check: the `nodata_km2` values in the table match the bar heights in the no-data chart.
+5. Turn on `Water (MNDWI>0) Mar–Apr 2024` and `Water (MNDWI>0) Sep–Oct 2024`. Read `Open water km², late wet vs late dry 2024` (two values, each printed as `area` in km²) and record both.
 
-**Activity 8.2 – SAR flood mapping (`prac08b`).**
+**Activity 8.2 – SAR flood mapping (`prac08b`).** The script loads linear `COPERNICUS/S1_GRD_FLOAT`, so there is nothing to convert (see *SAR units* in section 1).
 
-1. List the flood-period Sentinel-1 acquisitions and choose a relative orbit.
-2. Build the reference (Oct–Nov 2022) and the flood composite (25 Feb–15 Mar 2023), convert to linear σ⁰, speckle-filter, and take the ratio after ÷ before (shown in dB).
-3. Threshold in linear units (ratio < 0.50, a 3 dB drop; VV < 0.025, i.e. −16 dB), mask permanent water, slopes and small clusters, and calculate the flooded area.
-4. Chart the VV flood pulse at a floodplain point.
+1. Open `prac08b_flood_sentinel1.js`. Leave `USE_MY_TILE = false` (teaching example: Victoria River at Kalkarindji) and click **Run**.
+2. Read `Running on` and `BEFORE (late dry reference) and AFTER (flood / late wet) dates` (teaching example: reference 1 Oct–29 Nov 2022, flood period 25 Feb–14 Mar 2023; `filterDate` excludes the end date).
+3. Read `Flood-period acquisitions (date, pass, relative orbit)` and record the dates and orbits. Then read `Relative orbit used (and its pass)`: by default (`ORBIT = null`) the script uses the orbit of the first flood-period image, and it keeps only that orbit for the reference, the flood composite and the chart. To choose another orbit, set `ORBIT` (RUN ON section) to one of the printed relative orbit numbers and click **Run**.
+   - Check: `Images used: before / after` shows at least 1 for both.
+4. Turn on `VV before (dB)`, `VV flood period (dB)` (dark = water or smooth surface) and `VV change, 10·log10(after/before) (dB)` (blue = darker during the flood). The script smooths each composite (`SMOOTH` = 50 m) and takes the linear ratio after ÷ before.
+5. Turn on `Flood extent` and `JRC permanent water`. The flood rule is: ratio below `DIFF_T_DB` = −3 dB (linear 0.50) AND flood-period VV below `WATER_T_DB` = −16 dB (linear 0.025), outside permanent water, on slopes under 5°, in clusters of at least 8 pixels. Read `Flooded area (km²)` and record it.
+   - Check: the flooded area is smaller than `Study area (km²)`.
+6. Set `DIFF_T_DB` (section 3) to −2, click **Run** and record `Flooded area (km²)`. Repeat with −5, then set it back to −3.
+   - Check: −2 dB (a smaller drop needed) gives the same or a larger area than −3 dB, and −5 dB gives the same or a smaller area.
+7. Read the chart `Mean VV at the probe, one relative orbit (mean of linear σ⁰, shown in dB)`. Look for the dip during the flood and record its date. The chart uses only the relative orbit printed in step 3, so all points share one viewing geometry.
+8. **Your tile** (assessment work: can be finished after class). Set `USE_MY_TILE = true` and click **Run**. The dates follow one rule: `BEFORE` = 1 September – 31 October of `MY_WET_YEAR` − 1 (late dry season) and `AFTER` = 1 February – 31 March of `MY_WET_YEAR` (late wet season). `MY_WET_YEAR` defaults to `MY_CLEARING_START + 4` (2023 or 2024), the last year of your clearing period (AT4 Part 2). You may change it (for example to a year with a big wet season); if you do, record the year and your reason. `PROBE` is the centre of your tile; you may move it to a floodplain or wetland in your tile. Repeat steps 2–7 and record every number, then start the exports (names contain `mytile`) in the **Tasks** tab.
+   - Check: `Running on` shows your tile ID, `Study area (km²)` is about 400 km² (a 20 km tile), and `Images used: before / after` is at least 1 for both. If the chart is empty, the probe is outside the chosen orbit's images: move `PROBE` or set `ORBIT`.
 
 **Activity 8.3 – Mangrove dieback (`prac08c`).**
 
-1. Compare the Giri 2000 and WorldCover 2021 mangrove extents at Limmen Bight.
-2. Chart annual dry-season NDVI inside the mangrove mask (2014–2024).
-3. Map dieback (2015 → 2017) and recovery by 2024, and calculate the areas.
+1. Open `prac08c_mangrove_dynamics.js` and click **Run** (no settings to change; it runs on the Roper River mouth to Limmen Bight coast).
+2. Turn on `Mangroves 2000 (Giri)` and `Mangroves 2021 (WorldCover)`. Read `Mangrove area 2000 (Giri), ha` and `Mangrove area 2021 (WorldCover), ha` and record both.
+3. Read the chart `Mean dry-season NDVI within 2000 mangrove extent` (2014–2024) and record the year with the lowest NDVI.
+4. Turn on `dNDVI 2015→2017`, `Dieback (NDVI rule)` and `Recovered by 2024`. Read `Dieback 2015→2017 (NDVI rule), ha` and `Of which NDVI > 0.45 by 2024, ha` and record both.
+   - Check: the recovered area is no larger than the dieback area, and the dieback area is no larger than the 2000 mangrove area (dieback is only mapped inside the 2000 mangroves).
 
-**Key code** (an excerpt from [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js); run the full script for the complete workflow):
+**Key code** (copied from [`prac08b_flood_sentinel1.js`](../scripts/prac08b_flood_sentinel1.js); run the full script for the complete workflow):
 
 ```javascript
-// Sentinel-1 flood mapping: statistics in linear units, dB for display only
-function toDb(img) { return img.log10().multiply(10); }   // display only
-function dbToLin(x) { return Math.pow(10, x / 10); }
-var aoi = ee.Geometry.Rectangle([130.40, -17.80, 131.20, -17.00]);   // Victoria River at Kalkarindji
-var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT').filterBounds(aoi)   // linear σ⁰, no conversion needed
-  .filter(ee.Filter.eq('instrumentMode', 'IW')).select('VV');
-var before = s1.filterDate('2022-10-01', '2022-11-30').mean().focalMean(50, 'circle', 'meters');
-var after = s1.filterDate('2023-02-25', '2023-03-15').min().focalMean(50, 'circle', 'meters');
-var ratio = after.divide(before);                                   // water darkens → ratio < 1
-var flood = ratio.lt(dbToLin(-3)).and(after.lt(dbToLin(-16))).selfMask();
-Map.addLayer(toDb(ratio), {min: -8, max: 8, palette: ['#08519c', '#ffffff', '#a50f15']}, 'VV change (dB)');
-Map.addLayer(flood, {palette: 'cyan'}, 'Flood extent');
+function toDb(img) { return ee.Image(img).log10().multiply(10); }                                                    // display only
+function dbToLin(x) { return Math.pow(10, x / 10); }   // client-side: converts one dB NUMBER (not an image) to linear
+// ...
+var before = beforeCol.select('VV').mean().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);   // mean of linear σ⁰
+var after = afterCol.select('VV').min().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);  // min = most water seen
+var ratio = after.divide(before).rename('ratioVV');   // linear ratio (water darkens → ratio < 1)
+// ...
+var DIFF_T_DB = -3;    // a 3 dB drop ...
+var WATER_T_DB = -16;  // ... to calm open water, typically darker than −16 dB in VV
+var flood = ratio.lt(dbToLin(DIFF_T_DB)).and(after.lt(dbToLin(WATER_T_DB)));   // compared in linear: 0.50 and 0.025
 ```
 
 ## 3. Challenge questions (knowledge check)
+
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 Part 4 and AT4 elective (c).
 
 **Core**
 
 1. Which parts of the Kakadu floodplains are permanent vs seasonal water? Link this to connectivity.
 2. Why is SAR preferred for wet-season flood mapping, and why must the images share an orbit?
-3. How does the flooded area change with thresholds of −2 dB and −5 dB? Which error does each threshold favour?
+3. How does `Flooded area (km²)` change when you set `DIFF_T_DB` to −2 dB and to −5 dB (Activity 8.2, step 6)? Which error (missed flood or false flood) does each threshold favour?
 4. Is mangrove dieback concentrated on the seaward fringe or the landward saltpan edge? Why?
 5. For each activity, name one management decision the map informs and one limitation a decision-maker must know.
 
@@ -121,13 +160,20 @@ Map.addLayer(flood, {palette: 'cyan'}, 'Flood extent');
 - Tiwari, V., et al. (2020). Flood inundation mapping — Kerala 2018; Harnessing the power of SAR, automatic threshold detection method and Google Earth Engine. *PLoS ONE, 15*(8), e0237324. https://doi.org/10.1371/journal.pone.0237324
 - Duke, N. C., et al. (2017). Large-scale dieback of mangroves in Australia's Gulf of Carpentaria: A severe ecosystem response, coincidental with an unusually extreme weather event. *Marine and Freshwater Research, 68*, 1816–1829. https://doi.org/10.1071/MF16322
 - Bunting, P., et al. (2022). Global mangrove extent change 1996–2020: Global Mangrove Watch version 3.0. *Remote Sensing, 14*(15), 3657. https://doi.org/10.3390/rs14153657
+- Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Transactions on Systems, Man, and Cybernetics, 9*(1), 62–66. https://doi.org/10.1109/TSMC.1979.4310076
+- Twele, A., Cao, W., Plank, S., & Martinis, S. (2016). Sentinel-1-based flood mapping: A fully automated processing chain. *International Journal of Remote Sensing, 37*(13), 2990–3004. https://doi.org/10.1080/01431161.2016.1192304
+- Torres, R., Snoeij, P., Geudtner, D., et al. (2012). GMES Sentinel-1 mission. *Remote Sensing of Environment, 120*, 9–24. https://doi.org/10.1016/j.rse.2011.05.028
+- Lee, J.-S. (1980). Digital image enhancement and noise filtering by use of local statistics. *IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-2*(2), 165–168. https://doi.org/10.1109/TPAMI.1980.4766994
+- Mullissa, A., Vollrath, A., Odongo-Braun, C., et al. (2021). Sentinel-1 SAR backscatter analysis ready data preparation in Google Earth Engine. *Remote Sensing, 13*(10), 1954. https://doi.org/10.3390/rs13101954
+- Giri, C., Ochieng, E., Tieszen, L. L., Zhu, Z., Singh, A., Loveland, T., Masek, J., & Duke, N. (2011). Status and distribution of mangrove forests of the world using earth observation satellite data. *Global Ecology and Biogeography, 20*(1), 154–159. https://doi.org/10.1111/j.1466-8238.2010.00584.x
+- Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*. Zenodo. https://doi.org/10.5281/zenodo.7254221
 
 ## Full scripts
 
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac08a_surface_water_wetlands.js</strong> (120 lines)</summary>
+<summary><strong>prac08a_surface_water_wetlands.js</strong> (168 lines)</summary>
 
 ```javascript
 /**** Prac 08a — Surface water and wetland dynamics (Kakadu / Mary River floodplains, NT)
@@ -148,8 +194,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * WHAT YOU WILL SEE:
  *   - Map: JRC water occurrence (%), seasonality (months/year), transition class 1984→2021,
  *     and Sentinel-2 water (MNDWI > 0) for Mar–Apr and Sep–Oct 2024.
- *   - Console: stacked column chart of seasonal and permanent water area (km²) per year, and open-water area (km²)
- *     for late wet vs late dry 2024.
+ *   - Console: stacked column chart of seasonal and permanent water area (km²) per year, a chart and table of the
+ *     no-data area (km²) per year, and open-water area (km²) for late wet vs late dry 2024.
  *
  * DATA:
  *   - JRC Global Surface Water v1.4, JRC/GSW1_4/GlobalSurfaceWater, 30 m, 1984–2021 summary layers.
@@ -169,6 +215,50 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Q = core (ENV306 and ENV506). EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
 // ---------- 1 Study area ----------
 // A rectangle over the coastal floodplains between Darwin and Kakadu.
 var aoi = ee.Geometry.Rectangle([131.60, -12.95, 132.70, -12.10]);   // Mary, Wildman, West & South Alligator floodplains
@@ -212,9 +302,13 @@ var waterSeries = yearly.map(function(img) {
 print(ui.Chart.feature.byFeature(waterSeries, 'year', ['seasonal_km2', 'permanent_km2'])
   .setChartType('ColumnChart').setOptions({isStacked: true, title: 'JRC water area per year (km²)',
   colors: ['#99d8c9', '#08519c']}));   // light = seasonal, dark = permanent
-// Q: Check nodata_km2 in the exported table. Why are some early years unreliable?
+// No-data area per year: pixels with no valid Landsat observation that year (class 0), so water there is unknown.
+print(ui.Chart.feature.byFeature(waterSeries, 'year', ['nodata_km2'])
+  .setChartType('ColumnChart').setOptions({title: 'JRC no-data area per year (km²)', colors: ['#969696'], legend: {position: 'none'}}));
+print('JRC water area per year (km²): seasonal_km2, permanent_km2, nodata_km2', waterSeries);
+// Q: Check nodata_km2 in the chart 'JRC no-data area per year (km²)' (or the table above). Why are some early years unreliable?
 
-// ---------- Sentinel-2 MNDWI: wet vs dry season ----------
+// ---------- 5 Sentinel-2 MNDWI: wet vs dry season ----------
 // A recent, finer check than JRC. MNDWI = (Green − SWIR1) / (Green + SWIR1); open water is usually > 0
 // because water reflects some green light but almost no SWIR. Unitless, −1 to 1.
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
@@ -255,7 +349,7 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_a
 </details>
 
 <details>
-<summary><strong>prac08b_flood_sentinel1.js</strong> (155 lines)</summary>
+<summary><strong>prac08b_flood_sentinel1.js</strong> (236 lines)</summary>
 
 ```javascript
 /**** Prac 08b — Flood mapping with Sentinel-1 SAR: Victoria River, Kalkarindji (NT), Feb–Mar 2023
@@ -271,18 +365,22 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_a
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Optional EDIT lines: aoi, BEFORE and AFTER (section 1), SMOOTH, DIFF_T_DB and WATER_T_DB (section 3).
+ *   (2) Set STUDENT_NUMBER in MY ALLOCATION. USE_MY_TILE (RUN ON section): false = teaching example (Kalkarindji 2023);
+ *       true = your tile, BEFORE = 1 Sep – 31 Oct of MY_WET_YEAR − 1, AFTER = 1 Feb – 31 Mar of MY_WET_YEAR.
+ *       Optional EDIT lines: MY_WET_YEAR, PROBE and ORBIT (RUN ON section), SMOOTH, DIFF_T_DB and WATER_T_DB (section 3).
  *   (3) Click Run.
  *   (4) Read the Console (right panel) for acquisition dates, image counts, flooded area and the VV chart;
  *       turn layers on/off in the Map's Layers list; start the exports in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   - Map: Kalkarindji marker, VV before and during the flood (dB), VV change (dB), JRC permanent water, flood extent.
- *   - Console: flood-period acquisition dates, pass and relative orbit; number of before/after images;
- *     flooded area (km²); a chart of mean VV (dB) near Kalkarindji from Oct 2022 to Jun 2023 showing the flood pulse.
+ *   - Map: study area outline, Kalkarindji marker (teaching example), VV before and during the flood (dB), VV change (dB),
+ *     JRC permanent water, flood extent.
+ *   - Console: flood-period acquisition dates, pass and relative orbit; the relative orbit used; number of before/after
+ *     images; flooded area (km²); a chart of mean VV (dB) at the probe for one relative orbit showing the flood pulse.
  *
  * DATA:
- *   - Sentinel-1 C-band SAR GRD, COPERNICUS/S1_GRD_FLOAT, IW mode, VV and VH, 10 m, Oct 2022 – Jun 2023 used (linear σ⁰).
+ *   - Sentinel-1 C-band SAR GRD, COPERNICUS/S1_GRD_FLOAT, IW mode, VV and VH, 10 m (linear σ⁰); teaching example
+ *     Oct 2022 – Jun 2023, your tile Sep of MY_WET_YEAR − 1 to Jun of MY_WET_YEAR.
  *   - JRC Global Surface Water v1.4, JRC/GSW1_4/GlobalSurfaceWater, 30 m, 1984–2021 (seasonality band).
  *   - NASADEM elevation, NASA/NASADEM_HGT/001, 30 m (≈ year 2000), used for slope.
  *
@@ -298,14 +396,84 @@ Export.table.toDrive({collection: waterSeries, description: 'Prac08a_JRC_water_a
  * Q = core (ENV306 and ENV506). EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// Teaching example: the Victoria River floodplain around Kalkarindji, flood of Feb–Mar 2023.
+var TEACHING_AREA = ee.Geometry.Rectangle([130.40, -17.80, 131.20, -17.00]);   // [west, south, east, north] in degrees
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Victoria River at Kalkarindji, 2023 flood');
+// Your tile: wet-season change between a late-dry reference and the late wet season, with one simple rule:
+//   BEFORE = 1 Sep – 31 Oct of year MY_WET_YEAR − 1 (late dry season: little surface water)
+//   AFTER  = 1 Feb – 31 Mar of year MY_WET_YEAR       (late wet season: floodplains most often inundated)
+// MY_WET_YEAR defaults to the last year of your clearing period (MY_CLEARING_START + 4 = 2023 or 2024), so AT4 Part 4 uses the
+// same years as Part 2. You may change it (e.g. to a year with a known big wet season); say why in your results log.
+var MY_WET_YEAR = MY_CLEARING_START + 4;   // <-- EDIT (optional, only used when USE_MY_TILE = true)
+// filterDate excludes the end date, so the end dates below are the day AFTER 31 Oct and 31 Mar.
+var BEFORE = USE_MY_TILE ? [(MY_WET_YEAR - 1) + '-09-01', (MY_WET_YEAR - 1) + '-11-01'] : ['2022-10-01', '2022-11-30'];
+var AFTER  = USE_MY_TILE ? [MY_WET_YEAR + '-02-01', MY_WET_YEAR + '-04-01'] : ['2023-02-25', '2023-03-15'];
+// PROBE: a 1 km circle for the VV time-series chart. Teaching example: a floodplain point near Kalkarindji.
+// Your tile: the tile centre (you may replace it with a point on a floodplain or wetland in your tile).
+var PROBE = USE_MY_TILE ? MY_TILE.centroid(10).buffer(1000) : ee.Geometry.Point([130.83, -17.45]).buffer(1000);
+var PULSE = USE_MY_TILE ? [BEFORE[0], MY_WET_YEAR + '-07-01'] : ['2022-10-01', '2023-06-30'];   // chart dates
+// ORBIT: null = automatic (the relative orbit of the first flood-period image), or type one of the relative orbit
+// numbers printed in 'Flood-period acquisitions' to choose it yourself.
+var ORBIT = null;   // <-- EDIT (optional)
+print('BEFORE (late dry reference) and AFTER (flood / late wet) dates', BEFORE, AFTER);
+
 // ---------- 1 Study area & dates ----------
-// The AOI covers the Victoria River floodplain around Kalkarindji. BEFORE is a dry reference with no flooding;
-// AFTER covers the flood peak.
-var aoi = ee.Geometry.Rectangle([130.40, -17.80, 131.20, -17.00]);   // [west, south, east, north] in degrees
-var BEFORE = ['2022-10-01', '2022-11-30'];   // late dry season reference
-var AFTER  = ['2023-02-25', '2023-03-15'];   // flood period: inspect individual dates below
-Map.centerObject(aoi, 10);
-Map.addLayer(ee.Geometry.Point([130.83, -17.43]), {color: 'red'}, 'Kalkarindji (approx.)');
+// BEFORE is a dry reference with no flooding; AFTER covers the flood peak (teaching) or the late wet season (your tile).
+Map.centerObject(AREA, USE_MY_TILE ? 12 : 10);
+Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // outline only (width 2 px)
+print('Study area (km²)', AREA.area(10).divide(1e6));   // for self-checks: a 20 km tile is 400 km²
+if (!USE_MY_TILE) {
+  Map.addLayer(ee.Geometry.Point([130.83, -17.43]), {color: 'red'}, 'Kalkarindji (approx.)');
+}
 
 // ---------- SAR units convention (ENV306/506) ----------
 // COPERNICUS/S1_GRD_FLOAT stores backscatter (σ⁰) as LINEAR power (its twin, COPERNICUS/S1_GRD, stores the same
@@ -320,7 +488,7 @@ function dbToLin(x) { return Math.pow(10, x / 10); }   // client-side: converts 
 // ---------- 2 Data ----------
 // All Sentinel-1 images over the AOI in Interferometric Wide (IW) swath mode that include VV polarisation.
 var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT')
-  .filterBounds(aoi)
+  .filterBounds(AREA)
   .filter(ee.Filter.eq('instrumentMode', 'IW'))                                  // standard mode over land
   .filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VV'))       // image must have a VV band
   .select(['VV', 'VH']);   // VV = vertical send/receive (best for open water); VH = cross-polarised
@@ -333,19 +501,21 @@ print('Flood-period acquisitions (date, pass, relative orbit)',
   afterCol.aggregate_array('system:time_start').map(function(t) { return ee.Date(t).format('YYYY-MM-dd'); }),
   afterCol.aggregate_array('orbitProperties_pass'), afterCol.aggregate_array('relativeOrbitNumber_start'));
 // Same orbit for before & after avoids look-angle differences
-// We take the orbit of the first flood image and keep only that orbit in both periods.
-var orbit = ee.Number(afterCol.first().get('relativeOrbitNumber_start'));
+// ORBIT = null: we take the orbit of the first flood image. Either way only that orbit is kept in both periods
+// (and in the VV chart in section 4).
+var orbit = ORBIT === null ? ee.Number(afterCol.first().get('relativeOrbitNumber_start')) : ee.Number(ORBIT);
 var beforeCol = s1.filterDate(BEFORE[0], BEFORE[1]).filter(ee.Filter.eq('relativeOrbitNumber_start', orbit));
 afterCol = afterCol.filter(ee.Filter.eq('relativeOrbitNumber_start', orbit));
-print('Images used: before / after', beforeCol.size(), afterCol.size());
+print('Relative orbit used (and its pass)', orbit, afterCol.aggregate_array('orbitProperties_pass').distinct());
+print('Images used: before / after', beforeCol.size(), afterCol.size());   // both must be at least 1
 
 // ---------- 3 Processing ----------
 // Build smoothed before and after VV images (linear σ⁰), take their ratio, then apply two thresholds:
 // a big drop in backscatter AND a dark (water-like) after value.
 var SMOOTH = 50;   // metres; boxcar (mean) speckle filter, applied in linear units
 // Speckle = grainy noise in all SAR images. focalMean averages within a 50 m circle to reduce it.
-var before = beforeCol.select('VV').mean().focalMean(SMOOTH, 'circle', 'meters').clip(aoi);   // mean of linear σ⁰
-var after = afterCol.select('VV').min().focalMean(SMOOTH, 'circle', 'meters').clip(aoi);  // min = most water seen
+var before = beforeCol.select('VV').mean().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);   // mean of linear σ⁰
+var after = afterCol.select('VV').min().focalMean(SMOOTH, 'circle', 'meters').clip(AREA);  // min = most water seen
 var ratio = after.divide(before).rename('ratioVV');   // linear ratio (water darkens → ratio < 1)
 
 // Both thresholds are written in dB (as in the literature) and converted to linear by dbToLin() before use.
@@ -367,24 +537,27 @@ flood = flood.updateMask(flood.connectedPixelCount(25, true).gte(8)).selfMask().
 // Flooded area: pixel area (m² ÷ 1e6 = km²) summed over flood pixels. scale 10 = Sentinel-1 GRD pixel size;
 // maxPixels lifts the pixel limit; tileScale 4 uses smaller tiles to avoid memory errors.
 var floodKm2 = ee.Image.pixelArea().divide(1e6).updateMask(flood)
-  .reduceRegion({reducer: ee.Reducer.sum(), geometry: aoi, scale: 10, maxPixels: 1e11, tileScale: 4});
+  .reduceRegion({reducer: ee.Reducer.sum(), geometry: AREA, scale: 10, maxPixels: 1e11, tileScale: 4});
 print('Flooded area (km²)', floodKm2);   // printed as {area: km²}
 
-// Time series of mean VV over a floodplain point — shows the flood pulse
-// A 1 km buffer around a floodplain point; each image's mean VV is computed in LINEAR units, then converted to dB.
-var probe = ee.Geometry.Point([130.83, -17.45]).buffer(1000);
-var pulse = s1.filterBounds(probe).filterDate('2022-10-01', '2023-06-30').select('VV').map(function(img) {
+// Time series of mean VV over PROBE (a 1 km circle) — shows the flood pulse
+// Each image's mean VV is computed in LINEAR units, then converted to dB.
+// Only the relative orbit used above is charted, so every point has the same viewing geometry ("keep one pass").
+var probe = PROBE;
+var pulse = s1.filterBounds(probe).filter(ee.Filter.eq('relativeOrbitNumber_start', orbit))
+  .filterDate(PULSE[0], PULSE[1]).select('VV').map(function(img) {
   var meanLin = ee.Number(img.reduceRegion(ee.Reducer.mean(), probe, 10).get('VV'));   // mean in linear units
   return ee.Feature(null, {date: img.date().millis(), VV_dB: meanLin.log10().multiply(10)}); // converted for display
 });
-// For pulse we further filter imagery to probe to avoid NoData edges of S1 tiles (i.e. pulse = s1.filterBounds(probe))
-// How does the sample size of observations differ between aoi and probe coverage? What might drive this?
-print('S1 Slices over AOI', s1.size());
-print('S1 Slices over probe', s1.filterBounds(probe).size());
+// pulse uses s1.filterBounds(probe), so images whose footprint misses the probe (no-data edges) are left out.
+// Q: How does the number of images differ between AREA and the probe? What might drive this?
+print('S1 images over AREA', s1.size());   // all dates and orbits
+print('S1 images over the probe', s1.filterBounds(probe).size());
 
-// Look for a sharp dip in VV (flooding) around late Feb–early Mar 2023. Note: all orbits are included here.
+// Look for a sharp dip in VV (flooding): teaching example around late Feb–early Mar 2023. One relative orbit only.
+// If the chart is empty, the probe is outside that orbit's images: move PROBE or set ORBIT.
 print(ui.Chart.feature.byFeature(pulse, 'date', 'VV_dB')
-  .setOptions({title: 'Mean VV near Kalkarindji (mean of linear σ⁰, shown in dB)', pointSize: 3, hAxis: {format: 'MMM yyyy'}}));
+  .setOptions({title: 'Mean VV at the probe, one relative orbit (mean of linear σ⁰, shown in dB)', pointSize: 3, hAxis: {format: 'MMM yyyy'}}));
 
 // ---------- 5 Visualise ----------
 // Display only: linear σ⁰ is converted to dB with toDb() so the contrast is easy to see. Dark = water/smooth surface.
@@ -397,16 +570,18 @@ Map.addLayer(flood, {palette: '#00ffff'}, 'Flood extent');
 
 // ---------- 6 Export ----------
 // Flood map as a GeoTIFF (toByte = 1 byte per pixel, small file); scale 10 m;
-// crs EPSG:32752 = WGS 84 / UTM zone 52S (metres; Kalkarindji is at ~130.8° E); maxPixels lifts the pixel limit.
+// crs EPSG:3577 = GDA94 / Australian Albers (equal-area, metres, valid for the whole NT); maxPixels lifts the pixel limit.
 // The flooded-area number is also exported as a one-row CSV. Start both in the Tasks tab.
-Export.image.toDrive({image: flood.toByte(), description: 'Prac08b_flood_Kalkarindji_2023', folder: 'GEE_NT',
-  region: aoi, scale: 10, crs: 'EPSG:32752', maxPixels: 1e11});
+// Task names end in 'example…' or 'mytile…' so the two runs do not overwrite each other.
+var RUN_TAG = USE_MY_TILE ? 'mytile_' + MY_WET_YEAR : 'example_Kalkarindji_2023';
+Export.image.toDrive({image: flood.toByte(), description: 'Prac08b_flood_' + RUN_TAG, folder: 'GEE_NT',
+  region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm2)]),
-  description: 'Prac08b_flood_area', folder: 'GEE_NT'});
+  description: 'Prac08b_flood_area_' + RUN_TAG, folder: 'GEE_NT'});
 
 // Q: Why is SAR suited to wet-season flood mapping in the NT?
 // Q: Why must the before and after images come from the same relative orbit?
-// Q: Change DIFF_T_DB to -2 and -5 dB. How does the flooded area respond?
+// Q: Change DIFF_T_DB (section 3) from -3 to -2, then to -5 dB. How does 'Flooded area (km²)' respond? Set it back to -3.
 // Q: Why average σ⁰ in linear units? Average −10 dB and −20 dB in dB and in linear, then convert back: which is physically right?
 // Q: Why are flooded woodlands and towns often missed (or appear brighter, not darker)?
 // EXT: Replace fixed thresholds with Otsu or a bimodal split (Bmax Otsu) on the log-ratio image (Otsu on the histogram of
@@ -418,7 +593,7 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
 </details>
 
 <details>
-<summary><strong>prac08c_mangrove_dynamics.js</strong> (146 lines)</summary>
+<summary><strong>prac08c_mangrove_dynamics.js</strong> (190 lines)</summary>
 
 ```javascript
 /**** Prac 08c — Mangrove dynamics: the 2015–16 Gulf of Carpentaria dieback (Limmen Bight, NT)
@@ -461,6 +636,50 @@ Export.table.toDrive({collection: ee.FeatureCollection([ee.Feature(null, floodKm
  * Q = core (ENV306 and ENV506). EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
 // ---------- 1 Study area ----------
 // A rectangle (west, south, east, north in decimal degrees) around the NT section of the dieback.
 // All filtering and statistics below use this area of interest (aoi).

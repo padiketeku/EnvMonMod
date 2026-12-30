@@ -4,7 +4,7 @@ aoi <- ee$Geometry$Rectangle(c(130.9, -14.2, 131.6, -13.6))
 ha <- ee$Image$pixelArea()$divide(1e4)
 
 # Part A: Hansen loss by year at four canopy thresholds
-gfc <- ee$Image("UMD/hansen/global_forest_change_2023_v1_11")$clip(aoi)
+gfc <- ee$Image("UMD/hansen/global_forest_change_2024_v1_12")$clip(aoi)
 loss_df <- bind_rows(lapply(c(10, 20, 30, 50), function(thr) {
   loss <- gfc$select("loss")$And(gfc$select("treecover2000")$gte(thr))
   grouped_area(ha$updateMask(loss), gfc$select("lossyear"), aoi, 30, "year") %>% mutate(year = year + 2000, threshold = thr)
@@ -13,6 +13,8 @@ ggplot(loss_df, aes(factor(year), area, fill = factor(threshold))) + geom_col(po
   labs(x = NULL, y = "Loss (ha)", fill = "Canopy %") + theme_minimal() + theme(axis.text.x = element_text(angle = 90))
 
 # Part B: Sentinel-2 clearing rules (NDVI drop, BSI rise, persistence, woody baseline)
+# Teaching example (as in prac06_land_clearing.js): composites 2018–2025, clearing detected 2019–2024.
+# Your tile (AT4 clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS <- (START - 1):(START + 5).
 YEARS <- 2018:2025
 dry <- function(y) {
   c <- s2_sr(aoi, paste0(y, "-06-01"), paste0(y, "-09-30"))$median()

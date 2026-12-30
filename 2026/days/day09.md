@@ -22,9 +22,9 @@
 | 10:30–11:00 | Tea break | |
 | 11:00–12:30 | Introduction to geospatial foundation models |  |
 | 12:30–1:30 | Lunch | |
-| 1:30–3:00 | [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): validating the AlphaEarth foundation model | Steps 1–6, including step 6 for your tile. |
+| 1:30–3:00 | [Prac 13](../pracs/prac13-geospatial-foundation-models-validating-alphaearth.md): validating the AlphaEarth foundation model | Activity 13.1; Activity 13.3 (your tile) can be finished after class. |
 | 3:00–3:30 | Tea break | |
-| 3:30–4:30 | Group poster making (Prac 13) | Step 7: validate one use-case with your own points. |
+| 3:30–4:30 | Group poster making (Prac 13) | Activity 13.2: validate the few-shot map against your own points. |
 
 **Assessment today:** Group A: second AT4 check-in (ungraded). If you are not satisfactory after it, a short online follow-up is arranged.
 

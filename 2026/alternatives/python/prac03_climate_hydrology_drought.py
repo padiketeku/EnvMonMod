@@ -1,6 +1,7 @@
 # %% [markdown]
-# # Prac 03 (Python): rainfall anomalies, drought indices, LST and ET
-# Optional Python version of `prac02a`–`prac02c`.
+# # Prac 03 (Python): rainfall anomalies, drought indices, LST vs NDVI
+# Optional Python version of `prac03a_rainfall_anomaly.js`, `prac03b_drought_indices.js` and the Darwin LST part of
+# `prac03c_lst_et.js`. The MODIS evapotranspiration (ET) part of prac03c is Code Editor only.
 
 # %%
 import ee, geemap, pandas as pd, matplotlib.pyplot as plt
@@ -8,7 +9,7 @@ import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
 NT = nt.nt_boundary()
 
-# %% 2.1 Wet-season (Oct–Apr) rainfall totals and anomalies (CHIRPS)
+# %% Prac 03a: Wet-season (Oct–Apr) rainfall totals and anomalies (CHIRPS)
 chirps = ee.ImageCollection("UCSB-CHG/CHIRPS/PENTAD").select("precipitation")
 def wet_season(y):
     y = ee.Number(y)
@@ -32,7 +33,7 @@ m = geemap.Map(center=[-19, 133], zoom=5)
 m.addLayer(z, {"min": -2, "max": 2, "palette": ["#b2182b", "#f7f7f7", "#2166ac"]}, "2024/25 standardised anomaly")
 m
 
-# %% 2.2 VCI, TCI, VHI for October 2019
+# %% Prac 03b: VCI, TCI, VHI for October 2019
 ndvi = (ee.ImageCollection("MODIS/061/MOD13A3").filterDate("2001-01-01", "2025-01-01")
         .map(lambda i: i.select("NDVI").multiply(0.0001).copyProperties(i, ["system:time_start"])))
 lst8 = ee.ImageCollection("MODIS/061/MOD11A2").filterDate("2001-01-01", "2025-01-01").select("LST_Day_1km")
@@ -62,7 +63,7 @@ ci = {"min": 0, "max": 100, "palette": ["#a50026", "#f46d43", "#fee08b", "#d9ef8
 m.addLayer(vci, ci, "VCI"); m.addLayer(tci, ci, "TCI"); m.addLayer(vhi, ci, "VHI")
 m
 
-# %% 2.3 Darwin LST vs NDVI (Landsat surface temperature)
+# %% Prac 03c: Darwin LST vs NDVI (Landsat surface temperature)
 darwin = ee.Geometry.Rectangle([130.80, -12.52, 131.05, -12.33])
 def lst_ndvi(img):
     q = img.select("QA_PIXEL")

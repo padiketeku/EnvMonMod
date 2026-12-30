@@ -4,6 +4,13 @@
 
 **When:** Tue 3 Nov 2026, Session 4 (rainfall and drought) and Wed 4 Nov 2026, Session 3 (LST and ET) · **Scripts:** [`prac03a_rainfall_anomaly.js`](../scripts/prac03a_rainfall_anomaly.js), [`prac03b_drought_indices.js`](../scripts/prac03b_drought_indices.js), [`prac03c_lst_et.js`](../scripts/prac03c_lst_et.js) · **ULOs:** 1, 3, 4
 
+> **Before you start.**
+>
+> 1. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
+> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history is assessment evidence.
+> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
+> 4. Each script has a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). Leave it `false` in class; set it to `true` for your own tile and AT3 focus year (`MY_AT3_YEAR`, worked out from `STUDENT_NUMBER`: the year `prac00` prints as `AT3 focus year (Pracs 02–03)`).
+
 **Also available in:** Python [`prac03_climate_hydrology_drought.py`](../alternatives/python/prac03_climate_hydrology_drought.py) · R [`prac03_climate_hydrology_drought.R`](../alternatives/r/prac03_climate_hydrology_drought.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
 **Purpose.** Explain the climate drivers behind the vegetation trends of Prac 02, and supply rainfall for RESTREND. With Prac 02, this prac is the basis of AT3.
@@ -22,9 +29,9 @@ z=\frac{P-\bar P_{1991\text{–}2020}}{\sigma_{1991\text{–}2020}}
 
 | Drought type | What is short | Indices used here |
 | --- | --- | --- |
-| Meteorological | Rainfall | 3-month SPI-type index (CHIRPS) |
+| Meteorological | Rainfall | 3-month SPI-type index (SPI = Standardised Precipitation Index; CHIRPS) |
 | Agricultural / ecological | Soil moisture, plant water | VCI, TCI, VHI, evaporative stress index |
-| Hydrological | Streams, groundwater | 12-month SPI-type index, PDSI (TerraClimate) |
+| Hydrological | Streams, groundwater | 12-month SPI-type index, Palmer Drought Severity Index (PDSI, TerraClimate) |
 
 ```math
 \mathrm{VCI}=100\frac{\mathrm{NDVI}-\mathrm{NDVI}_{min}}{\mathrm{NDVI}_{max}-\mathrm{NDVI}_{min}}\quad
@@ -32,48 +39,75 @@ z=\frac{P-\bar P_{1991\text{–}2020}}{\sigma_{1991\text{–}2020}}
 \mathrm{VHI}=0.5\,\mathrm{VCI}+0.5\,\mathrm{TCI}
 ```
 
-VCI and TCI are computed per calendar month, so the normal dry season is not mistaken for drought. A VHI below 40 is conventionally classed as drought (Kogan, 1995). The year 2019 was Australia's driest on record, which makes it a useful test case.
+VCI (Vegetation Condition Index) and TCI (Temperature Condition Index) are computed per calendar month, so the normal dry season is not mistaken for drought. A VHI (Vegetation Health Index) below 40 is conventionally classed as drought (Kogan, 1995). The year 2019 was Australia's driest on record, which makes it a useful test case.
 
 **Land surface temperature (LST) and evapotranspiration (ET).**
 
 - LST is the radiometric skin temperature of the surface, which differs from air temperature. Landsat thermal (100 m, resampled to 30 m) suits urban heat studies; MODIS (1 km, daily/8-day) suits regional monitoring.
-- ET links the water and energy balances. The evaporative stress index is ESI = 1 − ET/PET.
+- ET links the water and energy balances. The evaporative stress index is ESI = 1 − ET/PET, where PET (potential ET) is the evaporative demand of the air.
 - In the Daly River, dry-season flow is sustained by groundwater from limestone aquifers, which makes ET relevant to water allocation.
 
+### Why these methods
+
+Every key step in this prac uses a method chosen for a reason. The table gives the reason in one line, the main alternative, and a reference you can find and cite (full details in section 5). Use the same pattern when you report results: *I used [method] because [reason for these data and this question] (Author, year); its main limitation here is [limitation].*
+
+| Step | Method used here | Why this method | Main alternative | Reference |
+|---|---|---|---|---|
+| Rainfall data | CHIRPS daily rainfall (0.05°) | Satellite estimates blended with gauges; long record (1981–) needed for a 30-year baseline | Gauge interpolation (AGCD/SILO); ERA5 | Funk et al. (2015) |
+| Rainfall anomaly | Percent of mean and standardised anomaly (z) against 1991–2020 | A z-score makes wet and dry regions comparable, as standardised drought indices do | Deciles; true SPI with a gamma fit (ENV506) | McKee et al. (1993); Guttman (1999) |
+| Soil-moisture drought | Palmer Drought Severity Index from TerraClimate | Uses temperature as well as rainfall, so it reflects water demand | SPEI | Abatzoglou et al. (2018) |
+| Vegetation stress | VCI, TCI and VHI | Scale NDVI and temperature between each pixel's own historical extremes | NDVI anomaly (z) | Kogan (1995) |
+| Land surface temperature | MODIS MOD11A2 LST (8-day, 1 km) | Validated, consistent daily-overpass product | Landsat LST (30 m, sparser in time) | Wan (2008); Ermida et al. (2020) |
+| Evapotranspiration | MODIS MOD16A2GF ET and the ratio ET/PET (ESI) | Gap-filled ET with a long record; ESI shows water stress relative to demand | SSEBop, water-balance models | Mu et al. (2011); Anderson et al. (2011) |
+
+**Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
 ## 2. Practical activities
+
+Keep a **results log** open while you work. Every "Record" step says what to copy into it. In Session 4 (Tue) do steps 1–3 of Activities 3.1 and 3.2.
 
 **Activity 3.1 – Rainfall anomalies (`prac03a`).**
 
-1. Sum CHIRPS Oct–Apr rainfall for each wet season from 1981/82 to 2024/25, and chart it for Darwin, Katherine, Tennant Creek and Alice Springs.
-2. Map the 1991–2020 mean and the coefficient of variation.
-3. Map the 2024/25 anomaly (% of mean, z-score, decile), and chart the Alice Springs standardised anomaly series.
+The script sums CHIRPS rainfall for each Oct–Apr wet season from 1981/82 to 2024/25 and compares one target season with the 1991–2020 baseline. `TARGET` is the year the target wet season **starts** (October of `TARGET` to April of `TARGET + 1`).
+
+1. Open `prac03a`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and click **Run**. **Check:** the Console prints `Running on` followed by `teaching example: whole Northern Territory`, and `Target wet season (Oct–Apr)` followed by `2024/2025`.
+2. Console: chart `Oct–Apr rainfall (mm), CHIRPS` (one line each for Darwin, Katherine, Tennant Creek and Alice Springs) and chart `Mean monthly rainfall 1991–2020 (mm)`. Record the wettest and driest site and the wettest month. Map: view `'Mean Oct–Apr rainfall (mm)'`, then `'Coefficient of variation (%)'`, and describe the north–south gradients (layers cover each other: untick the others, including `'2024/2025 % of mean'`). **Check:** the x-axis of the first chart runs from 1981 to 2024 (the year each season starts).
+3. Map: view `'2024/2025 % of mean'`, `'Standardised anomaly (z)'` and `'Decile'` in turn. Console: record the line `Target season, mean over AREA: anomaly_mm, pct_of_mean, z, decile`, and read the chart `Alice Springs: standardised wet-season rainfall anomaly`. **Check:** `decile` lies between 1 and 10, and `pct_of_mean` is 0 or more.
+4. **Your tile and focus year (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The target becomes the wet season ending in April of your focus year (`TARGET = MY_AT3_YEAR − 1`), the rain that fed growth that year. Everything is clipped to your tile (`'AREA outline'`), `My tile` is added to the site charts, and the bar chart becomes `My tile: standardised wet-season rainfall anomaly`. Record `Target wet season (Oct–Apr)` and `Target season, mean over AREA: anomaly_mm, pct_of_mean, z, decile`. In the Tasks tab click **RUN** next to the task that starts `Prac03a_rain_anomaly_mytile_`. **Check:** `Target wet season (Oct–Apr)` ends in your focus year (the second year shown equals `MY_AT3_YEAR`); CHIRPS pixels are about 5.5 km, so your 20 km tile holds only a few pixels.
 
 **Activity 3.2 – Vegetation condition and drought (`prac03b`).**
 
-1. Compute VCI (MOD13A3), TCI (MOD11A2) and VHI for Oct 2019, plus 3- and 12-month SPI-type indices and PDSI.
-2. Chart VCI, TCI and VHI for 2017–2021 around Alice Springs, and calculate the NT area with VHI below 40.
-3. Change `TARGET` to a month in your AT3 focus year (AT3), and repeat for **your tile**.
+1. Open `prac03b`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and click **Run**. The script computes VCI (MOD13A3), TCI (MOD11A2) and VHI for October 2019, plus 3- and 12-month SPI-type indices and PDSI. **Check:** the Console prints `TARGET month` followed by `2019-10`, and `TerraClimate PDSI images for TARGET month` is 1.
+2. Map: compare `'VCI'`, `'TCI'` (off by default) and `'VHI'` one at a time (untick the others), then `'SPI-type 3-month'`, `'SPI-type 12-month'` and `'PDSI (TerraClimate)'`. Record where stress is greatest and whether VCI and TCI agree.
+3. Console: chart `Alice Springs region: VCI, TCI, VHI 2017–2021` (the black `'Alice Springs region'` outline on the map) and `Area of AREA with VHI < 40 in TARGET month (km²)`. Record the drought area and the months when VHI was lowest. **Check:** VCI, TCI and VHI on the chart stay between 0 and 100; the drought area is less than `Size of AREA (km²)`.
+4. **Your tile and focus year (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. `TARGET` becomes October of your focus year: the late dry season, when stress is normally greatest, and the same month as the teaching example, so you can compare with October 2019. The maps, drought area and export now use your tile, and the chart becomes `My tile: VCI, TCI, VHI` followed by a five-year range that includes your focus year. Record `TARGET month`, `Area of AREA with VHI < 40 in TARGET month (km²)` and the VHI for your focus-year October from the chart. In the Tasks tab click **RUN** next to the task that starts `Prac03b_drought_indices_mytile_`. **Check:** `TARGET month` shows your focus year and `-10`; `Size of AREA (km²)` is close to 400 (a 20 km × 20 km tile); if `TerraClimate PDSI images for TARGET month` is 0, the PDSI layer is empty for that month (TerraClimate is updated once a year), and the other indices are still valid.
 
 **Activity 3.3 – LST and ET (`prac03c`).**
 
-1. Part A: map Darwin build-up season LST (Landsat `ST_B10`), and plot LST against NDVI.
-2. Part B: chart monthly rainfall, ET and PET for the Daly basin, then map the late-dry-season ESI and annual ET.
-3. **AT3 (ENV506):** map LST and ESI for your tile in your focus year (ENV506 challenge A at the end of `prac03c`).
+1. Open `prac03c`, set `STUDENT_NUMBER`, leave `USE_MY_TILE = false` and click **Run**. **Part A:** the map opens on Darwin with `'A: LST (°C) Sep–Nov median'`; turn on `'A: NDVI'`. Console: chart `Darwin: LST vs NDVI (build-up season)`. Record which land covers are hottest and coolest and the direction of the trend line. **Check:** the scatter plot's x-axis (NDVI) lies between −1 and 1.
+2. **Part B:** zoom out to the south-west to find `'B: HydroSHEDS basin (level 5)'`. Console: record `Basin area (km²)`, and read the charts `Daly basin: rainfall, actual ET and potential ET (mm/month)` and `Daly basin: day and night LST (°C)`. Record the months when PET is greater than rainfall. Map: view `'B: Evaporative stress (1 − ET/PET), Sep–Oct 2023'` and `'B: Annual ET 2023 (mm)'` one at a time. **Check:** each chart has 12 points (months 1–12) per line; `Part B focus year` is 2023.
+3. **Your tile and focus year (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. Part B's map layer names now end in your focus year, the red `'B: AREA outline'` is your tile, and the Console line `B: mean over AREA — ESI (Sep–Oct) and annual ET (mm),` followed by your year gives the tile means. Record them. **Check:** `Part B focus year` equals `MY_AT3_YEAR`.
+4. **AT3 (ENV506):** map LST and ESI for your tile in your focus year with ENV506 challenge A at the end of `prac03c` (with `USE_MY_TILE = true` it uses your tile and focus year automatically).
 
-**Key code** (an excerpt from [`prac03a_rainfall_anomaly.js`](../scripts/prac03a_rainfall_anomaly.js); run the full script for the complete workflow):
+**Key code** (copied from section 3 of [`prac03a_rainfall_anomaly.js`](../scripts/prac03a_rainfall_anomaly.js); run the full script for the complete workflow):
 
 ```javascript
-// Wet-season (Oct–Apr) rainfall anomaly as a z-score against 1991–2020 (CHIRPS)
-var chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD').select('precipitation');
-function wetSeason(y) {   // y = year the wet season ends
-  return chirps.filterDate(ee.Date.fromYMD(ee.Number(y).subtract(1), 10, 1), ee.Date.fromYMD(y, 5, 1)).sum();
+function wetSeason(y) {
+  y = ee.Number(y);   // y arrives as a server-side number from ee.List.sequence
+  var start = ee.Date.fromYMD(y, 10, 1), end = ee.Date.fromYMD(y.add(1), 5, 1);   // 1 Oct y to 1 May y+1 (end date is exclusive)
+  return chirps.filterDate(start, end).sum().rename('wet_mm')   // sum of all pentads in the season = season total (mm)
+    .set('season_start', y).set('system:time_start', start.millis());   // properties used for filtering and chart x-axes
 }
-var base = ee.ImageCollection.fromImages(ee.List.sequence(1992, 2020).map(wetSeason));
-var z = wetSeason(2025).subtract(base.mean()).divide(base.reduce(ee.Reducer.stdDev())).rename('z');
-Map.addLayer(z, {min: -2, max: 2, palette: ['#8c510a', '#f5f5f5', '#01665e']}, 'Wet-season rainfall z-score 2024/25');
+var seasons = ee.ImageCollection.fromImages(ee.List.sequence(1981, 2024).map(wetSeason));   // 44 seasons: 1981/82–2024/25
+var baseline = seasons.filter(ee.Filter.rangeContains('season_start', 1991, 2019));  // 1991/92–2019/20 (29 seasons)
+var mean = baseline.mean().rename('mean');   // long-term mean wet-season total (mm) in each pixel
+var sd = baseline.reduce(ee.Reducer.stdDev()).rename('sd');   // year-to-year spread (mm) in each pixel
 ```
 
+The z-score is then `target.subtract(mean).divide(sd)`, shown on the map as `'Standardised anomaly (z)'`.
+
 ## 3. Challenge questions (knowledge check)
+
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4 Part 3.
 
 **Core**
 
@@ -86,9 +120,9 @@ Map.addLayer(z, {min: -2, max: 2, palette: ['#8c510a', '#f5f5f5', '#01665e']}, '
 
 **Extension (ENV506)**
 
-> **ENV506 cohort only: ready-made challenge scripts.** The ENV506 challenges below come as complete code at the end of the scripts `prac03a`, `prac03b` and `prac03c`, inside blocks headed `ENV506 COHORT ONLY`. To run one, delete its `/* ENV506-… START` line and its `ENV506-… END */` line, then click Run. Change only the lines marked `EDIT` (your tile and focus year). ENV306 students: leave these blocks commented out; they do not affect the rest of the script. Your marks come from interpreting the charts, tables and maps, not from the code.
+> **ENV506 cohort only: ready-made challenge scripts.** The ENV506 challenges below come as complete code at the end of the scripts `prac03a`, `prac03b` and `prac03c`, inside blocks headed `ENV506 COHORT ONLY`. To run one, delete its `/* ENV506-… START` line and its `ENV506-… END */` line, then click Run. Set `USE_MY_TILE = true` in the `RUN ON` block and each block uses your tile and focus year automatically; lines marked `EDIT` are optional settings. ENV306 students: leave these blocks commented out; they do not affect the rest of the script. Your marks come from interpreting the charts, tables and maps, not from the code.
 
-1. Run **ENV506 challenge A** in `prac03b` (gamma-fitted SPI, 3- and 12-month) with `TARGET` in your focus year, and compare it with the z-score version.
+1. Run **ENV506 challenge A** in `prac03b` (gamma-fitted SPI, 3- and 12-month) with `USE_MY_TILE = true` (so `TARGET` is October of your focus year), and compare it with the z-score version.
 2. Run **ENV506 challenge A** in `prac03a` (lagged correlation between monthly rainfall and NDVI anomalies) for your tile. How many months does vegetation take to respond, and where is the response weak?
 3. Run **ENV506 challenge A** in `prac03c` (LST and evaporative stress in your focus year) to find when and where your tile was water-stressed.
 4. CHIRPS uses sparse gauges in central Australia. Discuss the bias this introduces and how you would detect it.
@@ -109,13 +143,16 @@ Map.addLayer(z, {min: -2, max: 2, palette: ['#8c510a', '#f5f5f5', '#01665e']}, '
 - Ermida, S. L., et al. (2020). Google Earth Engine open-source code for land surface temperature estimation from the Landsat series. *Remote Sensing, 12*(9), 1471. https://doi.org/10.3390/rs12091471
 - Mu, Q., Zhao, M., & Running, S. W. (2011). Improvements to a MODIS global terrestrial evapotranspiration algorithm. *Remote Sensing of Environment, 115*, 1781–1800. https://doi.org/10.1016/j.rse.2011.02.019
 - McKee, T. B., Doesken, N. J., & Kleist, J. (1993). The relationship of drought frequency and duration to time scales. *Proceedings of the 8th Conference on Applied Climatology*, 179–184. American Meteorological Society. (ENV506 gamma SPI)
+- Guttman, N. B. (1999). Accepting the standardized precipitation index: A calculation algorithm. *Journal of the American Water Resources Association, 35*(2), 311–322. https://doi.org/10.1111/j.1752-1688.1999.tb03592.x
+- Wan, Z. (2008). New refinements and validation of the MODIS land-surface temperature/emissivity products. *Remote Sensing of Environment, 112*(1), 59–74. https://doi.org/10.1016/j.rse.2006.06.026
+- Anderson, M. C., Hain, C., Wardlow, B., Pimstein, A., Mecikalski, J. R., & Kustas, W. P. (2011). Evaluation of drought indices based on thermal remote sensing of evapotranspiration over the continental United States. *Journal of Climate, 24*(8), 2025–2044. https://doi.org/10.1175/2010JCLI3812.1
 
 ## Full scripts
 
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac03a_rainfall_anomaly.js</strong> (218 lines)</summary>
+<summary><strong>prac03a_rainfall_anomaly.js</strong> (291 lines)</summary>
 
 ```javascript
 /**** Prac 03a — Rainfall variability and anomalies (Northern Territory)
@@ -130,7 +167,9 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Optional EDIT: change TARGET (section 3) to map a different wet season (the year it starts, 1981–2024).
+ *   (2) Set USE_MY_TILE (RUN ON block): false = whole NT, 2024/25 season (class example); true = your tile and the
+ *       wet season ending in your AT3 focus year (TARGET = MY_AT3_YEAR − 1, set automatically).
+ *       Optional EDIT (example only): the teaching TARGET in section 3 (the year the wet season starts, 1981–2024).
  *   (3) Click Run.
  *   (4) Read the charts in the Console (right panel), turn layers on/off in the Map's Layers list, and start the
  *       export in the Tasks tab.
@@ -138,7 +177,8 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * WHAT YOU WILL SEE:
  *   Map layers: mean Oct–Apr rainfall (mm), coefficient of variation (%), target season % of mean, standardised
  *   anomaly (z) and decile (the last three for TARGET).
- *   Console charts: wet-season totals per site 1981–2024; Alice Springs z-score bar chart; mean monthly rainfall per site.
+ *   Console: the target season and its mean anomaly over AREA; charts: wet-season totals per site 1981–2024;
+ *   z-score bar chart (Alice Springs, or your tile); mean monthly rainfall per site ('My tile' added when USE_MY_TILE = true).
  *
  * DATA:
  *   UCSB-CHG/CHIRPS/PENTAD — CHIRPS v2.0 rainfall, 5-day (pentad) totals in mm, 0.05° (~5.5 km), 1981–present.
@@ -157,18 +197,77 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// true: maps, area means and the export use MY_TILE; 'My tile' is added to the site charts; the z-score bar chart
+// is drawn for your tile instead of Alice Springs; and the target wet season is the one that ENDS in your AT3 focus
+// year: TARGET = MY_AT3_YEAR − 1, i.e. Oct (MY_AT3_YEAR − 1) to Apr (MY_AT3_YEAR). See section 3.
+
 // ---------- 1 Study area ----------
-// The NT boundary (for clipping and the export region) and four towns along the north–south rainfall gradient.
+// The study area (AREA: the NT, or your tile) and four towns along the north–south rainfall gradient.
 // Each town is a 10 km buffer so the charts average several CHIRPS pixels instead of reading one.
 // keep only the NT polygon
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));
-var sites = ee.FeatureCollection([
+var TEACHING_AREA = nt.geometry();   // teaching example: the whole Northern Territory
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: whole Northern Territory');
+var TEACHING_SITES = ee.FeatureCollection([
   ee.Feature(ee.Geometry.Point([130.84, -12.46]).buffer(10000), {name: 'Darwin'}),   // [longitude, latitude]; buffer in metres
   ee.Feature(ee.Geometry.Point([132.26, -14.47]).buffer(10000), {name: 'Katherine'}),
   ee.Feature(ee.Geometry.Point([134.19, -19.65]).buffer(10000), {name: 'Tennant Creek'}),
   ee.Feature(ee.Geometry.Point([133.88, -23.70]).buffer(10000), {name: 'Alice Springs'})
 ]);   // the 'name' property labels each line in the charts
-Map.centerObject(nt, 5);   // zoom level 5 shows the whole NT
+var MY_TILE_FEATURE = ee.Feature(MY_TILE, {name: 'My tile'});
+var sites = USE_MY_TILE ? TEACHING_SITES.merge(ee.FeatureCollection([MY_TILE_FEATURE])) : TEACHING_SITES;
+Map.centerObject(AREA, USE_MY_TILE ? 10 : 5);   // zoom level 5 shows the whole NT
+Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'black', fillColor: '00000000', width: 2}),
+  {}, 'AREA outline');
 
 // ---------- 2 Data ----------
 // CHIRPS pentad images hold rainfall totals (mm) for about 5 days each; summing them gives seasonal totals.
@@ -188,19 +287,27 @@ var baseline = seasons.filter(ee.Filter.rangeContains('season_start', 1991, 2019
 var mean = baseline.mean().rename('mean');   // long-term mean wet-season total (mm) in each pixel
 var sd = baseline.reduce(ee.Reducer.stdDev()).rename('sd');   // year-to-year spread (mm) in each pixel
 
-// EDIT (optional): the year the target wet season starts.
-var TARGET = 2024;   // 2024/25 wet season
+// TARGET = the year the target wet season STARTS (October of TARGET to April of TARGET + 1).
+// Teaching example: 2024, i.e. the 2024/25 wet season (EDIT the 2024 below to map another season, 1981–2024).
+// USE_MY_TILE = true: TARGET = MY_AT3_YEAR − 1, the wet season Oct (MY_AT3_YEAR − 1) – Apr (MY_AT3_YEAR) that ENDS in
+// your focus year (the rain that fed vegetation growth in that year). Set automatically; do not edit.
+var TARGET = USE_MY_TILE ? MY_AT3_YEAR - 1 : 2024;
+print('Target wet season (Oct–Apr)', TARGET + '/' + (TARGET + 1));
 var target = seasons.filter(ee.Filter.eq('season_start', TARGET)).first();   // first() turns the 1-image collection into an image
-var anomMm = target.subtract(mean).rename('anomaly_mm').clip(nt);   // mm above (+) or below (−) the mean
-var pctNormal = target.divide(mean).multiply(100).rename('pct_of_mean').clip(nt);   // 100 = average; 50 = half the usual rain
-var zScore = target.subtract(mean).divide(sd).rename('z').clip(nt);   // anomaly in standard deviations; comparable between sites
+var anomMm = target.subtract(mean).rename('anomaly_mm').clip(AREA);   // mm above (+) or below (−) the mean
+var pctNormal = target.divide(mean).multiply(100).rename('pct_of_mean').clip(AREA);   // 100 = average; 50 = half the usual rain
+var zScore = target.subtract(mean).divide(sd).rename('z').clip(AREA);   // anomaly in standard deviations; comparable between sites
 
 // Decile ranking (BoM style): where does the target season rank among all seasons 1981–2024?
 // For each season, 1 where it was drier than the target; the sum counts how many seasons the target beat.
 var rank = seasons.map(function(img) { return img.lt(target).rename('lt'); }).sum();
 // Rank as a fraction of all seasons, scaled to 1–10. Decile 1 = among the driest 10 %, 10 = among the wettest.
 // max(1) stops the driest season scoring 0
-var decile = rank.divide(seasons.size()).multiply(10).ceil().max(1).rename('decile').clip(nt);
+var decile = rank.divide(seasons.size()).multiply(10).ceil().max(1).rename('decile').clip(AREA);
+// The target season's four measures averaged over AREA (the NT, or your tile). Scale 5566 m = CHIRPS pixel.
+print('Target season, mean over AREA: anomaly_mm, pct_of_mean, z, decile',
+  anomMm.addBands(pctNormal).addBands(zScore).addBands(decile)
+    .reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, scale: 5566, maxPixels: 1e10}));
 
 // ---------- 4 Analysis ----------
 // Charts summarise the maps at the four towns. Each chart averages pixels inside each buffer (reducer: mean)
@@ -210,16 +317,17 @@ print(ui.Chart.image.seriesByRegion({imageCollection: seasons, regions: sites, r
   // '####' stops 1,981-style labels
   .setOptions({title: 'Oct–Apr rainfall (mm), CHIRPS', hAxis: {title: 'Season starting', format: '####'}}));
 
-// Standardised anomaly series for Alice Springs (bar chart)
+// Standardised anomaly series for Alice Springs, or for your tile when USE_MY_TILE = true (bar chart)
 // Converts every season (not just TARGET) to a z-score against the 1991–2020 baseline.
-var alice = sites.filter(ee.Filter.eq('name', 'Alice Springs'));
+var alice = USE_MY_TILE ? ee.FeatureCollection([MY_TILE_FEATURE]) : sites.filter(ee.Filter.eq('name', 'Alice Springs'));
+var zChartName = USE_MY_TILE ? 'My tile' : 'Alice Springs';
 var zSeries = seasons.map(function(img) {
   // keep dates for the x-axis
   return img.subtract(mean).divide(sd).rename('z').copyProperties(img, ['season_start', 'system:time_start']);
 });
 print(ui.Chart.image.series(zSeries, alice, ee.Reducer.mean(), 5566, 'season_start').setChartType('ColumnChart')
   // bars above 0 = wetter than normal
-  .setOptions({title: 'Alice Springs: standardised wet-season rainfall anomaly', legend: {position: 'none'}}));
+  .setOptions({title: zChartName + ': standardised wet-season rainfall anomaly', legend: {position: 'none'}}));
 
 // Monthly climatology per site
 // For each month, total that month's rain in each year 1991–2020, then average the 30 totals = mean monthly rainfall (mm).
@@ -236,12 +344,12 @@ print(ui.Chart.image.seriesByRegion({imageCollection: monthly, regions: sites, r
 
 // Coefficient of variation (rainfall reliability) — an important driver of NT landscapes
 // CV = SD / mean × 100. High CV = unreliable rain (big swings between years), typical of the arid south.
-var cv = sd.divide(mean).multiply(100).rename('CV_pct').clip(nt);
+var cv = sd.divide(mean).multiply(100).rename('CV_pct').clip(AREA);
 
 // ---------- 5 Visualise ----------
 // Layers are drawn in order; later layers sit on top. Layers added with 'false' start switched off — tick them in Layers.
 // min/max set the colour stretch; values outside are shown in the end colours.
-Map.addLayer(mean.clip(nt), {min: 100, max: 1800, palette: ['#fff7bc', '#fec44f', '#41b6c4', '#225ea8', '#081d58']}, 'Mean Oct–Apr rainfall (mm)');
+Map.addLayer(mean.clip(AREA), {min: 100, max: 1800, palette: ['#fff7bc', '#fec44f', '#41b6c4', '#225ea8', '#081d58']}, 'Mean Oct–Apr rainfall (mm)');
 // green = reliable, red = variable
 Map.addLayer(cv, {min: 15, max: 60, palette: ['#1a9850', '#ffffbf', '#d73027']}, 'Coefficient of variation (%)', false);
 // Brown = drier than normal, white ≈ normal (100 %), blue-green = wetter.
@@ -256,8 +364,9 @@ Map.addLayer(decile, {min: 1, max: 10, palette: ['#a50026', '#f46d43', '#fee08b'
 // Nothing happens until you click Run on the task in the Tasks tab.
 // float() gives all bands one data type
 Export.image.toDrive({image: anomMm.addBands(pctNormal).addBands(zScore).addBands(decile).float(),
-  description: 'Prac03a_rain_anomaly_' + TARGET, folder: 'GEE_NT', region: nt.geometry().bounds(), scale: 5566, crs: 'EPSG:4326'});
-  // region: the NT's bounding rectangle; scale: native CHIRPS resolution (m);
+  description: 'Prac03a_rain_anomaly_' + (USE_MY_TILE ? 'mytile' : 'example') + '_' + TARGET,
+  folder: 'GEE_NT', region: AREA.bounds(), scale: 5566, crs: 'EPSG:4326', maxPixels: 1e10});
+  // region: the rectangle around AREA; scale: native CHIRPS resolution (m);
   // EPSG:4326 = latitude/longitude (WGS 84), the grid CHIRPS is stored in
 
 // Q: Describe the north–south rainfall gradient and the gradient in variability (CV). How do they shape NT landscapes?
@@ -272,8 +381,9 @@ Export.image.toDrive({image: anomMm.addBands(pctNormal).addBands(zScore).addBand
 // ##  ENV306 students: you do not need this block. Leave it commented out; it does not affect the rest of the script.
 // #####################################################################################################################
 // HOW TO RUN (ENV506): delete the line  /* ENV506-A START  and the line  ENV506-A END */  below, then click Run.
-//   Nothing else needs editing to run it. Lines marked EDIT are the settings to change for YOUR tile and focus year.
-// USES: chirps, sites and nt from the main script; MODIS monthly NDVI (MOD13A3), 2001–2024.
+//   Nothing else needs editing to run it. It uses your tile automatically when USE_MY_TILE = true (RUN ON block);
+//   with false it uses a small example square in the Daly. The EDIT line (MAX_LAG) is optional.
+// USES: chirps and USE_MY_TILE / MY_TILE from the main script; MODIS monthly NDVI (MOD13A3), 2001–2024.
 // FOR AT3 (ENV506): show how quickly vegetation in your tile responds to rain, and which land covers respond fastest; use the lag to
 //   explain why your focus year's NDVI anomaly may follow the rainfall anomaly by one or more months.
 // READING THE OUTPUT:
@@ -283,11 +393,11 @@ Export.image.toDrive({image: anomMm.addBands(pctNormal).addBands(zScore).addBand
 //     (often grasslands) or slow/weak (evergreen forest, riparian vegetation fed by groundwater).
 //   - Anomalies are used (each month minus its 2001–2024 mean) so the shared wet–dry cycle does not inflate r.
 /* ENV506-A START
-// EDIT: replace the EXAMPLE rectangle with your own tile. prac00 prints "Your tile corners"; paste them as
-//       ee.Geometry.Polygon([[[lon, lat], [lon, lat], [lon, lat], [lon, lat], [lon, lat]]]).
-var LAG_REGION = ee.Geometry.Rectangle([131.10, -14.00, 131.28, -13.82]);   // EXAMPLE tile — EDIT
-var MAX_LAG = 6;   // EDIT: longest lag tested (months)
-Map.addLayer(ee.Image().paint(LAG_REGION, 0, 2), {palette: 'red'}, 'ENV506-A: lag-correlation region (your tile)');
+// Region: your tile (USE_MY_TILE = true) or, for the class example, a small square in the Daly (not anyone's tile).
+var LAG_REGION = USE_MY_TILE ? MY_TILE : ee.Geometry.Rectangle([131.10, -14.00, 131.28, -13.82]);
+print('ENV506-A: lag-correlation region', USE_MY_TILE ? MY_TILE_ID : 'example square in the Daly (set USE_MY_TILE = true for your tile)');
+var MAX_LAG = 6;   // EDIT (optional): longest lag tested (months)
+Map.addLayer(ee.Image().paint(LAG_REGION, 0, 2), {palette: 'red'}, 'ENV506-A: lag-correlation region');
 var T0 = ee.Date('2001-01-01'), NM = 24 * 12;   // 288 months, Jan 2001 – Dec 2024
 var ndviMon = ee.ImageCollection('MODIS/061/MOD13A3').filterDate('2001-01-01', '2025-01-01').map(function(img) {
   var d = ee.Date(img.get('system:time_start'));
@@ -341,7 +451,7 @@ ENV506-A END */
 </details>
 
 <details>
-<summary><strong>prac03b_drought_indices.js</strong> (208 lines)</summary>
+<summary><strong>prac03b_drought_indices.js</strong> (293 lines)</summary>
 
 ```javascript
 /**** Prac 03b — Drought indices: VCI, TCI, VHI, SPI-type index and PDSI (Northern Territory)
@@ -355,15 +465,17 @@ ENV506-A END */
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Optional EDIT: TARGET (section 1) sets the month to map (first day of the month, 2001–2024).
+ *   (2) Set USE_MY_TILE (RUN ON block): false = whole NT, October 2019 (class example); true = your tile and October
+ *       of your AT3 focus year (set automatically). Optional EDIT (example only): TEACHING_YEAR / TEACHING_MONTH (section 1).
  *   (3) Click Run.
  *   (4) Read the chart and drought area in the Console (right panel), turn layers on/off in the Map's Layers list,
  *       and start the export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
  *   Map layers (0–100, red = stressed, green = healthy): VCI, TCI, VHI. Also SPI-type 3- and 12-month maps and PDSI
- *   (brown = dry, teal = wet) and the Alice Springs region outline.
- *   Console: a VCI/TCI/VHI time-series chart (Alice Springs region, 2017–2021) and the NT area (km²) with VHI < 40.
+ *   (brown = dry, teal = wet), the AREA outline and (example only) the Alice Springs region outline.
+ *   Console: TARGET month, size of AREA, a VCI/TCI/VHI time-series chart (Alice Springs region 2017–2021, or your
+ *   tile around your focus year) and the area (km²) of AREA with VHI < 40.
  *
  * DATA:
  *   MODIS/061/MOD13A3 — monthly NDVI, 1 km, 2001–2024 used here (scale factor 0.0001).
@@ -385,14 +497,81 @@ ENV506-A END */
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// true: maps, the drought area and the export use MY_TILE; the time-series chart is for your tile (instead of the
+// Alice Springs region) and covers the years around your focus year; TARGET = October of your AT3 focus year.
+
 // ---------- 1 Study area & parameters ----------
-// The NT outline, a rectangle around Alice Springs for the time series, the month to map, and the baseline period.
+// The study area (AREA: the NT, or your tile), the chart region, the month to map, and the baseline period.
 var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_NAME', 'Northern Territory'));
-var alice = ee.Geometry.Rectangle([132.5, -24.5, 135.5, -22.5]);   // [west, south, east, north] in degrees
-// EDIT (optional): the month to map. Use the first day of a month.
-var TARGET = ee.Date('2019-10-01');   // month to map
+var TEACHING_AREA = nt.geometry();   // teaching example: the whole Northern Territory
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: whole Northern Territory, Alice Springs region chart');
+var alice = ee.Geometry.Rectangle([132.5, -24.5, 135.5, -22.5]);   // teaching chart region [west, south, east, north]
+var CHART_REGION = USE_MY_TILE ? AREA : alice;   // region of the VCI/TCI/VHI time-series chart
+// The month to map (first day of the month).
+// Teaching example: October 2019 (EDIT TEACHING_YEAR / TEACHING_MONTH to map another month, 2001–2024).
+// USE_MY_TILE = true: October of your AT3 focus year (MY_AT3_YEAR), set automatically. October is the late dry season:
+// the end of the longest rain-free period, when vegetation and heat stress are normally greatest, and the same month
+// as the teaching example, so your results can be compared with Oct 2019.
+var TEACHING_YEAR = 2019, TEACHING_MONTH = 10;
+var TARGET_YEAR = USE_MY_TILE ? MY_AT3_YEAR : TEACHING_YEAR;     // plain JavaScript numbers
+var TARGET_MONTH = USE_MY_TILE ? 10 : TEACHING_MONTH;
+var TARGET = ee.Date.fromYMD(TARGET_YEAR, TARGET_MONTH, 1);      // month to map
+var TARGET_TEXT = TARGET_YEAR + '-' + (TARGET_MONTH < 10 ? '0' : '') + TARGET_MONTH;   // e.g. '2019-10'
+print('TARGET month', TARGET_TEXT);
 var BASE = ['2001-01-01', '2025-01-01'];   // baseline record (end date exclusive) used for the min/max in VCI and TCI
-Map.centerObject(nt, 5);
+Map.centerObject(AREA, USE_MY_TILE ? 11 : 5);
+Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'black', fillColor: '00000000', width: 2}),
+  {}, 'AREA outline');
+print('Size of AREA (km²)', AREA.area(1000).divide(1e6));
 
 // ---------- 2 Data: monthly NDVI and LST ----------
 // Both indices need one image per month. MOD13A3 is already monthly; MOD11A2 (8-day) is averaged into months here.
@@ -422,8 +601,8 @@ function condition(col, band, date, inverse) {
   var idx = inverse ? mx.subtract(cur).divide(mx.subtract(mn)) : cur.subtract(mn).divide(mx.subtract(mn));
   return idx.multiply(100).rename(band);   // 0–100 scale
 }
-var vci = condition(ndvi, 'VCI', TARGET, false).clip(nt);   // Vegetation Condition Index (greenness)
-var tci = condition(lst, 'TCI', TARGET, true).clip(nt);     // Temperature Condition Index (heat)
+var vci = condition(ndvi, 'VCI', TARGET, false).clip(AREA);   // Vegetation Condition Index (greenness)
+var tci = condition(lst, 'TCI', TARGET, true).clip(AREA);     // Temperature Condition Index (heat)
 // Vegetation Health Index: equal-weight average of VCI and TCI
 var vhi = vci.multiply(0.5).add(tci.multiply(0.5)).rename('VHI');
 
@@ -434,40 +613,53 @@ var chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD').select('precipitation'
 function spa(date, nMonths) {
   var end = date.advance(1, 'month');   // window ends at the end of the target month (end date is exclusive)
   var current = chirps.filterDate(end.advance(-nMonths, 'month'), end).sum();   // current nMonths rainfall total (mm)
-  // The same window in each baseline year 1991–2020 (30 totals)
+  // The same window in each baseline year 1991–2020 (30 totals): each window ends at the end of the SAME calendar
+  // month as the target month, in year y. (Built from the target month itself, so a December target gives windows
+  // ending Dec 1991 … Dec 2020, not January of the following years.)
+  var m = date.get('month');
   var hist = ee.ImageCollection.fromImages(ee.List.sequence(1991, 2020).map(function(y) {
-    var e = ee.Date.fromYMD(y, end.get('month'), 1);
+    var e = ee.Date.fromYMD(y, m, 1).advance(1, 'month');   // exclusive end = 1st day of the month after month m of year y
     return chirps.filterDate(e.advance(-nMonths, 'month'), e).sum();
   }));
   return current.subtract(hist.mean()).divide(hist.reduce(ee.Reducer.stdDev())).rename('SPA' + nMonths);   // z = (x − mean) / SD
 }
-var spa3 = spa(TARGET, 3).clip(nt);    // Aug–Oct 2019 by default
-var spa12 = spa(TARGET, 12).clip(nt);  // Nov 2018–Oct 2019 by default
+var spa3 = spa(TARGET, 3).clip(AREA);    // Aug–Oct 2019 in the teaching example
+var spa12 = spa(TARGET, 12).clip(AREA);  // Nov 2018–Oct 2019 in the teaching example
 
 // ---------- TerraClimate Palmer Drought Severity Index (scale 0.01) ----------
 // PDSI is a modelled soil-water balance index. About −4 or lower = extreme drought; +4 or higher = extremely wet.
-var pdsi = ee.ImageCollection('IDAHO_EPSCOR/TERRACLIMATE').select('pdsi')
-  // × 0.01 converts stored integers to PDSI units
-  .filterDate(TARGET, TARGET.advance(1, 'month')).first().multiply(0.01).clip(nt);
+var pdsiCol = ee.ImageCollection('IDAHO_EPSCOR/TERRACLIMATE').select('pdsi')
+  .filterDate(TARGET, TARGET.advance(1, 'month'));
+// TerraClimate is updated once a year, so the latest months may not be in Earth Engine yet. Check: this should be 1.
+// If it is 0, the 'PDSI (TerraClimate)' layer is empty (the rest of the script still works).
+print('TerraClimate PDSI images for TARGET month', pdsiCol.size());
+// × 0.01 converts stored integers to PDSI units
+var pdsi = ee.Image(ee.Algorithms.If(pdsiCol.size().gt(0), pdsiCol.first().multiply(0.01),
+                                     ee.Image.constant(0).rename('pdsi').selfMask())).clip(AREA);
 
-// ---------- 4 Analysis: VHI time series for the Alice Springs region ----------
-// Recomputes VCI, TCI and VHI for each of 60 months (Jan 2017 – Dec 2021) to show the drought building and breaking.
+// ---------- 4 Analysis: VHI time series for CHART_REGION (Alice Springs region, or your tile) ----------
+// Recomputes VCI, TCI and VHI for each of 60 months (5 years) to show drought building and breaking.
+// Teaching example: Jan 2017 – Dec 2021. Your tile: 5 years around your focus year, ending no later than 2024
+// (the last year of the record): from MY_AT3_YEAR − 2, or from 2020 if MY_AT3_YEAR is after 2022.
+var CHART_START = USE_MY_TILE ? Math.min(MY_AT3_YEAR - 2, 2020) : 2017;   // plain JavaScript number
 var vhiSeries = ee.ImageCollection.fromImages(ee.List.sequence(0, 59).map(function(n) {
-  var d = ee.Date('2017-01-01').advance(n, 'month');
+  var d = ee.Date.fromYMD(CHART_START, 1, 1).advance(n, 'month');
   var v = condition(ndvi, 'VCI', d, false), t = condition(lst, 'TCI', d, true);
   // 3 bands = 3 chart lines
   return v.multiply(0.5).add(t.multiply(0.5)).rename('VHI').addBands(v).addBands(t).set('system:time_start', d.millis());
 }));
-// Mean over the Alice Springs rectangle at 5000 m: coarser than the 1 km data, which keeps the chart quick to compute.
-print(ui.Chart.image.series(vhiSeries, alice, ee.Reducer.mean(), 5000)
-  .setOptions({title: 'Alice Springs region: VCI, TCI, VHI 2017–2021', vAxis: {viewWindow: {min: 0, max: 100}}}));
+// Alice Springs rectangle: mean at 5000 m (coarser than the 1 km data, which keeps the chart quick to compute).
+// Your tile is small, so it is averaged at the native 1000 m.
+print(ui.Chart.image.series(vhiSeries, CHART_REGION, ee.Reducer.mean(), USE_MY_TILE ? 1000 : 5000)
+  .setOptions({title: (USE_MY_TILE ? 'My tile' : 'Alice Springs region') + ': VCI, TCI, VHI ' + CHART_START + '–' + (CHART_START + 4),
+               vAxis: {viewWindow: {min: 0, max: 100}}}));
 
 // Drought area: VHI < 40 = drought (Kogan's convention)
 // pixelArea() gives each pixel's area in m²; ÷ 1e6 = km². The mask keeps only drought pixels, then sum() adds them up.
 var droughtKm2 = ee.Image.pixelArea().divide(1e6).updateMask(vhi.lt(40))
-  .reduceRegion({reducer: ee.Reducer.sum(), geometry: nt.geometry(), scale: 1000, maxPixels: 1e11});
+  .reduceRegion({reducer: ee.Reducer.sum(), geometry: AREA, scale: 1000, maxPixels: 1e11});
   // scale 1000 m = MODIS resolution; maxPixels raised because the NT holds well over the default 10 million pixels
-print('NT area with VHI < 40 in target month (km²)', droughtKm2);   // the result is a dictionary, key 'area'
+print('Area of AREA with VHI < 40 in TARGET month (km²)', droughtKm2);   // the result is a dictionary, key 'area'
 
 // ---------- 5 Visualise ----------
 // One shared 0–100 palette for VCI, TCI and VHI (red = poor condition, green = good).
@@ -479,15 +671,16 @@ Map.addLayer(vhi, ci, 'VHI');
 Map.addLayer(spa3, {min: -2, max: 2, palette: ['#8c510a', '#f5f5f5', '#01665e']}, 'SPI-type 3-month', false);
 Map.addLayer(spa12, {min: -2, max: 2, palette: ['#8c510a', '#f5f5f5', '#01665e']}, 'SPI-type 12-month', false);
 Map.addLayer(pdsi, {min: -4, max: 4, palette: ['#8c510a', '#f5f5f5', '#01665e']}, 'PDSI (TerraClimate)', false);
-// paint(geometry, colour, width) draws an outline only
-Map.addLayer(ee.Image().paint(alice, 0, 2), {palette: 'black'}, 'Alice Springs region');
+// paint(geometry, colour, width) draws an outline only (teaching example: the Alice Springs chart region)
+if (!USE_MY_TILE) Map.addLayer(ee.Image().paint(alice, 0, 2), {palette: 'black'}, 'Alice Springs region');
 
 // ---------- 6 Export ----------
 // A 5-band GeoTIFF (VCI, TCI, VHI, SPA3, SPA12) to the GEE_NT folder in Google Drive. Start it in the Tasks tab.
 Export.image.toDrive({image: vci.addBands(tci).addBands(vhi).addBands(spa3).addBands(spa12).float(),
-  description: 'Prac03b_drought_indices_201910', folder: 'GEE_NT', region: nt.geometry().bounds(), scale: 1000, crs: 'EPSG:3577', maxPixels: 1e11});
+  description: 'Prac03b_drought_indices_' + (USE_MY_TILE ? 'mytile' : 'example') + '_' + TARGET_YEAR + (TARGET_MONTH < 10 ? '0' : '') + TARGET_MONTH,
+  folder: 'GEE_NT', region: AREA.bounds(), scale: 1000, crs: 'EPSG:3577', maxPixels: 1e11});
   // EPSG:3577 = GDA94 / Australian Albers, an equal-area projection suited to measuring areas across Australia.
-  // The file name says 201910; change the description if you change TARGET.
+  // The file name is built from TARGET (year and month, e.g. ..._example_201910), so it always matches the mapped month.
 
 // Q: Where was vegetation stress greatest in Oct 2019? Do VCI and TCI agree?
 // Q: Compare the 3- and 12-month SPI-type maps. Which reflects meteorological and which hydrological/agricultural drought?
@@ -502,9 +695,10 @@ Export.image.toDrive({image: vci.addBands(tci).addBands(vhi).addBands(spa3).addB
 // ##  ENV306 students: you do not need this block. Leave it commented out; it does not affect the rest of the script.
 // #####################################################################################################################
 // HOW TO RUN (ENV506): delete the line  /* ENV506-A START  and the line  ENV506-A END */  below, then click Run.
-//   Nothing else needs editing to run it. Lines marked EDIT are the settings to change for YOUR tile and focus year.
-// USES: chirps, TARGET, nt, alice, spa3 and spa12 (the z-score SPI-type maps) from the main script.
-// FOR AT3 (ENV506): set TARGET to a month in your focus year and report the gamma SPI for your tile, with its drought category;
+//   Nothing else needs editing to run it. With USE_MY_TILE = true (RUN ON block) it uses your tile and TARGET
+//   (October of your focus year) automatically.
+// USES: chirps, TARGET, AREA, CHART_REGION, spa3 and spa12 (the z-score SPI-type maps) from the main script.
+// FOR AT3 (ENV506): with USE_MY_TILE = true, report the gamma SPI for your tile in your focus year, with its drought category;
 //   explain why it differs from the z-score version.
 // READING THE OUTPUT:
 //   - Layers "ENV506-A: SPI-3 (gamma)" and "SPI-12 (gamma)": the standard SPI (McKee et al., 1993).
@@ -525,8 +719,9 @@ print('ENV506-A: gammainc check (≈0.865 means value first, ≈0.264 means shap
 function spiGamma(date, nMonths) {
   var endD = date.advance(1, 'month');   // window ends at the end of the target month
   var current = chirps.filterDate(endD.advance(-nMonths, 'month'), endD).sum();
+  var m = date.get('month');   // baseline windows end in the same calendar month as the target month (1991–2020)
   var hist = ee.ImageCollection.fromImages(ee.List.sequence(1991, 2020).map(function(y) {
-    var e = ee.Date.fromYMD(y, endD.get('month'), 1);
+    var e = ee.Date.fromYMD(y, m, 1).advance(1, 'month');
     return chirps.filterDate(e.advance(-nMonths, 'month'), e).sum().rename('precipitation');
   }));
   var q = hist.map(function(img) { return img.eq(0); }).mean();               // share of zero totals
@@ -540,13 +735,13 @@ function spiGamma(date, nMonths) {
   H = H.clamp(0.0014, 0.9986);   // keeps SPI within about ±3
   return ee.Image(2).subtract(H.multiply(2)).erfcInv().multiply(Math.SQRT2).rename('SPI' + nMonths);
 }
-var spiG3 = spiGamma(TARGET, 3).clip(nt);
-var spiG12 = spiGamma(TARGET, 12).clip(nt);
+var spiG3 = spiGamma(TARGET, 3).clip(AREA);
+var spiG12 = spiGamma(TARGET, 12).clip(AREA);
 var spiVis = {min: -2.5, max: 2.5, palette: ['#8c510a', '#d8b365', '#f6e8c3', '#f5f5f5', '#c7eae5', '#5ab4ac', '#01665e']};
 Map.addLayer(spiG3, spiVis, 'ENV506-A: SPI-3 (gamma)');
 Map.addLayer(spiG12, spiVis, 'ENV506-A: SPI-12 (gamma)', false);
 Map.addLayer(spiG3.subtract(spa3), {min: -1, max: 1, palette: ['#b2182b', '#f7f7f7', '#2166ac']}, 'ENV506-A: SPI-3 gamma minus z-score', false);
-var SPI_REGION = alice;   // EDIT (AT3): your tile polygon from prac00
+var SPI_REGION = CHART_REGION;   // Alice Springs region (example), or your tile when USE_MY_TILE = true
 var spiStats = spiG3.addBands(spa3).addBands(spiG12).addBands(spa12)
   .reduceRegion({reducer: ee.Reducer.mean(), geometry: SPI_REGION, scale: 5566, maxPixels: 1e10});
 print('ENV506-A: mean SPI over region — gamma (SPI3, SPI12) vs z-score (SPA3, SPA12)', spiStats);
@@ -557,37 +752,42 @@ ENV506-A END */
 </details>
 
 <details>
-<summary><strong>prac03c_lst_et.js</strong> (225 lines)</summary>
+<summary><strong>prac03c_lst_et.js</strong> (305 lines)</summary>
 
 ```javascript
 /**** Prac 03c — Land surface temperature and evapotranspiration (Northern Territory)
  * Part A: Darwin urban heat (Landsat 8/9 surface temperature, 30 m resampled from 100 m TIRS)
- * Part B: Daly River basin LST and ET seasonality (MODIS MOD11A2, MOD16A2)
+ * Part B: Daly River basin LST and ET seasonality (MODIS MOD11A2, MOD16A2GF)
  *
  * WHAT THIS SCRIPT DOES:
  *   Part A asks: which parts of Darwin are hottest in the build-up (Sep–Nov), and how does surface temperature relate
  *   to vegetation? It builds a median Landsat LST and NDVI composite for 2021–2024 and plots LST against NDVI.
  *   Part B asks: how do rainfall, evapotranspiration (ET) and temperature change through the year in the Daly River
- *   basin? It builds monthly climatologies (2003–2024) and maps late-dry-season evaporative stress and annual ET.
+ *   basin? It builds monthly climatologies (2003–2024) and maps late-dry-season evaporative stress and annual ET
+ *   for FOCUS_YEAR (2023 in the example; your AT3 focus year with USE_MY_TILE = true).
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) No EDIT lines are required. You may change the dates (START, END or the filterDate lines) to explore.
+ *   (2) Set USE_MY_TILE (RUN ON block): false = class example; true = your tile and AT3 focus year (Part B maps,
+ *       AREA means and ENV506 challenge A). You may change START and END (Part B, 1 January dates) to explore.
  *   (3) Click Run.
  *   (4) Read the charts and basin area in the Console (right panel), turn layers on/off in the Map's Layers list,
  *       and start the export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map layers: A: LST (°C) and NDVI for Darwin; B: Daly basin outline, evaporative stress (1 − ET/PET) Sep–Oct 2023,
- *   annual ET 2023 (mm). The map opens on Darwin; zoom out to the south-west to see the Daly basin.
- *   Console: Darwin LST vs NDVI scatter plot; Daly basin area (km²); monthly P/ET/PET chart; monthly day/night LST chart.
+ *   Map layers: A: LST (°C) and NDVI for Darwin; B: Daly basin outline, AREA outline, evaporative stress
+ *   (1 − ET/PET) Sep–Oct of FOCUS_YEAR, annual ET of FOCUS_YEAR (mm). The map opens on Darwin; zoom out to the
+ *   south-west to see the Daly basin.
+ *   Console: Darwin LST vs NDVI scatter plot; Daly basin area (km²); monthly P/ET/PET chart; monthly day/night LST
+ *   chart; mean ESI and annual ET over AREA.
  *
  * DATA:
  *   LANDSAT/LC08/C02/T1_L2 and LANDSAT/LC09/C02/T1_L2 — Landsat 8/9 Collection 2 Level 2 surface reflectance and
  *     surface temperature, 30 m (thermal band collected at 100 m), Sep–Nov 2021–2024.
  *   WWF/HydroSHEDS/v1/Basins/hybas_5 — HydroSHEDS level 5 river basins (vector).
  *   MODIS/061/MOD11A2 — 8-day day and night LST, 1 km, 2003–2024.
- *   MODIS/061/MOD16A2 — 8-day actual ET and potential ET, 500 m, 2003–2024.
+ *   MODIS/061/MOD16A2GF — gap-filled 8-day actual ET and potential ET, 500 m; 2003–2024 used (the collection runs
+ *     2000–2025). The non-gap-filled MODIS/061/MOD16A2 only has data from 2021 in Earth Engine, so it is not used.
  *   UCSB-CHG/CHIRPS/PENTAD — rainfall, 5-day totals (mm), 0.05° (~5.5 km), 2003–2024.
  *
  * LINKS:
@@ -602,6 +802,64 @@ ENV506-A END */
  *
  * Q = core (ENV306 and ENV506).  EXT = ENV506 extension.
  ****/
+
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+// Part A (Darwin) and the Part B climatology charts (whole Daly basin) are fixed teaching examples.
+// The switch sets AREA and FOCUS_YEAR, used by the Part B maps and AREA means and by ENV506 challenge A:
+//   false: an example square in the Daly (not anyone's tile) and 2023 (ENV506 challenge A: 2019);
+//   true:  MY_TILE and your AT3 focus year MY_AT3_YEAR.
+var TEACHING_AREA = ee.Geometry.Rectangle([131.10, -14.00, 131.28, -13.82]);   // example square in the Daly
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+var FOCUS_YEAR = USE_MY_TILE ? MY_AT3_YEAR : 2023;   // year of the Part B ESI and annual ET maps
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Darwin (Part A), Daly basin and example square (Part B)');
+print('Part B focus year', FOCUS_YEAR);
 
 // ======================= Part A — Darwin urban heat =======================
 // Landsat surface temperature shows how hot the ground surface gets (not air temperature).
@@ -646,9 +904,12 @@ var basin = ee.FeatureCollection('WWF/HydroSHEDS/v1/Basins/hybas_5')
 Map.addLayer(basin.style({color: 'blue', fillColor: '00000000'}), {}, 'B: HydroSHEDS basin (level 5)');
 print('Basin area (km²)', basin.geometry().area(100).divide(1e6));   // area() in m² (100 m max error); ÷ 1e6 = km²
 
-var START = '2003-01-01', END = '2025-01-01';   // 22 full years (END is exclusive)
+var START = '2003-01-01', END = '2025-01-01';   // 22 full years, 2003–2024 (END is exclusive). Keep both on 1 January.
+// Number of years from the two dates (plain JavaScript): 2025 − 2003 = 22.
+var nYears = parseInt(END.slice(0, 4), 10) - parseInt(START.slice(0, 4), 10);
 var lstM = ee.ImageCollection('MODIS/061/MOD11A2').filterDate(START, END).select(['LST_Day_1km', 'LST_Night_1km']);
-var et = ee.ImageCollection('MODIS/061/MOD16A2').filterDate(START, END).select(['ET', 'PET']);   // actual and potential ET
+// Gap-filled MOD16 (MOD16A2GF, 2000–2025 in Earth Engine). The non-gap-filled MOD16A2 has data only from 2021 here.
+var et = ee.ImageCollection('MODIS/061/MOD16A2GF').filterDate(START, END).select(['ET', 'PET']);   // actual and potential ET
 var rain = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD').filterDate(START, END).select('precipitation');
 
 // Monthly climatologies
@@ -656,11 +917,10 @@ var rain = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD').filterDate(START, END).s
 var clim = ee.ImageCollection.fromImages(ee.List.sequence(1, 12).map(function(m) {
   // MODIS LST scale 0.02 → kelvin → °C
   var l = lstM.filter(ee.Filter.calendarRange(m, m, 'month')).mean().multiply(0.02).subtract(273.15);
-  // MOD16A2: 8-day sums, scale 0.1 mm. Mean 8-day value × (days in month / 8) ≈ monthly total.
+  // MOD16A2GF: 8-day sums, scale 0.1 mm. Mean 8-day value × (days in month / 8) ≈ monthly total.
   // 30.4 = average days per month
   var e = et.filter(ee.Filter.calendarRange(m, m, 'month')).mean().multiply(0.1).multiply(30.4 / 8);
-  var nYears = 22;   // number of years in START–END
-  // Sum of all of this month's pentads over 22 years ÷ 22 = mean monthly rainfall (mm)
+  // Sum of all of this month's pentads over nYears years ÷ nYears = mean monthly rainfall (mm)
   var p = rain.filter(ee.Filter.calendarRange(m, m, 'month')).sum().divide(nYears).rename('P_mm');
   return l.addBands(e.rename(['ET_mm', 'PET_mm'])).addBands(p).set('month', m);
 }));
@@ -673,21 +933,29 @@ print(ui.Chart.image.series(clim.select(['LST_Day_1km', 'LST_Night_1km']), basin
 // Evaporative stress index for the late dry season: 1 − ET/PET
 // ET/PET near 1 = plants have water to evaporate as fast as the air demands; near 0 = water-limited.
 // So ESI near 1 = high stress. Scale factors cancel in the ratio, so no × 0.1 is needed here.
-var lateDry = et.filter(ee.Filter.calendarRange(9, 10, 'month')).filterDate('2023-01-01', '2024-01-01').mean();   // Sep–Oct 2023
-var esi = ee.Image(1).subtract(lateDry.select('ET').divide(lateDry.select('PET'))).rename('ESI').clip(basin);
-Map.addLayer(esi, {min: 0.3, max: 1, palette: ['#1a9850', '#ffffbf', '#d73027']}, 'B: Evaporative stress (1 − ET/PET), Sep–Oct 2023', false);
-// Sum of all 8-day ET totals in 2023, × 0.1 → mm per year
-var annualET = et.select('ET').filterDate('2023-01-01', '2024-01-01').sum().multiply(0.1).clip(basin);
-Map.addLayer(annualET, {min: 200, max: 1200, palette: ['#ffffcc', '#41b6c4', '#0c2c84']}, 'B: Annual ET 2023 (mm)', false);
+var fyStart = ee.Date.fromYMD(FOCUS_YEAR, 1, 1), fyEnd = ee.Date.fromYMD(FOCUS_YEAR + 1, 1, 1);   // the focus year
+var lateDry = et.filter(ee.Filter.calendarRange(9, 10, 'month')).filterDate(fyStart, fyEnd).mean();   // Sep–Oct of FOCUS_YEAR
+var esiAll = ee.Image(1).subtract(lateDry.select('ET').divide(lateDry.select('PET'))).rename('ESI');
+var esi = esiAll.clip(basin);   // clipped to the basin for display
+Map.addLayer(esi, {min: 0.3, max: 1, palette: ['#1a9850', '#ffffbf', '#d73027']}, 'B: Evaporative stress (1 − ET/PET), Sep–Oct ' + FOCUS_YEAR, false);
+// Sum of all 8-day ET totals in FOCUS_YEAR, × 0.1 → mm per year
+var annualETAll = et.select('ET').filterDate(fyStart, fyEnd).sum().multiply(0.1).rename('annual_ET_mm');
+var annualET = annualETAll.clip(basin);   // clipped to the basin for display
+Map.addLayer(annualET, {min: 200, max: 1200, palette: ['#ffffcc', '#41b6c4', '#0c2c84']}, 'B: Annual ET ' + FOCUS_YEAR + ' (mm)', false);
+// AREA (example square, or your tile) on the map, and the mean of both layers over it. scale 500 m = MOD16 pixel.
+Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'red', fillColor: '00000000', width: 2}), {}, 'B: AREA outline');
+print('B: mean over AREA — ESI (Sep–Oct) and annual ET (mm), ' + FOCUS_YEAR,
+  esiAll.addBands(annualETAll).reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, scale: 500, maxPixels: 1e10}));
 
 // ---------- Export ----------
 // Turns each monthly climatology image into a table row of basin means, then saves the 12 rows as a CSV
 // (the default format) to the GEE_NT folder in Google Drive. Start it in the Tasks tab; use the CSV for your own graphs.
+// The CSV is always the whole Daly basin (USE_MY_TILE does not change it); 'mytile'/'example' in the name only records the switch.
 Export.table.toDrive({collection: clim.map(function(img) {
     // reduceRegion arguments in order: reducer, geometry, scale (1000 m), crs (null = default), crsTransform (null),
     // bestEffort (false), maxPixels (1e10)
     return ee.Feature(null, img.reduceRegion(ee.Reducer.mean(), basin.geometry(), 1000, null, null, false, 1e10)).set('month', img.get('month'));
-  }), description: 'Prac03c_Daly_climatology', folder: 'GEE_NT'});   // ee.Feature(null, ...) = a table row with no geometry
+  }), description: 'Prac03c_Daly_climatology_' + (USE_MY_TILE ? 'mytile' : 'example'), folder: 'GEE_NT'});   // ee.Feature(null, ...) = a table row with no geometry
 
 // Q: Which Darwin land covers are hottest and coolest? Quantify the LST–NDVI relationship and suggest urban planning responses.
 // Q: In which months does PET exceed rainfall in the Daly basin? What sustains dry-season river flow (hint: groundwater from limestone aquifers)?
@@ -701,8 +969,10 @@ Export.table.toDrive({collection: clim.map(function(img) {
 // ##  ENV306 students: you do not need this block. Leave it commented out; it does not affect the rest of the script.
 // #####################################################################################################################
 // HOW TO RUN (ENV506): delete the line  /* ENV506-A START  and the line  ENV506-A END */  below, then click Run.
-//   Nothing else needs editing to run it. Lines marked EDIT are the settings to change for YOUR tile and focus year.
-// USES: MODIS ET/PET (MOD16A2) and day LST (MOD11A2) 2003–2024 at 1 km; Landsat 5/7/8/9 surface temperature at 30 m.
+//   Nothing else needs editing to run it. With USE_MY_TILE = true (RUN ON block) it uses MY_TILE and your AT3 focus
+//   year (MY_AT3_YEAR) automatically. Lines marked EDIT (stress months, hotspot thresholds) are optional choices.
+// USES: AREA and USE_MY_TILE from the main script; MODIS ET/PET (MOD16A2GF, gap-filled) and day LST (MOD11A2)
+//   2003–2024 at 1 km; Landsat 5/7/8/9 surface temperature at 30 m.
 // FOR AT3 (ENV506): show when (months) and where (pixels) your tile was water-stressed in your focus year compared with 2003–2024,
 //   and link the hotspots to land cover (Prac 04) and to the rainfall and drought indices (Pracs 03a–b).
 // READING THE OUTPUT:
@@ -713,16 +983,21 @@ Export.table.toDrive({collection: clim.map(function(img) {
 //   - Console: hotspot area (ha) and share of the tile.
 //   Note: ESI here is the simple index used in this prac (1 − ET/PET), not the ALEXI-based ESI used in the USA.
 /* ENV506-A START
-// EDIT: replace the EXAMPLE rectangle with your own tile. prac00 prints "Your tile corners"; paste them as
-//       ee.Geometry.Polygon([[[lon, lat], [lon, lat], [lon, lat], [lon, lat], [lon, lat]]]).
-var ST_TILE = ee.Geometry.Rectangle([131.10, -14.00, 131.28, -13.82]);   // EXAMPLE tile — EDIT
-var FOCUS_YEAR = 2019;            // EDIT: your AT3 focus year (printed by prac00)
-var STRESS_START = 8, STRESS_END = 10;   // EDIT: stress months (Aug–Oct = late dry season); justify your choice
+var ST_TILE = AREA;   // your tile (USE_MY_TILE = true), or the example square in the Daly
+// Focus year: your AT3 focus year with USE_MY_TILE = true; 2019 (Australia's driest year on record) in the example.
+// (A new variable name, so the Part B FOCUS_YEAR above is not changed.)
+var ST_YEAR = USE_MY_TILE ? MY_AT3_YEAR : 2019;
+print('ENV506-A: tile and focus year', USE_MY_TILE ? MY_TILE_ID : 'example square in the Daly', ST_YEAR);
+// Stress months: STRESS_START to STRESS_END (calendar months, both included). Aug–Oct = late dry season.
+// What does this window show in the stress anomaly? Try other windows too, and justify your choice.
+var STRESS_START = 8, STRESS_END = 10;   // EDIT (optional): stress months; justify your choice
 var ESI_ANOM_T = 0.05, LST_ANOM_T = 1.0; // EDIT: hotspot thresholds (ESI above normal by > 0.05 and LST > 1 °C hotter)
 Map.centerObject(ST_TILE, 11);
 Map.addLayer(ee.Image().paint(ST_TILE, 0, 2), {palette: 'red'}, 'ENV506-A: your tile');
-// MOD16A2 fill values (water, urban, no data) are ≥ 32700; mask them before taking ratios.
-var mod16 = ee.ImageCollection('MODIS/061/MOD16A2').filterDate('2003-01-01', '2025-01-01').select(['ET', 'PET'])
+// NOTE: we use the gap-filled MODIS dataset (MOD16A2GF) so there are values for all months 2003–2024.
+// MOD16 fill values (32761–32767: water, urban, no data) are already excluded (masked) in the Earth Engine assets.
+// The mask below (values ≥ 32700) therefore changes nothing; it is kept only as a harmless safeguard.
+var mod16 = ee.ImageCollection('MODIS/061/MOD16A2GF').filterDate('2003-01-01', '2025-01-01').select(['ET', 'PET'])
   .map(function(img) {
     return img.updateMask(img.select('ET').lt(32700).and(img.select('PET').lt(32700))).copyProperties(img, ['system:time_start']);
   });
@@ -737,7 +1012,7 @@ function monthStats(y, m) {
 var allMonths = ee.ImageCollection.fromImages(ee.List.sequence(2003, 2024).map(function(y) {
   return ee.List.sequence(1, 12).map(function(m) { return monthStats(y, m); });
 }).flatten());
-var focusMonths = allMonths.filter(ee.Filter.eq('year', FOCUS_YEAR));
+var focusMonths = allMonths.filter(ee.Filter.eq('year', ST_YEAR));
 var stRows = ee.FeatureCollection(ee.List.sequence(1, 12).map(function(m) {
   var f = ee.Image(focusMonths.filter(ee.Filter.eq('month', m)).first())
     .reduceRegion({reducer: ee.Reducer.mean(), geometry: ST_TILE, scale: 1000});
@@ -747,9 +1022,9 @@ var stRows = ee.FeatureCollection(ee.List.sequence(1, 12).map(function(m) {
                            LST_focus_year: f.get('LST'), LST_2003_2024_mean: c.get('LST')});
 }));
 print(ui.Chart.feature.byFeature(stRows, 'month', ['ESI_focus_year', 'ESI_2003_2024_mean'])
-  .setOptions({title: 'ENV506-A: evaporative stress (1 − ET/PET) in ' + FOCUS_YEAR + ' vs 2003–2024', hAxis: {title: 'Month'}}));
+  .setOptions({title: 'ENV506-A: evaporative stress (1 − ET/PET) in ' + ST_YEAR + ' vs 2003–2024', hAxis: {title: 'Month'}}));
 print(ui.Chart.feature.byFeature(stRows, 'month', ['LST_focus_year', 'LST_2003_2024_mean'])
-  .setOptions({title: 'ENV506-A: day LST (°C) in ' + FOCUS_YEAR + ' vs 2003–2024', hAxis: {title: 'Month'}}));
+  .setOptions({title: 'ENV506-A: day LST (°C) in ' + ST_YEAR + ' vs 2003–2024', hAxis: {title: 'Month'}}));
 // Stress-month anomalies (focus year minus the 2003–2024 mean of the same months)
 var inWin = ee.Filter.calendarRange(STRESS_START, STRESS_END, 'month');
 var focusWin = focusMonths.filter(inWin).mean(), climWin = allMonths.filter(inWin).mean();
@@ -762,7 +1037,7 @@ Map.addLayer(hotspot, {palette: '#7f0000'}, 'ENV506-A: water-stress hotspots');
 var hsHa = ee.Image.pixelArea().divide(1e4).updateMask(hotspot)
   .reduceRegion({reducer: ee.Reducer.sum(), geometry: ST_TILE, scale: 1000}).get('area');
 var tileHa = ee.Number(ST_TILE.area(10)).divide(1e4);
-print('ENV506-A: water-stress hotspot area (ha), stress months ' + FOCUS_YEAR, hsHa);
+print('ENV506-A: water-stress hotspot area (ha), months ' + STRESS_START + '–' + STRESS_END + ' of ' + ST_YEAR, hsHa);
 print('ENV506-A: hotspot share of tile (%)', ee.Number(hsHa).divide(tileHa).multiply(100));
 // Landsat surface temperature at 30 m for the same months (Landsat 5/7 band ST_B6; Landsat 8/9 band ST_B10)
 function lsPrep(band) {
@@ -774,13 +1049,13 @@ function lsPrep(band) {
   };
 }
 var lsFilter = function(col) {
-  return col.filterBounds(ST_TILE).filter(ee.Filter.calendarRange(FOCUS_YEAR, FOCUS_YEAR, 'year')).filter(inWin);
+  return col.filterBounds(ST_TILE).filter(ee.Filter.calendarRange(ST_YEAR, ST_YEAR, 'year')).filter(inWin);
 };
 var lsAll = lsFilter(ee.ImageCollection('LANDSAT/LT05/C02/T1_L2')).map(lsPrep('ST_B6'))
   .merge(lsFilter(ee.ImageCollection('LANDSAT/LE07/C02/T1_L2')).map(lsPrep('ST_B6')))
   .merge(lsFilter(ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')).map(lsPrep('ST_B10')))
   .merge(lsFilter(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2')).map(lsPrep('ST_B10')));
-print('ENV506-A: Landsat scenes in the stress months of ' + FOCUS_YEAR, lsAll.size());
+print('ENV506-A: Landsat scenes in months ' + STRESS_START + '–' + STRESS_END + ' of ' + ST_YEAR, lsAll.size());
 var lsMed = ee.Image(ee.Algorithms.If(lsAll.size().gt(0), lsAll.median(), ee.Image.constant(0).rename('LST_C').selfMask()));
 Map.addLayer(lsMed.clip(ST_TILE), {min: 30, max: 55, palette: ['#313695', '#74add1', '#ffffbf', '#f46d43', '#a50026']}, 'ENV506-A: Landsat LST (°C, 30 m), stress months', false);
 ENV506-A END */

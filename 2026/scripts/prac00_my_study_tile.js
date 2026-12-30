@@ -1,4 +1,4 @@
-/**** Prac 00 — My study tile and years (run this first, in Prac 01, Session 4)
+/**** Prac 00 — My study tile and years (run on Day 1: Prac 01, Activity 1.0, Session 4, before any own-tile work)
  * ENV306/506 Environmental Monitoring and Modelling (2026)
  * Every student gets a personal 20 km tile in the Daly River catchment and personal years / sites for the
  * summative assessments. The values are reproducible from your student number, so markers can re-run this
@@ -11,12 +11,15 @@
  *   a river and an urban site. Nothing is random: the same student number always gives the same answers.
  *
  * HOW TO USE IT:
- *   (1) Save a copy in your Owner repository (File > Save as).
+ *   (1) Save a copy in your Owner repository (Save as).
  *   (2) Edit ONE line only: STUDENT_NUMBER in section 0 (look for the line marked "EDIT HERE").
+ *       (Section 6 suggests an optional extra edit for exploring data coverage on your tile.)
  *       Type your digits only — for s123456 type 123456. Do not change COHORT_SALT.
  *   (3) Click Run.
- *   (4) Read the Console (right panel) and copy every printed value into your AT2 proposal.
- *       Turn layers on/off in the Map's Layers list. Optionally start the "Prac00_my_tile" export in the Tasks tab.
+ *   (4) Read the Console (right panel) and copy every printed value into your AT2 proposal and results log.
+ *       Turn layers on/off in the Map's Layers list.
+ *   (5) Later scripts work out the same tile and years from your student number (their MY ALLOCATION block),
+ *       so you do not need to export or paste anything. The "Prac00_my_tile" export in the Tasks tab is optional.
  *
  * WHAT YOU WILL SEE:
  *   Map: the Daly catchment outline (blue), the 20 km tile grid (grey, off by default) and MY TILE (red).
@@ -28,7 +31,7 @@
  *   (~500 m) elevation data; static, no time period). Only used to get the Daly catchment outline.
  *
  * LINKS:
- *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Session 4).
+ *   Prac page: pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md (Activity 1.0).
  *   Assessment: AT1–AT4 (your personal tile, years and AT4 settings).
  *
  * KEY GEE IDEAS:
@@ -69,9 +72,9 @@ var gridAlbers = dalyGeom.coveringGrid(proj)   // make a grid of 20 km squares t
   .sort('system:index');   // put the tiles in a fixed order, so "tile number 5" always means the same square
 
 // The Australian Albers projection lets us confidently establish equal 20 km cells.
-// However, our cells inheret the projected coordinate system describing a flattened surface covering Australia.
-// To ensure our cells can be accuratley positioned on the globe from corner coordinates we transform the grid to WGS84,
-// a geographic coordinate system common across sensors (e.g. Landsat, Sentinel) using lat lon to descibe the globe.
+// However, our cells inherit the projected coordinate system describing a flattened surface covering Australia.
+// To ensure our cells can be accurately positioned on the globe from corner coordinates we transform the grid to WGS84,
+// a geographic coordinate system common across sensors (e.g. Landsat, Sentinel) using lat lon to describe the globe.
 var grid = gridAlbers.map(function(cell){    // .map() to again apply the function to all grid cells
   // Each cell is returned with geometry set to the WGS 84 transform (i.e. 'EPSG:4326').
   // A tolerance of 10 is set to keep corners without adding extra points where edges curve to fit the globe. 
@@ -102,8 +105,18 @@ var at1Gap = ee.Number(pick([5, 6, 7, 8], 17));   // number of years between you
 var at1YearA = ee.Number(pick(ee.List.sequence(2014, ee.Number(2024).subtract(at1Gap)), 37));   // Landsat 8/9 era
 // YEAR_A is chosen from 2014 up to (2024 − gap), so that YEAR_B = YEAR_A + gap is never later than 2024.
 var at1YearB = at1YearA.add(at1Gap);                                                               // ≤ 2024
-var clearingStart = ee.Number(pick([2016, 2017, 2018, 2019], 13));   // first year of your 5-year clearing period
-var fireStart = ee.Number(pick([2003, 2005, 2007, 2009, 2011, 2013], 11));   // first year of your 10-year fire window
+// The lists below were changed in Dec 2026 so every personal period fits the data the pracs use:
+//   clearing period 2019–2023 or 2020–2024 = Sentinel-2 surface-reflectance detection years (Prac 06; composites
+//   to 2025) and Hansen GFC v1.12 loss years (to 2024);
+//   fire windows end 2019–2020 = inside FireCCI51 (to Dec 2020) and contain 2019 or 2020, years with global Sentinel-2
+//   surface reflectance for burn severity (Prac 07; ESA's global Level-2A production began Dec 2018);
+//   AlphaEarth pairs lie in 2018–2024 (embeddings 2017–2024).
+// Staff reproducing a 2026 allocation made before this change: the 2026 lists were
+//   clearing [2016, 2017, 2018, 2019]; fire [2003, 2005, 2007, 2009, 2011, 2013];
+//   AlphaEarth [[2017, 2024], [2018, 2024], [2017, 2023], [2019, 2024]] (same multipliers).
+// If you change a list here, change it identically in tools/allocation_block.js and run tools/sync_allocation.py.
+var clearingStart = ee.Number(pick([2019, 2020], 13));   // first year of your 5-year clearing period (2019–2023 or 2020–2024)
+var fireStart = ee.Number(pick([2010, 2011], 11));   // first year of your 10-year fire window (ends 2019 or 2020)
 var crocRiver = pick(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c) river system
 var urbanSite = pick(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine', 'Alice Springs', 'Nhulunbuy'], 23);
 // Elective (d): urbanSite (above) is your town; urbanPair (below) is your [start year, end year].
@@ -113,7 +126,7 @@ var urbanPair = ee.List(pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2
 var species = pick(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
                     'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
                     'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);
-var alphaPair = ee.List(pick([[2017, 2024], [2018, 2024], [2017, 2023], [2019, 2024]], 41));   // elective (b) year pair
+var alphaPair = ee.List(pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41));   // elective (b) year pair
 
 // ---------- 3 Print (copy these into your AT2 proposal) ----------
 // print() sends each value to the Console. The values are worked out on Google's servers, so they may take
@@ -147,19 +160,19 @@ Map.addLayer(grid.style({color: '#999999', fillColor: '00000000', width: 1}), {}
 Map.addLayer(ee.FeatureCollection([tile]).style({color: 'red', fillColor: 'ff000022', width: 3}), {}, 'MY TILE');
 Map.setOptions('HYBRID');   // satellite basemap with labels
 
-// Save TILE for other scripts: Export the tile as an asset (optional), or copy its corner coordinates.
+// Later scripts recompute your tile from STUDENT_NUMBER, so nothing needs saving. The corners and export are optional extras.
 print('Your tile corners (paste into later scripts as ee.Geometry.Polygon)', TILE.coordinates());   // lon, lat pairs
-print('Note you have 5 coordinates for 4 corners. The first is the same as the last to close the the tile polygon');
+print('Note: 5 coordinates for 4 corners. The first is the same as the last, to close the tile polygon.');
 // This export does not run by itself: open the Tasks tab and click RUN next to "Prac00_my_tile".
-// It saves your tile as a table called "my_tile" in your Assets, which later scripts can load.
+// It saves your tile as a table called "my_tile" in your Assets (optional: no prac script needs it).
 Export.table.toAsset({collection: ee.FeatureCollection([tile]), description: 'Prac00_my_tile', assetId: 'my_tile'});
 
 // ---------- 5 Inspect Data Coverage ----------
 
 // Satellite imagery is acquired over multiple orbits and often delivered as individual tiles.
 // To ensure full coverage, tiles often have areas of overlap which can hold exact duplicates of the neighbouring tile.
-// These areas of overlap can cause issues for landscape-scale anaylsis.
-// Knowing where they are and how they affect your site is the first step in solving these problems. 
+// These areas of overlap can cause issues for landscape-scale analysis.
+// Knowing where they are and how they affect your site is the first step in solving these problems.
 // The below code will highlight the geometric footprints of Landsat and Sentinel-2 imagery over the Daly.
 // In prep for your assignments, we'll help identify any problem areas for your TILE and the steps needed to correct them. 
 
@@ -244,7 +257,7 @@ var l8 = ee.ImageCollection("LANDSAT/LC08/C02/T1_L2").filterBounds(daly).filterD
 print('First L8 image to inspect metadata:', l8.first());
 // Check how many tiles we have and their names - NOTE: Orbit is WRS_PATH so we don't need to filter to orbit for Landsat
 var l8tiles = ee.List(l8.aggregate_array('Tile_ID').distinct());
-print(l8tiles, 'l8 tiles');
+print('L8 tiles', l8tiles);
 
 // To visualise tile boundaries we'll use the footprint geometry for each image
 // this function takes a single Tile_ID and returns the footprint of the first image for that tile
@@ -261,7 +274,8 @@ Map.addLayer(l8fp.style({color: 'yellow', fillColor: '00000000', width: 2}), {},
 
 // ---------- 6 Inspect YOUR TILE Coverage ---------- 
 // How do potential tile overlaps affect YOUR TILE?
-// You can simply change .filterBounds() regions from 'Daly' to 'TILE' on lines 169 for s2 and 242 for L8.
+// Change .filterBounds(daly) to .filterBounds(TILE) in two places: where the variable s2 is defined (section 5,
+// Sentinel-2) and where the variable l8 is defined (section 5, Landsat). Note: the variable is lowercase daly.
 // Hit 'Run' after these changes and see how your tile is affected by data overlaps. 
 // NOTE: you may get some errors or empty lists, specifically for Sentinel 2 orbits no longer relevant to your tile. 
 

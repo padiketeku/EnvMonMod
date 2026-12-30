@@ -37,6 +37,6 @@ lei = ee.Image(0).where(new.And(share.gt(0.5)), 1).where(new.And(share.gt(0)).An
     .where(new.And(share.eq(0)), 3).selfMask()
 print(nt.grouped_area(km2, lei, aoi, 10, "type").replace({"type": {1: "infill", 2: "edge", 3: "outlying"}}))
 m = geemap.Map(center=[-12.47, 130.96], zoom=11)
-m.addLayer(old.selfMask(), {"palette": "#636363"}, "Built 2016")
+m.addLayer(old.selfMask(), {"palette": ["636363"]}, "Built 2016")
 m.addLayer(lei, {"min": 1, "max": 3, "palette": ["#fdae61", "#d7191c", "#7b3294"]}, "New urban: infill/edge/outlying")
 m

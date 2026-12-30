@@ -28,11 +28,15 @@ flood_map <- function(before, after, drop_db = 3) {
 area_ha <- function(mask, region, scale) ee$Image$pixelArea()$divide(1e4)$updateMask(mask)$
   reduceRegion(ee$Reducer$sum(), region, scale, maxPixels = 1e11, tileScale = 8L)$getNumber("area")
 
-# Part A: Adelaide River, August 2017 
+# Part A: Adelaide River, as in prac09_crocodile_biomass.js: dry-season baseline Sep-Oct (Y-1, median)
+# vs wet season Feb-Mar (Y, darkest = minimum). Y = 2019 is a survey year.
+PART_A_YEAR <- 2019
 aoiA <- ZONES[["Adelaide"]]
-fA <- flood_map(s1$filterBounds(aoiA)$filterDate("2017-07-01", "2017-08-01")$mosaic()$clip(aoiA),
-                s1$filterBounds(aoiA)$filterDate("2017-08-01", "2017-09-01")$mosaic()$clip(aoiA))
-cat("Aug 2017 flooded (ha):", round(area_ha(fA, aoiA, 10)$getInfo()), "\n")
+baseA <- s1$filterBounds(aoiA)$filterDate(sprintf("%d-09-01", PART_A_YEAR - 1), sprintf("%d-11-01", PART_A_YEAR - 1))
+wetA  <- s1$filterBounds(aoiA)$filterDate(sprintf("%d-02-01", PART_A_YEAR), sprintf("%d-04-01", PART_A_YEAR))
+cat("Part A Sentinel-1 scenes (baseline, wet season) - both must be above 0:", baseA$size()$getInfo(), wetA$size()$getInfo(), "\n")
+fA <- flood_map(baseA$median()$clip(aoiA), wetA$min()$clip(aoiA))
+cat(sprintf("Feb-Mar %d flooded (ha):", PART_A_YEAR), round(area_ha(fA, aoiA, 10)$getInfo()), "\n")
 
 # Part B: floodplain metrics per river-year
 jrc <- ee$ImageCollection("JRC/GSW1_4/YearlyHistory")
@@ -49,7 +53,7 @@ metrics <- function(river, year) {
     if (b$size()$getInfo() > 0 && a$size()$getInfo() > 0)
       out$s1_peak_ha <- area_ha(flood_map(b$median()$clip(region), a$min()$clip(region)), region, 20)
   }
-  if (length(out)) as.data.frame(ee$Dictionary(out)$getInfo()) else data.frame()
+  if (length(out)) as.data.frame(ee$Dictionary(out)$getInfo()) else data.frame(jrc_seasonal_ha = NA_real_)   # one row, so cbind never meets an empty data frame
 }
 met <- do.call(dplyr::bind_rows, lapply(seq_len(nrow(croc)), function(i)
   cbind(croc[i, c("River", "Year")], metrics(croc$River[i], croc$Year[i]))))

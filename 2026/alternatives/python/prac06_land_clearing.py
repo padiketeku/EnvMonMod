@@ -10,7 +10,7 @@ aoi = ee.Geometry.Rectangle([130.9, -14.2, 131.6, -13.6])
 area_ha = ee.Image.pixelArea().divide(1e4)
 
 # %% Part A: Hansen loss by year at several canopy thresholds
-gfc = ee.Image("UMD/hansen/global_forest_change_2023_v1_11").clip(aoi)
+gfc = ee.Image("UMD/hansen/global_forest_change_2024_v1_12").clip(aoi)
 rows = []
 for thr in [10, 20, 30, 50]:
     loss = gfc.select("loss").And(gfc.select("treecover2000").gte(thr))
@@ -21,6 +21,8 @@ loss_df.pivot(index="year", columns="threshold", values="area").plot.bar(figsize
 plt.show()
 
 # %% Part B: annual Sentinel-2 clearing detection
+# Teaching example (as in prac06_land_clearing.js): composites 2018–2025, clearing detected 2019–2024.
+# Your tile (AT4 clearing period MY_CLEARING_START to +4, i.e. 2019–2023 or 2020–2024): use YEARS = list(range(START - 1, START + 6)).
 YEARS = list(range(2018, 2026))
 def dry(y):
     c = nt.s2_sr(aoi, f"{y}-06-01", f"{y}-09-30").median()

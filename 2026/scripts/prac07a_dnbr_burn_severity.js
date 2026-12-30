@@ -5,7 +5,7 @@
  * with the Key & Benson (2006) dNBR classes, using event-matched pre/post windows for each season.
  *
  * WHAT THIS SCRIPT DOES:
- *   Maps where fire burned and how severe it was across eastern Kakadu / western Arnhem Land in one year.
+ *   Maps where fire burned and how severe it was across eastern Kakadu / western Arnhem Land (or your tile) in one year.
  *   It compares Sentinel-2 NBR before and after the fire season (dNBR), classes the result with the
  *   Key & Benson thresholds, and uses MODIS burn dates to split fires into early and late dry season.
  *   Section 4b then tests the NT rule of thumb "EDS fires are low severity, LDS fires are high severity".
@@ -18,7 +18,10 @@
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) EDIT: YEAR (section 1); optionally aoi, the PRE/POST windows, and SEVERE_T (section 4b).
+ *   (2) Set STUDENT_NUMBER in MY ALLOCATION. USE_MY_TILE (RUN ON section): false = teaching example
+ *       (TEACHING_AREA, TEACHING_YEAR); true = your tile, with YEAR = the last year of your fire window (≤ 2020).
+ *       Optionally edit the PRE/POST windows (section 1) and SEVERE_T (section 4b).
+ *       Section 4b runs several 20 m reductions: it is slow over the large teaching box and quicker on your tile.
  *   (3) Click Run.
  *   (4) Read the Console (right panel) for scene counts, area tables, agreement and kappa; turn layers on/off
  *       in the Map's Layers list; start the export in the Tasks tab.
@@ -26,7 +29,7 @@
  * WHAT YOU WILL SEE:
  *   - Map: pre- and post-fire Sentinel-2 SWIR false colour, dNBR, Key & Benson severity (with a legend),
  *     MODIS early vs late fires, and (section 4b) event-matched Key & Benson classes and the EDS/LDS fires tested.
- *   - Console: number of pre/post scenes, area (ha) per severity class, mean dNBR by season,
+ *   - Console: number of pre/post scenes (and per 4b window), area (ha) per severity class, mean dNBR by season,
  *     a season × Key & Benson area table, a 2 × 2 agreement table, proportion agreement and Cohen's kappa.
  *
  * DATA:
@@ -46,19 +49,74 @@
  * Q = core (ENV306 and ENV506). EXT = ENV506 extension.
  ****/
 
+
+// ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
+// EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
+var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
+var COHORT_SALT = 2026;        // staff only: rotates allocations between cohorts. Do not change.
+if (STUDENT_NUMBER === 123456) {
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+}
+// pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
+function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
+function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
+// Your personal years and settings (plain numbers and text, usable anywhere in the script).
+var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
+var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
+var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
+var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
+var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
+var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
+                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
+var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
+  'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
+var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+// Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
+var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
+  .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
+var MY_GRID = MY_DALY.coveringGrid(ee.Projection('EPSG:3577').atScale(20000))
+  .map(function(cell) {
+    var inside = cell.geometry().intersection(MY_DALY, 100).area(100).divide(cell.geometry().area(100));
+    return cell.set('inside', inside);
+  })
+  .filter(ee.Filter.gt('inside', 0.99)).sort('system:index')
+  .map(function(cell) { return cell.setGeometry(cell.geometry().transform('EPSG:4326', 10)); })
+  .sort('system:index');
+var MY_TILE_INDEX = ee.Number(STUDENT_NUMBER).multiply(7919).add(COHORT_SALT).mod(MY_GRID.size());
+var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geometry();   // your 20 km tile
+var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
+print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
+// ===================== END MY ALLOCATION =====================
+// ---------- RUN ON: the teaching example, or MY TILE ----------
+// false = the teaching example used in class. true = your own tile and years (assessment work).
+// Nothing else needs editing to switch: every section below uses AREA and the years set here.
+var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
+var TEACHING_AREA = ee.Geometry.Rectangle([132.70, -13.00, 133.60, -12.30]);   // eastern Kakadu / western Arnhem Land
+var TEACHING_YEAR = 2023;   // EDIT (teaching example only): fire year to analyse
+var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
+// Your tile: YEAR = the last year of your fire window (MY_FIRE_START to MY_FIRE_START + 9), capped at 2020.
+// The window ends in 2019 or 2020, so YEAR is 2019 or 2020. Always check the scene counts printed below.
+var YEAR = USE_MY_TILE ? Math.min(MY_FIRE_START + 9, 2020) : TEACHING_YEAR;
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: eastern Kakadu / western Arnhem Land', 'fire year', YEAR);
+
 // ---------- 1 Study area & parameters ----------
-// One rectangle, one year, and two date windows: PRE (start of the dry season) and POST (end of the dry season).
-var aoi = ee.Geometry.Rectangle([132.70, -13.00, 133.60, -12.30]);  // eastern Kakadu / western Arnhem Land
-var YEAR = 2023;   // EDIT: fire year to analyse
+// One area (AREA), one year (YEAR), and two date windows: PRE (start of the dry season) and POST (end of the dry season).
 var PRE = [YEAR + '-05-01', YEAR + '-06-15'];   // early dry season: after the wet, before most fires
 var POST = [YEAR + '-10-15', YEAR + '-11-20'];  // before the first wet-season green-up
-Map.centerObject(aoi, 9);
+Map.centerObject(AREA, USE_MY_TILE ? 12 : 9);
+Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // outline only (width 2 px)
 
 // ---------- 2 Data ----------
 // s2(start, end) returns cloud-masked Sentinel-2 images for a date window, each with an extra NBR band.
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
 function s2(start, end) {
-  return ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(aoi).filterDate(start, end)
+  return ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA).filterDate(start, end)
     .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band to each S2 image
     .map(function(img) {
       // cs_cdf: 0 = cloudy, 1 = clear; keep ≥ 0.6 (a starting value — test others). ÷ 10000 → reflectance 0–1.
@@ -70,9 +128,12 @@ function s2(start, end) {
 var preCol = s2(PRE[0], PRE[1]);
 var postCol = s2(POST[0], POST[1]);
 print('Pre / post scenes', preCol.size(), postCol.size());   // check there are enough images in each window
+print('Pre / post check', ee.Algorithms.If(preCol.size().min(postCol.size()).gt(0),
+  'both windows have Sentinel-2 scenes: OK',
+  'WARNING: PRE or POST has 0 Sentinel-2 scenes, so dNBR cannot be computed for this YEAR and AREA (layers will show errors).'));
 // Median composites are robust to residual cloud and smoke.
-var pre = preCol.median().clip(aoi);
-var post = postCol.median().clip(aoi);
+var pre = preCol.median().clip(AREA);
+var post = postCol.median().clip(AREA);
 // EXT: try a "most burnt" post-fire mosaic: postCol.map(function(i){return i.addBands(i.select('NBR').multiply(-1).rename('negNBR'));}).qualityMosaic('negNBR')
 
 // ---------- 3 Processing ----------
@@ -106,7 +167,7 @@ var sev = ee.Image(0)
   .where(dNBR.gte(0.27).and(dNBR.lt(0.44)), 5)
   .where(dNBR.gte(0.44).and(dNBR.lt(0.66)), 6)
   .where(dNBR.gte(0.66), 7)
-  .updateMask(dNBR.mask()).clip(aoi).rename('severity');
+  .updateMask(dNBR.mask()).clip(AREA).rename('severity');
 // Class names and colours, in order 1–7 (used for the legend and the 4b table).
 var sevNames = ['Enhanced regrowth, high', 'Enhanced regrowth, low', 'Unburned', 'Low severity',
                 'Moderate-low', 'Moderate-high', 'High severity'];
@@ -119,13 +180,13 @@ var areaHa = ee.Image.pixelArea().divide(1e4);   // pixel area in m² ÷ 10 000 
 // maxPixels lifts the pixel limit; tileScale 4 splits the job into smaller tiles to avoid memory errors.
 var sevArea = areaHa.addBands(sev).reduceRegion({
   reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'class'}),
-  geometry: aoi, scale: 20, maxPixels: 1e11, tileScale: 4});
+  geometry: AREA, scale: 20, maxPixels: 1e11, tileScale: 4});
 print('Area (ha) by severity class 1–7', sevArea);
 
 // MODIS burn date for the same year: early (Jan–Jul) vs late (Aug–Dec) dry season
 // BurnDate = day of year (1–366) the 500 m pixel burned; 0 = not burned. max() keeps the LAST burn date of the year.
 var burnDate = ee.ImageCollection('MODIS/061/MCD64A1').filterDate(YEAR + '-01-01', (YEAR + 1) + '-01-01')
-  .select('BurnDate').max().clip(aoi);
+  .select('BurnDate').max().clip(AREA);
 // Season classes: 1 = EDS (burned before 1 August), 2 = LDS (burned from 1 August). selfMask hides unburnt (0) pixels.
 var season = ee.Image(0).where(burnDate.gt(0).and(burnDate.lt(213)), 1)  // DOY 213 ≈ 1 Aug
   .where(burnDate.gte(213), 2).selfMask();
@@ -134,7 +195,7 @@ var season = ee.Image(0).where(burnDate.gt(0).and(burnDate.lt(213)), 1)  // DOY 
 // Mean dNBR per season. scale 500 = MODIS pixel size, so dNBR is averaged to match the burn-date grid.
 var dnbrBySeason = dNBR.addBands(season).reduceRegion({
   reducer: ee.Reducer.mean().group({groupField: 1, groupName: 'season'}),
-  geometry: aoi, scale: 500, maxPixels: 1e10});
+  geometry: AREA, scale: 500, maxPixels: 1e10});
 print('Mean dNBR: season 1 = early dry, 2 = late dry', dnbrBySeason);
 // Q: With ONE pre (May–Jun) and ONE post (Oct–Nov) image, why is this comparison biased against EDS fires?
 //    (Hint: some EDS fires burn before or during the PRE window; others re-green or lose their ash before November.)
@@ -150,17 +211,26 @@ print('Mean dNBR: season 1 = early dry, 2 = late dry', dnbrBySeason);
 // window measures every fire at a similar time since burning, so the EDS vs LDS comparison is fair.
 // min() over the year keeps the FIRST burn date (DOY); the map() first masks 0 (unburnt) so it is not the minimum.
 var firstBurn = ee.ImageCollection('MODIS/061/MCD64A1').filterDate(YEAR + '-01-01', (YEAR + 1) + '-01-01')
-  .select('BurnDate').map(function(i) { return i.updateMask(i.gt(0)); }).min().clip(aoi);   // first burn of the year (DOY)
+  .select('BurnDate').map(function(i) { return i.updateMask(i.gt(0)); }).min().clip(AREA);   // first burn of the year (DOY)
 // Window pairs. EDS: pre 1 Apr–10 May, post 15–31 Jul. LDS: pre July, post = the main POST window (15 Oct–20 Nov).
 var W = {EDS_PRE: [YEAR + '-04-01', YEAR + '-05-10'], EDS_POST: [YEAR + '-07-15', YEAR + '-07-31'],
          LDS_PRE: [YEAR + '-07-01', YEAR + '-07-31'], LDS_POST: POST};
-function nbrMedian(w) { return s2(w[0], w[1]).select('NBR').median(); }   // median NBR for one window
+// nbrMedian(w): median NBR for one window. If the window has no Sentinel-2 scenes it returns a fully masked image
+// (instead of an error), so the 4b statistics below come out as "not computed" rather than stopping the script.
+function nbrMedian(w) {
+  var col = s2(w[0], w[1]).select('NBR');
+  return ee.Image(ee.Algorithms.If(col.size().gt(0), col.median(), ee.Image.constant(0).rename('NBR').selfMask()));
+}
+// Check: each window needs at least one scene. The EDS post-fire window (15–31 July) is short and can be empty or cloudy.
+print('4b: Sentinel-2 scenes per window', ee.Dictionary({
+  EDS_PRE: s2(W.EDS_PRE[0], W.EDS_PRE[1]).size(), EDS_POST: s2(W.EDS_POST[0], W.EDS_POST[1]).size(),
+  LDS_PRE: s2(W.LDS_PRE[0], W.LDS_PRE[1]).size(), LDS_POST: s2(W.LDS_POST[0], W.LDS_POST[1]).size()}));
 // Only fires that burned BETWEEN their windows are tested: EDS DOY 131–195 (11 May–14 Jul); LDS DOY 213–288 (1 Aug–15 Oct)
 var isEDS = firstBurn.gte(131).and(firstBurn.lte(195));
 var isLDS = firstBurn.gte(213).and(firstBurn.lte(288));
 // EDS dNBR (from EDS windows) inside EDS fires, blended with LDS dNBR (from LDS windows) inside LDS fires → one image.
 var dNBR_event = ee.Image(nbrMedian(W.EDS_PRE).subtract(nbrMedian(W.EDS_POST))).updateMask(isEDS)
-  .blend(nbrMedian(W.LDS_PRE).subtract(nbrMedian(W.LDS_POST)).updateMask(isLDS)).rename('dNBR_event').clip(aoi);
+  .blend(nbrMedian(W.LDS_PRE).subtract(nbrMedian(W.LDS_POST)).updateMask(isLDS)).rename('dNBR_event').clip(AREA);
 var kbEvent = keyBenson(dNBR_event);   // Key & Benson classes 1–7 for the event-matched dNBR
 var seasonCls = ee.Image(0).where(isEDS, 1).where(isLDS, 2).selfMask().rename('season');   // 1 = EDS ("low"), 2 = LDS ("high")
 
@@ -168,7 +238,7 @@ var seasonCls = ee.Image(0).where(isEDS, 1).where(isLDS, 2).selfMask().rename('s
 // Trick: code = season × 10 + class (e.g. 25 = LDS fire in class 5), so one grouped reducer gives every table cell.
 var ct = areaHa.addBands(seasonCls.multiply(10).add(kbEvent).rename('code')).reduceRegion({
   reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'code'}),
-  geometry: aoi, scale: 20, maxPixels: 1e11, tileScale: 8});
+  geometry: AREA, scale: 20, maxPixels: 1e11, tileScale: 8});
 var ctFc = ee.FeatureCollection(ee.List(ct.get('groups')).map(function(d) { return ee.Feature(null, d); }));
 // cell(code): area for one code, or 0 if that combination never occurs (ee.Algorithms.If is a server-side "if").
 function cell(code) {
@@ -190,19 +260,28 @@ var sevBin = dNBR_event.gte(SEVERE_T);   // 1 = "severe" by Key & Benson
 var lds = seasonCls.eq(2);               // 1 = LDS ("high" by the NT convention), 0 = EDS
 // n(mask): total hectares where mask = 1. 'area' is the band name of ee.Image.pixelArea().
 var n = function(maskImg) {
-  return ee.Number(areaHa.updateMask(maskImg).reduceRegion({reducer: ee.Reducer.sum(), geometry: aoi, scale: 20,
+  return ee.Number(areaHa.updateMask(maskImg).reduceRegion({reducer: ee.Reducer.sum(), geometry: AREA, scale: 20,
     maxPixels: 1e11, tileScale: 8}).get('area'));
 };
+var NOT_COMPUTED = 'not computed (null): no tested EDS/LDS fire area. Check "4b: Sentinel-2 scenes per window" and the 2 × 2 table.';
 // The four cells of the 2 × 2 table (ha): a = LDS & severe, b = LDS & not, c = EDS & severe, d = EDS & not.
 var a = n(lds.and(sevBin)), b = n(lds.and(sevBin.not())), c = n(lds.not().and(sevBin)), d = n(lds.not().and(sevBin.not()));
 var N = a.add(b).add(c).add(d);
-var po = a.add(d).divide(N);   // observed agreement: share of area where both systems say the same thing
+// po = observed agreement: share of area where both systems say the same thing.
 // pe = agreement expected by chance from the row and column totals; kappa = (po − pe) / (1 − pe).
-var pe = a.add(b).multiply(a.add(c)).add(c.add(d).multiply(b.add(d))).divide(N.pow(2));
+// GUARD: if a denominator is 0 (no tested fire area, e.g. an empty 4b window) the value is null and the
+// NOT_COMPUTED message is printed instead, so nothing is divided by zero.
+var poRaw = a.add(d).divide(N);
+var peRaw = a.add(b).multiply(a.add(c)).add(c.add(d).multiply(b.add(d))).divide(N.pow(2));
+var kappaOk = N.gt(0).and(peRaw.neq(1));
+var po = ee.Algorithms.If(N.gt(0), poRaw, null);
+var kappa = ee.Algorithms.If(kappaOk, poRaw.subtract(peRaw).divide(ee.Number(1).subtract(peRaw)), null);
 print('4b: 2 × 2 (ha) [LDS&severe, LDS&not, EDS&severe, EDS&not]', [a, b, c, d]);
-print('4b: Agreement (proportion) and Cohen\'s kappa', po, po.subtract(pe).divide(ee.Number(1).subtract(pe)));
+print('4b: Agreement (proportion) and Cohen\'s kappa',
+  ee.Algorithms.If(N.gt(0), po, NOT_COMPUTED), ee.Algorithms.If(kappaOk, kappa, NOT_COMPUTED));
 print('4b: Share of EDS area that Key & Benson calls severe; share of LDS area that it calls severe',
-  c.divide(c.add(d)), a.divide(a.add(b)));
+  ee.Algorithms.If(c.add(d).gt(0), c.divide(c.add(d)), NOT_COMPUTED),
+  ee.Algorithms.If(a.add(b).gt(0), a.divide(a.add(b)), NOT_COMPUTED));
 Map.addLayer(kbEvent, {min: 1, max: 7, palette: ['#7a8737', '#acbe4d', '#0ae042', '#fff70b', '#ffaf38', '#ff641b', '#a41fd6']},
   '4b: Key & Benson class, event-matched windows', false);
 Map.addLayer(seasonCls, {min: 1, max: 2, palette: ['#4daf4a', '#e41a1c']}, '4b: Tested fires: EDS (green) / LDS (red)', false);
@@ -233,10 +312,12 @@ Map.add(legend);
 
 // ---------- 6 Export ----------
 // 3-band GeoTIFF (dNBR, RdNBR, severity) to Google Drive; start it in the Tasks tab. .float() gives all bands one type.
-// scale 20 = S2 NBR pixel size; crs EPSG:32753 = WGS 84 / UTM zone 53S (metres; covers Kakadu/Arnhem Land);
-// maxPixels lifts the default pixel limit.
-Export.image.toDrive({image: dNBR.addBands(RdNBR).addBands(sev).float(), description: 'Prac07a_dNBR_' + YEAR,
-  folder: 'GEE_NT', region: aoi, scale: 20, crs: 'EPSG:32753', maxPixels: 1e11});
+// scale 20 = S2 NBR pixel size; crs EPSG:3577 = GDA94 / Australian Albers (equal-area, metres, valid for the whole NT,
+// so it suits both the Kakadu example and Daly tiles); maxPixels lifts the default pixel limit.
+// The task name ends in 'example' or 'mytile' so the two runs do not overwrite each other.
+Export.image.toDrive({image: dNBR.addBands(RdNBR).addBands(sev).float(),
+  description: 'Prac07a_dNBR_' + YEAR + '_' + (USE_MY_TILE ? 'mytile' : 'example'),
+  folder: 'GEE_NT', region: AREA, scale: 20, crs: 'EPSG:3577', maxPixels: 1e11});
 
 // Q: Describe the spatial pattern of severity. Where are the high-severity patches (plateau, lowlands, riparian)?
 // Q: Why use SWIR (B12) in NBR? What happens physically to NIR and SWIR after fire?

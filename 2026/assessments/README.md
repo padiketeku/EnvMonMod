@@ -59,6 +59,8 @@ No take-home task can be made completely "AI-proof". This design follows TEQSA's
 
 **Viva gate (AT4):** the check-ins are ungraded: they add no marks. If the student still cannot reproduce or explain their workflow after the second check-in, or the article does not match the checkpoint record, the AT4 mark is capped at 50 % of the awarded mark, with a possible integrity referral.
 
+**Justifying your methods (AT2–AT4):** for each key method in your methods section, give one or two sentences saying why you chose it for these data and this question, with a reference, and name its main limitation: *I used [method] because [reason] (Author, year); its main limitation here is [limitation].* Each prac page has a **Why these methods** table (end of section 1) to start from, but read and cite the original source, not the table.
+
 **Restricted data:** the crocodile survey data and floodplain shapefiles come from Learnline only. Students must not post them publicly, and should share their assets only with markers.
 
 **Grade bands:** HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. Each criterion is marked against its descriptors and weighted as shown; for ENV506, the descriptors also cover the extra elements named in brackets.
@@ -67,7 +69,7 @@ No take-home task can be made completely "AI-proof". This design follows TEQSA's
 
 **Role and audience:** the program manager has your transition matrix and calls you in for a briefing. Your answers form a briefing note: short, specific and honest about uncertainty.
 
-**Before (Prac 05, Thu 5 Nov, Session 1):** run [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js) for your tile and AT1 year pair, using your Prac 04 training points, and export your transition matrix.
+**Before (Prac 05, Thu 5 Nov, Session 1):** run [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js) for your tile and AT1 year pair, and export your transition matrix. By default the script builds its training points from WorldCover 2021 in the same way as Prac 04a (no assets needed); optionally it trains on your own Prac 04a polygons (`USE_MY_TRAINING = true`, checked by a tutor before the session). Either is acceptable; state which you used. (In your matrix: woodland = Tree cover, agriculture = Cropland, bare soil = Bare.)
 
 **In class (Thu 5 Nov, 3:30–4:30 pm, no generative AI, lockdown Learnline or paper):** answer the program manager's unseen questions about **your own** matrix, such as:
 
@@ -130,7 +132,7 @@ The appendix contains the script link, results log and check values, process evi
 | Part | Question | What you produce | Pracs |
 | --- | --- | --- | --- |
 | 1 Pattern | What is where, and how fragmented is it? | A Random Forest land cover map of your tile from your own training and validation points; error matrix, producer's and user's accuracy, area per class; at least two landscape metrics | 04 |
-| 2 Change | What changed, when, and how fast? | Clearing and regrowth over your clearing period (Hansen GFC and Sentinel-2), and the disturbance history from LandTrendr or CCDC | 05, 06 |
+| 2 Change | What changed, when, and how fast? | Clearing over your clearing period (Hansen GFC and Sentinel-2, Prac 06), regrowth per year over the same period (LandTrendr recovery, Prac 05b), and the disturbance history from LandTrendr or CCDC | 05, 06 |
 | 3 Drivers | Is the change linked to climate or fire? | Climate over your clearing period and fire window (CHIRPS rainfall anomalies, or SPI/SPEI), tested against the year-to-year clearing, regrowth and burned area from Parts 2–3; fire frequency and seasonality over your 10-year window (MCD64A1 checked against ESA FireCCI51, `ESA/CCI/FireCCI/5_1`); burn severity for one fire year, with the NT season classes compared with Key & Benson | 02, 03, 07 |
 | 4 Beyond optical | What do SAR and lidar add? | Sentinel-1 (linear units) for wet-season change, inundation or cloud-free clearing detection, and GEDI canopy height or biomass by land cover class | 08, 11 |
 | 5 Elective (choose one) | A linked case study | (a) habitat suitability for your assigned species, with spatial-block cross-validation and the effect of your Part 2 clearing; (b) AlphaEarth embeddings tested against your Part 1 map and Part 2 change for your AlphaEarth years; (c) crocodile biomass vs floodplain inundation for your focal river within the multi-river model; (d) urban expansion at your assigned site and years with Sentinel-1 | 12, 13, 09, 10 |

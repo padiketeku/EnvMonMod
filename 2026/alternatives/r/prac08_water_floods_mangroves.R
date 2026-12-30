@@ -1,11 +1,12 @@
 # Prac 08 (R / rgee): JRC surface water, Sentinel-1 flood mapping, mangrove NDVI
+# Optional R version of prac08a, prac08b and prac08c.
 source("nt_common.R"); nt_init("YOUR-CLOUD-PROJECT")
 km2 <- ee$Image$pixelArea()$divide(1e6)
 
 # JRC seasonal vs permanent water (Kakadu / Mary River floodplains)
 aoi <- ee$Geometry$Rectangle(c(131.60, -12.95, 132.70, -12.10))
 yearly <- ee$ImageCollection("JRC/GSW1_4/YearlyHistory")
-water <- bind_rows(lapply(seq(1990, 2021, 3), function(y) {
+water <- bind_rows(lapply(seq(1990L, 2021L, 3L), function(y) {
   w <- ee$Image(yearly$filter(ee$Filter$eq("year", y))$first())$select("waterClass")
   grouped_area(km2, w, aoi, 30, "cls") %>% filter(cls %in% c(2, 3)) %>% mutate(year = y)
 }))

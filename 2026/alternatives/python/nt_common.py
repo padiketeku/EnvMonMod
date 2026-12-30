@@ -104,8 +104,13 @@ def series_to_df(collection, geometry, scale, reducer=None, date_prop="system:ti
 
 
 def fc_to_df(fc):
-    """FeatureCollection → DataFrame of properties (small collections only)."""
-    return pd.DataFrame([f["properties"] for f in fc.getInfo()["features"]])
+    """FeatureCollection → DataFrame of properties.
+
+    Uses ee.data.computeFeatures, which fetches page by page, so it is not limited to the 5000 features
+    that getInfo() allows. The geometry column ('geo') is dropped.
+    """
+    df = ee.data.computeFeatures({"expression": ee.FeatureCollection(fc), "fileFormat": "PANDAS_DATAFRAME"})
+    return df.drop(columns="geo", errors="ignore")
 
 
 def grouped_area(img_area, class_img, geometry, scale, name="class"):
@@ -114,3 +119,41 @@ def grouped_area(img_area, class_img, geometry, scale, name="class"):
         reducer=ee.Reducer.sum().group(groupField=1, groupName=name),
         geometry=geometry, scale=scale, maxPixels=1e11, tileScale=4).getInfo()
     return pd.DataFrame(res["groups"]).rename(columns={"sum": "area"})
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# MY ALLOCATION: the same picks as tools/allocation_block.js and scripts/prac00_my_study_tile.js (keep identical).
+# Usage:  A = nt.my_allocation(123456);  aoi = A["tile"];  print(A["tile_id"].getInfo(), A["at3_year"])
+# ---------------------------------------------------------------------------------------------------------------
+def my_allocation(student_number, cohort_salt=2026):
+    n = int(student_number)
+    if n == 123456:
+        print("WARNING: student_number is still the example (123456); results are not for your tile.")
+    pick = lambda lst, k: lst[(n * k + cohort_salt) % len(lst)]
+    gap = pick([5, 6, 7, 8], 17)
+    at1_a = pick(list(range(2014, 2024 - gap + 1)), 37)
+    daly = (ee.FeatureCollection("WWF/HydroATLAS/v1/Basins/level05")
+            .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry())
+    def _inside(cell):
+        g = cell.geometry()
+        return cell.set("inside", g.intersection(daly, 100).area(100).divide(g.area(100)))
+    grid = (daly.coveringGrid(ee.Projection("EPSG:3577").atScale(20000)).map(_inside)
+            .filter(ee.Filter.gt("inside", 0.99)).sort("system:index")
+            .map(lambda c: c.setGeometry(c.geometry().transform("EPSG:4326", 10))).sort("system:index"))
+    idx = ee.Number(n).multiply(7919).add(cohort_salt).mod(grid.size())
+    return {
+        "at3_year": pick(list(range(2005, 2025)), 31),
+        "at1_year_a": at1_a, "at1_year_b": at1_a + gap,
+        "clearing_start": pick([2019, 2020], 13),
+        "fire_start": pick([2010, 2011], 11),
+        "croc_river": pick(["Adelaide", "Mary", "Daly", "Liverpool", "Blyth", "Glyde"], 19),
+        "urban_site": pick(["Palmerston", "Darwin northern suburbs", "Litchfield rural fringe", "Katherine",
+                            "Alice Springs", "Nhulunbuy"], 23),
+        "urban_pair": pick([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29),
+        "species": pick(["Gouldian finch (Erythrura gouldiae)", "Partridge pigeon (Geophaps smithii)",
+                         "Northern quoll (Dasyurus hallucatus)", "Black-footed tree-rat (Mesembriomys gouldii)",
+                         "Brush-tailed rabbit-rat (Conilurus penicillatus)", "Red goshawk (Erythrotriorchis radiatus)"], 43),
+        "alpha_pair": pick([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41),
+        "tile": ee.Feature(grid.toList(grid.size()).get(idx)).geometry(),
+        "tile_id": ee.String("DALY-").cat(idx.int().format("%03d")),
+    }
