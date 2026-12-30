@@ -7,6 +7,9 @@
  *   Asks: how much mangrove died in the 2015–16 event near Limmen Bight, and has any of it recovered?
  *   Builds one dry-season (Jun–Oct) median NDVI image per year (2014–2024) from Landsat 8/9, inside the
  *   2000 mangrove extent. It flags dieback as a large NDVI drop from 2015 to 2017, then checks NDVI in 2024.
+ *   Change is measured with ONE consistent record (Landsat NDVI). The 2000 (Giri) and 2021 (WorldCover) mangrove
+ *   maps were made with different sensors, pixel sizes and methods, so the script reports how far they AGREE,
+ *   not the difference between them as a change in area.
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
@@ -17,9 +20,11 @@
  *       and start the export in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Console: a chart of mean dry-season NDVI per year inside the 2000 mangroves; mangrove areas (ha) for
- *   2000 and 2021; dieback area 2015→2017 (ha); dieback area that is green again by 2024 (ha).
- *   Map: Mangroves 2000, Mangroves 2021 (off), dNDVI 2015→2017, Dieback (magenta), Recovered by 2024 (off).
+ *   Console: a chart of mean dry-season NDVI per year inside the 2000 mangroves; mangrove areas (ha) in the
+ *   2000 and 2021 maps; their agreement (ha mapped by both, by Giri only, by WorldCover only); dieback area
+ *   2015→2017 (ha); dieback area that is green again by 2024 (ha).
+ *   Map: Mangroves 2000, Mangroves 2021 (off), Map agreement (off), dNDVI 2015→2017, Dieback (magenta),
+ *   Recovered by 2024 (off).
  *
  * DATA:
  *   - LANDSAT/MANGROVE_FORESTS — Giri et al. (2011) global mangrove map, 30 m, circa 2000.
@@ -97,8 +102,9 @@ if (!(2014 <= YEAR_BEFORE && YEAR_BEFORE < YEAR_AFTER && YEAR_AFTER < RECOVERY_Y
 }
 
 // ---------- 2 Data ----------
-// Two independent mangrove maps (before and after the event) plus Landsat 8/9 for yearly NDVI.
+// Two independently made mangrove maps (c. 2000 and 2021) plus Landsat 8/9 for yearly NDVI.
 // Using a mask from BEFORE the dieback (2000) means dead mangroves are still inside the area we measure.
+// Limitation: mangroves that established after 2000 are outside the mask, so they are not analysed.
 // Pre-dieback mangrove extent: Giri et al. (2011), Landsat 2000
 // The collection is stored as tiles: filterBounds keeps tiles touching the aoi, mosaic() joins them into one image,
 // and selfMask() hides the 0 (not mangrove) pixels so only mangroves remain.
@@ -174,6 +180,16 @@ print('Mangrove status', ee.Algorithms.If(m2000.lt(50),
   'Under 50 ha of mangrove in this area: the mangrove option does not suit it. Choose another AT4 option (prac08c tile check).',
   'OK: enough mangrove for the analysis.'));
 print('Mangrove area 2021 (WorldCover), ha', sumHa(mangrove2021));
+// Map agreement at 30 m (WorldCover's 10 m pixels are counted as mangrove in a 30 m cell if any of them is).
+// The two maps differ in sensor, pixel size, date and method, so 'Giri only' and 'WorldCover only' mix real
+// change with mapping differences. Do NOT report (2021 area − 2000 area) as mangrove loss or gain.
+var wc30 = ee.ImageCollection('ESA/WorldCover/v200').first().eq(95)
+  .reduceResolution({reducer: ee.Reducer.max(), maxPixels: 16}).reproject(ee.Projection('EPSG:4326').atScale(30));
+var giri = mangrove2000.unmask(0).gt(0), wc = wc30.unmask(0).gt(0);
+var agree = giri.multiply(1).add(wc.multiply(2)).selfMask().clip(aoi);   // 1 = Giri only, 2 = WorldCover only, 3 = both
+print('Map agreement (ha): mapped by both maps', sumHa(agree.eq(3).selfMask()));
+print('Map agreement (ha): Giri 2000 only', sumHa(agree.eq(1).selfMask()));
+print('Map agreement (ha): WorldCover 2021 only', sumHa(agree.eq(2).selfMask()));
 print('Dieback ' + PERIOD + ' (NDVI rule), ha', sumHa(dieback));
 print('Of which NDVI > 0.45 by ' + RECOVERY_YEAR + ', ha', sumHa(recovery));
 
@@ -181,6 +197,8 @@ print('Of which NDVI > 0.45 by ' + RECOVERY_YEAR + ', ha', sumHa(recovery));
 // Add layers to the Map. The last argument false means "added but switched off" — tick it in the Layers list.
 Map.addLayer(mangrove2000, {palette: '#1b7837'}, 'Mangroves 2000 (Giri)');
 Map.addLayer(mangrove2021, {palette: '#a6dba0'}, 'Mangroves 2021 (WorldCover)', false);
+// Agreement colours: dark green = both maps; orange = Giri 2000 only; blue = WorldCover 2021 only.
+Map.addLayer(agree, {min: 1, max: 3, palette: ['#e08214', '#4393c3', '#1b7837']}, 'Map agreement (both / Giri only / WorldCover only)', false);
 // dNDVI colours: dark red = large NDVI loss, white = little change, blue = NDVI gain.
 Map.addLayer(dNDVI, {min: -0.5, max: 0.2, palette: ['#67001f', '#f4a582', '#f7f7f7', '#4393c3']}, 'dNDVI ' + PERIOD);
 Map.addLayer(dieback, {palette: '#ff00ff'}, 'Dieback (NDVI rule)');
@@ -196,6 +214,8 @@ Export.image.toDrive({image: dNDVI.addBands(dieback.unmask(0).rename('dieback'))
   crs: USE_MY_TILE ? 'EPSG:3577' : 'EPSG:32753', maxPixels: 1e11});
 
 // Q: Where along the coast is dieback concentrated: the seaward fringe or the landward edge next to saltpans? Why?
-// Q: Compare the Giri 2000 and WorldCover 2021 areas. List reasons (other than dieback) they differ.
-// Hint: think about pixel size (30 m vs 10 m), mapping method and accuracy, and real change over 21 years.
+// Q: Compare the Giri 2000 and WorldCover 2021 maps using the agreement areas. List reasons (other than real change)
+// they differ. Hint: think about pixel size (30 m vs 10 m), mapping method and accuracy, and image dates and tides.
+// Q: An NDVI drop can also come from tidal water or haze in the composite. How would you confirm that a dieback
+// pixel is dead mangrove (for example, very high-resolution imagery, or NDVI staying low for several years)?
 // Q: Is there evidence of recovery by 2024?

@@ -17,7 +17,7 @@
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
  *   (2) The only other EDIT line is USE_MY_TILE (section RUN ON): false = teaching example, true = your tile.
- *       You may also move the transect sites (Part A).
+ *       You may also move the transect sites (Part A) and change the block size BLOCK_M (section 3, optional).
  *   (3) Click Run. The script stops at the first mute marker (see BLOCK MUTES below), so on the first Run you see
  *       only the study area and the GEDI layers. Delete one "/*" marker at a time and click Run again to add
  *       the next section. The model comparison can take a minute or two.
@@ -26,8 +26,9 @@
  * WHAT YOU WILL SEE (each item appears only once the mute marker above its section has been deleted):
  *   Map: AREA outline; GEDI L4B 1 km biomass (off); GEDI rh98 height footprints; GEDI L4A biomass footprints (off);
  *   PALSAR-2 and Sentinel-1 false colour (dB, off); hold-out residuals (off); predicted canopy height (B).
- *   Console: rh98 median, p90 and footprint count per transect site, with a column chart; train/test sizes;
- *   RMSE (m) and R² for optical only, C-band SAR only, L-band SAR only, SAR (C + L), and optical + SAR + terrain;
+ *   Console: rh98 median, p90 and footprint count per transect site, with a column chart; train/test sizes (blocks);
+ *   RMSE (m) and R² for optical only, C-band SAR only, L-band SAR only, SAR (C + L), and optical + SAR + terrain
+ *   (all on a 5 km spatial-block split), then optical + SAR + terrain on a random split for comparison;
  *   observed vs predicted scatter plot; residual histogram; GEDI rh98 by WorldCover class in AREA (section 6).
  *
  * DATA:
@@ -48,7 +49,7 @@
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
  *   - reduceRegions with combined reducers (median, percentile, count) for zonal statistics.
- *   - sample() to build a training table, randomColumn for a train/test split.
+ *   - sample() to build a training table, and a train/test split by spatial blocks (with a random split for comparison).
  *   - ee.Classifier.smileRandomForest in REGRESSION mode, and classify() to make a map.
  *
  * BLOCK MUTES FOR DISCUSSION OF CODE SECTIONS
@@ -269,15 +270,25 @@ print('Predictor band names (should be 16, ending elevation, slope)', bands);
 
 // ---------- 3 Training data: sample predictors at GEDI footprints ----------
 // Add the GEDI height band (the Y variable) to the predictors and sample random pixels. Pixels without a GEDI
-// footprint are masked, so only footprint locations end up in the table. Then split 70 % train / 30 % test.
+// footprint are masked, so only footprint locations end up in the table.
 // sample(): numPixels = random pixels to try (far fewer survive, because most pixels have no footprint);
 // scale: 25 m ≈ footprint size; seed: 1 makes the sample repeatable; geometries: true keeps point locations;
 // tileScale: 4 helps avoid memory errors.
 var samples = predictors.addBands(gediH).sample({region: AREA, scale: 25, numPixels: 20000, seed: 1, geometries: true, tileScale: 4})
   .filter(ee.Filter.notNull(['height']));   // safety: drop any row without a height value
-samples = samples.randomColumn('r', 2);   // adds a random number 0–1 in column 'r' (seed 2, repeatable)
-var train = samples.filter(ee.Filter.lt('r', 0.7)), test = samples.filter(ee.Filter.gte('r', 0.7));
-print('GEDI footprints with predictors: train / test', train.size(), test.size());
+// Train / test split by 5 km SPATIAL BLOCKS (about 70 % / 30 % of blocks). GEDI footprints lie about 60 m apart
+// along each track, so a random split puts test footprints next to training footprints with almost the same
+// canopy, and the test error looks better than it is. Here every footprint in a 5 km block goes to the same set.
+// Block number: x and y in metres (Australian Albers) ÷ 5000, rounded down. Set: (7·bx + 13·by) mod 10, made
+// positive; 0, 1 or 2 = test (3 in 10 blocks), 3–9 = train. Same idea as the spatial blocks in Prac 09.
+var BLOCK_M = 5000;   // EDIT (optional): block size in metres
+samples = samples.map(function(f) {
+  var xy = f.geometry().transform('EPSG:3577', 1).coordinates();
+  var bx = ee.Number(xy.get(0)).divide(BLOCK_M).floor(), by = ee.Number(xy.get(1)).divide(BLOCK_M).floor();
+  return f.set('blockSet', bx.multiply(7).add(by.multiply(13)).mod(10).abs());
+}).randomColumn('r', 2);   // 'r' (random 0–1, seed 2) is used only for the random-split comparison in 3b
+var train = samples.filter(ee.Filter.gte('blockSet', 3)), test = samples.filter(ee.Filter.lt('blockSet', 3));
+print('GEDI footprints with predictors: train / test (5 km blocks)', train.size(), test.size());
 // Self-check: a Random Forest regression predicts averages of training heights, so every predicted height
 // (test predictions and the map in section 4) must lie between these two numbers.
 print('Training rh98 range (m): min, max', train.aggregate_min('height'), train.aggregate_max('height'));
@@ -289,18 +300,19 @@ print('Training rh98 range (m): min, max', train.aggregate_min('height'), train.
 // ---------- 3b Model comparison: which sensors predict canopy height best? ----------
 // fitAndTest(): train a Random Forest regression on the training rows using the listed bands,
 // predict the test rows, and print RMSE (typical error, m) and R² (share of height variance explained).
-function fitAndTest(inputBands, name) {
+function fitAndTest(inputBands, name, trainSet, testSet) {
+  trainSet = trainSet || train; testSet = testSet || test;   // default: the spatial-block split above
   // 200 trees; minLeafPopulation: 5 stops trees splitting down to single points (less overfitting); seed for repeatability.
   // setOutputMode('REGRESSION') predicts a number (height) instead of a class.
   var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, minLeafPopulation: 5, seed: 1})
-    .setOutputMode('REGRESSION').train(train, 'height', inputBands);
-  var pred = test.classify(rf, 'pred');   // adds the prediction to each test row as 'pred'
+    .setOutputMode('REGRESSION').train(trainSet, 'height', inputBands);
+  var pred = testSet.classify(rf, 'pred');   // adds the prediction to each test row as 'pred'
   // Squared error per test footprint: (observed − predicted)².
   var resid = pred.map(function(f) { return f.set('sq', ee.Number(f.get('height')).subtract(f.get('pred')).pow(2)); });
   var rmse = ee.Number(resid.aggregate_mean('sq')).sqrt();   // root mean squared error, in metres
   // R² = 1 − (sum of squared errors ÷ total sum of squares around the mean height).
-  var meanH = ee.Number(test.aggregate_mean('height'));
-  var ssTot = test.map(function(f) { return f.set('d', ee.Number(f.get('height')).subtract(meanH).pow(2)); }).aggregate_sum('d');
+  var meanH = ee.Number(testSet.aggregate_mean('height'));
+  var ssTot = testSet.map(function(f) { return f.set('d', ee.Number(f.get('height')).subtract(meanH).pow(2)); }).aggregate_sum('d');
   var r2 = ee.Number(1).subtract(ee.Number(resid.aggregate_sum('sq')).divide(ssTot));
   print(name + ': RMSE (m), R²', rmse, r2);
   return {rf: rf, pred: pred};   // a client-side object holding the trained model and test predictions
@@ -313,6 +325,10 @@ fitAndTest(['L_HH', 'L_HV'], 'L-band SAR only (PALSAR-2)');
 fitAndTest(['VV', 'VH', 'VH_VV', 'L_HH', 'L_HV'], 'SAR only (C + L band)');
 // All 16 predictors: optical + C-band + L-band + elevation + slope. This model is used for the map.
 var best = fitAndTest(bands, 'Optical + SAR + terrain');
+// The same model scored on a RANDOM 70/30 split of footprints, for comparison only. Expect a lower RMSE and a
+// higher R² than the block split: that gap is how much the random split flatters the model. Report the block figures.
+fitAndTest(bands, 'Optical + SAR + terrain, RANDOM split (optimistic, comparison only)',
+  samples.filter(ee.Filter.lt('r', 0.7)), samples.filter(ee.Filter.gte('r', 0.7)));
 
 // Scatter of observed vs predicted for up to 2,000 test points (limit keeps the chart fast).
 // Points on the 1:1 line are perfect; a flattened cloud at high values shows saturation.

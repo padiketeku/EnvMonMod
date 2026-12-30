@@ -1,12 +1,12 @@
 # %% [markdown]
 # # Prac 08b (Python): GEDI lidar canopy height and optical–SAR–lidar fusion
 # Optional Python version of `prac08b_lidar_gedi_canopy.js`.
-# Python extra: pull the GEDI training table locally and compare sensor sets with scikit-learn cross-validation.
+# Python extra: pull the GEDI training table locally and compare sensor sets with scikit-learn spatial-block cross-validation.
 
 # %%
 import ee, geemap, pandas as pd
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import cross_val_score
+from sklearn.model_selection import cross_val_score, GroupKFold, KFold
 import nt_common as nt
 nt.init("YOUR-CLOUD-PROJECT")
 aoi = ee.Geometry.Rectangle([131.15, -13.00, 131.90, -12.30])   # teaching example, as in the Code Editor: Adelaide and Mary River floodplains
@@ -29,16 +29,21 @@ sarL = pal.select(["HH", "HV"]).pow(2).multiply(10 ** -8.3).rename(["L_HH", "L_H
 dem = ee.Image("NASA/NASADEM_HGT/001").select("elevation")
 X = opt.addBands(sarC).addBands(sarL).addBands(dem).addBands(ee.Terrain.slope(dem)).clip(aoi).float()
 
-# %% Training table at GEDI footprints → local comparison of sensor sets (5-fold CV)
-df = nt.fc_to_df(X.addBands(gedi).sample(region=aoi, scale=25, numPixels=20000, seed=1, tileScale=4)).dropna()
-print(len(df), "footprints")
+# %% Training table at GEDI footprints → local comparison of sensor sets (5-fold SPATIAL-BLOCK CV)
+# Footprints lie ~60 m apart along each GEDI track, so random folds put test footprints next to training ones
+# and flatter the model. Folds here are 5 km blocks (Australian Albers x, y ÷ 5000), as in the .js (section 3).
+xy = ee.Image.pixelCoordinates(ee.Projection("EPSG:3577"))   # bands x, y in metres
+df = nt.fc_to_df(X.addBands(gedi).addBands(xy).sample(region=aoi, scale=25, numPixels=20000, seed=1, tileScale=4)).dropna()
+block = (df["x"] // 5000).astype(int).astype(str) + "_" + (df["y"] // 5000).astype(int).astype(str)
+print(len(df), "footprints in", block.nunique(), "blocks of 5 km")
 sets = {"optical": ["B2", "B3", "B4", "B5", "B8", "B11", "B12", "NDVI", "NDMI"],
         "SAR (C+L)": ["VV", "VH", "VH_VV", "L_HH", "L_HV"]}
 sets["all"] = sets["optical"] + sets["SAR (C+L)"] + ["elevation", "slope"]
 for name, cols in sets.items():
-    r2 = cross_val_score(RandomForestRegressor(200, min_samples_leaf=5, random_state=1, n_jobs=-1),
-                         df[cols], df["height"], cv=5, scoring="r2")
-    print(f"{name:10s} R² = {r2.mean():.3f} ± {r2.std():.3f}")
+    rf_local = RandomForestRegressor(200, min_samples_leaf=5, random_state=1, n_jobs=-1)
+    r2 = cross_val_score(rf_local, df[cols], df["height"], groups=block, cv=GroupKFold(5), scoring="r2")
+    r2_rand = cross_val_score(rf_local, df[cols], df["height"], cv=KFold(5, shuffle=True, random_state=1), scoring="r2")
+    print(f"{name:10s} R² (5 km blocks) = {r2.mean():.3f} ± {r2.std():.3f};  random folds (optimistic) = {r2_rand.mean():.3f}")
 
 # %% Wall-to-wall map with the GEE RF (all predictors)
 fc = X.addBands(gedi).sample(region=aoi, scale=25, numPixels=20000, seed=1, tileScale=4).filter(ee.Filter.notNull(["height"]))

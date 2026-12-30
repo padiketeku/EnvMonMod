@@ -37,7 +37,7 @@
 **End-of-week checklist:**
 
 - [ ] Sentinel-1 flood map, with statistics in linear units.
-- [ ] Sensor-fusion model results recorded (RMSE and R² for the five predictor sets).
+- [ ] Sensor-fusion model results recorded (RMSE and R² for the five predictor sets on 5 km spatial blocks, and the random-split comparison).
 - [ ] Tile check recorded and your AT4 option chosen (Activity 8.5 step 1).
 - [ ] Teaching-example steps of Activities 8.5 (surface water) and 8.6 (mangroves) done.
 - [ ] Your AT4 option for your tile, if it is from Prac 08: radar (8.1 step 8), lidar (8.4), surface water (8.5 steps 8–9) or mangroves (8.6 steps 6–7).

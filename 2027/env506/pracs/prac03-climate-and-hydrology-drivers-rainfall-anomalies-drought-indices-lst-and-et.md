@@ -48,7 +48,7 @@ z=\frac{P-\bar P_{1991\text{–}2020}}{\sigma_{1991\text{–}2020}}
 \mathrm{VHI}=0.5\,\mathrm{VCI}+0.5\,\mathrm{TCI}
 ```
 
-VCI (Vegetation Condition Index) and TCI (Temperature Condition Index) are computed per calendar month, so the normal dry season is not mistaken for drought. A VHI (Vegetation Health Index) below 40 is conventionally classed as drought (Kogan, 1995). The year 2019 was Australia's driest on record, which makes it a useful test case.
+VCI (Vegetation Condition Index) and TCI (Temperature Condition Index) are computed per calendar month, so the normal dry season is not mistaken for drought. A VHI (Vegetation Health Index) below 40 is conventionally classed as drought (Kogan, 1995). VHI assumes that a hotter surface means water stress. That holds in water-limited conditions, such as the NT dry season and the arid south. In the wet season, and in wet tropical vegetation, growth is limited more by energy than by water: a warm month can be a good growing month, and cloud leaves few clear LST observations. So treat TCI, and therefore VHI, with caution outside the dry season, and check it against VCI and rainfall (Karnieli et al., 2010). The year 2019 was Australia's driest on record, which makes it a useful test case.
 
 **Land surface temperature (LST) and evapotranspiration (ET).**
 
@@ -149,6 +149,7 @@ Write your answers, and every number you report, in your results log. These ques
 - Funk, C., et al. (2015). The climate hazards infrared precipitation with stations — a new environmental record for monitoring extremes. *Scientific Data, 2*, 150066. https://doi.org/10.1038/sdata.2015.66
 - West, H., Quinn, N., & Horswell, M. (2019). Remote sensing for drought monitoring & impact assessment: Progress, past challenges and future opportunities. *Remote Sensing of Environment, 232*, 111291. https://doi.org/10.1016/j.rse.2019.111291
 - Kogan, F. N. (1995). Application of vegetation index and brightness temperature for drought detection. *Advances in Space Research, 15*(11), 91–100. https://doi.org/10.1016/0273-1177(95)00079-T
+- Karnieli, A., Agam, N., Pinker, R. T., Anderson, M., Imhoff, M. L., Gutman, G. G., Panov, N., & Goldberg, A. (2010). Use of NDVI and land surface temperature for drought assessment: Merits and limitations. *Journal of Climate, 23*(3), 618–633. https://doi.org/10.1175/2009JCLI2900.1
 - Abatzoglou, J. T., et al. (2018). TerraClimate, a high-resolution global dataset of monthly climate and climatic water balance from 1958–2015. *Scientific Data, 5*, 170191. https://doi.org/10.1038/sdata.2017.191
 - Ermida, S. L., et al. (2020). Google Earth Engine open-source code for land surface temperature estimation from the Landsat series. *Remote Sensing, 12*(9), 1471. https://doi.org/10.3390/rs12091471
 - Mu, Q., Zhao, M., & Running, S. W. (2011). Improvements to a MODIS global terrestrial evapotranspiration algorithm. *Remote Sensing of Environment, 115*, 1781–1800. https://doi.org/10.1016/j.rse.2011.02.019
@@ -461,7 +462,7 @@ ENV506-A END */
 </details>
 
 <details>
-<summary><strong>prac03b_drought_indices.js</strong> (293 lines)</summary>
+<summary><strong>prac03b_drought_indices.js</strong> (295 lines)</summary>
 
 ```javascript
 /**** Prac 03b — Drought indices: VCI, TCI, VHI, SPI-type index and PDSI (Northern Territory)
@@ -614,6 +615,8 @@ function condition(col, band, date, inverse) {
 var vci = condition(ndvi, 'VCI', TARGET, false).clip(AREA);   // Vegetation Condition Index (greenness)
 var tci = condition(lst, 'TCI', TARGET, true).clip(AREA);     // Temperature Condition Index (heat)
 // Vegetation Health Index: equal-weight average of VCI and TCI
+// Caveat: TCI assumes a hotter surface means water stress. That holds when water limits growth (the NT dry season,
+// the arid south); in the wet season energy limits growth more, so read TCI and VHI with caution (Karnieli et al. 2010).
 var vhi = vci.multiply(0.5).add(tci.multiply(0.5)).rename('VHI');
 
 // ---------- SPI-type index: standardised 3- and 12-month precipitation (z-score of totals) ----------

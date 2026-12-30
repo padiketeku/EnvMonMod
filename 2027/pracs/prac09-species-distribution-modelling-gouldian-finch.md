@@ -39,7 +39,8 @@
 
 - **Sampling bias:** records cluster near roads and towns. Thin the records, and consider a target-group background.
 - **Spatial autocorrelation:** random cross-validation inflates AUC, so use spatial blocks (Roberts et al., 2017).
-- **Presence-background output:** the model gives *relative* suitability, not probability of occurrence.
+- **Presence-background output:** the model gives *relative* suitability, not probability of occurrence, and a high-suitability pixel is not evidence that the species is there now.
+- **AUC with background points:** background points are not absences (some may hold the species), so AUC here measures how well the model separates presences from the landscape at large, not true accuracy. It cannot reach 1 and it rises with the size of the background region, so compare AUCs only between models with the same records and background, and report the spatial-block AUC (Lobo et al., 2008).
 - **Equilibrium:** the model assumes the species occupies all suitable habitat.
 - **Transferability:** predictions to new times or places are risky.
 
@@ -172,7 +173,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral), part 4, option (e) — habitat suitability:** for your assigned species in your tile (Activity 9.3): mean suitability and the share above 0.5, with the spatial-block AUC, and how the change, clearing or fire you mapped affects that habitat. Explain why the model gives relative suitability, not probability of occurrence. This option suits any tile; choose it, or one of the Prac 08 options your tile permits (tile check, Prac 08 Activity 8.5 step 1).
+- **AT4 (oral), part 4, option (e) — habitat suitability:** for your assigned species in your tile (Activity 9.3): mean suitability and the share above 0.5, with the spatial-block AUC, and how the change, clearing or fire you mapped affects that habitat. Explain why the model gives relative suitability, not probability of occurrence, and treat 0.5 as a fixed reference for comparing areas, not as an ecological threshold. This option suits any tile; choose it, or one of the Prac 08 options your tile permits (tile check, Prac 08 Activity 8.5 step 1).
 
 ## 5. Reading
 
@@ -187,6 +188,7 @@ Write your answers, and every number you report, in your results log. These ques
 - Aiello-Lammens, M. E., Boria, R. A., Radosavljevic, A., Vilela, B., & Anderson, R. P. (2015). spThin: An R package for spatial thinning of species occurrence records for use in ecological niche models. *Ecography, 38*(5), 541–545. https://doi.org/10.1111/ecog.01132
 - Phillips, S. J., Dudík, M., Elith, J., et al. (2009). Sample selection bias and presence-only distribution models: Implications for background and pseudo-absence data. *Ecological Applications, 19*(1), 181–197. https://doi.org/10.1890/07-2153.1
 - Fielding, A. H., & Bell, J. F. (1997). A review of methods for the assessment of prediction errors in conservation presence/absence models. *Environmental Conservation, 24*(1), 38–49. https://doi.org/10.1017/S0376892997000088
+- Lobo, J. M., Jiménez-Valverde, A., & Real, R. (2008). AUC: A misleading measure of the performance of predictive distribution models. *Global Ecology and Biogeography, 17*(2), 145–151. https://doi.org/10.1111/j.1466-8238.2007.00358.x
 
 ## Full scripts
 
