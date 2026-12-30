@@ -46,7 +46,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | 3 | Fri 6 Aug | **AT1 due** (11:59 pm) |
 | 5 | Wed 18 Aug | Groups for AT2 and AT3 formed in the lab; each group chooses its topic |
 | 5 | Fri 20 Aug | AT1 feedback returned; groups and the AT2 running order posted in Learnline |
-| — | 23–27 Aug | Semester break (no class) |
+| — | 23–27 Aug | Semester break (no class). Before the Week 6 lab: area-adjusted accuracy of your land cover map (Prac 04 Activity 4.3; used in topic B and AT4 part 1) |
 | 8 | Wed 15 Sep | **AT2** group presentations, all groups, to the class (9:00 am – 1:00 pm) |
 | 8 | Fri 17 Sep | **AT2 slides and AT3 report due** (11:59 pm) |
 | 10 | Wed 29 Sep | Guest lecture (9:00 am) |
@@ -150,7 +150,7 @@ Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an
 **Format:**
 
 1. **Introduction (about 1 minute):** the topic, why it matters in the Daly, the group's tiles on one map, and who did what.
-2. **Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):** your own tile, with your maps, numbers and their uncertainty. Each member presents their own part.
+2. **Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):** your own tile, with your maps, numbers and their uncertainty (topics B and C: the area-adjusted estimates with their 95 % confidence intervals). Each member presents their own part.
 3. **Comparison and management message (about 2 minutes):** how the tiles differ and why; one clear message for land managers, and how far it can be relied on.
 4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results, and a second question that asks them to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group's message); other students may ask a question if time allows. Questions from students are not marked.
 
@@ -166,9 +166,9 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Correct results for every tile, with uncertainty; the differences between tiles are explained with evidence |
-| D | Correct results; a sound comparison with evidence |
-| C | Mostly correct results; the tiles are compared, but descriptively |
+| HD | Correct results for every tile, with uncertainty (topics B and C: area-adjusted areas and accuracies with 95 % confidence intervals and the sample size); the differences between tiles are explained with evidence |
+| D | Correct results, with area-adjusted estimates where the topic requires them; a sound comparison with evidence |
+| C | Mostly correct results, or mapped (pixel-count) areas only where area-adjusted estimates are required; the tiles are compared, but descriptively |
 | P | Results incomplete or with errors; a limited comparison |
 | F | Results missing or incorrect; no comparison |
 
@@ -248,9 +248,9 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Correct, complete results for your tile, with accuracy or uncertainty for each; clear figures and tables |
-| D | Correct and complete; uncertainty reported for most results |
-| C | Mostly correct; uncertainty partly reported |
+| HD | Correct, complete results for your tile, with accuracy or uncertainty for each (topics B and C: area-adjusted areas and accuracies with 95 % confidence intervals, the sample size, and what that sample size means for the estimates); clear figures and tables |
+| D | Correct and complete; uncertainty reported for most results, including area-adjusted estimates where the topic requires them |
+| C | Mostly correct; uncertainty partly reported, or mapped (pixel-count) areas only where area-adjusted estimates are required |
 | P | Incomplete or with errors |
 | F | Missing, incorrect, or not for your tile |
 
@@ -284,7 +284,7 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 **What to present** (up to 8 slides, all for your own tile):
 
-1. **Land cover and change:** your land cover map with its area-adjusted accuracy and class areas (Prac 04 Activity 4.3), and how your tile changed (Pracs 04–05; with the area-adjusted change area if you did Prac 05 Activity 5.1 step 8). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
+1. **Land cover and change:** your land cover map with its area-adjusted accuracy and class areas (Prac 04 Activity 4.3), and how your tile changed (Pracs 04–05; with the area-adjusted change area from Prac 05 Activity 5.1 step 8 if your group topic was C, and optionally otherwise). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with the area-adjusted cleared area from Part D step 2 and any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
 3. **Drivers:** how far the change is linked to climate (your focus-year rainfall anomaly and at least one drought index, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
@@ -309,9 +309,9 @@ You may also use any optional extension (E1–E3) as extra evidence; it is not r
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | All five parts correct and complete for your tile; accuracy and uncertainty reported; the part 4 option justified for your tile and used well |
-| D | All five parts correct; uncertainty reported for most results |
-| C | Most parts complete; uncertainty partly reported |
+| HD | All five parts correct and complete for your tile; accuracy and uncertainty reported, including area-adjusted areas and accuracies with 95 % confidence intervals for your land cover map, for your clearing if clearing is your part 2, and for your change map if your group topic was C; the part 4 option justified for your tile and used well |
+| D | All five parts correct; uncertainty reported for most results, including the area-adjusted estimates for your land cover map |
+| C | Most parts complete; uncertainty partly reported, or mapped (pixel-count) areas only where area-adjusted estimates are required |
 | P | Several parts incomplete or with errors |
 | F | Results missing, wrong or not for your tile |
 
