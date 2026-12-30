@@ -103,8 +103,9 @@ var MAP_ASSET = 'projects/YOUR_PROJECT/assets/prac04_landcover_mytile';   // <--
 var SAMPLE_ASSET = '';   // <-- EDIT in step 2
 // Step 3: your reference labels, copied from the line the labelling panel prints. Leave [] until then.
 var MY_REF_LABELS = [];   // <-- EDIT in step 3 (paste the whole printed line in place of this one)
-// Points per map class (stratum). Olofsson et al. (2014) suggest 50 or more per class for precise estimates;
-// these defaults keep the labelling to about an hour (land cover) or 40 minutes (change, clearing).
+// Points per map class (stratum). These defaults keep the labelling to about an hour (land cover) or 40 minutes
+// (change, clearing), but they are BELOW the recommended minimum: Olofsson et al. (2014) recommend 50–100 points for
+// each rare class (such as change) and more, in proportion to area, for common classes. Report the numbers you used.
 var N_PER_CLASS = 20;    // 'landcover': points in each mapped class
 var N_CHANGED = 25;      // 'change' and 'clearing': points in the changed / cleared class
 var N_UNCHANGED = 50;    // ... and in the unchanged / not cleared class (most of the tile, so it needs more points)
@@ -265,6 +266,7 @@ function runCheck() {
     });
     print(ui.Chart(tab, 'Table', {title: '5: Area-adjusted accuracy and area (Olofsson et al. 2014), ' + MAP_SOURCE}));
     print('5: Overall accuracy (area-weighted) and ± 95 % CI', r2(R.OA), r2(R.OA_ci));
+    print('5: Sample size note: points per class here are below the 50–100 points per rare class (more for common classes) recommended by Olofsson et al. (2014); report this with your results.');
     R.cls.forEach(function(c) {
       if (c.n < 2) print('⚠ ' + SRC.names[c.cls] + ': fewer than 2 points, so its user\'s accuracy has no confidence interval.');
     });
