@@ -378,6 +378,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>AT4: 30 individual 15-minute orals (both units; ENV506 students get one extra, harder question) on Wed 13 Oct and Wed 20 Oct, one examiner in the usual class room, booked by Fri 1 Oct. Decided 30 Dec 2026: 2-minute changeovers and both days run 9:00 am – 1:30 pm (270 minutes), 15 orals a day (8 ENV506 + 7 ENV306 on 13 Oct, 7 + 8 on 20 Oct). 15 orals and 14 changeovers take 253 minutes, leaving a 15-minute break and about 2 minutes spare. Week 13 is in the CDU exam period: check slots against students' exams in other units. Make-ups by Fri 29 Oct. Recording the orals for moderation is recommended (a 50 % task).</li>
 <li>Article reviews: self-study, not in class (flipped classroom). Article review 1 before Week 2, Article review 2 before Week 9, Article review 3 before Week 11. Students post one question per review in the Learnline discussion board; answer common questions at the start of the next lecture. The reviews are not marked.</li>
 <li>Guest lecture: Week 10 lecture slot (Wed 29 Sep, 9:00–10:00 am), speaker TBC.</li>
+<li>Area-adjusted accuracy (<code>prac04c</code>, Prac 04 Activity 4.3; added 30 Dec 2026): every student labels a stratified random sample of their land cover map in their own time during the semester break (about 1 hour; 20 points per class, below the 50–100 per rare class that Olofsson et al. 2014 recommend, which students are told to report). Topic C students repeat it on their change map (Prac 05 Activity 5.1 step 8) and students who choose clearing for AT4 part 2 on their clearing map (Prac 06 Part D step 2), about 40 minutes each. Expect wide confidence intervals: mark the reporting and interpretation, not the width.</li>
 <li>Prac 09 (species distribution model) needs each student's Atlas of Living Australia download uploaded as an Earth Engine asset before the Week 11 class (set in Week 10). Before the cohort starts, staff check the ALA record counts of the six assigned species for the Daly tiles; students with fewer than 30 thinned presences who choose the habitat option use the Gouldian finch. Check also that every tile permits at least one AT4 option (most Daly tiles suit lidar or habitat; few have mangroves).</li>
 <li>Group posters (Extensions E1 and E3, ENV506 only), used in the 2026 intensive, are not scheduled in 2027; the poster recipes remain in the prac pages as optional group work.</li>
 <li>Every assessment task uses the student's own study tile from prac00 and the pracs taught just before it.</li>
@@ -1555,7 +1556,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tr class="even">
 <td>04 Land cover and metrics</td>
 <td>Export the predictor stack (S2 dry/wet + indices) and a WorldCover reference</td>
-<td>Digitise training polygons, classify with <strong>dzetsaka</strong> (RF and SVM) or <strong>SCP</strong>, and run the SCP <em>Accuracy</em> tool against your own validation points. <strong>Landscape metrics:</strong> GRASS <code>r.li.patchnum</code>, <code>r.li.mps</code>, <code>r.li.edgedensity</code>, <code>r.li.shannon</code> (set up with <code>r.li.setup</code>), compared across 10/30/90 m with <em>Align rasters</em></td>
+<td>Digitise training polygons, classify with <strong>dzetsaka</strong> (RF and SVM) or <strong>SCP</strong>, and run the SCP <em>Accuracy</em> tool against your own validation points. For area-adjusted accuracy and area (as in Activity 4.3), draw those points as a stratified random sample of your map (a fixed number per map class), and use the SCP Accuracy output's area-based estimates, or compute them with Olofsson et al. (2014). <strong>Landscape metrics:</strong> GRASS <code>r.li.patchnum</code>, <code>r.li.mps</code>, <code>r.li.edgedensity</code>, <code>r.li.shannon</code> (set up with <code>r.li.setup</code>), compared across 10/30/90 m with <em>Align rasters</em></td>
 <td>dzetsaka, SCP, GRASS r.li</td>
 </tr>
 <tr class="odd">
@@ -1858,10 +1859,11 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-week05">
 <h1 id="week-5--wednesday-18-august-2027-land-cover-and-landscape-pattern">Week 5 · Wednesday 18 August 2027: Land cover and landscape pattern</h1>
-<p><strong>Theme.</strong> You classify land cover, test its accuracy, and turn the map into landscape metrics: group topic B for AT2 and AT3, and the land cover part of your AT4 oral. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).</p>
+<p><strong>Theme.</strong> You classify land cover, test its accuracy (and, after class, estimate its area-adjusted accuracy and class areas), and turn the map into landscape metrics: group topic B for AT2 and AT3, and the land cover part of your AT4 oral. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).</p>
 <p><strong>This week you will:</strong></p>
 <ul>
 <li>Classify land cover with Random Forest and SVM, and assess accuracy with an error matrix (ULO 2, 3).</li>
+<li>Estimate area-adjusted accuracy and class areas, with 95 % confidence intervals, from a stratified random sample of your map (ULO 1, 2).</li>
 <li>Calculate landscape metrics and explain how grain and metric choice change the result (ULO 1, 2).</li>
 </ul>
 <p><strong>Before class:</strong></p>
@@ -1910,7 +1912,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><label><input type="checkbox" />At least 30 of your own training polygons drawn in <code>prac04a</code> for your tile (Activity 4.1 step 9); keep your saved script for AT4.</label></li>
 <li><label><input type="checkbox" />Your RF class areas compared with your Week 2 tile profile (Activity 4.1 step 8), and your tile description updated if needed.</label></li>
 <li><label><input type="checkbox" />Optional (only if you want your Prac 05a matrix trained on your own polygons): <code>prac04_my_polygons</code> exported (Activity 4.1 step 12), its Table ID pasted into <code>prac05a</code>, and the script shown running to a tutor <strong>before the Week 6 lab</strong>. Otherwise Prac 05a uses WorldCover points and needs no asset.</label></li>
-<li><label><input type="checkbox" />Random Forest map of your tile with error matrix, producer's and user's accuracy and area per class (AT4).</label></li>
+<li><label><input type="checkbox" />Random Forest map of your tile with error matrix, producer's and user's accuracy and mapped area per class (the area-adjusted values come from Activity 4.3).</label></li>
 <li><label><input type="checkbox" />Random Forest compared with SVM for your tile.</label></li>
 <li><label><input type="checkbox" />Landscape metrics for your tile for 2017 and 2024.</label></li>
 <li><label><input type="checkbox" />Group joined and topic chosen (AT2 and AT3).</label></li>
@@ -5507,7 +5509,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><em>Extension questions:</em> 4 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac04_landcover_landscape_metrics.py"><code>prac04_landcover_landscape_metrics.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac04_landcover_landscape_metrics.R"><code>prac04_landcover_landscape_metrics.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The area-adjusted accuracy (<code>prac04c</code>, Activity 4.3) is Code Editor only. The Code Editor remains the main environment.</p>
-<p><strong>Purpose.</strong> Classify land cover with Random Forest and SVM, assess accuracy, and quantify landscape pattern with metrics, first for a teaching area and then for your own Daly tile.</p>
+<p><strong>Purpose.</strong> Classify land cover with Random Forest and SVM, assess accuracy (and estimate area-adjusted accuracy and class areas from a random sample, Activity 4.3), and quantify landscape pattern with metrics, first for a teaching area and then for your own Daly tile.</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
 <ol type="1">
@@ -6819,7 +6821,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><em>For your assessment:</em> section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the <a href="#page-assessments">assessment details</a>.</p>
 <p><em>Extension questions:</em> 3 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
-<p><strong>Also available in:</strong> Python and R versions of LandTrendr in <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac02_05_trends_seasonality_change.py"><code>prac02_05_trends_seasonality_change.py</code></a> and <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac02_05_trends_seasonality_change.R"><code>prac02_05_trends_seasonality_change.R</code></a>; QGIS <a href="#page-qgis">recipe</a>. The transition matrix (<code>prac05a</code>) is Code Editor only.</p>
+<p><strong>Also available in:</strong> Python and R versions of LandTrendr in <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac02_05_trends_seasonality_change.py"><code>prac02_05_trends_seasonality_change.py</code></a> and <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac02_05_trends_seasonality_change.R"><code>prac02_05_trends_seasonality_change.R</code></a>; QGIS <a href="#page-qgis">recipe</a>. The transition matrix (<code>prac05a</code>) and the area-adjusted change (<code>prac04c</code>, step 8) are Code Editor only.</p>
 <p><strong>Purpose.</strong> Detect change between two dates in your own tile (your transition matrix), then over decades with LandTrendr and CCDC.</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
@@ -6916,20 +6918,27 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Olofsson et al. (2014)</td>
 </tr>
 <tr class="odd">
+<td>Area of change (5.1 step 8)</td>
+<td>Stratified random sample of the change map (<code>prac04c</code>), labelled from the Landsat composites; area-weighted estimators with 95 % confidence intervals</td>
+<td>Change maps over-state change where either year is misclassified; a sample estimates the real change area and its uncertainty</td>
+<td>Mapped (pixel-count) change only</td>
+<td>Olofsson et al. (2014)</td>
+</tr>
+<tr class="even">
 <td>Two-date change</td>
 <td>dNBR (NBR before − after)</td>
 <td>Simple, widely used measure of vegetation loss</td>
 <td>dNDVI</td>
 <td>Key &amp; Benson (2006)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Disturbance and regrowth history</td>
 <td>LandTrendr temporal segmentation of annual NBR</td>
 <td>Fits straight-line segments, so each drop (disturbance) and rise (recovery) gets a year, size and duration</td>
 <td>CCDC; BFAST</td>
 <td>Kennedy et al. (2010, 2018); White et al. (2017)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Breaks in all observations</td>
 <td>CCDC (harmonic models with breaks)</td>
 <td>Uses every clear image, so it can date change within a year</td>
@@ -6967,7 +6976,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>Labels from another map, or from your own reading of the imagery.</strong> With WorldCover (default) the training labels are another map, not field data, so the hold-out accuracy measures agreement with WorldCover, not true accuracy. With your own polygons the accuracy measures agreement with your own labels; pixels inside one polygon are very similar, so even with the split by polygon the accuracy is usually optimistic.</li>
 <li><strong>Label date.</strong> The labels describe 2021, so the Random Forest is trained on the 2021 composite and then applied unchanged to YEAR_A and YEAR_B. This assumes each class looks the same in every year; rainfall, fire, green-up and the sensor mix (Landsat 9 data begin in late 2021, so earlier composites are Landsat 8 only) can break that assumption. The hold-out accuracy is for 2021 only.</li>
 <li><strong>Mixed pixels.</strong> A 30 m Landsat pixel can contain several 10 m WorldCover classes. Keeping only points in single-class 3 × 3 windows reduces this label error but does not remove it, and it leaves out the mixed edges where much real change happens. Your own polygons have the same problem at their edges.</li>
-<li><strong>Compounding errors.</strong> Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated.</li>
+<li><strong>Compounding errors.</strong> Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated. Step 8 measures how much, for your own map.</li>
 </ul>
 <p><strong>Activity 5.2 – Multi-temporal change (<code>prac05b</code>, Week 7 lab).</strong></p>
 <p>The RUN ON block has <code>USE_MY_TILE</code> (false = a Douglas–Daly teaching rectangle with years 2017 and 2024 and change period 2019–2023; true = your tile with your change-detection years and your clearing period as the change period). Optional settings: <code>MY_PROBE</code> (the point charted; default is the centre of your tile) and <code>CCDC_ASSET</code> (reuse a saved CCDC result, step 8).</p>
@@ -7001,7 +7010,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Core</strong></p>
 <ol type="1">
 <li>Give two reasons a bi-temporal comparison can show "change" where none occurred.</li>
-<li>If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix?</li>
+<li>If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix? If you did Activity 5.1 step 8, compare the estimated change area with the mapped change area.</li>
 <li>Why is NBR inverted for LandTrendr? How do the spike filter and dry-season window reduce false fire "disturbances"?</li>
 <li>Do LandTrendr and CCDC agree on when clearing happened? Why might they differ?</li>
 <li>In your regrowth table (Activity 5.2 step 4), which rises are likely to be woody regrowth and which are fire scars fading or a wet year? What evidence would separate them?</li>
@@ -7701,7 +7710,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac06-monitoring-land-clearing">
 <h1 id="prac-06-monitoring-land-clearing">Prac 06: Monitoring land clearing</h1>
-<p><strong>When:</strong> <a href="#page-week07">Week 7</a> lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac06_land_clearing.js"><code>prac06_land_clearing.js</code></a> · <strong>ULOs (ENV506):</strong> 1, 2</p>
+<p><strong>When:</strong> <a href="#page-week07">Week 7</a> lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile; Part D step 2, the area-adjusted clearing, if clearing is your AT4 option) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env506/scripts/prac06_land_clearing.js"><code>prac06_land_clearing.js</code></a> · <strong>ULOs (ENV506):</strong> 1, 2</p>
 <blockquote>
 <p><strong>ENV506: what this prac gives you.</strong></p>
 <p><em>For your assessment:</em> section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the <a href="#page-assessments">assessment details</a>.</p>
@@ -7778,6 +7787,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Saura (2002)</td>
 </tr>
 <tr class="odd">
+<td>Area of clearing (Part D step 2)</td>
+<td>Stratified random sample of cleared and not-cleared land (<code>prac04c</code>), labelled from Sentinel-2 before and after; area-weighted estimators with 95 % confidence intervals</td>
+<td>Rule-based clearing maps miss some clearing and include some fire scars; a sample estimates the real cleared area and its uncertainty</td>
+<td>The Sentinel-2 pixel count only</td>
+<td>Olofsson et al. (2014)</td>
+</tr>
+<tr class="even">
 <td>Reporting</td>
 <td>Patch polygons with area and year; area per patch-size class</td>
 <td>Evidence that can be checked against approvals and the 20 ha cut-off used in compliance studies</td>
@@ -7885,6 +7901,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Compare Hansen and Sentinel-2 results for the same years (your clearing period). Where do they disagree, and why (resolution, definitions, thresholds)?</li>
 <li>What replaced the woodland in the three largest patches (cropping, pasture, mining, infrastructure)?</li>
 <li>(Part C) How much of the permit PLC21/02 area does each method find, and in which years? Give two reasons why neither finds all of it.</li>
+<li>(Part D step 2, if you did it) Is the estimated cleared area larger or smaller than the Sentinel-2 total, and what does the error matrix say about missed clearing and fire scars?</li>
 </ol>
 <p><strong>Extension (ENV506)</strong></p>
 <ol type="1">
@@ -13461,7 +13478,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>How would you make sure that a clearing event mapped in your tile is permanent clearing and not fire or temporary canopy loss (Prac 05 and Prac 06)?</li>
 </ol>
 <blockquote>
-<p><strong>Extension.</strong> ENV506: Using Olofsson et al. (2014), explain how an area-adjusted accuracy assessment of the clearing map would change the confidence in the 1.5 million ha figure, and what you would report alongside such an estimate in a policy brief.</p>
+<p><strong>Extension.</strong> ENV506: Using Olofsson et al. (2014) and your own area-adjusted clearing (Prac 06 Part D step 2, if you did it), explain how an area-adjusted accuracy assessment of the clearing map would change the confidence in the 1.5 million ha figure, and what you would report alongside such an estimate in a policy brief.</p>
 </blockquote>
 <h2 id="article-review-3-specieslandscape-relationships">Article review 3: Species–landscape relationships</h2>
 <ul>
@@ -13763,6 +13780,16 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Script runs but shows nothing new (Prac 08 lidar script <code>prac08b</code>, Prac 09)</td>
 <td>Later sections are switched off by a mute marker, a line holding only <code>/*</code></td>
 <td>Delete the next <code>/*</code> marker line (one at a time, from the top; never the final <code>/* */</code> line), then Run. The prac page lists what each marker switches on</td>
+</tr>
+<tr class="odd">
+<td><code>prac04c</code>: <code>MY_REF_LABELS has … labels but the sample has … points</code></td>
+<td>Labels pasted from another sample, or the sample was exported again</td>
+<td>Use the labels made for the sample in <code>SAMPLE_ASSET</code>; if you re-exported the sample, label the new one</td>
+</tr>
+<tr class="even">
+<td><code>prac04c</code>: the labelling panel does not appear</td>
+<td><code>SAMPLE_ASSET</code> is empty, or its task has not finished</td>
+<td>Run the <code>Prac04c_sample_…_mytile</code> task, wait until it is blue, paste the asset ID into <code>SAMPLE_ASSET</code> and Run</td>
 </tr>
 <tr class="odd">
 <td>Export task fails or runs for hours</td>

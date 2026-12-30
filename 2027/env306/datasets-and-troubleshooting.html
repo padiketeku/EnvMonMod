@@ -208,6 +208,16 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Delete the next <code>/*</code> marker line (one at a time, from the top; never the final <code>/* */</code> line), then Run. The prac page lists what each marker switches on</td>
 </tr>
 <tr class="odd">
+<td><code>prac04c</code>: <code>MY_REF_LABELS has … labels but the sample has … points</code></td>
+<td>Labels pasted from another sample, or the sample was exported again</td>
+<td>Use the labels made for the sample in <code>SAMPLE_ASSET</code>; if you re-exported the sample, label the new one</td>
+</tr>
+<tr class="even">
+<td><code>prac04c</code>: the labelling panel does not appear</td>
+<td><code>SAMPLE_ASSET</code> is empty, or its task has not finished</td>
+<td>Run the <code>Prac04c_sample_…_mytile</code> task, wait until it is blue, paste the asset ID into <code>SAMPLE_ASSET</code> and Run</td>
+</tr>
+<tr class="odd">
 <td>Export task fails or runs for hours</td>
 <td>Large area or fine scale</td>
 <td>Use your tile, a coarser <code>scale</code>, or export to an asset first and load it</td>
