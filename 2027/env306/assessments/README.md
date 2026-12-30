@@ -136,8 +136,8 @@ AT2 and AT3 are **one project in two formats**: your group presents it (AT2, Pow
 | Topic | What each member measures in their own tile | Pracs | Two methods to compare (for AT3) |
 | --- | --- | --- | --- |
 | A Seasonality and drought | The seasonal cycle (amplitude and peak timing, Landsat 2014–2024), and how far your focus year departed from normal: rainfall anomaly, drought indices month by month, heat and water use | 02 (Activity 2.2), 03 | VCI (greenness only) vs VHI (greenness and temperature) as the drought indicator for your focus year |
-| B Land cover and landscape pattern | A land cover map with its accuracy, and landscape metrics | 04 | Random Forest vs SVM |
-| C Land cover change and regrowth | Change between your two years, and disturbance and regrowth over decades | 05 | The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC) |
+| B Land cover and landscape pattern | A land cover map with its area-adjusted accuracy and class areas (Prac 04 Activity 4.3), and landscape metrics | 04 | Random Forest vs SVM |
+| C Land cover change and regrowth | Change between your two years (with the area-adjusted change area, Prac 05 Activity 5.1 step 8), and disturbance and regrowth over decades | 04 (Activity 4.3), 05 | The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC) |
 
 Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an AT2 or AT3 result. All groups present in the Week 8 class, after every prac the topics use has been taught.
 
@@ -284,8 +284,8 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 **What to present** (up to 8 slides, all for your own tile):
 
-1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
-2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
+1. **Land cover and change:** your land cover map with its area-adjusted accuracy and class areas (Prac 04 Activity 4.3), and how your tile changed (Pracs 04–05). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
+2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with the area-adjusted cleared area from Part D step 2 and any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
 3. **Drivers:** how far the change is linked to climate (your focus-year rainfall anomaly and at least one drought index, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
    - (a) **Radar:** Sentinel-1 wet-season open-water inundation (a minimum estimate: flooded vegetation is missed), with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.

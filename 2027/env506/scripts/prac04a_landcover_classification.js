@@ -339,5 +339,5 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
 // Q: Why must SVM inputs be standardised but RF inputs need not be?
 // EXT: Our labels come from another map (WorldCover), so we are measuring agreement, not accuracy. Critique this.
 // EXT: Tune RF (numberOfTrees, variablesPerSplit) and SVM (gamma, cost) by grid search; report the validation curve.
-// EXT: Compute area-adjusted accuracy and 95% CIs (Olofsson et al. 2014) from the RF error matrix and mapped areas.
+// Q: Activity 4.3 (prac04c) estimates accuracy from an independent random sample of your map. Why can it differ from the hold-out accuracy here?
 // EXT: Test spatial autocorrelation: split train/test by spatial blocks (e.g. 5 km grid) and compare accuracy.

@@ -28,7 +28,7 @@
  *
  * WHAT YOU WILL SEE:
  *   Map layers: composites for 2021, YEAR_A and YEAR_B; land cover for YEAR_A and YEAR_B; Tree cover → Cropland (red);
- *   any change (yellow); your tile outline; a legend.
+ *   any change (yellow); your tile outline; a legend. Tasks: the matrix (CSV) and the change map (asset, for prac04c).
  *   Console: your tile and years; tile area; training points per class; hold-out error matrix, overall accuracy and
  *   kappa; producer's and user's accuracy; the transition matrix (ha) as a table; classified area; persistence and
  *   gross change (% of classified area).
@@ -289,6 +289,10 @@ Map.add(legend);
 // Go to the Tasks tab and click Run. Keep this CSV (and the printed Console table) with your results log.
 Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matrix_' + YEAR_A + '_' + YEAR_B, folder: 'GEE_NT',
   selectors: ['from_class'].concat(COLS).concat(['row_total'])});
+// The change map (1 = any change, 0 = no change) as an Earth Engine asset, for the area-adjusted accuracy of your
+// change map in prac04c (MAP_SOURCE = 'change', Prac 05 Activity 5.1 step 8). 30 m, Australian Albers.
+Export.image.toAsset({image: lcA.neq(lcB).rename('change').toByte(), description: 'Prac05a_change_asset_mytile',
+  assetId: 'prac05a_change_mytile', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
 
 // Known error sources (see the prac page): labels come from another map (WorldCover) or from your own reading of the
 // imagery (your polygons), not field data; the model is

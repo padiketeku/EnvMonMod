@@ -35,6 +35,7 @@
 - [ ] Random Forest compared with SVM for your tile.
 - [ ] Landscape metrics for your tile for 2017 and 2024.
 - [ ] Group joined and topic chosen (AT2 and AT3).
+- [ ] During the break, before the Week 6 lab (about 1 hour): area-adjusted accuracy and class areas of your Random Forest map with `prac04c` (Activity 4.3): sample exported, every point labelled, results recorded (topic B; AT4 part 1).
 
 **Get ready for next week:**
 

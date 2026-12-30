@@ -69,7 +69,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 | 1–2 | [01](pracs/prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.md) | Earth Engine, image processing fundamentals, vegetation dynamics; your tile profile (AT1) | `prac00`, `prac01a`–`c` |
 | 3 | [02](pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md) | Vegetation condition: trends (Sen's slope, Mann–Kendall) and seasonality (harmonic regression) (AT1, AT2, AT3) | `prac02a`, `prac02b` |
 | 4 | [03](pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md) | Climate and hydrology drivers: rainfall anomalies, drought indices, LST, ET (AT2, AT3, AT4) | `prac03a`–`c` |
-| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, SVM) and landscape metrics (AT2, AT3, AT4) | `prac04a`, `prac04b` |
+| 5 | [04](pracs/prac04-land-cover-mapping-and-landscape-metrics.md) | Land cover mapping (RF, SVM) and landscape metrics (AT2, AT3, AT4) | `prac04a`–`c` |
 | 6–7 | [05](pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md) | Change detection: transition matrix, LandTrendr, CCDC (AT2, AT3, AT4) | `prac05a`, `prac05b` |
 | 7 | [06](pracs/prac06-monitoring-land-clearing.md) | Monitoring land clearing (AT4) | `prac06` |
 | 9 | [07](pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md) | Fire regime: severity, frequency, seasonality (AT4) | `prac07a`, `prac07b` |
