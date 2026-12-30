@@ -2,7 +2,7 @@
 
 # Prac 06: Monitoring land clearing
 
-**When:** [Week 7](../weeks/week07.md) lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 7](../weeks/week07.md) lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs:** 1, 2 
 
 **Also available in:** Python [`prac06_land_clearing.py`](../alternatives/python/prac06_land_clearing.py) · R [`prac06_land_clearing.R`](../alternatives/r/prac06_land_clearing.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -147,7 +147,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 7, which uses your clearing period as its change period).
+- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).
 - **AT2 and AT3:** Prac 06 is not part of the group topics; the group project uses Pracs 02–05.
 
 ## 5. Reading

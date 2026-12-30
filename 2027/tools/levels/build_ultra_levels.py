@@ -40,7 +40,10 @@ everything they must do. Release each version only to its own students with Ultr
    If a very long page pastes slowly, paste it in two halves. For every .txt file: + > Upload > choose the file.
    Students open it, select all, copy, and paste it into the Earth Engine Code Editor.
 
-5. Check with Student Preview, or by asking one student from each unit, that each group sees only its own folders.
+5. Code Editor repositories: post the link to the ENV306_2027 repository in the Week01 ENV306 folder and the link to
+   ENV506_2027 in the Week01 ENV506 folder (how to make them: tools/levels/README.md, "Two Code Editor repositories").
+
+6. Check with Student Preview, or by asking one student from each unit, that each group sees only its own folders.
 
 Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the ENV506 folder of the Week11
 module (Extension E1, optional) from your own copies, released to the "ENV506 students" group only (ENV306 does not

@@ -6,8 +6,8 @@
 
 **This week you will:**
 
-- Map disturbance history and regrowth with LandTrendr and CCDC (ULO 4).
-- Map clearing with Hansen GFC and annual Sentinel-2 rules, and separate it from fire (ULO 3, 4).
+- Map disturbance history and regrowth with LandTrendr and CCDC (ULO 2, 3).
+- Map clearing with Hansen GFC and annual Sentinel-2 rules, and separate it from fire (ULO 2).
 
 **Before class:**
 

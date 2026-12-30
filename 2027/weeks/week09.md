@@ -6,8 +6,8 @@
 
 **This week you will:**
 
-- Map burn severity with dNBR and compare it with the NT early and late dry season classes (ULO 2, 3).
-- Describe fire frequency, seasonality and time since fire in your tile (ULO 1, 4).
+- Map burn severity with dNBR and compare it with the NT early and late dry season classes (ULO 1, 2).
+- Describe fire frequency, seasonality and time since fire in your tile (ULO 2).
 
 **Before class:**
 

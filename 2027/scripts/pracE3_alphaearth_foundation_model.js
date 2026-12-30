@@ -133,7 +133,7 @@ var emb = ee.ImageCollection('GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL');
 function embYear(y) {
   return emb.filterDate(ee.Date.fromYMD(y, 1, 1), ee.Date.fromYMD(y + 1, 1, 1)).filterBounds(AREA).mosaic().clip(AREA);
 }
-var e = embYear(YEAR_B);
+var e = embYear(YEAR_B);    // section 2: the later year's embeddings
 var bands = e.bandNames();   // A00 … A63
 print('Embedding bands', bands);
 // Three of the 64 axes shown as red, green, blue. Values range about −1 to 1; ±0.3 is a display stretch.

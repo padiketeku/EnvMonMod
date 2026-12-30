@@ -6,8 +6,8 @@
 
 **This week you will:**
 
-- Calculate Sen's slope and Mann–Kendall significance (ULO 4).
-- Fit a harmonic seasonality model and interpret amplitude and timing (ULO 4).
+- Calculate Sen's slope and Mann–Kendall significance (ULO 2).
+- Fit a harmonic seasonality model and interpret amplitude and timing (ULO 2, 3).
 
 **Before class:**
 

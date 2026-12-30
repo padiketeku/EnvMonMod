@@ -2,7 +2,7 @@
 
 # Prac 09: Species distribution modelling: Gouldian finch and your assigned species
 
-**When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct, 10:00 am – 12:00 pm; then 12:00–1:00 pm preparing your AT4 oral). Before class: Activity 9.1 steps 1–13 (download and upload the records). In class: Activity 9.1 steps 14–21 and Activity 9.2 (Gouldian finch). After class: Activity 9.3 (your species and your tile), if habitat suitability is your AT4 option. · **Script:** [`prac09_species_distribution_model.js`](../scripts/prac09_species_distribution_model.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct, 10:00 am – 12:00 pm; then 12:00–1:00 pm preparing your AT4 oral). Before class: Activity 9.1 steps 1–13 (download and upload the records). In class: Activity 9.1 steps 14–21 and Activity 9.2 (Gouldian finch). After class: Activity 9.3 (your species and your tile), if habitat suitability is your AT4 option. · **Script:** [`prac09_species_distribution_model.js`](../scripts/prac09_species_distribution_model.js) · **ULOs:** 1, 2, 3 
 
 **Also available in:** Python [`prac09_species_distribution_model.py`](../alternatives/python/prac09_species_distribution_model.py) · R [`prac09_species_distribution_model.R`](../alternatives/r/prac09_species_distribution_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 

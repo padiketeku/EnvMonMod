@@ -31,7 +31,7 @@ Each prac page and each week page shows the ULOs it develops.
 ## Getting the scripts into the Code Editor
 
 1. Sign up for Earth Engine with a Google account and select or create a Cloud project (noncommercial and academic use is free).
-2. Open the shared course repository in the Code Editor (**Scripts → Reader**), or create a new script and paste in any file from [`scripts/`](scripts). Each prac page also ends with a **Full scripts** section holding a copy of every script for that prac.
+2. Open the course repository for **your unit** in the Code Editor (**Scripts → Reader**): ENV306 and ENV506 each have their own, shared by staff in Learnline (the ENV506 one also holds the Extension E1–E3 scripts and the ENV506 challenge code). Or create a new script and paste in any file from [`scripts/`](scripts). Each prac page also ends with a **Full scripts** section holding a copy of every script for that prac.
 3. **Save as** your own copy in your **Owner** repository before editing. Its version history helps show that the work is yours.
 4. Create a Google Drive folder called `GEE_NT`. All exports go there.
 5. **Set your student number in every script.** Every script from `prac01a` onwards has a `MY ALLOCATION` block near the top, just below the header comments. Change only `STUDENT_NUMBER` (it must be the same number you used in `prac00`); the block then works out your tile, years and settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.

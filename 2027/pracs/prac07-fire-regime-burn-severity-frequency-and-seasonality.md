@@ -2,7 +2,7 @@
 
 # Prac 07: Fire regime: burn severity, frequency and seasonality
 
-**When:** [Week 9](../weeks/week09.md) lab (Wed 22 Sep; Activities 7.1, 7.1b and 7.2) · **Scripts:** [`prac07a_dnbr_burn_severity.js`](../scripts/prac07a_dnbr_burn_severity.js), [`prac07b_fire_frequency.js`](../scripts/prac07b_fire_frequency.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 9](../weeks/week09.md) lab (Wed 22 Sep; Activities 7.1, 7.1b and 7.2) · **Scripts:** [`prac07a_dnbr_burn_severity.js`](../scripts/prac07a_dnbr_burn_severity.js), [`prac07b_fire_frequency.js`](../scripts/prac07b_fire_frequency.js) · **ULOs:** 1, 2 
 
 **Also available in:** Python [`prac07_fire_regime.py`](../alternatives/python/prac07_fire_regime.py) · R [`prac07_fire_regime.R`](../alternatives/r/prac07_fire_regime.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 

@@ -142,7 +142,10 @@ def extract_506(md):
     num = re.search(r'^# (?:Prac|Extension) ([0-9E]\d)', md, re.M).group(1)
     ext = re.search(r'\*\*Extension \(ENV506\)\*\*\n(.*?)(?=\n## )', md, re.S)
     n_ext = len(re.findall(r'^\d+\. ', ext.group(1), re.M)) if ext else 0
-    chal = sorted(set(re.findall(r'`(prac[0-9E]\d[a-z]?)`', ext.group(1)))) if ext and 'COHORT ONLY' in ext.group(1) else []
+    named = sorted(set(re.findall(r'`(prac[0-9E]\d[a-z]?)`', ext.group(1)))) if ext and 'COHORT ONLY' in ext.group(1) else []
+    sdir = os.path.join(Y, 'scripts')                 # keep only scripts that really hold an ENV506 challenge block
+    chal = [c for c in named if any(f.startswith(c + '_') and 'COHORT ONLY' in open(os.path.join(sdir, f), encoding='utf-8').read()
+                                    for f in os.listdir(sdir))]
     return REQ_506[num], n_ext, chal
 
 
@@ -378,9 +381,9 @@ ARTICLE_ULO_506_ = [
 ]
 
 
-ARTICLE_ULO = {
-    '506': ARTICLE_ULO_506_,
-    '306': [(a, b) for a, b in zip([x for x, _ in ARTICLE_ULO_506_], [
+ARTICLE_ULO = {   # the master article notes carry the ENV506 wording (since 30 Dec 2026); ENV306 gets its own
+    '506': [],
+    '306': [(a, b) for a, b in zip([y for _, y in ARTICLE_ULO_506_], [
         '- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation)',
         '- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 2 (patterns and trends in clearing and fire data)',
         '- **Learning outcomes:** ULO 1 (concepts) and ULO 3 (applying species distribution models)'])],
@@ -388,7 +391,8 @@ ARTICLE_ULO = {
 
 
 def ulo_prac(md, lvl):
-    """ENV306 and ENV506 share the 2027 ULO numbering (ENV306 ULOs set 30 Dec 2026), so one map serves both."""
+    """ENV306 and ENV506 share the 2027 ULO numbering (ENV306 ULOs set 30 Dec 2026). The master pages carry the 2027
+    numbers since 30 Dec 2026; the map below is idempotent, so it only checks them and adds the unit label."""
     num = re.search(r'^# (?:Prac|Extension) ([0-9E]\d)', md, re.M).group(1)
     md2, n = re.subn(r'\*\*ULOs:\*\* [0-9, ]+', '**ULOs (ENV%s):** ' % lvl + PRAC_ULO_506[num], md, count=1)
     assert n == 1, num
@@ -476,12 +480,18 @@ SHARED_EXT_306 = {   # shared pages: text that points to the extensions, which E
         (' In Extension E3 you test whether AlphaEarth embeddings can replace hand-picked predictors.', ''),
         ('3. Do AlphaEarth embeddings (Extension E3) fit the "process-based predictor" approach this review argues for? Why or why not?\n', ''),
     ],
+    'alternatives/README.md': [
+        ('`A["fire_start"]`, `A["croc_river"]`, `A["urban_site"]`, `A["urban_pair"]`, `A["species"]`, `A["alpha_pair"]`.',
+         '`A["fire_start"]` and `A["species"]`.'),
+    ],
     'reference/datasets-and-troubleshooting.md': [
         (' (Extension E1: run the `PracE1_table_..._to_asset` export once, then set `TABLE_SOURCE = \'asset\'`)', ''),
         (', and then load the exported asset (Extension E1 does this).', ', and then load the exported asset.'),
         ('`pracs/prac01-…md` – `pracE3-…md`', '`pracs/prac01-…md` – `prac09-…md`'),
         ('`scripts/prac00_…js` – `pracE3_…js`', '`scripts/prac00_…js` – `prac09_…js`'),
         ('02 (ENV506 challenge B), ', '02, '),
+        ('; MERIT Hydro; DEM-H (Extension E1) |', '; MERIT Hydro |'),
+        ('; `MERIT/Hydro/v1_0_1`; `AU/GA/DEM_1SEC/v10/DEM-H` |', '; `MERIT/Hydro/v1_0_1` |'),
         ('ENV306 (Pracs 01–09, the ENV306 assessment) and ENV506 (Pracs 01–09, Extensions E1–E3, ENV506 challenge code and the ENV506 assessment)', 'ENV306 and ENV506'),
     ],
     'pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md': [

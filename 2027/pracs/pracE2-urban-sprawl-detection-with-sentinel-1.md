@@ -2,7 +2,7 @@
 
 # Extension E2: Urban sprawl detection with Sentinel-1
 
-**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`pracE2_urban_sprawl_sentinel1.js`](../scripts/pracE2_urban_sprawl_sentinel1.js) · **ULOs:** 1, 2, 3, 4
+**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`pracE2_urban_sprawl_sentinel1.js`](../scripts/pracE2_urban_sprawl_sentinel1.js) · **ULOs:** 1, 2 
 
 > **Before you start.**
 >

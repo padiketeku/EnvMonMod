@@ -6,8 +6,8 @@
 
 **This week you will:**
 
-- Build an NDVI time series and describe savanna phenology (ULO 4).
-- Run `prac00` and record your tile, years and settings (ULO 4).
+- Build an NDVI time series and describe savanna phenology (ULO 2).
+- Run `prac00` and record your tile, years and settings (ULO 2).
 - Profile your tile: its dominant surface type, other land cover, water and mangroves (ULO 1).
 - Explain how remote sensing supports landscape ecology and biodiversity monitoring, from Article review 1 (ULO 1).
 

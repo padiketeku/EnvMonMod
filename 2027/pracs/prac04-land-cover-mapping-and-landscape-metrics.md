@@ -2,7 +2,7 @@
 
 # Prac 04: Land cover mapping and landscape metrics
 
-**When:** [Week 5](../weeks/week05.md) lab (Wed 18 Aug; land cover mapping, Activity 4.1 steps 1–8; your own polygons, accuracy assessment and landscape metrics, Activity 4.1 steps 9–12 and Activity 4.2) · **Scripts:** [`prac04a_landcover_classification.js`](../scripts/prac04a_landcover_classification.js), [`prac04b_landscape_metrics.js`](../scripts/prac04b_landscape_metrics.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 5](../weeks/week05.md) lab (Wed 18 Aug; land cover mapping, Activity 4.1 steps 1–8; your own polygons, accuracy assessment and landscape metrics, Activity 4.1 steps 9–12 and Activity 4.2) · **Scripts:** [`prac04a_landcover_classification.js`](../scripts/prac04a_landcover_classification.js), [`prac04b_landscape_metrics.js`](../scripts/prac04b_landscape_metrics.js) · **ULOs:** 1, 2, 3 
 
 **Also available in:** Python [`prac04_landcover_landscape_metrics.py`](../alternatives/python/prac04_landcover_landscape_metrics.py) · R [`prac04_landcover_landscape_metrics.R`](../alternatives/r/prac04_landcover_landscape_metrics.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 

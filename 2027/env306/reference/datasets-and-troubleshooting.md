@@ -18,7 +18,7 @@
 | Forest change | Hansen GFC | `UMD/hansen/global_forest_change_2024_v1_12` (check for newer) | 30 m; 2000–2024 | 06 |
 | Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m; JRC 1984–2021, Giri c. 2000 | 00, 08, 09 |
 | Climate | CHIRPS; TerraClimate; WorldClim | `UCSB-CHG/CHIRPS/PENTAD`; `IDAHO_EPSCOR/TERRACLIMATE`; `WORLDCLIM/V1/BIO` | 0.05°; \~4 km; 1 km | 02, 03, 09 |
-| Terrain and hydrology | NASADEM; DEM-H; HydroSHEDS and HydroATLAS basins; MERIT Hydro | `NASA/NASADEM_HGT/001`; `AU/GA/DEM_1SEC/v10/DEM-H`; `WWF/HydroSHEDS/v1/Basins/hybas_5`, `WWF/HydroATLAS/v1/Basins/level05` (the Daly catchment for every tile); `MERIT/Hydro/v1_0_1` | 30–90 m; basins are vectors | Many |
+| Terrain and hydrology | NASADEM; HydroSHEDS and HydroATLAS basins; MERIT Hydro | `NASA/NASADEM_HGT/001`; `WWF/HydroSHEDS/v1/Basins/hybas_5`, `WWF/HydroATLAS/v1/Basins/level05` (the Daly catchment for every tile); `MERIT/Hydro/v1_0_1` | 30–90 m; basins are vectors | Many |
 | Uploaded by students | Gouldian finch occurrences | [Atlas of Living Australia](https://www.ala.org.au) | Points | 09 |
 
 ## Troubleshooting in the Code Editor

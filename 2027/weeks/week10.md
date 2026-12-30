@@ -6,9 +6,9 @@
 
 **This week you will:**
 
-- Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 2).
-- Map wet-season flooding with Sentinel-1, and track surface water, wetlands and mangroves (ULO 3, 4).
-- Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 4).
+- Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 1).
+- Map wet-season flooding with Sentinel-1, and track surface water, wetlands and mangroves (ULO 2).
+- Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 3).
 - Explain what canopy structure means for habitat (ULO 1).
 
 **Before class:**

@@ -2,7 +2,7 @@
 
 # Extension E3: Geospatial foundation models: validating AlphaEarth
 
-**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js) · **ULOs:** 2, 3, 4
+**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · **Script:** [`pracE3_alphaearth_foundation_model.js`](../scripts/pracE3_alphaearth_foundation_model.js) · **ULOs:** 1, 2, 3 
 
 **Also available in:** Python [`pracE3_alphaearth_foundation_model.py`](../alternatives/python/pracE3_alphaearth_foundation_model.py) · R [`pracE3_alphaearth_foundation_model.R`](../alternatives/r/pracE3_alphaearth_foundation_model.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -288,7 +288,7 @@ var emb = ee.ImageCollection('GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL');
 function embYear(y) {
   return emb.filterDate(ee.Date.fromYMD(y, 1, 1), ee.Date.fromYMD(y + 1, 1, 1)).filterBounds(AREA).mosaic().clip(AREA);
 }
-var e = embYear(YEAR_B);
+var e = embYear(YEAR_B);    // section 2: the later year's embeddings
 var bands = e.bandNames();   // A00 … A63
 print('Embedding bands', bands);
 // Three of the 64 axes shown as red, green, blue. Values range about −1 to 1; ±0.3 is a display stretch.

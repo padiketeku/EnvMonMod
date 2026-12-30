@@ -2,7 +2,7 @@
 
 # Prac 03: Climate and hydrology drivers: rainfall anomalies, drought indices, LST and ET
 
-**When:** [Week 4](../weeks/week04.md) lab (Wed 11 Aug; rainfall anomalies and drought indices, Activities 3.1–3.2; land surface temperature and evapotranspiration, Activity 3.3) · **Scripts:** [`prac03a_rainfall_anomaly.js`](../scripts/prac03a_rainfall_anomaly.js), [`prac03b_drought_indices.js`](../scripts/prac03b_drought_indices.js), [`prac03c_lst_et.js`](../scripts/prac03c_lst_et.js) · **ULOs:** 1, 3, 4
+**When:** [Week 4](../weeks/week04.md) lab (Wed 11 Aug; rainfall anomalies and drought indices, Activities 3.1–3.2; land surface temperature and evapotranspiration, Activity 3.3) · **Scripts:** [`prac03a_rainfall_anomaly.js`](../scripts/prac03a_rainfall_anomaly.js), [`prac03b_drought_indices.js`](../scripts/prac03b_drought_indices.js), [`prac03c_lst_et.js`](../scripts/prac03c_lst_et.js) · **ULOs:** 1, 2, 3 
 
 > **Before you start.**
 >

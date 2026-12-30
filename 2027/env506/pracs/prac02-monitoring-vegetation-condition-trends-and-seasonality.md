@@ -9,7 +9,7 @@
 >
 > *For your assessment:* section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the [assessment details](../assessments/README.md).
 >
-> *Ready-made ENV506 challenge code* is at the end of `prac02a`, `prac02b` (see section 3).
+> *Ready-made ENV506 challenge code* is at the end of `prac02a` (see section 3).
 >
 > *Extension questions:* 4 in section 3 (practice for your assessments; not submitted or marked on their own).
 

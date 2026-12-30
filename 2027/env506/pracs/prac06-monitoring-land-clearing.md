@@ -154,7 +154,7 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 7, which uses your clearing period as its change period).
+- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).
 - **AT2 and AT3:** Prac 06 is not part of the group topics; the group project uses Pracs 02–05.
 
 ## 5. Reading

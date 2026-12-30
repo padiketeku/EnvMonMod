@@ -26,7 +26,7 @@
 **ENV506 extra this week:**
 
 - [Prac 02](../pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md):
-  - ENV506 challenge code at the end of `prac02a`, `prac02b`.
+  - ENV506 challenge code at the end of `prac02a`.
   - 4 extension questions in section 3 (practice; not marked on their own).
 
 **Assessment this week:** **AT1 report due Fri 6 Aug, 11:59 pm (10 %).** See the [assessment details](../assessments/README.md).

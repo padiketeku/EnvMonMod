@@ -2,7 +2,7 @@
 
 # Prac 01: Earth Engine, image processing fundamentals and vegetation dynamics
 
-**When:** [Week 1](../weeks/week01.md) lab (Wed 21 Jul; Activities 1.1–1.2) and [Week 2](../weeks/week02.md) lab (Wed 28 Jul; Activity 1.0 (`prac00`), after the Week 2 lecture, then Activity 1.3) · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2, 4
+**When:** [Week 1](../weeks/week01.md) lab (Wed 21 Jul; Activities 1.1–1.2) and [Week 2](../weeks/week02.md) lab (Wed 28 Jul; Activity 1.0 (`prac00`), after the Week 2 lecture, then Activity 1.3) · **Scripts:** [`prac00_my_study_tile.js`](../scripts/prac00_my_study_tile.js), [`prac01a_gee_basics.js`](../scripts/prac01a_gee_basics.js), [`prac01b_image_processing_fundamentals.js`](../scripts/prac01b_image_processing_fundamentals.js), [`prac01c_vegetation_dynamics_ndvi_evi.js`](../scripts/prac01c_vegetation_dynamics_ndvi_evi.js) · **ULOs:** 1, 2 
 
 > **Before you start.**
 >

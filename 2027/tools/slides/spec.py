@@ -63,9 +63,9 @@ W[2] = dict(name='Vegetation dynamics and your study tile', slides=[
           'script': 'Article review 1 is self-study: read Foody, Ma and colleagues, and Skidmore and colleagues before class, with the summary notes 1.1 to 1.3. For each article, write its claim, one strength, one limitation and one question in your results log, and post one question in the Learnline discussion board. We pick up the common questions here. The three papers set up the pattern, process and scale thinking you use in every prac.\n\nSources: Foody, 2023; Ma et al., 2023; Skidmore et al., 2021'}),
  (1, 18, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (1, 19, before(['Copy your TILE_ID and prac00 values into your results log', 'Finish Prac 01 Activity 1.3 step 5 for your tile',
-                 'Start your AT1 report (due Fri 6 Aug)'],
+                 'Start your AT1 report (due Fri 6 Aug): ENV306 700, ENV506 1000 words, ± 10 %'],
                 'Before next week, copy your TILE ID and the other values from prac zero into the first lines of your results log. Finish step 5 of Activity 1.3 '
-                'for your own tile. Start your first report, assessment one, which is due on Friday the sixth of August.')),
+                'for your own tile. Start your first report, assessment one, which is due on Friday the sixth of August. It is seven hundred words for ENV306 and one thousand words for ENV506, plus or minus ten percent in both units.')),
 ])
 W[3] = dict(name='Vegetation condition: trends and seasonality', slides=[
  (2, 1, title(3, '4 August', '4 August', 'Vegetation condition', 'Trends and seasonality', 'Prac 02')),

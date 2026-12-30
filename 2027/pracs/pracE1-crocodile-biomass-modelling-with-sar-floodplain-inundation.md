@@ -2,7 +2,7 @@
 
 # Extension E1: Crocodile biomass modelling with SAR floodplain inundation
 
-**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). The data come from Learnline only (restricted). · **Script:** [`pracE1_crocodile_biomass.js`](../scripts/pracE1_crocodile_biomass.js) · **ULOs:** 1, 2, 3, 4
+**When:** Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). The data come from Learnline only (restricted). · **Script:** [`pracE1_crocodile_biomass.js`](../scripts/pracE1_crocodile_biomass.js) · **ULOs:** 2, 3 
 
 > **Before you start.**
 >

@@ -2,7 +2,7 @@
 
 # Prac 08: Radar and lidar: Sentinel-1 floods, GEDI canopy structure and sensor fusion
 
-**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep, 10:00 am – 1:00 pm, after the guest lecture; Activities 8.1–8.3 and the tile check (Activity 8.5 step 1) in class; Activities 8.4–8.6 and the steps for your tile after class) · **Scripts:** [`prac08a_flood_sentinel1.js`](../scripts/prac08a_flood_sentinel1.js), [`prac08b_lidar_gedi_canopy.js`](../scripts/prac08b_lidar_gedi_canopy.js), [`prac08c_surface_water_wetlands.js`](../scripts/prac08c_surface_water_wetlands.js), [`prac08d_mangrove_dynamics.js`](../scripts/prac08d_mangrove_dynamics.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 10](../weeks/week10.md) lab (Wed 29 Sep, 10:00 am – 1:00 pm, after the guest lecture; Activities 8.1–8.3 and the tile check (Activity 8.5 step 1) in class; Activities 8.4–8.6 and the steps for your tile after class) · **Scripts:** [`prac08a_flood_sentinel1.js`](../scripts/prac08a_flood_sentinel1.js), [`prac08b_lidar_gedi_canopy.js`](../scripts/prac08b_lidar_gedi_canopy.js), [`prac08c_surface_water_wetlands.js`](../scripts/prac08c_surface_water_wetlands.js), [`prac08d_mangrove_dynamics.js`](../scripts/prac08d_mangrove_dynamics.js) · **ULOs:** 1, 2, 3 
 
 **Also available in:** Python [`prac08_water_floods_mangroves.py`](../alternatives/python/prac08_water_floods_mangroves.py) and [`prac08_lidar_gedi_canopy.py`](../alternatives/python/prac08_lidar_gedi_canopy.py) · R [`prac08_water_floods_mangroves.R`](../alternatives/r/prac08_water_floods_mangroves.R) and [`prac08_lidar_gedi_canopy.R`](../alternatives/r/prac08_lidar_gedi_canopy.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 

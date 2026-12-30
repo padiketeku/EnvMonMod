@@ -6,8 +6,8 @@
 
 **This week you will:**
 
-- Calculate rainfall anomalies and drought indices for your focus year (ULO 3, 4).
-- Interpret land surface temperature and evapotranspiration (ULO 2, 4).
+- Calculate rainfall anomalies and drought indices for your focus year (ULO 2).
+- Interpret land surface temperature and evapotranspiration (ULO 1, 2).
 
 **Before class:**
 

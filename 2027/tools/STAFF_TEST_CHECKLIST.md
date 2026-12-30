@@ -10,6 +10,8 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 
 - [ ] ENV306 (since 30 Dec 2026 on the shared Pracs 01–09): run `env306/scripts/prac00_my_study_tile.js` and the master `scripts/prac00_my_study_tile.js` with the same student number and confirm the tile, years, clearing period, fire window and species are identical (the ENV306 copy only drops the Extension E1–E3 settings). Open two ENV306 prac pages and the ENV306 assessment page on the site and confirm they show no ENV506 challenge code, extension questions or E1–E3 links.
 
+- [ ] Code Editor repositories: `ENV306_2027` holds the 21 scripts of `env306/scripts` and `ENV506_2027` the 24 of `env506/scripts`, each shared only with its unit's students (steps in `tools/levels/README.md`); open one ENV306 script from the repository as a student and confirm there is no ENV506 challenge block in it.
+
 ## All scripts
 - [ ] The Console prints `MY ALLOCATION — student <n> tile DALY-xxx`, and the tile ID is the same as `prac00` prints for that number.
 - [ ] With `STUDENT_NUMBER = 123456` the ⚠ warning line prints.

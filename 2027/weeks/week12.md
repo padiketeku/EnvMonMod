@@ -7,7 +7,7 @@
 **This week you will:**
 
 - Present how your tile has changed and why, with the option your tile permits and a recommendation (ULO 1, 2, 5).
-- Justify your methods and explain your own code (ULO 3).
+- Justify your methods and explain your own code (ULO 2, 3).
 
 **Before class:**
 
