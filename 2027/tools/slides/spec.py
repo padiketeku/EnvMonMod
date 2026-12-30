@@ -55,7 +55,7 @@ W[2] = dict(name='Vegetation dynamics and your study tile', slides=[
                'In the lab you run the prac zero script, which gives you your own study tile. Keep that tile: every assessment task uses it. '
                'Then you build an NDVI time series, which goes into assessment one. '
                'The first article review is self-study before class; in the lecture we pick up the questions you posted.')),
- (1, 11, {'script_sub': [('You will also use principal components to compress many bands into a few.', 'In Activity 1.2 you also used principal components to compress many bands into a few.')]}), (1, 12, {}),
+ (1, 11, {'script_sub': [('You will also use principal components to compress many bands into a few.', 'Activity 1.2 also has an optional principal components step, which compresses many bands into a few.')]}), (1, 12, {}),
  (1, 14, {'script_sub': [('It also gives you your assessment years and other settings.', 'It also gives you your own years and other settings.'), ('Save the script in your repository and run it at the start of each session.', 'Save the script in your repository; every later script works out the same tile from your student number.')]}),
  (1, 15, {'script_sub': [('Most of what you do this week sits in the two top classes. This is also one of the readings for tomorrow\'s article review.',
                           'Most of what you do in this unit sits in the two top classes. This is also one of the readings for Article review 1.')]}),
@@ -74,7 +74,7 @@ W[3] = dict(name='Vegetation condition: trends and seasonality', slides=[
                'Week 3 is about vegetation condition. The lecture covers greening and browning, and how to measure long-term trends and seasonality. '
                "In the lab, Prac 02 measures trends with Sen's slope and the Mann Kendall test, then seasonality with harmonic regression. "
                'Your trend map for your own tile goes into assessment one. Your report is due this Friday.')),
- (2, 4, {}), (2, 5, {'script_sub': [('for example by using one dry season value per year.', 'for example by using one value per year, such as the annual mean NDVI in Prac 02.')]}), (2, 6, {}), (2, 7, {}), (2, 8, {}), (2, 9, {}),
+ (2, 4, {}), (2, 5, {'script_sub': [('for example by using one dry season value per year.', 'for example by using one value per year, such as the annual mean NDVI in Prac 02.')]}), (2, 6, {}), (2, 7, {}), (2, 8, {'script_sub': [('The prac extension shows how to apply it. When you report the area greening or browning, say which correction you used.', 'ENV506 challenge A in Prac 02 applies it. Whichever unit you are in, when you report the area greening or browning, say whether it was corrected for multiple testing.')]}), (2, 9, {}),
  (2, 12, {'script_sub': [('In your magazine article, do not just report greening.', 'In your AT1 report, do not just report greening.')]}), (2, 14, {}), (2, 15, {}),
  (2, 16, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (2, 17, before(['Save your trend map and greening/browning areas', 'Save amplitude and peak timing for two land covers',
@@ -140,15 +140,17 @@ W[5] = dict(name='Land cover and landscape pattern', slides=[
 ])
 W[6] = dict(name='Change detection', slides=[
  (4, 1, title(6, '1 September', '1 September', 'Change detection', 'Transitions, uncertainty and your first results', 'Prac 05')),
- (4, 2, glance([('Lecture', 'Change detection: transitions, LandTrendr and CCDC', 'Wed 1 Sep'), ('Lab', 'Bi-temporal change and your transition matrix (Activity 5.1)', 'Prac 05'),
+ (4, 2, glance([('Lecture', 'Change detection: two dates, transition matrices and errors', 'Wed 1 Sep'), ('Lab', 'Prac 05: two-date change and your transition matrix (Activity 5.1)', ''),
                 ('Lab', 'Group work for AT2 and AT3; all groups present in Week 8', 'AT2'), ('Next', 'LandTrendr and CCDC in the Week 7 lab', 'Prac 05')],
-               'Week 6 is change detection. The lecture introduces bi-temporal change and time series methods. In the first part of the lab you compare two years '
+               'Week 6 is change detection. The lecture covers two-date change, the transition matrix and how map errors combine, and contrasts two-date change with the time series methods you use next week. In the first part of the lab you compare two years '
                'and build a transition matrix for your tile, the change part of your final oral. Your matrix is topic C for the group project. Groups present AT2 to the class in Week 8. '
                'LandTrendr and CCDC follow in the Week 7 lab.')),
  (4, 3, {'script_sub': [('You will use both approaches today.', 'You will use both approaches, this week and next.')]}),
  (4, 4, {'script_sub': [("This afternoon's assessment asks you to judge your own matrix critically.", 'Judge your own matrix critically before you use it.')]}),
  (4, 5, {'script_sub': [('For assessment one, think about which transitions you trust and why.', 'Before you present your matrix in your AT4 oral, decide which transitions you trust, and why.')]}), (4, 9, {}),
- (4, 11, {}), (4, 12, {}),
+ (4, 11, {'text': {'LandTrendr or CCDC: which uses every clear image?': 'Two 85 % maps with independent errors: how accurate is the change map?'},
+          'script_sub': [('Which method, LandTrendr or CCDC, uses every clear image?', 'If each of two maps is eighty-five percent accurate and their errors are independent, about how accurate is the change map?'),
+                         ('2. CCDC uses every clear observation; LandTrendr uses one composite value per year.', '2. About 72 % (0.85 × 0.85), and worse for rare transitions, where false change can outnumber real change.')]}), (4, 12, {}),
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (4, 14, before(['AT2 presentations in the Week 8 class, Wed 15 Sep', 'Read article review notes 2.3–2.4 for Week 7',
                  'Week 7 lab: LandTrendr, CCDC and land clearing'],
@@ -157,15 +159,15 @@ W[6] = dict(name='Change detection', slides=[
 ])
 W[7] = dict(name='Disturbance history and land clearing', slides=[
  (5, 1, title(7, '8 September', '8 September', 'Disturbance history and land clearing', 'LandTrendr, CCDC and clearing in the Daly catchment', 'Prac 05 · Prac 06')),
- (5, 2, glance([('Lecture', 'Land clearing in northern Australia; time series change', 'Wed 8 Sep'), ('Next', 'AT2 group presentations in the Week 8 class', 'AT2'),
-                ('Lab', 'LandTrendr and CCDC, including regrowth (Activity 5.2)', 'Prac 05'), ('Lab', 'Land clearing: a known clearing at Claravale, then your tile', 'Prac 06')],
+ (5, 2, glance([('Lecture', 'Land clearing in northern Australia; time series change', 'Wed 8 Sep'), ('Lab', 'LandTrendr and CCDC, including regrowth (Activity 5.2)', 'Prac 05'),
+                ('Lab', 'Land clearing: a known clearing at Claravale, then your tile', 'Prac 06'), ('Next', 'AT2 group presentations in the Week 8 class', 'AT2')],
                'Week 7 is about disturbance history and land clearing. The lecture covers time series change detection and land clearing in northern Australia. '
                'In the lab you map disturbance and regrowth over decades with LandTrendr and CCDC, then, in Prac 06, test clearing maps against a known, permitted clearing at Claravale on the Daly River, and map clearing in your own tile. '
                'Groups present AT2 to the class next week.')),
  (4, 6, {}), (4, 7, {'script_sub': [("like yesterday's seasonal curve", 'like the seasonal curve from Prac 02')]}),
  (4, 8, {'script_sub': [('Global products such as Hansen\'s forest loss map can confuse the two, which you explore tomorrow.',
                          'Global products such as Hansen\'s forest loss map can confuse the two, which you explore in Prac 06.')]}),
- (5, 7, {}), (5, 8, {}), (5, 9, {'script_sub': [('Start with woody vegetation in 2018 from Dynamic World.', 'Start with woody vegetation from Dynamic World in the first composite year: 2019 in the teaching example.')]}),
+ (5, 7, {}), (5, 8, {}), (5, 9, {'script_sub': [('Start with woody vegetation in 2018 from Dynamic World.', 'Start with woody vegetation from Dynamic World in the first composite year: 2019 in the teaching example.'), ('In the extension, you tune', 'In the ENV506 extension, you tune')]}),
  (4, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['AT2 presentations next Wed 15 Sep, to the class', 'Finish Prac 05 Activity 5.2 and Prac 06 for your tile',
@@ -220,7 +222,7 @@ W[10] = dict(name='Radar and lidar: floods, canopy structure and sensor fusion',
                'Week 10 adds the two other sensor families. The live lecture slot is a guest lecture, so this recording covers both: radar, which sees water through cloud, and lidar, which measures canopy height. In the lab, Prac 08 maps a flood with Sentinel-1, explores GEDI lidar, and combines optical, radar and lidar data to map canopy height. At the end of the lab you run a tile check. Tiles differ: most are savanna woodland, some have floodplain, a few reach the coast. Part four of your AT4 oral uses the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability from next week. Book your AT4 oral slot by Friday.')),
  (5, 3, {}),
  (5, 4, {'script_sub': [('These four mechanisms explain most of what you see next week.', 'These four mechanisms explain most of what you see in Prac 08.')]}),
- (5, 5, {}), (6, 4, {}), (6, 5, {}), (6, 6, {}), (6, 7, {}), (6, 8, {}), (7, 6, {'script_sub': [('In Activity 8.3, you combine Sentinel-1 and Sentinel-2 to map wetlands and mangroves and check them against these products.', 'In Prac 08, Activity 8.6 compares mangrove extent in 2000 and 2021 and maps the 2015 to 2016 dieback with Landsat NDVI, and Activity 8.5 maps surface water and wetlands.')]}), (6, 12, {}),
+ (5, 5, {}), (6, 4, {}), (6, 5, {}), (6, 6, {}), (6, 7, {}), (6, 8, {}), (7, 6, {'script_sub': [('In Activity 8.3, you combine Sentinel-1 and Sentinel-2 to map wetlands and mangroves and check them against these products.', 'Prac 08 uses two other maps instead: Activity 8.6 compares Giri\'s mangrove extent for about 2000 with the WorldCover 2021 mangrove class, and maps the 2015 to 2016 dieback with Landsat NDVI, and Activity 8.5 maps surface water and wetlands.')]}), (6, 12, {}),
  (5, 6, {'script_sub': [('You will use GEDI on Tuesday to map canopy height.', 'You will use GEDI in Prac 08 to map canopy height.')]}),
  (7, 7, {'script_sub': [('Recall from Friday that GEDI records a waveform for each footprint.', 'Recall that GEDI records a waveform for each footprint.')]}),
  (7, 8, {}), (7, 9, {'script_sub': [('then predict height at ten metres across your tile.', 'then predict height at ten metres across the study area, and later across your tile.')]}),
@@ -233,7 +235,7 @@ W[10] = dict(name='Radar and lidar: floods, canopy structure and sensor fusion',
  (7, 14, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (6, 15, before(['Tile check done; your AT4 option chosen and started', 'Upload the Gouldian finch records for Prac 09',
                  'Article review 3; book your AT4 slot'],
-                'Before next week, finish the tile check and start the AT4 option your tile permits: radar, Activity 8.1 step 8; lidar, Activity 8.4; surface water, Activity 8.5; or mangroves, Activity 8.6, for coastal tiles. Do the teaching examples of Activities 8.5 and 8.6 too. '
+                'Before next week, finish the tile check and start the AT4 option your tile permits: radar, Activity 8.1 step 8; lidar, Activity 8.4; surface water, Activity 8.5 steps 8 and 9; or mangroves, Activity 8.6 steps 6 and 7, for coastal tiles. Do the teaching examples of Activities 8.5 and 8.6 too. '
                 'Then download the Gouldian finch records from the Atlas of Living Australia and upload them to Earth Engine, Prac 09 Activity 9.1 steps 1 to 13. Start early, because the Atlas emails the file. Without the asset you cannot run the model in class. '
                 'Do Article review 3 as self-study: read the three articles with notes 3.1 to 3.3, and post one question in the Learnline discussion board. Book your AT4 oral slot by Friday the first of October, and read your AT2 and AT3 feedback, which comes back the same day.')),
 ])

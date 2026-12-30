@@ -105,7 +105,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 **If few records remain.** A model built on very few thinned presences is unstable (the AUC values change a lot when anything changes). If `3: Thinned presences (one per 1 km cell)` is small, in this order: (1) check that you did not filter out more than intended (e.g. the State filter); (2) relax the coordinate uncertainty limit (for example keep records up to 2,000 m) and say so in your results log; (3) for your own species, ask staff before going further. Never invent or copy records you did not download.
 
-> **Reading link (notes 3.1–3.3), for step 17.** Use Randin et al. to link each predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000, but the climate predictors are 1960–1990 averages (WorldClim), NDVI and tree cover cover 2015–2024 and fire 2005–2024: note the date mismatch.
+> **Reading link (notes 3.1–3.3), for step 17.** Use Randin et al. to link each predictor to a process, and Stobo-Wilson et al. and Einoder et al. for the savanna processes that matter (fire frequency and size, time since fire, habitat structure, grazing). Records go back to 2000, but the climate predictors are 1960–1990 averages (WorldClim), NDVI and tree cover are for 2015–2024 and fire for 2005–2024: note the date mismatch.
 
 **Activity 9.2 – Validation and model comparison.**
 
