@@ -366,7 +366,7 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 
 ### 3.3 Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia
 
-Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., & Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology. https://doi.org/10.1111/1365-2664.14482
+Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., & Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology, 60(10), 2251–2266. https://doi.org/10.1111/1365-2664.14482
 
 **Type:** Research article **Access:** CDU Library. The data are published in the Dryad repository (https://doi.org/10.5061/dryad.6m905qg4q).
 

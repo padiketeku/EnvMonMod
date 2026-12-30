@@ -107,7 +107,7 @@ Optical indices detect open water well, but miss water under emergent vegetation
 - **L4A:** footprint aboveground biomass density (Mg/ha).
 - **L4B:** 1 km gridded mean biomass.
 
-Filter with `quality_flag = 1`, `degrade_flag = 0` and `sensitivity > 0.95`. The script uses the Version 2 monthly GEDI rasters in Earth Engine (April 2019 – March 2023). NASA released Version 3 products in July 2026; check the Earth Engine catalogue for newer GEDI data before you rely on the 2019–2023 window.
+Filter with `quality_flag = 1`, `degrade_flag = 0` and `sensitivity > 0.95`. The script uses the Version 2 monthly GEDI rasters in Earth Engine (April 2019 – March 2023). NASA released Version 3 products in July 2026, and the Earth Engine catalogue now lists Version 3 L2A footprints (`LARSE/GEDI/GEDI02_A_003_INDEX`, April 2019 to mid-2026) as tables; check the catalogue for newer GEDI rasters before you rely on the 2019–2023 window.
 
 **Why fuse sensors?** GEDI samples footprints, not every pixel. Wall-to-wall maps come from training a model on GEDI heights with predictors that cover every pixel:
 

@@ -1,6 +1,6 @@
 # Staff test-run checklist (Code Editor) — fix-self-learning changes
 
-None of the script changes on this branch has been run in Earth Engine (this includes the December 2026 corrections: end-exclusive date windows in every script, the Prac 08b Daly Waters point, the Prac 08c cloud threshold and the E3 similarity rescaling). Static checks only were possible:
+None of the script changes on this branch has been run in Earth Engine (this includes the December 2026 corrections: end-exclusive date windows in every script, the Prac 08b Daly Waters point, the Prac 08c cloud threshold and the E3 similarity rescaling) and the 30 December 2026 methods changes (Prac 08b 5 km spatial-block split, per-image speckle smoothing in Prac 08a and Extension E1, one relative orbit in E1, the Prac 08d map-agreement section and the Prac 09 random background sample). Static checks only were possible:
 `node --check` on every script (and on `prac08b` and `prac09` with each mute marker removed), a stand-in (mock) `ee` run of
 every script with `USE_MY_TILE` false and true, `tools/sync_allocation.py --check`, `tools/sync_pages.py --check`,
 and a check that every name quoted on the pages exists in the scripts. Run each item below once before students do.
@@ -50,18 +50,20 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] `prac08a`: the Sentinel-1 collection now also requires a VH band (both VV and VH are selected); confirm the teaching example still finds before and flood-period scenes, and that the VV time-series chart runs Oct 2022 – Jun 2023 (end date now 1 Jul 2023, exclusive).
 - [ ] `prac08c` (true), several tiles incl. one on the Daly floodplain and one near the mouth: the three `1b:` tile-check lines print (WorldCover groups, JRC water ha, Giri mangrove ha) and the export `Prac08c_JRC_water_area_mytile` runs. Tabulate the tile check for all tiles of the cohort and confirm every student's tile permits at least one AT4 option.
 - [ ] `prac08d` (true): on a tile without mangroves, `Mangrove area 2000 (Giri), ha` is 0 and `Mangrove status` prints the "does not suit" message without an error; on a coastal tile (if any), the dieback lines print and the export uses EPSG:3577.
+- [ ] `prac08a`: each image is now smoothed (50 m focal mean) before the mean (before) and minimum (after); confirm `Flooded area (km²)` for the teaching example is plausible against `VV flood period (dB)` and has no speckle-like scatter of single flood pixels.
+- [ ] `prac08d` (false): the three `Map agreement (ha)` lines print and `mapped by both maps` + `Giri 2000 only` is within a few percent of `Mangrove area 2000 (Giri), ha`; the layer `Map agreement (both / Giri only / WorldCover only)` draws.
 - [ ] `prac08a` (true): for MY_CLEARING_START 2019, dates 2022-09-01/2022-11-01 and 2023-02-01/2023-04-01 (for 2020, one year later); both image counts ≥ 1; pulse chart not empty. With false: one-orbit pulse chart still shows the Feb–Mar 2023 dip.
 - [ ] `prac08b` (marker 1 deleted): the Daly Waters transect site (now 133.37 E, 16.25 S) returns footprints in `A: GEDI rh98 by site`.
-- [ ] `prac08b`: delete all 9 markers; 16 band names; five `…: RMSE (m), R²` lines; residual layer and histogram; section 6 table renders and `n_footprints` sum ≈ the total line. With true: train/test counts > 0.
+- [ ] `prac08b`: delete all 9 markers; 16 band names; `GEDI footprints with predictors: train / test (5 km blocks)` prints, with test about 20–40 % of the total; six `…: RMSE (m), R²` lines (five on 5 km blocks, then `Optical + SAR + terrain, RANDOM split (optimistic, comparison only)`, which should show the lower RMSE); residual layer and histogram; section 6 table renders and `n_footprints` sum ≈ the total line. With true: train/test counts > 0 (a tile holds only about 16 blocks of 5 km, so check the test set is not empty).
 
 ## Extensions E1 and E2 (E1 needs the Learnline files uploaded as assets; keep them private)
-- [ ] `pracE1` defaults: `A: Sentinel-1 scenes (baseline, wet season)` both > 0; `B2: Year data type` not String; `B2: Croc records (expect 46)` = 46; task `PracE1_table_hull_lag0_example_to_asset` completes; then `TABLE_SOURCE = 'asset'` and B3/B4 print.
+- [ ] `pracE1` defaults: `A: Sentinel-1 scenes in one relative orbit (baseline, wet season) — both must be above 0` both > 0 (the orbit is the mode of the wet-season images; note it); `B2: Year data type` not String; `B2: Croc records (expect 46)` = 46; task `PracE1_table_hull_lag0_example_to_asset` completes; then `TABLE_SOURCE = 'asset'` and B3/B4 print.
 - [ ] `pracE1` with `ZONE_TYPE = 'polygons'` and `'buffer'`: B1 completes without time-out.
 - [ ] `pracE1` with a Liverpool or Blyth allocation (true): `Focal river system` lists 2 rivers; focal B3 lines print.
 - [ ] `pracE2` (true), ideally for several pairs incl. 2016/2025 and Alice Springs/Nhulunbuy: `E2.1: dry-season scenes …` both > 0; `Descending S1 scenes per year` has no zeros; `Overall agreement (%)` = (code 0 + code 3) ÷ total × 100; the site rectangle covers the town.
 
 ## Prac 09 (assessed in AT4) and Extension E3
-- [ ] `prac09` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors.
+- [ ] `prac09` with a finch asset uploaded with X/Y set: `2: Status` starts with OK; fold `n_test_presences` sum = thinned presences; `5b:` lines print; each `MAXENT_FEATURES` value runs; `BACKGROUND = 'targetGroup'` works; `DROP_PREDICTORS` gives 10 predictors; `3: Background points (random)` is at most 5,000 and spread across the modelling region (not clustered in one corner).
 - [ ] `prac09` with an asset uploaded WITHOUT X/Y: `2: Status` shows the re-upload message rather than an error.
 - [ ] `prac09` with `USE_MY_SPECIES = true` for each of the six assigned species (ALA downloads as in Activity 9.1): `3: Thinned presences` ≥ 30 and `5b: Number of 1 km pixels with a suitability value in AREA` ≈ 400 for several Daly tiles; if a species falls below 30, change the species list in `prac00` and `tools/allocation_block.js` before Week 1, or note that affected students use the Gouldian finch.
 - [ ] `pracE3`: with the reference vector now rescaled to unit length, `4: Similarity to reference point` is ≤ 1 everywhere and close to 1 at the reference point.
@@ -72,3 +74,4 @@ first with `USE_MY_TILE = false`, then `true`. "Pass" means: no red error in the
 - [ ] R: `my_allocation(n)$tile_id$getInfo()` equals it too (R could not be run here at all).
 - [ ] Python `prac08_water_floods_mangroves` (flood part) and R `prac08_lidar_gedi_canopy` run without the 5000-element error (paged table fetch).
 - [ ] Python/R `pracE1` Part A prints scene counts > 0 and a Feb–Mar 2019 flooded area.
+- [ ] Python `prac08_lidar_gedi_canopy`: the GroupKFold (5 km block) and the KFold (random) scores both print; R: the block CV and the out-of-bag R² both print.
