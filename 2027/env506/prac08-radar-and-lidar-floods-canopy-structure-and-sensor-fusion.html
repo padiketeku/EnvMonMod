@@ -185,7 +185,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li><strong>L4A:</strong> footprint aboveground biomass density (Mg/ha).</li>
 <li><strong>L4B:</strong> 1 km gridded mean biomass.</li>
 </ul>
-<p>Filter with <code>quality_flag = 1</code>, <code>degrade_flag = 0</code> and <code>sensitivity &gt; 0.95</code>. The script uses the Version 2 monthly GEDI rasters in Earth Engine (April 2019 – March 2023). NASA released Version 3 products in July 2026; check the Earth Engine catalogue for newer GEDI data before you rely on the 2019–2023 window.</p>
+<p>Filter with <code>quality_flag = 1</code>, <code>degrade_flag = 0</code> and <code>sensitivity &gt; 0.95</code>. The script uses the Version 2 monthly GEDI rasters in Earth Engine (April 2019 – March 2023). NASA released Version 3 products in July 2026, and the Earth Engine catalogue now lists Version 3 L2A footprints (<code>LARSE/GEDI/GEDI02_A_003_INDEX</code>, April 2019 to mid-2026) as tables; check the catalogue for newer GEDI rasters before you rely on the 2019–2023 window.</p>
 <p><strong>Why fuse sensors?</strong> GEDI samples footprints, not every pixel. Wall-to-wall maps come from training a model on GEDI heights with predictors that cover every pixel:</p>
 <ul>
 <li><strong>optical</strong> (greenness, moisture);</li>
