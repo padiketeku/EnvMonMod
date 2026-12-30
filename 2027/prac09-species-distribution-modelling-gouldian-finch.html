@@ -75,7 +75,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ul>
 <li><strong>Sampling bias:</strong> records cluster near roads and towns. Thin the records, and consider a target-group background.</li>
 <li><strong>Spatial autocorrelation:</strong> random cross-validation inflates AUC, so use spatial blocks (Roberts et al., 2017).</li>
-<li><strong>Presence-background output:</strong> the model gives <em>relative</em> suitability, not probability of occurrence.</li>
+<li><strong>Presence-background output:</strong> the model gives <em>relative</em> suitability, not probability of occurrence, and a high-suitability pixel is not evidence that the species is there now.</li>
+<li><strong>AUC with background points:</strong> background points are not absences (some may hold the species), so AUC here measures how well the model separates presences from the landscape at large, not true accuracy. It cannot reach 1 and it rises with the size of the background region, so compare AUCs only between models with the same records and background, and report the spatial-block AUC (Lobo et al., 2008).</li>
 <li><strong>Equilibrium:</strong> the model assumes the species occupies all suitable habitat.</li>
 <li><strong>Transferability:</strong> predictions to new times or places are risky.</li>
 </ul>
@@ -257,7 +258,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT4 (oral), part 4, option (e) — habitat suitability:</strong> for your assigned species in your tile (Activity 9.3): mean suitability and the share above 0.5, with the spatial-block AUC, and how the change, clearing or fire you mapped affects that habitat. Explain why the model gives relative suitability, not probability of occurrence. This option suits any tile; choose it, or one of the Prac 08 options your tile permits (tile check, Prac 08 Activity 8.5 step 1).</li>
+<li><strong>AT4 (oral), part 4, option (e) — habitat suitability:</strong> for your assigned species in your tile (Activity 9.3): mean suitability and the share above 0.5, with the spatial-block AUC, and how the change, clearing or fire you mapped affects that habitat. Explain why the model gives relative suitability, not probability of occurrence, and treat 0.5 as a fixed reference for comparing areas, not as an ecological threshold. This option suits any tile; choose it, or one of the Prac 08 options your tile permits (tile check, Prac 08 Activity 8.5 step 1).</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
 <ul>
@@ -272,6 +273,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Aiello-Lammens, M. E., Boria, R. A., Radosavljevic, A., Vilela, B., &amp; Anderson, R. P. (2015). spThin: An R package for spatial thinning of species occurrence records for use in ecological niche models. <em>Ecography, 38</em>(5), 541–545. <a href="https://doi.org/10.1111/ecog.01132">https://doi.org/10.1111/ecog.01132</a></li>
 <li>Phillips, S. J., Dudík, M., Elith, J., et al. (2009). Sample selection bias and presence-only distribution models: Implications for background and pseudo-absence data. <em>Ecological Applications, 19</em>(1), 181–197. <a href="https://doi.org/10.1890/07-2153.1">https://doi.org/10.1890/07-2153.1</a></li>
 <li>Fielding, A. H., &amp; Bell, J. F. (1997). A review of methods for the assessment of prediction errors in conservation presence/absence models. <em>Environmental Conservation, 24</em>(1), 38–49. <a href="https://doi.org/10.1017/S0376892997000088">https://doi.org/10.1017/S0376892997000088</a></li>
+<li>Lobo, J. M., Jiménez-Valverde, A., &amp; Real, R. (2008). AUC: A misleading measure of the performance of predictive distribution models. <em>Global Ecology and Biogeography, 17</em>(2), 145–151. <a href="https://doi.org/10.1111/j.1466-8238.2007.00358.x">https://doi.org/10.1111/j.1466-8238.2007.00358.x</a></li>
 </ul>
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
