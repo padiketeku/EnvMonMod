@@ -241,9 +241,11 @@ function boxcar(img) {
 }
 // oneOrbit(): keep only the relative orbit seen most often in the wet-season images, in BOTH periods, so before and
 // after share one viewing angle. Returns [baseline, wet] collections, smoothed image by image.
+// Limitation: if that orbit's swath covers only part of a floodplain zone, the flooded area is for that part only.
+// Check that the Part A VH layers cover the whole zone; if they do not, say so when you report the area.
 function oneOrbit(base, wet) {
   var orbits = wet.aggregate_array('relativeOrbitNumber_start');
-  var orbit = ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1);   // −1 = no wet images
+  var orbit = ee.Number(ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1)).int();   // −1 = no wet images; int() so it matches the integer property
   var f = ee.Filter.eq('relativeOrbitNumber_start', orbit);
   return [base.filter(f).map(boxcar), wet.filter(f).map(boxcar)];
 }
