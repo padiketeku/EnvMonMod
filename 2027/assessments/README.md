@@ -287,10 +287,10 @@ Figures, tables, captions, references and the appendix do not count towards the 
 2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
 3. **Drivers:** how far the change is linked to climate (your focus-year rainfall anomaly and at least one drought index, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
-   - (a) **Radar:** Sentinel-1 wet-season inundation, with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.
+   - (a) **Radar:** Sentinel-1 wet-season open-water inundation (a minimum estimate: flooded vegetation is missed), with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.
    - (b) **Lidar:** GEDI canopy height by land cover class (Prac 08, Activity 8.4). Needs at least 20 % tree cover and 100 GEDI footprints.
    - (c) **Surface water and wetlands:** the JRC water history and Sentinel-2 wet- and dry-season water (Prac 08, Activity 8.5 steps 8–9). Needs at least 100 ha where water was seen.
-   - (d) **Mangrove change:** mangrove extent and NDVI change (Prac 08, Activity 8.6 steps 6–7). Coastal tiles with at least 50 ha of mangrove only.
+   - (d) **Mangrove change:** dieback and recovery from Landsat NDVI inside the c. 2000 mangrove extent, with the agreement between the 2000 and 2021 mangrove maps (Prac 08, Activity 8.6 steps 6–7). Coastal tiles with at least 50 ha of mangrove only.
    - (e) **Habitat suitability:** a species distribution model for your assigned species in your tile, with the spatial-block AUC (Prac 09, Activity 9.3). Any tile; if your species has fewer than 30 thinned presences, use the Gouldian finch and say so.
 5. **Recommendation:** your advice for land managers, and how far it can be relied on.
 

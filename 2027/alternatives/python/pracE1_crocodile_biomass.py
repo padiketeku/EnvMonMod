@@ -37,9 +37,17 @@ permanent = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select("seasonality").gte(
 slope = ee.Terrain.slope(ee.Image("AU/GA/DEM_1SEC/v10/DEM-H").select("elevation"))
 boxcar = lambda img: img.convolve(ee.Kernel.square(radius=1, units="pixels", normalize=True))   # 3 x 3 mean, linear units
 
+def one_orbit(base, wet):
+    """As oneOrbit() in the .js: keep the relative orbit seen most often in the wet season, in both periods, and
+    smooth EACH image (the minimum of unsmoothed images picks the darkest speckle and is biased low)."""
+    orbits = wet.aggregate_array("relativeOrbitNumber_start")
+    orbit = ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1)
+    f = ee.Filter.eq("relativeOrbitNumber_start", orbit)
+    return base.filter(f).map(boxcar), wet.filter(f).map(boxcar)
+
 def flood_map(before, after, drop_db=3):
-    # linear ratio after/before; flood = darkening of at least drop_db (never a ratio of dB values)
-    f = boxcar(after).divide(boxcar(before)).lt(nt.db_to_lin(-drop_db)).where(permanent, 0)
+    # inputs already smoothed (one_orbit); linear ratio after/before; flood = darkening of at least drop_db
+    f = after.divide(before).lt(nt.db_to_lin(-drop_db)).where(permanent, 0)
     f = f.updateMask(f)
     f = f.updateMask(f.connectedPixelCount(9, True).gte(8))   # keep patches of at least 8 connected pixels, as in the .js
     return f.updateMask(slope.lte(5))
@@ -54,7 +62,8 @@ PART_A_YEAR = 2019
 aoiA = ZONES["Adelaide"]
 baseA = s1.filterBounds(aoiA).filterDate(f"{PART_A_YEAR-1}-09-01", f"{PART_A_YEAR-1}-11-01")
 wetA = s1.filterBounds(aoiA).filterDate(f"{PART_A_YEAR}-02-01", f"{PART_A_YEAR}-04-01")
-print("Part A Sentinel-1 scenes (baseline, wet season) - both must be above 0:", baseA.size().getInfo(), wetA.size().getInfo())
+baseA, wetA = one_orbit(baseA, wetA)
+print("Part A Sentinel-1 scenes in one relative orbit (baseline, wet season) - both must be above 0:", baseA.size().getInfo(), wetA.size().getInfo())
 fA = flood_map(baseA.median().clip(aoiA), wetA.min().clip(aoiA))
 print(f"Feb-Mar {PART_A_YEAR} flooded (ha):", round(area_ha(fA, aoiA, 10).getInfo()))
 
@@ -68,7 +77,7 @@ def metrics(river, year):
         out["jrc_seasonal_ha"] = area_ha(w.eq(2), region, 30)
     if year >= 2016:
         col = s1.filterBounds(region)
-        b = col.filterDate(f"{year-1}-09-01", f"{year-1}-11-01"); a = col.filterDate(f"{year}-01-01", f"{year}-05-01")
+        b, a = one_orbit(col.filterDate(f"{year-1}-09-01", f"{year-1}-11-01"), col.filterDate(f"{year}-01-01", f"{year}-05-01"))
         if b.size().getInfo() and a.size().getInfo():
             out["s1_peak_ha"] = area_ha(flood_map(b.median().clip(region), a.min().clip(region)), region, 30)   # 30 m, as in the .js
     return out

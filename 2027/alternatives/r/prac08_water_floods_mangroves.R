@@ -18,9 +18,11 @@ ggplot(water, aes(year, area, fill = factor(cls, labels = c("seasonal", "permane
 aoi2 <- ee$Geometry$Rectangle(c(130.40, -17.80, 131.20, -17.00))
 s1 <- s1_grd(aoi2, "2022-10-01", "2023-03-15")
 aft <- s1$filterDate("2023-02-25", "2023-03-15"); orbit <- aft$first()$get("relativeOrbitNumber_start")
+smooth <- function(img) img$select("VV")$focalMean(50, "circle", "meters")   # smooth EACH image first (as in the .js):
+# the minimum of unsmoothed images picks the darkest speckle and is biased low
 before <- s1$filterDate("2022-10-01", "2022-11-30")$filter(ee$Filter$eq("relativeOrbitNumber_start", orbit))$
-  select("VV")$mean()$focalMean(50, "circle", "meters")$clip(aoi2)          # linear sigma0 (s1_grd)
-after <- aft$filter(ee$Filter$eq("relativeOrbitNumber_start", orbit))$select("VV")$min()$focalMean(50, "circle", "meters")$clip(aoi2)
+  map(smooth)$mean()$clip(aoi2)                                              # linear sigma0 (s1_grd)
+after <- aft$filter(ee$Filter$eq("relativeOrbitNumber_start", orbit))$map(smooth)$min()$clip(aoi2)
 ratio <- after$divide(before)                                                # linear change ratio
 perm <- ee$Image("JRC/GSW1_4/GlobalSurfaceWater")$select("seasonality")$gte(10)$unmask(0)
 flood <- ratio$lt(db_to_lin(-3))$And(after$lt(db_to_lin(-16)))$And(perm$Not())$selfMask()   # −3 dB drop; water < −16 dB

@@ -175,8 +175,9 @@ var TABLE_ASSET = ROOT + 'pracE1_table_' + SETTINGS_TAG;
 print('Poster settings: ZONE_TYPE, BUFFER_M, LAG_YEARS, TABLE_SOURCE', ZONE_TYPE, BUFFER_M, LAG_YEARS, TABLE_SOURCE);
 
 // Sentinel-1 flood-mapping settings (Part A; reused in Part B)
-// VH (cross-polarised) separates open water from vegetation well. Using one pass direction (descending) keeps
-// the viewing geometry the same in before and after images, so changes reflect the ground, not the satellite.
+// VH (cross-polarised) separates open water from vegetation well. One pass direction (descending) AND one relative
+// orbit (see oneOrbit() below) keep the viewing geometry the same in before and after images, so changes reflect
+// the ground, not the satellite.
 var BAND = 'VH', PASS = 'DESCENDING', KERNEL = 3;   // boxcar window size in pixels (3 × 3)
 var DROP_DB = 3;           // flood = VH darkens by at least 3 dB: linear after ÷ before < dbToLin(−3) = 0.50
 // DROP_DB is a starting value — test others (Part A question).
@@ -230,13 +231,25 @@ var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT')
   .select(BAND);
 // The collection is already in linear σ⁰ (S1_GRD_FLOAT), so no dB-to-linear conversion is needed.
 
-// Flood map from two linear-σ⁰ images (UN-SPIDER workflow, linear-unit ratio)
-// Steps: smooth speckle → ratio after/before → threshold → remove permanent water, tiny patches and slopes.
-function floodMap(before, after) {
-  // 3 × 3 boxcar mean on LINEAR σ⁰ to reduce speckle (averaging must be done in linear power)
+// boxcar(): 3 × 3 mean on LINEAR σ⁰ to reduce speckle (averaging must be done in linear power). It is applied to
+// EACH image before the images are combined: the per-pixel minimum of unsmoothed images picks the darkest speckle
+// value, which is biased low (more images = lower minimum) and would look like flooding where nothing changed.
+function boxcar(img) {
   var r = (KERNEL - 1) / 2;   // radius 1 pixel either side of centre = a 3 × 3 window
-  var b = before.focalMean({radius: r, kernelType: 'square', units: 'pixels'});
-  var a = after.focalMean({radius: r, kernelType: 'square', units: 'pixels'});
+  return img.focalMean({radius: r, kernelType: 'square', units: 'pixels'})
+    .copyProperties(img, ['system:time_start', 'relativeOrbitNumber_start']);
+}
+// oneOrbit(): keep only the relative orbit seen most often in the wet-season images, in BOTH periods, so before and
+// after share one viewing angle. Returns [baseline, wet] collections, smoothed image by image.
+function oneOrbit(base, wet) {
+  var orbits = wet.aggregate_array('relativeOrbitNumber_start');
+  var orbit = ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1);   // −1 = no wet images
+  var f = ee.Filter.eq('relativeOrbitNumber_start', orbit);
+  return [base.filter(f).map(boxcar), wet.filter(f).map(boxcar)];
+}
+// Flood map from two smoothed linear-σ⁰ images (UN-SPIDER workflow, linear-unit ratio)
+// Steps: ratio after/before → threshold → remove permanent water, tiny patches and slopes.
+function floodMap(b, a) {
   // Change ratio in linear units: open water is specular and dark, so after ÷ before falls well below 1.
   // (A ratio of dB values is not a ratio of backscatter, so always divide linear values.)
   var ratio = a.divide(b);
@@ -270,8 +283,10 @@ Map.addLayer(ee.FeatureCollection([ee.Feature(AREA)]).style({color: 'black', fil
 // filterBounds keeps scenes over the zone; filterDate keeps the period (the end date is exclusive).
 var baseColA = s1.filterBounds(AREA).filterDate(ee.Date.fromYMD(PART_A_YEAR - 1, 9, 1), ee.Date.fromYMD(PART_A_YEAR - 1, 11, 1));
 var wetColA  = s1.filterBounds(AREA).filterDate(ee.Date.fromYMD(PART_A_YEAR, 2, 1), ee.Date.fromYMD(PART_A_YEAR, 4, 1));
+var pairA = oneOrbit(baseColA, wetColA);   // one relative orbit, each image smoothed
+baseColA = ee.ImageCollection(pairA[0]); wetColA = ee.ImageCollection(pairA[1]);
 print('A: Part A river, baseline year (Sep–Oct), wet-season year (Feb–Mar)', FOCAL, PART_A_YEAR - 1, PART_A_YEAR);
-print('A: Sentinel-1 scenes (baseline, wet season) — both must be above 0', baseColA.size(), wetColA.size());
+print('A: Sentinel-1 scenes in one relative orbit (baseline, wet season) — both must be above 0', baseColA.size(), wetColA.size());
 // Baseline = per-pixel median (typical dry state); wet season = per-pixel minimum (darkest = most flooded moment),
 // exactly as in Part B (which uses Jan–Apr for the wet season). Both stay in linear σ⁰.
 var beforeA = baseColA.median().clip(AREA);
@@ -343,6 +358,8 @@ function addMetrics(f) {
   var base = s1.filterBounds(zone).filterDate(ee.Date.fromYMD(ys.subtract(1), 9, 1), ee.Date.fromYMD(ys.subtract(1), 11, 1));
   // Wet season: Jan–Apr of the metric year. End date (1 May) is exclusive.
   var wet  = s1.filterBounds(zone).filterDate(ee.Date.fromYMD(ys, 1, 1), ee.Date.fromYMD(ys, 5, 1));
+  var pair = oneOrbit(base, wet);   // one relative orbit in both periods, each image smoothed
+  base = ee.ImageCollection(pair[0]); wet = ee.ImageCollection(pair[1]);
   // Null if before 2016 or if either period has no images. Otherwise compare the baseline median (typical dry state)
   // with the per-pixel minimum of the wet season (darkest = most flooded moment). Both are in linear σ⁰.
   // Computed at 30 m (not 10 m) to keep 46 records × large zones fast: see MIN_CONNECTED above for what that changes.
@@ -388,6 +405,8 @@ print(ui.Chart.feature.groups(focalTable.sort('Year'), 'Year', 'Biomass_km', 'Ri
 
 // regress(): least-squares fit of Biomass_km on one inundation metric, plus Pearson correlation.
 // linearFit returns 'scale' (slope, kg/km per ha) and 'offset' (intercept). pearsonsCorrelation returns r and p-value.
+// Read these as associations, not causes. Records from one river in different years are not independent, so the
+// p-values are too small; and many combinations are tested (zones, lags, predictors), so report all of them.
 function regress(fc, xName, label) {
   var fit = fc.reduceColumns(ee.Reducer.linearFit(), [xName, 'Biomass_km']);   // [x, y] column order matters
   var cor = fc.reduceColumns(ee.Reducer.pearsonsCorrelation(), [xName, 'Biomass_km']);
