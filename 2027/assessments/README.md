@@ -16,7 +16,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | ----------------- | ---------------------- | -------- | -------- | ---------- | ------------ |
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
 | **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class on Wed 15 Sep (Week 8), 9:00 am – 1:00 pm; slides submitted by Fri 17 Sep 2027, 11:59 pm |
-| **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words (± 10 %) | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
+| **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 4, 5 | 1500 words (± 10 %) | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
 | **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:30 pm |
 
 **Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
@@ -32,7 +32,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | 1 Concepts: scale, uncertainty, spatiotemporal dynamics | ✓ |  |  | ✓ |
 | 2 Detect, quantify and attribute change with multi-source data |  | ✓ | ✓ | ✓ |
 | 3 Evaluate modelling techniques |  |  | ✓ | ✓ |
-| 4 Teamwork and professional judgement |  | ✓ |  |  |
+| 4 Teamwork and professional judgement |  | ✓ | ✓ |  |
 | 5 Communication: maps, visualisations, reports | ✓ | ✓ | ✓ | ✓ |
 
 **Grade bands** (every task and every criterion): HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. A task's mark is the weighted sum of its criterion marks.
@@ -213,7 +213,7 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 
 ## 5. AT3 — Vegetation and land cover in your tile (individual report, 20 %)
 
-**ULOs 2, 3, 5 · Individual · 1500 words (± 10 %, 1350–1650) · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline**
+**ULOs 2, 3, 4, 5 · Individual · 1500 words (± 10 %, 1350–1650) · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline**
 
 **What it is.** A short scientific report on your own part of the group project: your group's topic in your tile, with a comparison of two methods. It is your own work, even though the topic is shared with your group.
 
@@ -253,13 +253,13 @@ Figures, tables, captions, references and the appendix do not count towards the 
 | P | Incomplete or with errors |
 | F | Missing, incorrect, or not for your tile |
 
-**C3 Comparison of methods and discussion (25 %, ULO 3)**
+**C3 Comparison of methods and discussion (25 %, ULOs 3, 4)**
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; comparison with the group's tiles and limitations are specific |
-| D | A sound comparison and a justified choice; limitations discussed |
-| C | A comparison mainly of numbers; limited justification |
+| HD | The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; your tile is compared with your group's tiles using the group's shared results, and the limitations are specific |
+| D | A sound comparison and a justified choice; your tile is placed among the group's results; limitations discussed |
+| C | A comparison mainly of numbers; limited justification; little use of the group's results |
 | P | A weak comparison; choice asserted |
 | F | No comparison |
 
