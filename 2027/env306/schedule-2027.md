@@ -47,7 +47,7 @@ Week 8 has no lecture or prac: the whole class (9:00 am – 1:00 pm) holds the A
 | --- | --- | --- | --- | --- |
 | AT1 Vegetation condition of your study tile: report (700 words ± 10 %) | Individual: your tile, its NDVI time series and trend (Pracs 01–02) | 10 % | 1, 5 | Fri 6 Aug 2027, 11:59 pm (Week 3) |
 | AT2 Vegetation and land cover in the Daly: group presentation (2–3 students; PowerPoint; 15 minutes) | One topic (A seasonality and drought, B land cover and landscape pattern, C land cover change); each member's own-tile results; a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | Presented to the class in Week 8 (Wed 15 Sep, 9:00 am – 1:00 pm); slides due Fri 17 Sep 2027, 11:59 pm |
-| AT3 Vegetation and land cover in your tile: individual report (Word; 1000 words ± 10 %) | Your own-tile results for your group topic, with a comparison of two methods | 20 % | 2, 3, 5 | Fri 17 Sep 2027, 11:59 pm (same day as AT2) |
+| AT3 Vegetation and land cover in your tile: individual report (Word; 1000 words ± 10 %) | Your own-tile results for your group topic, with a comparison of two methods | 20 % | 2, 3, 4, 5 | Fri 17 Sep 2027, 11:59 pm (same day as AT2) |
 | AT4 Your tile and the unit: individual oral examination (15 minutes) | Land cover and change, clearing or fire, drivers, one option the tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation for your tile, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | Booked slot, Wed 13 Oct or Wed 20 Oct 2027 (Weeks 12–13) |
 
 ## Notes for staff
