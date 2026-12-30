@@ -24,7 +24,7 @@ boxcar <- function(img) img$convolve(ee$Kernel$square(radius = 1, units = "pixel
 # EACH image (the minimum of unsmoothed images picks the darkest speckle and is biased low).
 one_orbit <- function(base, wet) {
   orbits <- wet$aggregate_array("relativeOrbitNumber_start")
-  orbit <- ee$Algorithms$If(orbits$size()$gt(0), orbits$reduce(ee$Reducer$mode()), -1)
+  orbit <- ee$Number(ee$Algorithms$If(orbits$size()$gt(0), orbits$reduce(ee$Reducer$mode()), -1))$int()   # int: matches the property
   f <- ee$Filter$eq("relativeOrbitNumber_start", orbit)
   list(base = base$filter(f)$map(boxcar), wet = wet$filter(f)$map(boxcar))
 }
