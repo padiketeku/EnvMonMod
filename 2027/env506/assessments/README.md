@@ -3,7 +3,7 @@
 
 # ENV506 Summative assessment 2027
 
-Charles Darwin University · Semester 2, 2027 · Wednesdays 9:00 am – 1:00 pm Darwin time · The marking rubrics below are also in Learnline.
+Charles Darwin University · Semester 2, 2027 · Wednesdays 9:00 am – 1:00 pm Darwin time (AT4 orals: 9:00 am – 1:30 pm) · The marking rubrics below are also in Learnline.
 
 ## 1. Overview
 
@@ -18,7 +18,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
 | **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class on Wed 15 Sep (Week 8), 9:00 am – 1:00 pm; slides submitted by Fri 17 Sep 2027, 11:59 pm |
 | **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words (± 10 %) | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
-| **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
+| **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:30 pm |
 
 **Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
 
@@ -52,8 +52,8 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | 10 | Wed 29 Sep | Guest lecture (9:00 am) |
 | 10 | Fri 1 Oct | AT2 and AT3 feedback returned; book your AT4 slot in Learnline by today |
 | 11 | Wed 6 Oct | Last teaching class |
-| 12 | Wed 13 Oct | **AT4** orals, 9:00 am – 1:00 pm (no teaching) |
-| 13 | Wed 20 Oct | **AT4** orals, 9:00 am – 1:00 pm (no teaching; CDU exam period) |
+| 12 | Wed 13 Oct | **AT4** orals, 9:00 am – 1:30 pm (no teaching) |
+| 13 | Wed 20 Oct | **AT4** orals, 9:00 am – 1:30 pm (no teaching; CDU exam period) |
 
 **For every task.** Use your own tile and years from `prac00`. In each script, set `USE_MY_TILE = true` where the script has it. Check that the Console shows your student number and tile (`MY ALLOCATION`) and your tile ID (`Running on`). Label every figure with your student ID and tile ID. Keep your scripts saved in your Owner repository: their version history shows your work.
 
@@ -131,7 +131,7 @@ The figures, captions, references and the appendix do not count towards the word
 
 AT2 and AT3 are **one project in two formats**: your group presents it (AT2, PowerPoint), and each member writes up their own part (AT3, Word document). Both are submitted on the same day, **Fri 17 Sep 2027**, and use the pracs of Weeks 3–7.
 
-**Groups and topics.** Staff form groups of 2–3 ENV506 students (mostly groups of three) in the Week 5 lab (Wed 18 Aug). ENV306 and ENV506 students are in separate groups, because the two units' presentations differ in length. Groups and the presentation running order (both units) are posted in Learnline by Fri 20 Aug. Each group chooses one topic; if too many groups choose the same topic, staff may ask some groups to change, so that no more than two groups of your unit take the same topic. With about 15 students in each unit (30 in all), expect five groups of three in each unit, ten groups in all. Each member analyses the topic in their own tile:
+**Groups and topics.** Staff form groups of 2–3 ENV506 students (mostly groups of three) in the Week 5 lab (Wed 18 Aug). ENV306 and ENV506 students are in separate groups, because the two units are marked against different learning outcomes, with different questions. Groups and the presentation running order (both units) are posted in Learnline by Fri 20 Aug. Each group chooses one topic; if too many groups choose the same topic, staff may ask some groups to change, so that no more than two groups of your unit take the same topic. With about 15 students in each unit (30 in all), expect five groups of three in each unit, ten groups in all. Each member analyses the topic in their own tile:
 
 | Topic | What each member measures in their own tile | Pracs | Two methods to compare (for AT3) |
 | --- | --- | --- | --- |
@@ -152,7 +152,7 @@ Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an
 1. **Introduction (about 1 minute):** the topic, why it matters in the Daly, the group's tiles on one map, and who did what.
 2. **Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):** your own tile, with your maps, numbers and their uncertainty. Each member presents their own part.
 3. **Comparison and management message (about 2 minutes):** how the tiles differ and why; one clear message for land managers, and how far it can be relied on.
-4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results; other students may ask a question if time allows. Questions from students are not marked.
+4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results, and asks ENV506 members to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group's message); other students may ask a question if time allows. Questions from students are not marked.
 
 Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every group gets its turn. Stay for the whole session: you are the audience for the other groups.
 
@@ -227,10 +227,10 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 | 2 Data and methods | The data and methods you used, each justified with a reference, and the two methods you compare (see the topic table) | 350 |
 | 3 Results | Your maps, numbers and their uncertainty for your tile; the results of the two methods side by side | 450 |
 | 4 Discussion | Which method works better for your tile, and why; how your tile compares with your group's tiles; limitations | 500 |
-| References | At least five, with DOIs or stable URLs | — |
+| References | At least 15 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 15) | — |
 | Appendix (not counted) | Links to your scripts; GenAI declaration | — |
 
-Figures, tables, captions, references and the appendix do not count towards the word limit.
+Figures, tables, captions, references and the appendix do not count towards the word limit. Q1 means the journal is in the top quartile (Q1) of at least one of its subject categories in the SCImago Journal Rank (scimagojr.com) in the year of publication or the latest year listed.
 
 ### AT3 rubric
 
@@ -268,17 +268,17 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; correct references; within the word limit (1350–1650 words) |
+| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; at least 15 Q1 journal articles from 2017 or later, correctly cited; within the word limit (1350–1650 words) |
 | D | Clear writing and good figures; minor errors |
 | C | Generally clear; figures adequate |
-| P | Unclear in places; figures lack labels; references incomplete |
+| P | Unclear in places; figures lack labels; references incomplete, or fewer than 15 Q1 articles from 2017 or later |
 | F | Hard to follow; figures missing; unverifiable references; well outside the word limit |
 
 **Feedback** on AT2 and AT3 is returned by Fri 1 Oct 2027, 12 days before the first AT4 orals.
 
 ## 6. AT4 — Your tile and the unit (individual oral examination, 50 %)
 
-**ULOs 1, 2, 3, 5 · Individual · 15 minutes (10 minutes presenting, 5 minutes questions) · Your booked slot on Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), between 9:00 am and 1:00 pm. Weeks 12 and 13 have no teaching · In person (online only for an approved reason, camera on)**
+**ULOs 1, 2, 3, 5 · Individual · 15 minutes (10 minutes presenting, 5 minutes questions) · Your booked slot on Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), between 9:00 am and 1:30 pm. Weeks 12 and 13 have no teaching · In person (online only for an approved reason, camera on)**
 
 **What it is.** You present to an examiner how your tile has changed and why, using what you did across the unit, and then answer questions. It is the final, secured assessment: it shows that the work and the understanding are your own.
 
@@ -286,7 +286,7 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
-3. **Drivers:** how far the change is linked to climate (rainfall and drought, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
+3. **Drivers:** how far the change is linked to climate (your focus-year rainfall anomaly and at least one drought index, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
    - (a) **Radar:** Sentinel-1 wet-season inundation, with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.
    - (b) **Lidar:** GEDI canopy height by land cover class (Prac 08, Activity 8.4). Needs at least 20 % tree cover and 100 GEDI footprints.
@@ -297,7 +297,7 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 You may also use any optional extension (E1–E3) as extra evidence; it is not required and earns no extra marks on its own.
 
-**Questions (5 minutes).** The examiner asks you to: explain or justify one of your results or methods; open your saved script and explain one step; and discuss the limitations of your work.
+**Questions (5 minutes).** The examiner asks you to: explain or justify one of your results or methods; open your saved script and explain one step; discuss the limitations of your work; and, as ENV506 students, evaluate critically an alternative: how a different method, dataset, scale or threshold would change your result and your recommendation, with reference to the literature.
 
 **Booking and submission.** Book one 15-minute slot in Learnline by Fri 1 Oct 2027. ENV306 and ENV506 orals share the two days (about 15 orals for each unit, roughly half on each day), so book early. Week 13 (Wed 20 Oct) falls in the CDU exam period: choose a slot that does not clash with your exams in other units. Upload your slides in Learnline by 9:00 am on the day of your oral. Bring your laptop, signed in to the Code Editor with your saved scripts.
 
@@ -359,7 +359,7 @@ You may also use any optional extension (E1–E3) as extra evidence; it is not r
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Accurate, confident answers; explains the chosen script step precisely and links it to the method; recognises limitations |
+| HD | Accurate, confident answers; explains the chosen script step precisely and links it to the method; recognises limitations and evaluates an alternative critically, with evidence |
 | D | Accurate answers; explains the step clearly |
 | C | Mostly accurate answers; explains the step in general terms |
 | P | Partly accurate answers; partial explanation of the step |

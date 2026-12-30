@@ -427,7 +427,8 @@ def readme(lvl):
     ulos = ('## Unit learning outcomes (ENV%s)\n\n| ULO | Statement |\n| --- | --- |\n' % lvl +
             ''.join('| %d | %s |\n' % (i + 1, u) for i, u in enumerate(ULOS_306 if lvl == '306' else ULOS_506)) +
             '\nEach prac page and each week page shows the ULOs it develops.\n\n')
-    same = 'the same four tasks, with shorter lengths and times for ENV306' if lvl == '306' else 'the same four tasks, with longer lengths and times than ENV306'
+    same = ('the same four tasks and the same presentation and oral times, with shorter word limits, fewer references and less demanding examiner questions for ENV306'
+            if lvl == '306' else 'the same four tasks and the same presentation and oral times, with longer word limits, more references and more demanding examiner questions than ENV306')
     return f"""{GEN_NOTE}
 # ENV{lvl} Environmental Monitoring and Modelling · Semester 2, 2027
 

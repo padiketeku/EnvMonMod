@@ -30,7 +30,7 @@
 
 - [ ] Gouldian finch model run: both AUCs, the spatial-block AUC and the top three predictors recorded.
 - [ ] Habitat suitability for your assigned species in your tile (Activity 9.3), if habitat is your AT4 option.
-- [ ] AT4 slides drafted (ENV306 up to 6; ENV506 up to 8), with all five parts.
+- [ ] AT4 slides drafted (up to 8), with all five parts.
 - [ ] You know your AT4 slot.
 
 **Get ready for next week:**

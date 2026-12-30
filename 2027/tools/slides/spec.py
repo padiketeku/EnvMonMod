@@ -124,12 +124,12 @@ W[5] = dict(name='Land cover and landscape pattern', slides=[
  (3, 12, {}), (3, 15, {}), (3, 16, {}),
  (4, 10, {'text': {'AT1 this afternoon': 'The group project (AT2 + AT3)', '3:30': '2–3', 'in class today': 'per group',
                    'Your own transition matrix (export it this morning)': 'Topic A seasonality and drought (Pracs 02–03), B land cover (Prac 04), C change (Prac 05)',
-                   'Short answers: what changed, which transitions you trust, why': 'AT2: group presentation to the class in Week 8: ENV306 12 min, ENV506 15 min (20 %)',
-                   'ENV306 400–500 words · ENV506 500–700 words': 'AT3: your own report comparing two methods: ENV306 1000, ENV506 1500 words, ± 10 % (20 %)',
+                   'Short answers: what changed, which transitions you trust, why': 'AT2: group presentation to the class, 15 min, Week 8 class (20 %)',
+                   'ENV306 400–500 words · ENV506 500–700 words': 'AT3: your own report comparing two methods: ENV306 1000, ENV506 1500 words ± 10 % (20 %)',
                    'No generative AI · lockdown Learnline or paper': 'AT2 slides and AT3 report both due Fri 17 Sep'},
           'script': 'This week you join a group of two or three for the group project, which has two parts. Your group chooses one topic: A, seasonality '
                     'and drought; B, land cover and landscape pattern; or C, land cover change. Each member analyses it in their own tile. In assessment two, your group gives '
-                    'a presentation to the class in the Week 8 class: twelve minutes for ENV306 groups, eight presenting and four of questions, and fifteen minutes for ENV506 groups, ten presenting and five of questions. ENV306 and ENV506 students form separate groups. In assessment three, you write your own report, of one thousand words for ENV306 or fifteen hundred words for ENV506, plus or minus ten percent, '
+                    'a fifteen-minute presentation to the class in the Week 8 class: ten minutes presenting and five minutes of questions, with harder questions for ENV506 students. ENV306 and ENV506 students form separate groups. In assessment three, you write your own report, of one thousand words for ENV306 or fifteen hundred words for ENV506, plus or minus ten percent, citing at least ten recent articles from top-quartile journals for ENV306 or fifteen for ENV506, '
                     'on your tile, comparing two methods. Both are submitted on Friday the seventeenth of September. Groups and the running order are posted in Learnline this Friday.'}),
  (3, 17, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (3, 18, before(['Export your land cover map and error matrix (AT4)', 'Note two landscape metrics for your tile',
@@ -170,7 +170,7 @@ W[7] = dict(name='Disturbance history and land clearing', slides=[
  (5, 19, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (5, 20, before(['AT2 presentations next Wed 15 Sep, to the class', 'Finish Prac 05 Activity 5.2 and Prac 06 for your tile',
                  'Article review 2 (self-study): notes 2.1–2.4, before Week 9'],
-                'Before next week, finish Activity 5.2 and Prac 06 for your own tile. Groups, your AT2 presentation is next Wednesday, to the class, between nine and one: twelve minutes for ENV306 groups and fifteen minutes for ENV506 groups, including questions. '
+                'Before next week, finish Activity 5.2 and Prac 06 for your own tile. Groups, your AT2 presentation is next Wednesday, to the class, between nine and one: fifteen minutes, ten presenting and five of questions. '
                 'AT2 slides and AT3 reports are due on Friday the seventeenth of September. Article review 2, notes 2.1 to 2.4, is self-study: do it before the Week 9 class.')),
 ])
 W[8] = dict(name='AT2 group presentations', slides=[
@@ -179,13 +179,13 @@ W[8] = dict(name='AT2 group presentations', slides=[
                 ('Due', 'AT2 slides and AT3 report, Fri 17 Sep, 11:59 pm', 'AT2/AT3'), ('Read', 'Article review 2 (self-study) before the Week 9 class', 'Notes 2.1–2.4')],
                'Week 8 has no lecture and no new prac. The whole session, from nine to one, is the AT2 group presentations: every group presents to the class, in the posted running order. '
                'AT2 slides and AT3 reports are due on Friday. Before the Week 9 class, do article review two as self-study.')),
- (4, 10, {'text': {'AT1 this afternoon': 'AT2 today', '3:30': '12 | 15', 'in class today': 'min per group (ENV306 | ENV506)',
-                   'Your own transition matrix (export it this morning)': 'ENV306 8 min presenting + 4 min questions; ENV506 10 + 5',
+ (4, 10, {'text': {'AT1 this afternoon': 'AT2 today', '3:30': '15', 'in class today': 'min per group',
+                   'Your own transition matrix (export it this morning)': '10 minutes presenting, then 5 minutes of questions',
                    'Short answers: what changed, which transitions you trust, why': 'In the posted running order, to the class and one examiner',
                    'ENV306 400–500 words · ENV506 500–700 words': 'Each member is asked at least one question on their own results',
                    'No generative AI · lockdown Learnline or paper': 'AT2 slides and AT3 report both due Fri 17 Sep'},
-          'script': 'Today every group presents AT2 to the class. ENV306 groups have twelve minutes: eight minutes presenting, then four minutes of questions. ENV506 groups have fifteen minutes: ten presenting, then five of questions. '
-                    'The examiner stops each presentation on time so that every group gets its turn, and asks each member at least one question on their own results. '
+          'script': 'Today every group presents AT2 to the class. Each group has fifteen minutes: ten minutes presenting, then five minutes of questions. '
+                    'The examiner stops the presentation at ten minutes so that every group gets its turn, and asks each member at least one question on their own results; ENV506 members are also asked to evaluate a method choice or an alternative explanation. '
                     'Stay for the whole session, and ask the other groups questions. Submit your slides, the contribution statement and your AT3 report by Friday the seventeenth of September at 11:59 pm.'}),
  (5, 20, before(['Article review 2 (self-study): notes 2.1–2.4, then 3.3 and the Prac 07 "Read first" box', 'AT2 slides and AT3 report due Fri 17 Sep',
                  'Week 9 lab: fire regime (Prac 07)'],
@@ -255,10 +255,10 @@ W[11] = dict(name='Species distribution modelling, and preparing for AT4', slide
  (8, 13, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (10, 3, {'text': {'Six parts, one argument': 'AT4: five parts, one oral', 'Every part feeds the synthesis and a recommendation.': 'Every part leads to your recommendation.'},
           'images': {'image-3-1.png': os.path.join(FIG, 'elements_2027.png')},
-          'script': 'Your final oral, assessment four, is on your own tile: for ENV306, twelve minutes, eight presenting and four of questions; for ENV506, fifteen minutes, ten presenting and five of questions. Present five parts. '
+          'script': 'Your final oral, assessment four, is fifteen minutes on your own tile: ten minutes presenting, five minutes of questions. ENV506 students get one extra question that asks them to evaluate an alternative method or dataset. Present five parts. '
                     'One, your land cover map with its accuracy, and how your tile changed. Two, clearing or fire in your tile. '
-                    'Three, the drivers: climate, and that clearing or fire. If your group topic covered part one or part three, show how you improved that work with your AT2 and AT3 feedback. Four, the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability for your assigned species. Run the tile check in Prac 08 to choose, and say why it suits your tile. Five, your recommendation for land managers, and how far it can be relied on. '
-                    'Use up to six slides for ENV306 or eight for ENV506, and upload them by nine on the morning of your oral.' + FIGNOTE}),
+                    'Three, the drivers: climate, with your focus-year rainfall anomaly and at least one drought index, and that clearing or fire. If your group topic covered part one or part three, show how you improved that work with your AT2 and AT3 feedback. Four, the one option your tile permits: radar, lidar, surface water and wetlands, mangroves, or habitat suitability for your assigned species. Run the tile check in Prac 08 to choose, and say why it suits your tile. Five, your recommendation for land managers, and how far it can be relied on. '
+                    'Use up to eight slides, and upload them by nine on the morning of your oral.' + FIGNOTE}),
  (10, 5, {'images': {'image-5-1.png': os.path.join(FIG, 'uncertainty_2027.png')}, 'text': {'The interval from Part 1 should still be there in Part 6. (Olofsson et al., 2014)': 'The interval from your map should still be there in your recommendation. (Olofsson et al., 2014)'},
           'script': 'Uncertainty does not disappear between parts. If your cleared area is eight hundred and sixty hectares plus or minus one hundred and twenty, that interval '
                     'should still be visible when you give your recommendation. Olofsson and colleagues show how to estimate area with confidence intervals. '
@@ -269,14 +269,14 @@ W[11] = dict(name='Species distribution modelling, and preparing for AT4', slide
                     'confidence intervals and limitations. Where it helps, compare your tile with your group\'s tiles from AT2. Lay out the options for land managers, '
                     'make a clear recommendation, and say what should be monitored next.' + FIGNOTE}),
  (10, 11, {'text': {'Final checklist': 'AT4 checklist', 'Numbers agree across parts and figures': 'Numbers agree across slides; changes since AT2–AT3 explained',
-                    'References current and verifiable; within word limit': 'Slides: ENV306 up to 6, ENV506 up to 8; rehearsed to time',
+                    'References current and verifiable; within word limit': 'Up to 8 slides; rehearsed to 10 minutes',
                     'No restricted data in any public repository': 'Laptop signed in; saved scripts ready to open'},
            'script': 'Before your oral, run through this checklist. Your numbers agree across your slides, and if a number has changed since AT2 or AT3, for example after you acted on your feedback, you can say why. Uncertainty is carried into '
-                     'your recommendation. Every figure has your student ID and TILE ID. You have up to six slides for ENV306 or eight for ENV506, and you have rehearsed to eight or ten minutes. And your laptop is signed in, '
+                     'your recommendation. Every figure has your student ID and TILE ID. You have up to eight slides and you have rehearsed to ten minutes. And your laptop is signed in, '
                      'with your saved scripts ready to open, because the examiner will ask you to explain one step. Thank you for a great semester, and good luck.'}),
  (10, 12, {'text': {OLD_CREDIT: CREDIT, 'Revisit the videos listed in Days 1–9 for each method.': 'Revisit the videos listed in the Week 1–10 decks for each method.',
                     'Assessment details and rubric: Learnline, Assessments module.': 'Assessment details and marking guides: Learnline, Assessments module.'}, 'script': REFS}),
- (8, 14, dict(before(['Your AT4 option for your tile (habitat: Prac 09 Activity 9.3)', 'AT4 oral Wed 13 or 20 Oct (your booked slot)',
+ (8, 14, dict(before(['Your AT4 option for your tile (habitat: Prac 09 Activity 9.3)', 'AT4 oral Wed 13 or 20 Oct, 9:00 am – 1:30 pm (your booked slot)',
                  'Upload your AT4 slides by 9:00 am on your oral day'],
                 'Before your oral, finish the AT4 option your tile permits. If it is habitat suitability, run Prac 09 Activity 9.3 for your assigned species in your tile. Use your AT2 and AT3 feedback to improve your results. There are no more classes. '
                 'Your AT4 oral is in your booked slot on Wednesday the thirteenth or the twentieth of October: upload your slides by nine that morning and bring your laptop with your saved scripts.'), title_text='Before your AT4 oral')),

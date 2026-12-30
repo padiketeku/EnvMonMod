@@ -5,7 +5,7 @@
 
 This is the **ENV506 (postgraduate)** version of the unit pages. Your assessment has **four tasks** on your own tile (AT1 report; AT2 group presentation and AT3 individual report, submitted together; AT4 individual oral examination): the assessment details give each task's description, weighting, ULOs and rubric. Each prac page starts with an **"ENV506: what this prac gives you"** box and says in section 4 which assessment tasks it supports; each week page lists **"ENV506 extra this week"**.
 
-ENV306 and ENV506 are taught together in the same lectures and labs and use the same scripts and study tiles. Each unit has its own assessment: the same four tasks, with longer lengths and times than ENV306.
+ENV306 and ENV506 are taught together in the same lectures and labs and use the same scripts and study tiles. Each unit has its own assessment: the same four tasks and the same presentation and oral times, with longer word limits, more references and more demanding examiner questions than ENV306.
 
 ## Unit learning outcomes (ENV506)
 

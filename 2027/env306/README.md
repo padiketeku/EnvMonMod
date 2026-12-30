@@ -5,7 +5,7 @@
 
 This is the **ENV306 (undergraduate)** version of the unit pages. It shows what ENV306 students do: the prac activities and questions (Pracs 01–09), and the ENV306 assessment. Your assessment has **four tasks** on your own tile (AT1 report; AT2 group presentation and AT3 individual report, submitted together; AT4 individual oral examination): the assessment details give each task's description, weighting, ULOs and rubric. Section 4 of each prac page says which assessment tasks it supports.
 
-ENV306 and ENV506 are taught together in the same lectures and labs and use the same scripts and study tiles. Each unit has its own assessment: the same four tasks, with shorter lengths and times for ENV306.
+ENV306 and ENV506 are taught together in the same lectures and labs and use the same scripts and study tiles. Each unit has its own assessment: the same four tasks and the same presentation and oral times, with shorter word limits, fewer references and less demanding examiner questions for ENV306.
 
 ## Unit learning outcomes (ENV306)
 

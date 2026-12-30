@@ -1,6 +1,6 @@
 # ENV306/506 Environmental Monitoring and Modelling
 
-**Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
+**Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, AT4 orals in Weeks 12–13 (9:00 am – 1:30 pm) · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
 > **Students: use the version for your unit.** [ENV306 (undergraduate)](env306/README.md) shows Pracs 01–09 and the ENV306 assessment. [ENV506 (postgraduate)](env506/README.md) shows everything, with the optional Extensions E1–E3, the ENV506 challenge code, an "ENV506: what this prac gives you" box on every prac page and the ENV506 assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run `python3 tools/levels/build_levels.py`).
 
@@ -36,7 +36,7 @@ ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught togeth
 | 4 | Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems. |
 | 5 | Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports. |
 
-ENV306 students complete the **Core** activities and questions. ENV506 students also complete the **Extension (ENV506)** items, which require critique, independent design, uncertainty quantification and synthesis with the literature. Both units do the same four assessment tasks on the same dates; ENV306 has shorter lengths and times (AT1 700 and AT3 1000 words, each ± 10 %, against ENV506's 1000 and 1500 words ± 10 %; AT2 and AT4 12 minutes against 15) and does not see the optional Extensions E1–E3. The prac and week pages give the 2027 ULO numbers, which are the same for both units (the statements differ: see the tables above).
+ENV306 students complete the **Core** activities and questions. ENV506 students also complete the **Extension (ENV506)** items, which require critique, independent design, uncertainty quantification and synthesis with the literature. Both units do the same four assessment tasks on the same dates; ENV306 has shorter word limits and fewer references (AT1 700 and AT3 1000 words, each ± 10 %, against ENV506's 1000 and 1500 words ± 10 %; the same 15-minute AT2 and AT4, with harder questions for ENV506; AT3 at least 10 Q1 journal articles against 15) and does not see the optional Extensions E1–E3. The prac and week pages give the 2027 ULO numbers, which are the same for both units (the statements differ: see the tables above).
 
 ## How each prac is organised
 

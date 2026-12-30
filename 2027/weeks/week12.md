@@ -2,7 +2,7 @@
 
 # Week 12 · Wednesday 13 October 2027: AT4 oral examinations
 
-**Theme.** No teaching. Each student sits an oral examination on their tile and the unit (ENV306 12 minutes; ENV506 15 minutes), in a booked slot on Wed 13 Oct (Week 12) or Wed 20 Oct (Week 13, CDU exam period).
+**Theme.** No teaching. Each student sits a 15-minute oral examination on their tile and the unit, in a booked slot on Wed 13 Oct (Week 12) or Wed 20 Oct (Week 13, CDU exam period).
 
 **This week you will:**
 
@@ -20,7 +20,7 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT4 individual oral examinations**, 9:00 am – 1:00 pm | ENV306 12 minutes each, 8 presenting and 4 questions; ENV506 15 minutes each, 10 presenting and 5 questions. Your booked slot is on Wed 13 Oct or Wed 20 Oct; ENV306 and ENV506 orals share both days. |
+| 1 | **AT4 individual oral examinations**, 9:00 am – 1:30 pm | 15 minutes each, 10 presenting and 5 questions (ENV506 students get one extra question that asks them to evaluate an alternative). Your booked slot is on Wed 13 Oct or Wed 20 Oct; ENV306 and ENV506 orals share both days. |
 
 **Assessment this week:** **AT4 individual oral examination (50 %), Wed 13 Oct or Wed 20 Oct.** See the [assessment details](../assessments/README.md).
 
