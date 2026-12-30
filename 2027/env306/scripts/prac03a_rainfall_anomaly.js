@@ -11,7 +11,7 @@
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
  *   (2) Set USE_MY_TILE (RUN ON block): false = whole NT, 2024/25 season (class example); true = your tile and the
- *       wet season ending in your AT3 focus year (TARGET = MY_AT3_YEAR − 1, set automatically).
+ *       wet season ending in your focus year (TARGET = MY_FOCUS_YEAR − 1, set automatically).
  *       Optional EDIT (example only): the teaching TARGET in section 3 (the year the wet season starts, 1981–2024).
  *   (3) Click Run.
  *   (4) Read the charts in the Console (right panel), turn layers on/off in the Map's Layers list, and start the
@@ -29,7 +29,7 @@
  *
  * LINKS:
  *   Prac page: pracs/prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.md
- *   Assessment: Prac 03; AT3 (climate drivers); AT4 Part 3.
+ *   Assessment: Prac 03; AT2 and AT3, group topic A (rainfall in your focus year); AT4 (climate drivers).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection by mapping a function over a list of years (ee.List.sequence(...).map()).
@@ -41,32 +41,27 @@
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -88,8 +83,8 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // true: maps, area means and the export use MY_TILE; 'My tile' is added to the site charts; the z-score bar chart
-// is drawn for your tile instead of Alice Springs; and the target wet season is the one that ENDS in your AT3 focus
-// year: TARGET = MY_AT3_YEAR − 1, i.e. Oct (MY_AT3_YEAR − 1) to Apr (MY_AT3_YEAR). See section 3.
+// is drawn for your tile instead of Alice Springs; and the target wet season is the one that ENDS in your focus
+// year: TARGET = MY_FOCUS_YEAR − 1, i.e. Oct (MY_FOCUS_YEAR − 1) to Apr (MY_FOCUS_YEAR). See section 3.
 
 // ---------- 1 Study area ----------
 // The study area (AREA: the NT, or your tile) and four towns along the north–south rainfall gradient.
@@ -131,9 +126,9 @@ var sd = baseline.reduce(ee.Reducer.stdDev()).rename('sd');   // year-to-year sp
 
 // TARGET = the year the target wet season STARTS (October of TARGET to April of TARGET + 1).
 // Teaching example: 2024, i.e. the 2024/25 wet season (EDIT the 2024 below to map another season, 1981–2024).
-// USE_MY_TILE = true: TARGET = MY_AT3_YEAR − 1, the wet season Oct (MY_AT3_YEAR − 1) – Apr (MY_AT3_YEAR) that ENDS in
+// USE_MY_TILE = true: TARGET = MY_FOCUS_YEAR − 1, the wet season Oct (MY_FOCUS_YEAR − 1) – Apr (MY_FOCUS_YEAR) that ENDS in
 // your focus year (the rain that fed vegetation growth in that year). Set automatically; do not edit.
-var TARGET = USE_MY_TILE ? MY_AT3_YEAR - 1 : 2024;
+var TARGET = USE_MY_TILE ? MY_FOCUS_YEAR - 1 : 2024;
 print('Target wet season (Oct–Apr)', TARGET + '/' + (TARGET + 1));
 var target = seasons.filter(ee.Filter.eq('season_start', TARGET)).first();   // first() turns the 1-image collection into an image
 var anomMm = target.subtract(mean).rename('anomaly_mm').clip(AREA);   // mm above (+) or below (−) the mean

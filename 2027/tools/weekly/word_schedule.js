@@ -5,9 +5,12 @@ const W = [900, 2650, 3500, 2000]; const TOTAL = W.reduce((a, b) => a + b, 0);
 const border = { style: BorderStyle.SINGLE, size: 4, color: '000000' };
 const borders = { top: border, bottom: border, left: border, right: border };
 const margins = { top: 60, bottom: 60, left: 100, right: 100 };
+// 'ENV306 <a>; ENV506 <b>' in a row text -> <a> or <b> when the unit (2nd argument) is ENV306 or ENV506; both otherwise.
+const UNIT = process.argv[3] || '';
+function lvl(t) { return t.replace(/ENV306 ([^;()]+?); ENV506 ([^;()]+?)(?=\))/g, (m, a, b) => UNIT === 'ENV306' ? a : (UNIT === 'ENV506' ? b : m)); }
 function para(text, opts = {}) {
   return new Paragraph({ spacing: { after: 0 }, alignment: opts.align, children: (Array.isArray(text) ? text : [text]).map(t =>
-    typeof t === 'string' ? new TextRun({ text: t, font: 'Calibri', size: 22, bold: opts.bold, color: opts.color }) : t) });
+    typeof t === 'string' ? new TextRun({ text: lvl(t), font: 'Calibri', size: 22, bold: opts.bold, color: opts.color }) : t) });
 }
 function cell(children, i, shade) {
   return new TableCell({ width: { size: W[i], type: WidthType.DXA }, borders, margins,

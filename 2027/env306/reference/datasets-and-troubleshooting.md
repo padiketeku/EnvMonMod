@@ -7,28 +7,25 @@
 
 | Family | Theme | GEE ID | Resolution / period | Pracs |
 | --- | --- | --- | --- | --- |
-| Optical | Landsat 5/7/8/9 SR and ST | `LANDSAT/LT05`, `LE07`, `LC08`, `LC09/C02/T1_L2` | 30 m; 1984–present | 01–06, 08 |
-| Optical | Sentinel-2 SR + Cloud Score+ | `COPERNICUS/S2_SR_HARMONIZED`, `GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED` | 10–20 m; 2017–present (the catalogue warns that 2017–2018 surface reflectance is not yet global; a staff test found 6–37 scenes per pixel over the Daly catchment in May–Sep 2018; always print scene counts) | 01, 04, 06–08, 10, 11, 13 |
-| Optical | MODIS VI, LST, ET, tree cover, burned area | `MODIS/061/MOD13Q1`, `MOD13A3`, `MOD11A2`, `MOD16A2GF` (gap-filled ET, 2000–2025; the non-gap-filled `MOD16A2` in Earth Engine starts only in 2021), `MOD44B`, `MCD64A1` | 250 m – 1 km | 01–03, 07, 12 |
-| Optical | ESA FireCCI51 burned area | `ESA/CCI/FireCCI/5_1` | 250 m; 2001 – Dec 2020 (fire windows therefore end by 2020) | 07 (AT4 Part 3) |
-| SAR | Sentinel-1 GRD (C-band), linear σ⁰ | `COPERNICUS/S1_GRD_FLOAT` | 10 m; 2014–present | 08–11 |
-| SAR | ALOS PALSAR-2 yearly mosaic (L-band) | `JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH` | 25 m; 2015–present | 11 |
-| Lidar | GEDI L2A, L4A (monthly), L4B (gridded) | `LARSE/GEDI/GEDI02_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_B_002` | 25 m footprints; 1 km; 2019– | 11 |
-| Foundation model | AlphaEarth satellite embeddings | `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL` | 10 m; 2017–2024 | 13 |
-| Land cover | ESA WorldCover; Dynamic World | `ESA/WorldCover/v200`; `GOOGLE/DYNAMICWORLD/V1` | 10 m | 04, 06, 10, 13 |
+| Optical | Landsat 5/7/8/9 SR and ST | `LANDSAT/LT05`, `LE07`, `LC08`, `LC09/C02/T1_L2` | 30 m; 1984–present | 00–03, 05, 06, 08 |
+| Optical | Sentinel-2 SR + Cloud Score+ | `COPERNICUS/S2_SR_HARMONIZED`, `GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED` | 10–20 m; 2017–present (the catalogue warns that 2017–2018 surface reflectance is not yet global; a staff test found 6–37 scenes per pixel over the Daly catchment in May–Sep 2018; always print scene counts) | 00, 01, 04, 06–08 |
+| Optical | MODIS VI, LST, ET, tree cover, burned area | `MODIS/061/MOD13Q1`, `MOD13A3`, `MOD11A2`, `MOD16A2GF` (gap-filled ET, 2000–2025; the non-gap-filled `MOD16A2` in Earth Engine starts only in 2021), `MOD44B`, `MCD64A1` | 250 m – 1 km | 01–03, 07, 09 |
+| Optical | ESA FireCCI51 burned area | `ESA/CCI/FireCCI/5_1` | 250 m; 2001 – Dec 2020 (fire windows therefore end by 2020) | 07 (AT4) |
+| SAR | Sentinel-1 GRD (C-band), linear σ⁰ | `COPERNICUS/S1_GRD_FLOAT` | 10 m; 2014–present | 08 |
+| SAR | ALOS PALSAR-2 yearly mosaic (L-band) | `JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH` | 25 m; 2015–present | 08 |
+| Lidar | GEDI L2A, L4A (monthly), L4B (gridded) | `LARSE/GEDI/GEDI02_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_A_002_MONTHLY`, `LARSE/GEDI/GEDI04_B_002` | 25 m footprints; 1 km; 2019– | 08 |
+| Land cover | ESA WorldCover; Dynamic World | `ESA/WorldCover/v200`; `GOOGLE/DYNAMICWORLD/V1` | 10 m; WorldCover 2021, Dynamic World 2015–present | 00, 04–06, 08 |
 | Forest change | Hansen GFC | `UMD/hansen/global_forest_change_2024_v1_12` (check for newer) | 30 m; 2000–2024 | 06 |
-| Built-up | GHSL built surface | `JRC/GHSL/P2023A/GHS_BUILT_S` | 100 m | 10 |
-| Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m | 08–10, 12 |
-| Climate | CHIRPS; TerraClimate; WorldClim | `UCSB-CHG/CHIRPS/PENTAD`; `IDAHO_EPSCOR/TERRACLIMATE`; `WORLDCLIM/V1/BIO` | 0.05°; \~4 km; 1 km | 03, 12 |
-| Terrain and hydrology | NASADEM; DEM-H; HydroSHEDS; MERIT Hydro | `NASA/NASADEM_HGT/001`; `AU/GA/DEM_1SEC/v10/DEM-H`; `WWF/HydroSHEDS/v1/Basins/hybas_4`, `hybas_5`; `MERIT/Hydro/v1_0_1` | 30–90 m | Many |
-| Learnline (restricted) | Crocodile survey data; river floodplain shapefiles | `croc-biomass-data.csv`; `flooded_areas_shapefiles.zip` | Table; vector | 09 |
-| Uploaded by students | Gouldian finch occurrences | [Atlas of Living Australia](https://www.ala.org.au) | Points | 12 |
+| Water and mangroves | JRC Global Surface Water; Giri 2000 mangroves | `JRC/GSW1_4/GlobalSurfaceWater`, `YearlyHistory`; `LANDSAT/MANGROVE_FORESTS` | 30 m; JRC 1984–2021, Giri c. 2000 | 00, 08, 09 |
+| Climate | CHIRPS; TerraClimate; WorldClim | `UCSB-CHG/CHIRPS/PENTAD`; `IDAHO_EPSCOR/TERRACLIMATE`; `WORLDCLIM/V1/BIO` | 0.05°; \~4 km; 1 km | 02, 03, 09 |
+| Terrain and hydrology | NASADEM; DEM-H; HydroSHEDS and HydroATLAS basins; MERIT Hydro | `NASA/NASADEM_HGT/001`; `AU/GA/DEM_1SEC/v10/DEM-H`; `WWF/HydroSHEDS/v1/Basins/hybas_5`, `WWF/HydroATLAS/v1/Basins/level05` (the Daly catchment for every tile); `MERIT/Hydro/v1_0_1` | 30–90 m; basins are vectors | Many |
+| Uploaded by students | Gouldian finch occurrences | [Atlas of Living Australia](https://www.ala.org.au) | Points | 09 |
 
 ## Troubleshooting in the Code Editor
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| `Computation timed out` / `User memory limit exceeded` | Too many pixels in `reduceRegion` or a chart | Coarser `scale`, `tileScale: 4`, smaller area (`USE_MY_TILE = true`), or `Export` (Prac 09: run the `Prac09_table_..._to_asset` export once, then set `TABLE_SOURCE = 'asset'`) |
+| `Computation timed out` / `User memory limit exceeded` | Too many pixels in `reduceRegion` or a chart | Coarser `scale`, `tileScale: 4`, smaller area (`USE_MY_TILE = true`), or `Export` |
 | Blank or black layer | Data not scaled or wrong visualisation range | Apply scale factors; check with the Inspector; set `min` / `max` |
 | Collection `size` is 0 | Wrong dates, bounds or property | `print(collection.size())` after each filter |
 | Chart has no time axis | `system:time_start` lost in `map()` | `.copyProperties(img, ['system:time_start'])` |
@@ -41,7 +38,7 @@
 | `Collection query aborted after accumulating over 5000 elements` | A chart or `print` given more than 5,000 features or images | Print `.size()` instead, chart a smaller area or shorter period, or export the table |
 | Shapefile upload fails or only one river appears | Earth Engine takes one shapefile per upload | Unzip on your computer; upload each shapefile separately with its `.shp`, `.shx`, `.dbf`, `.prj` (and `.cpg`) files |
 | CSV upload gives points in the wrong place or none | Coordinate columns not recognised | In the upload's **Advanced options**, set the X column to the longitude column and the Y column to the latitude column |
-| Script runs but shows nothing (Prac 11, Prac 12) | Sections are muted with `/*` … `*/` markers | Follow the page's table: delete the marker pair for the section you want, then Run |
+| Script runs but shows nothing new (Prac 08 lidar script `prac08b`, Prac 09) | Later sections are switched off by a mute marker, a line holding only `/*` | Delete the next `/*` marker line (one at a time, from the top; never the final `/* */` line), then Run. The prac page lists what each marker switches on |
 | Export task fails or runs for hours | Large area or fine scale | Use your tile, a coarser `scale`, or export to an asset first and load it |
 
 ## Earth Engine compute quota (free projects)
@@ -53,7 +50,7 @@ In the 2026 intensive many students reached the quota near the end, because two 
 - **Run the teaching example once, then switch to your tile** (`USE_MY_TILE = true`). A 20 km tile is far smaller than most teaching areas.
 - **Do not click Run after every small edit.** Make the changes you need, then run once.
 - **Turn off map layers you are not looking at.** Visible layers are computed for every new view as you pan or zoom.
-- **Export large results instead of printing or charting them**, and then load the exported asset (Prac 09 does this).
+- **Export large results instead of printing or charting them**, and then load the exported asset.
 - **Optional sections cost compute too.** Leave optional switches (for example `RUN_PCA` in Prac 01b) and muted sections off unless you need them.
 - If your scripts become very slow, check whether you are in restricted mode before changing your code: the Code Editor shows a quota message, and your project's usage is in the Google Cloud console. Tell your tutor if it affects assessment work.
 
@@ -74,14 +71,13 @@ Prac-specific readings appear in section 5 of each prac, and together in [refere
 | Path | Contents |
 | --- | --- |
 | `README.md` | Unit overview, ULOs, the learning sequence, prac index, Code Editor setup |
-| `env306/`, `env506/` | The student versions: ENV306 (core only) and ENV506 (core plus everything extra for ENV506). Generated from the master pages below by `tools/levels/build_levels.py`; do not edit them directly |
-| `schedule-2027.md` | The 2027 timetable (Semester 2, Weeks 1–12, 19 Jul – 15 Oct) and assessment dates |
+| `env306/`, `env506/` | The student versions: ENV306 and ENV506. Generated from the master pages below by `tools/levels/build_levels.py`; do not edit them directly |
+| `schedule-2027.md` | The 2027 timetable (Semester 2: classes in Weeks 1–11, 21 Jul – 6 Oct; AT4 orals on 13 and 20 Oct) and assessment dates |
 | `weeks/README.md`, `weeks/week01.md` – `week12.md` | The weekly guide: what to read, the lecture, the laboratory activities, what is due and a checklist for each week |
-| `pracs/prac01-…md` – `prac13-…md` | One page per prac: concept notes, activities, challenge questions, assessment link, reading |
-| `scripts/prac00_…js` – `prac13_…js` | Code Editor scripts (the main environment), including the personal tile allocator (`prac00`) |
+| `pracs/prac01-…md` – `prac09-…md` | One page per prac: concept notes, activities, challenge questions, assessment link, reading |
+| `scripts/prac00_…js` – `prac09_…js` | Code Editor scripts (the main environment), including the personal tile allocator (`prac00`) |
 | `alternatives/python/`, `alternatives/r/`, `alternatives/qgis/` | Optional Python (earthengine-api + geemap), R (rgee) and QGIS versions |
-| `assessments/README.md` | AT1–AT4 for both units (master copy; each unit's version is in `env306/` or `env506/`); AI-resilient design |
+| `assessments/README.md` | The 2027 ENV506 assessment: four tasks, AT1–AT4, with rubrics (master copy; the ENV306 version in `env306/` is made from it with `tools/levels/assessment_306.py`) |
 | `reference/` | Reading list; article review notes; datasets and troubleshooting |
 | `tools/` | Staff tools: allocation and page sync, site and Ultra package builders, the ENV306/ENV506 builders (`tools/levels/`), staff test checklist |
 
-Restricted data (crocodile survey CSV, floodplain shapefiles) are distributed via Learnline only and are never committed to the repository.

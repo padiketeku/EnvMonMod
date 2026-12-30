@@ -73,13 +73,13 @@ Prac-specific readings appear in section 5 of each prac, and together in [refere
 | Path | Contents |
 | --- | --- |
 | `README.md` | Unit overview, ULOs, the learning sequence, prac index, Code Editor setup |
-| `env306/`, `env506/` | The student versions: ENV306 (core only) and ENV506 (core plus everything extra for ENV506). Generated from the master pages below by `tools/levels/build_levels.py`; do not edit them directly |
-| `schedule-2027.md` | The 2027 timetable (Semester 2: classes in Weeks 1–11, 21 Jul – 6 Oct; ENV506 AT4 orals on 13 and 20 Oct) and assessment dates |
+| `env306/`, `env506/` | The student versions: ENV306 (Pracs 01–09, the ENV306 assessment) and ENV506 (Pracs 01–09, Extensions E1–E3, ENV506 challenge code and the ENV506 assessment). Generated from the master pages below by `tools/levels/build_levels.py`; do not edit them directly |
+| `schedule-2027.md` | The 2027 timetable (Semester 2: classes in Weeks 1–11, 21 Jul – 6 Oct; AT4 orals on 13 and 20 Oct) and assessment dates |
 | `weeks/README.md`, `weeks/week01.md` – `week12.md` | The weekly guide: what to read, the lecture, the laboratory activities, what is due and a checklist for each week |
 | `pracs/prac01-…md` – `pracE3-…md` | One page per prac: concept notes, activities, challenge questions, assessment link, reading |
 | `scripts/prac00_…js` – `pracE3_…js` | Code Editor scripts (the main environment), including the personal tile allocator (`prac00`) |
 | `alternatives/python/`, `alternatives/r/`, `alternatives/qgis/` | Optional Python (earthengine-api + geemap), R (rgee) and QGIS versions |
-| `assessments/README.md` | The 2027 ENV506 assessment: four tasks, AT1–AT4, with rubrics (master copy; the ENV306 version in `env306/` is frozen until its assessment is set) |
+| `assessments/README.md` | The 2027 ENV506 assessment: four tasks, AT1–AT4, with rubrics (master copy; the ENV306 version in `env306/` is made from it with `tools/levels/assessment_306.py`) |
 | `reference/` | Reading list; article review notes; datasets and troubleshooting |
 | `tools/` | Staff tools: allocation and page sync, site and Ultra package builders, the ENV306/ENV506 builders (`tools/levels/`), staff test checklist |
 

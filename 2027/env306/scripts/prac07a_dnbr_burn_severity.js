@@ -14,7 +14,8 @@
  *   EDS = early dry season, fires before 1 August. Fuels are still partly green and nights are cool and humid,
  *         so fires are usually patchy and mild. Savanna burning programs light EDS fires on purpose.
  *   LDS = late dry season, fires from 1 August. Grass is fully cured and weather is hot, dry and windy,
- *         so fires are usually larger, hotter and more damaging. 1 August = day of year (DOY) 213 in a non-leap year.
+ *         so fires are usually larger, hotter and more damaging. 1 August = day of year (DOY) 213 in a non-leap year
+ *         (in a leap year such as 2020, DOY 213 is 31 July; the scripts ignore this one-day shift).
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
@@ -38,7 +39,7 @@
  *   - MODIS burned area, MODIS/061/MCD64A1, 500 m, monthly, band BurnDate (day of year), Jan–Dec of YEAR.
  *
  * LINKS: pracs/prac07-fire-regime-burn-severity-frequency-and-seasonality.md (course repository).
- *   Feeds Prac 07 and AT4 Part 3.
+ *   Feeds Prac 07 and AT4 (the fire option, and fire as a disturbance driver).
  *
  * KEY GEE IDEAS:
  *   - filterDate/filterBounds + map() to build cloud-masked collections; median() composites.
@@ -50,32 +51,27 @@
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -106,8 +102,8 @@ print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: eastern Kakadu
 
 // ---------- 1 Study area & parameters ----------
 // One area (AREA), one year (YEAR), and two date windows: PRE (start of the dry season) and POST (end of the dry season).
-var PRE = [YEAR + '-05-01', YEAR + '-06-15'];   // early dry season: after the wet, before most fires
-var POST = [YEAR + '-10-15', YEAR + '-11-20'];  // before the first wet-season green-up
+var PRE = [YEAR + '-05-01', YEAR + '-06-16'];   // 1 May – 15 Jun (end date exclusive): after the wet, before most fires
+var POST = [YEAR + '-10-15', YEAR + '-11-21'];  // 15 Oct – 20 Nov (end date exclusive): before the first wet-season green-up
 Map.centerObject(AREA, USE_MY_TILE ? 12 : 9);
 Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // outline only (width 2 px)
 
@@ -211,8 +207,8 @@ print('Mean dNBR: season 1 = early dry, 2 = late dry', dnbrBySeason);
 var firstBurn = ee.ImageCollection('MODIS/061/MCD64A1').filterDate(YEAR + '-01-01', (YEAR + 1) + '-01-01')
   .select('BurnDate').map(function(i) { return i.updateMask(i.gt(0)); }).min().clip(AREA);   // first burn of the year (DOY)
 // Window pairs. EDS: pre 1 Apr–10 May, post 15–31 Jul. LDS: pre July, post = the main POST window (15 Oct–20 Nov).
-var W = {EDS_PRE: [YEAR + '-04-01', YEAR + '-05-10'], EDS_POST: [YEAR + '-07-15', YEAR + '-07-31'],
-         LDS_PRE: [YEAR + '-07-01', YEAR + '-07-31'], LDS_POST: POST};
+var W = {EDS_PRE: [YEAR + '-04-01', YEAR + '-05-11'], EDS_POST: [YEAR + '-07-15', YEAR + '-08-01'],   // end dates exclusive
+         LDS_PRE: [YEAR + '-07-01', YEAR + '-08-01'], LDS_POST: POST};
 // nbrMedian(w): median NBR for one window. If the window has no Sentinel-2 scenes it returns a fully masked image
 // (instead of an error), so the 4b statistics below come out as "not computed" rather than stopping the script.
 function nbrMedian(w) {

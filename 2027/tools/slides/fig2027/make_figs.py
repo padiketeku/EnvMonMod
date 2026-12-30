@@ -1,4 +1,4 @@
-"""Redraw three Week 12 figures for the 2027 ENV506 project assessment (same palette and size as the 2026 figures)."""
+"""Redraw three Week 12 figures for the 2027 ENV306/506 AT4 oral (same palette and size as the 2026 figures)."""
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
@@ -17,7 +17,7 @@ for i, (l, c) in enumerate(zip(labs, cols)):
     x = 0.6 + i * 3.22
     box(ax, x, 3.66, 3.0, 2.04, c, l)
     ax.add_patch(FancyArrowPatch((x + 1.5, 3.6), (7.4 + i * 0.6, 2.5), arrowstyle='-|>', mutation_scale=28, color=S, lw=2.5))
-box(ax, 4.57, 0.65, 8.06, 1.78, R, 'Your AT4 oral: 15 minutes on your tile\n(10 presenting, 5 questions)', fs=22)
+box(ax, 4.57, 0.65, 8.06, 1.78, R, 'Your AT4 oral on your tile\nENV306 12 min (8 + 4) · ENV506 15 min (10 + 5)', fs=22)
 fig.savefig('elements_2027.png', dpi=100, transparent=False, facecolor='white'); plt.close(fig)
 
 # 4 Week 4: from pracs to Element 3 (1560 x 560 px)

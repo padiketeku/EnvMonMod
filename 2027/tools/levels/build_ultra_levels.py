@@ -24,7 +24,8 @@ everything they must do. Release each version only to its own students with Ultr
    folders, "ENV306" and "ENV506" (a learning module can hold one level of folders).
      00_Start_here    Welcome, Weekly guide and Schedule: one of each per unit (_ENV306 / _ENV506)
      Week01 ... Week12  ENV306/ and ENV506/: one document per week (the week plan, then the prac pages that start that
-                      week) plus that week's script files. Week 2 has no prac page of its own: it continues Prac 01 and
+                      week) plus that week's script files. The optional Extensions E1-E3 are in the Week11 ENV506
+                      folder only. Week 2 has no prac page of its own: it continues Prac 01 and
                       runs prac00 (both in the Week 1 module).
      Assessments      Assessment_details_ENV306.html, Assessment_details_ENV506.html
      Reference        Article review notes, Reading list, Datasets and troubleshooting: one per unit where they differ
@@ -41,8 +42,9 @@ everything they must do. Release each version only to its own students with Ultr
 
 5. Check with Student Preview, or by asking one student from each unit, that each group sees only its own folders.
 
-Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the Week 11 module (ENV506: Extension E1; ENV306: the Week12 module, Prac 09) from
-your own copies, released to all members (both units use them). They are not in this package.
+Restricted data: upload croc-biomass-data.csv and flooded_areas_shapefiles.zip into the ENV506 folder of the Week11
+module (Extension E1, optional) from your own copies, released to the "ENV506 students" group only (ENV306 does not
+see the extensions). They are not in this package.
 
 After pasting, check one document: headings, tables, boxed notes and code should look like the .html file.
 Formulas are written as plain text with subscripts (no equation editor needed).

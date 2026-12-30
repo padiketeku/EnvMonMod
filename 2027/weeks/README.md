@@ -22,4 +22,4 @@ Classes run on **Wednesdays, 9:00 am – 1:00 pm Darwin time (ACST)**: a 1-hour 
 | [Week 11](week11.md) | Wed 6 Oct | Species distribution modelling, and preparing for AT4 | Last teaching week |
 | [Week 12](week12.md) | Wed 13 Oct | AT4 oral examinations | AT4 oral examinations (no teaching) |
 
-ENV506: the remaining AT4 oral examinations are on **Wed 20 Oct 2027** (Week 13, no teaching; CDU exam period). Details: [assessments](../assessments/README.md).
+The remaining AT4 oral examinations are on **Wed 20 Oct 2027** (Week 13, no teaching; CDU exam period). Details: [assessments](../assessments/README.md).

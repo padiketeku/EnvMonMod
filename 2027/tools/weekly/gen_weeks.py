@@ -31,6 +31,6 @@ dues = {3: f'AT1 report due Fri {w.d(w.fri(3),False)}, 11:59 pm', 5: f'Groups fo
 for i in range(1, 13):
     R.append(f'| [Week {i}](week{i:02d}.md) | {w.d(w.wed(i))} | {w.W[i]["title"]} | {dues.get(i, "")} |')
     if i == 5: R.append('| Break | (Wed 25 Aug) | Semester break (23–27 Aug): no classes |  |')
-R += ['', f'ENV506: the remaining AT4 oral examinations are on **Wed {w.d(w.AT4_DAY2,False)} 2027** (Week 13, no teaching; CDU exam period). Details: [assessments](../assessments/README.md).', '']
+R += ['', f'The remaining AT4 oral examinations are on **Wed {w.d(w.AT4_DAY2,False)} 2027** (Week 13, no teaching; CDU exam period). Details: [assessments](../assessments/README.md).', '']
 open(f'{OUT}/README.md', 'w', encoding='utf-8').write('\n'.join(R))
 print('ok')

@@ -1,12 +1,12 @@
-/**** Prac 04a — Land cover classification: Random Forest, CART and SVM (Darwin–Litchfield, NT, or your Daly tile)
+/**** Prac 04a — Land cover classification: Random Forest and SVM (Darwin–Litchfield, NT, or your Daly tile)
  * Predictors: Sentinel-2 dry + late-wet season composites, indices, terrain.
  * Reference labels: by default sampled from ESA WorldCover 2021 (a TEACHING SHORTCUT).
  * Better practice: digitise your own training polygons (section 2b, setting USE_MY_POLYGONS) or use field data.
  *
  * WHAT THIS SCRIPT DOES:
- *   Asks: how well can three machine-learning classifiers map land cover, and which inputs matter most? It builds
+ *   Asks: how well can two machine-learning classifiers map land cover, and which inputs matter most? It builds
  *   Sentinel-2 composites for the 2021 dry and late-wet seasons plus terrain, samples 7-class labels, trains
- *   Random Forest (RF), CART and SVM, compares their accuracy on held-out points, and maps the classes and their areas.
+ *   Random Forest (RF) and SVM, compares their accuracy on held-out points, and maps the classes and their areas.
  *   Teaching example: Darwin–Litchfield. With USE_MY_TILE = true the whole workflow runs on your own 20 km Daly tile.
  *
  * HOW TO USE IT:
@@ -18,7 +18,7 @@
  *       Layers list, and start the exports in the Tasks tab.
  *
  * WHAT YOU WILL SEE:
- *   Map layers: Study area outline; S2 dry-season true colour; Reference (remapped WorldCover); CART; SVM;
+ *   Map layers: Study area outline; S2 dry-season true colour; Reference (remapped WorldCover); SVM;
  *   Random Forest; plus a legend.
  *   Console: the area the script runs on; predictor band names; training/testing counts and points per class; for each
  *   classifier the confusion matrix, overall accuracy, kappa, producer's and user's accuracy and F1 (with
@@ -33,8 +33,8 @@
  *
  * LINKS:
  *   Prac page: pracs/prac04-land-cover-mapping-and-landscape-metrics.md
- *   Assessment: Prac 04; AT4 Part 1 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
- *   so nothing from this script is needed for AT1, unless you choose to train Prac 05a on your own polygons
+ *   Assessment: Prac 04; AT2 and AT3, group topic B, and AT4 (run with USE_MY_TILE = true). Prac 05a builds its own WorldCover training points,
+ *   so nothing from this script is needed for Prac 05a, unless you choose to train Prac 05a on your own polygons
  *   (optional export (c) in section 6).
  *
  * KEY GEE IDEAS:
@@ -47,32 +47,27 @@
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -121,8 +116,8 @@ function s2Composite(start, end) {
         .select(['B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B11', 'B12']).divide(10000);   // ÷ 10000 → reflectance (0–1)
     }).median();   // per-pixel median of clear observations: removes leftover cloud and shadow outliers
 }
-var dry = s2Composite('2021-05-01', '2021-09-30');
-var wet = s2Composite('2021-03-01', '2021-04-30');   // late wet season: still green, fewer clouds than Jan
+var dry = s2Composite('2021-05-01', '2021-10-01');   // May–Sep (end date exclusive)
+var wet = s2Composite('2021-03-01', '2021-05-01');   // late wet season: still green, fewer clouds than Jan
 
 // Adds NDVI (greenness), MNDWI (open water) and NDBI (built-up/bare) and tags every band name with the season.
 function addIndices(img, suffix) {
@@ -214,11 +209,9 @@ print('Training / testing points', train.size(), test.size());
 print('Points per class (class number: count)', samples.aggregate_histogram('class'));
 
 // ---------- 3 Classifiers ----------
-// Three classifiers learn the link between predictor values and class labels from the training points.
-// RF = many decision trees voting; CART = one decision tree; SVM = finds boundaries between classes in predictor space.
+// Two classifiers learn the link between predictor values and class labels from the training points.
+// RF = many decision trees voting; SVM = finds boundaries between classes in predictor space.
 var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})   // 200 trees: a starting value; test others
-  .train({features: train, classProperty: 'class', inputProperties: bands});
-var cart = ee.Classifier.smileCart({minLeafPopulation: 5})   // a leaf needs ≥ 5 points: limits over-fitting
   .train({features: train, classProperty: 'class', inputProperties: bands});
 
 // SVM is sensitive to scale: standardise predictors to z-scores (value − mean) / SD.
@@ -231,7 +224,7 @@ var means = ee.Image.constant(bands.map(function(b) { return meanDict.get(b); })
 var sds = ee.Image.constant(bands.map(function(b) { return sdDict.get(b); })).rename(bands);
 var predictorsZ = predictors.subtract(means).divide(sds);   // z = (value − mean) / SD for every band
 // Re-sample the standardised image at the same points, keeping each point's class and its 'rand' value,
-// so the SVM uses the same 70/30 split as RF and CART.
+// so the SVM uses the same 70/30 split as RF.
 var samplesZ = predictorsZ.sampleRegions({
   collection: samples.select(['class', 'rand']), properties: ['class', 'rand'], scale: 10, tileScale: 4});
 var trainZ = samplesZ.filter(ee.Filter.lt('rand', 0.7));
@@ -256,7 +249,6 @@ function assess(classifier, testSet, name) {
   return cm;
 }
 var cmRF = assess(rf, test, 'RF');
-var cmCART = assess(cart, test, 'CART');
 var cmSVM = assess(svm, testZ, 'SVM');   // the SVM is tested on the standardised test points
 
 // Comparison (only with your own polygons): the same RF trained on the WorldCover sample, tested two ways.
@@ -282,7 +274,6 @@ print(ui.Chart.feature.byFeature(impFc, 'band', 'importance').setChartType('BarC
 var vis = {min: 0, max: 6, palette: palette};   // class 0–6 → the 7 colours
 var classRF = predictors.classify(rf);   // classify every pixel in the study area
 Map.addLayer(labels, vis, 'Reference: WorldCover (remapped)', false);
-Map.addLayer(predictors.classify(cart), vis, 'CART', false);
 Map.addLayer(predictorsZ.classify(svm), vis, 'SVM', false);   // SVM must classify the standardised image
 Map.addLayer(classRF, vis, 'Random Forest');
 Map.addLayer(ee.Image().paint(AREA, 0, 2), {palette: 'black'}, 'Study area outline');   // outline only (width 2 px)
@@ -320,7 +311,7 @@ print('Total mapped area (ha), RF', areaTable.aggregate_sum('area_ha'));
 Export.image.toDrive({image: classRF.toByte(), description: 'Prac04a_RF_landcover_2021_' + RUN_TAG, folder: 'GEE_NT',
   region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 // (b) Your tile only (USE_MY_TILE = true): the RF map as an Earth Engine asset named prac04_landcover_mytile.
-// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for AT4 Part 1 landscape metrics.
+// Optional input to Prac 04b (setting LC_SOURCE = 'my_prac04_map') for your landscape metrics.
 // pyramidingPolicy 'mode' keeps class numbers intact when the map is viewed zoomed out.
 if (USE_MY_TILE) {
   Export.image.toAsset({image: classRF.toByte(), description: 'Prac04a_RF_landcover_asset_mytile',
@@ -329,7 +320,7 @@ if (USE_MY_TILE) {
 }
 // (c) Your tile AND your own polygons (USE_MY_TILE = true and USE_MY_POLYGONS = true): your drawn polygons, each with
 // its 'class' number 0–6, as an Earth Engine table asset named prac04_my_polygons. Optional input to Prac 05a
-// (setting USE_MY_TRAINING = true) if you want your AT1 matrix trained on your own labels. Draw them on the
+// (setting USE_MY_TRAINING = true) if you want your Prac 05a matrix trained on your own labels. Draw them on the
 // 'S2 dry season 2021' layer: Prac 05a trains on 2021 imagery too. An existing asset is not overwritten:
 // delete the old prac04_my_polygons in the Assets tab before exporting again.
 if (USE_MY_TILE && USING_MY_POLYGONS) {
@@ -339,4 +330,4 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
 
 // Q: Which classifier has the highest overall accuracy? Which classes are confused most, and why (spectrally)?
 // Q: Which predictors does RF rank highest? Does the wet-season composite help?
-// Q: Why must SVM inputs be standardised but RF and CART inputs need not be?
+// Q: Why must SVM inputs be standardised but RF inputs need not be?

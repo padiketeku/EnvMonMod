@@ -3,11 +3,11 @@
 
 # Prac 05: Change detection: bi-temporal transitions, LandTrendr and CCDC
 
-**When:** [Week 6](../weeks/week06.md) lab (Wed 25 Aug; transition matrix, Activity 5.1; **AT1 in class, last hour of the lab, 12–1 pm**) and [Week 7](../weeks/week07.md) lab (Wed 1 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1, for group topic C and AT4) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs (ENV306):** 1, 2, 3
 
-**Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix for AT1 is Code Editor only.
+**Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix (`prac05a`) is Code Editor only.
 
-**Purpose.** Detect change between two dates in your own tile (your transition matrix for AT1), then over decades with LandTrendr and CCDC.
+**Purpose.** Detect change between two dates in your own tile (your transition matrix), then over decades with LandTrendr and CCDC.
 
 > **Before you start.**
 >
@@ -49,23 +49,24 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Breaks in all observations | CCDC (harmonic models with breaks) | Uses every clear image, so it can date change within a year | LandTrendr (annual only) | Zhu & Woodcock (2014); Arévalo et al. (2020) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
-**Activity 5.1 – Bi-temporal change and the transition matrix (`prac05a`, Week 6 lab), needed for AT1.**
+**Activity 5.1 – Bi-temporal change and the transition matrix (`prac05a`, Week 6 lab).**
 
-`prac05a` always runs on **your tile** with **your AT1 years** (`MY_AT1_YEAR_A`, `MY_AT1_YEAR_B` from the MY ALLOCATION block): there is no teaching-example switch.
+`prac05a` always runs on **your tile** with **your change-detection years** (`MY_CHANGE_YEAR_A`, `MY_CHANGE_YEAR_B` from the MY ALLOCATION block): there is no teaching-example switch.
 
 The 7 classes are those of Prac 04a: 0 Tree cover, 1 Shrub/grass, 2 Cropland, 3 Built-up, 4 Bare, 5 Water, 6 Mangrove. In the wording of the concept notes, Tree cover ≈ woodland and Cropland ≈ agriculture; Shrub/grass also includes grassland and herbaceous wetland.
 
 **Training data: choose one before you start** (setting `USE_MY_TRAINING` in section 0 of the script):
 
 - `USE_MY_TRAINING = false` (default, nothing to prepare): the script samples its own training points from ESA WorldCover 2021 as in Prac 04a (up to 300 points per class, seed 42), keeping only points whose 3 × 3 WorldCover neighbourhood (about one 30 m Landsat pixel) is a single class.
-- `USE_MY_TRAINING = true`: your own polygons, the table asset `prac04_my_polygons` from Prac 04, Activity 4.1 step 12. Paste its Table ID (starting `projects/`) into `MY_TRAINING_ASSET`. Choose this only if a tutor has seen it run before the Week 6 lab: a missing asset or mistyped ID stops the script with an error that the asset was not found, and there is no time to fix that in AT1. If `MY_TRAINING_ASSET` still contains `YOUR_PROJECT`, the script prints a ⚠ warning and uses WorldCover instead.
+- `USE_MY_TRAINING = true`: your own polygons, the table asset `prac04_my_polygons` from Prac 04, Activity 4.1 step 12. Paste its Table ID (starting `projects/`) into `MY_TRAINING_ASSET`. Choose this only if a tutor has seen it run before the Week 6 lab: a missing asset or mistyped ID stops the script with an error that the asset was not found, and there is no time to fix that in the lab. If `MY_TRAINING_ASSET` still contains `YOUR_PROJECT`, the script prints a ⚠ warning and uses WorldCover instead.
 
-Either choice is acceptable for AT1. Say in AT1 which one you used, because it changes what your accuracy means (see "Known error sources" below).
+Either choice is acceptable. Say which one you used (in AT2 and AT3 if your group topic is C, and in your AT4 oral), because it changes what your accuracy means (see "Known error sources" below).
 
 1. Open `prac05a` (only if you chose your own polygons: set `USE_MY_TRAINING` and `MY_TRAINING_ASSET`) and click **Run**.
-   **Check:** `Running on` shows your tile ID (`DALY-…`) and `AT1 years: YEAR_A, YEAR_B` shows your two AT1 years, both the same as `prac00` printed for you. `Tile area (ha)` is about 40,000 (a 20 km tile is 400 km²). `Training data from` names the training source you chose. Record all four in your results log.
+   **Check:** `Running on` shows your tile ID (`DALY-…`) and `Change-detection years: YEAR_A, YEAR_B` shows your two change-detection years, both the same as `prac00` printed for you. `Tile area (ha)` is about 40,000 (a 20 km tile is 400 km²). `Training data from` names the training source you chose. Record all four in your results log.
 2. Read the table **Training points per class** and record it.
    **Check (WorldCover):** no class has more than 300 points; a class that does not occur in your tile has 0 points and cannot appear in your maps. **Check (your polygons):** the line `Your Prac 04a polygons inside your tile, per class (class number: count)` matches `Your polygons per class` in Prac 04a; a class with polygons but 0 points has polygons too small for 30 m Landsat pixels (redraw them larger in Prac 04a and export again, Activity 4.1 step 12).
 3. Record `Hold-out accuracy (2021): overall, kappa`, `Producer's and user's accuracy` and the matrix printed as `Hold-out error matrix (2021): rows = reference 0–6, columns = predicted 0–6`.
@@ -75,10 +76,10 @@ Either choice is acceptable for AT1. Say in AT1 which one you used, because it c
 5. Record `Persistence (% of classified area)` and `Gross change (% of classified area)`.
    **Check:** the two add up to 100, and persistence equals the sum of the seven diagonal cells (Tree cover → Tree cover, …, Mangrove → Mangrove) ÷ `Classified area, both years (ha)` × 100.
 6. In the Layers list turn on `Land cover <YEAR_A>` and `Land cover <YEAR_B>` (your years; colours as in the legend), `Tree cover → Cropland` (red) and `Any change` (yellow). Use `Composite <YEAR_A>` and `Composite <YEAR_B>` (true colour) to judge whether a mapped change is real. Note in your results log where the largest changes are.
-7. In the **Tasks** tab run `AT1_transition_matrix_<YEAR_A>_<YEAR_B>`. The CSV goes to the GEE_NT folder of your Google Drive. **Bring it, and the Console table from step 4, to AT1 in the last hour of the lab.**
+7. In the **Tasks** tab run `Prac05a_transition_matrix_<YEAR_A>_<YEAR_B>`. The CSV goes to the GEE_NT folder of your Google Drive. Keep it, and the Console table from step 4, with your results log.
    **Check:** the CSV has the columns `from_class`, `to_Tree_cover`, `to_Shrub_grass`, `to_Cropland`, `to_Built_up`, `to_Bare`, `to_Water`, `to_Mangrove`, `row_total`, and 8 rows (7 classes and `Column total`).
 
-**Known error sources in your matrix** (use them when you interpret it in AT1):
+**Known error sources in your matrix** (use them when you interpret it):
 
 - **Labels from another map, or from your own reading of the imagery.** With WorldCover (default) the training labels are another map, not field data, so the hold-out accuracy measures agreement with WorldCover, not true accuracy. With your own polygons the accuracy measures agreement with your own labels; pixels inside one polygon are very similar, so even with the split by polygon the accuracy is usually optimistic.
 - **Label date.** The labels describe 2021, so the Random Forest is trained on the 2021 composite and then applied unchanged to YEAR_A and YEAR_B. This assumes each class looks the same in every year; rainfall, fire, green-up and the sensor mix (Landsat 9 data begin in late 2021, so earlier composites are Landsat 8 only) can break that assumption. The hold-out accuracy is for 2021 only.
@@ -87,7 +88,7 @@ Either choice is acceptable for AT1. Say in AT1 which one you used, because it c
 
 **Activity 5.2 – Multi-temporal change (`prac05b`, Week 7 lab).**
 
-The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle with years 2017 and 2024 and change period 2019–2023; true = your tile with your AT1 years and your AT4 clearing period as the change period). Optional settings: `MY_PROBE` (the point charted; default is the centre of your tile) and `CCDC_ASSET` (reuse a saved CCDC result, step 8).
+The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle with years 2017 and 2024 and change period 2019–2023; true = your tile with your change-detection years and your clearing period as the change period). Optional settings: `MY_PROBE` (the point charted; default is the centre of your tile) and `CCDC_ASSET` (reuse a saved CCDC result, step 8).
 
 *In class (teaching example):*
 
@@ -104,8 +105,8 @@ The RUN ON block has `USE_MY_TILE` (false = a Douglas–Daly teaching rectangle 
 *Your tile (assessment work: can be finished after class):*
 
 7. Set `USE_MY_TILE = true` and click **Run**. Repeat steps 2–6 for your tile.
-   **Check:** `Running on` shows your tile ID, `Bi-temporal years: YEAR_A, YEAR_B` shows the same two years as `AT1 years: YEAR_A, YEAR_B` in `prac05a`, and `Change period (disturbance and regrowth tables)` shows your clearing period from `prac00`. Compare `Bi-temporal dNBR <YEAR_A>−<YEAR_B>` with `Tree cover → Cropland` and `Any change` from Activity 5.1. Optionally set `MY_PROBE` to a `[lon, lat]` inside your tile (read it with the Inspector) to chart a pixel you are interested in.
-8. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (6-band GeoTIFF to Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks), `Prac05b_disturbance_regrowth_mytile` (the step 4 table as a CSV, for AT4 Parts 2 and 3) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
+   **Check:** `Running on` shows your tile ID, `Bi-temporal years: YEAR_A, YEAR_B` shows the same two years as `Change-detection years: YEAR_A, YEAR_B` in `prac05a`, and `Change period (disturbance and regrowth tables)` shows your clearing period from `prac00`. Compare `Bi-temporal dNBR <YEAR_A>−<YEAR_B>` with `Tree cover → Cropland` and `Any change` from Activity 5.1. Optionally set `MY_PROBE` to a `[lon, lat]` inside your tile (read it with the Inspector) to chart a pixel you are interested in.
+8. Exports, in the **Tasks** tab: `Prac05b_LT_CCDC_mytile` (6-band GeoTIFF to Drive: yod, mag, regrowth_onset, regrowth_mag, last_break, n_breaks), `Prac05b_disturbance_regrowth_mytile` (the step 4 table as a CSV, for group topic C (AT2, AT3) and AT4) and, to save time later, `Prac05b_CCDC_asset_mytile` (the full CCDC result as an Earth Engine asset named `Prac05b_CCDC_mytile`; the teaching example gives the same tasks ending in `_example`). When the asset task has finished, open the **Assets** tab, click the asset, copy its ID, paste it between the quotes of `CCDC_ASSET` and Run again: CCDC is then loaded instead of recomputed.
    **Check:** with `CCDC_ASSET` set, the Tasks tab no longer offers `Prac05b_CCDC_asset_…`, and the CCDC layers draw from the saved asset.
 
 > **Reading link (notes 2.3 and 2.4, Edwards et al. 2018 and Thomas et al. 2024).** dNBR (step 2 of Activity 5.2) and LandTrendr respond to any disturbance, fire as well as clearing. Thomas et al. needed clearing only, so permanent clearing must be separated from fire scars that recover within a year or two. Use the recovery after each break in LandTrendr and CCDC (steps 3–5) to make that distinction in your tile.
@@ -127,7 +128,7 @@ Map.addLayer(t2c, {palette: 'red'}, 'Tree cover → Cropland');
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT1 and AT4 Parts 2 and 3.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT2, AT3 and AT4.
 
 **Core**
 
@@ -139,40 +140,41 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT1 (supervised, last hour of the Week 6 lab, 12–1 pm, Wed 25 Aug 2027):** answer unseen questions about **your own** transition matrix from Activity 5.1.
-    - **ENV306:** 400–500 words.
-- **AT4 Part 2:** LandTrendr or CCDC dates the disturbance history of your tile, and LandTrendr measures regrowth per year of your clearing period (Activity 5.2 steps 7–8, `USE_MY_TILE = true`). The same table gives the year-to-year regrowth tested against climate in AT4 Part 3.
+- **AT2 and AT3, topic C (land cover change and regrowth):** your transition matrix (Activity 5.1) and LandTrendr or CCDC disturbance and regrowth (Activity 5.2); the transition matrix against LandTrendr or CCDC, or LandTrendr against CCDC, is the comparison for AT3.
+- **AT4 (oral), part 1 — land cover and change:** how your tile changed between your two years (Activity 5.1), with the disturbance and regrowth history (Activity 5.2) where it helps; if your group topic was C, show how you improved this work with your AT2/AT3 feedback.
 
 ## 5. Reading
 
-- Kennedy, R. E., Yang, Z., & Cohen, W. B. (2010). Detecting trends in forest disturbance and recovery using yearly Landsat time series: 1. LandTrendr. *Remote Sensing of Environment, 114*, 2897–2910. https://doi.org/10.1016/j.rse.2010.07.008
-- Kennedy, R. E., et al. (2018). Implementation of the LandTrendr algorithm on Google Earth Engine. *Remote Sensing, 10*(5), 691. https://doi.org/10.3390/rs10050691
-- Zhu, Z., & Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. *Remote Sensing of Environment, 144*, 152–171. https://doi.org/10.1016/j.rse.2014.01.011
 - Arévalo, P., Bullock, E. L., Woodcock, C. E., & Olofsson, P. (2020). A suite of tools for continuous land change monitoring in Google Earth Engine. *Frontiers in Climate, 2*, 576740. https://doi.org/10.3389/fclim.2020.576740
+- Edwards, A. C., Russell-Smith, J., & Maier, S. W. (2018). A comparison and validation of satellite-derived fire severity mapping techniques in fire prone north Australian savannas: Extreme fires and tree stem mortality. *Remote Sensing of Environment, 206*, 287–299. https://doi.org/10.1016/j.rse.2017.12.038 (article review notes)
+- Kennedy, R. E., et al. (2018). Implementation of the LandTrendr algorithm on Google Earth Engine. *Remote Sensing, 10*(5), 691. https://doi.org/10.3390/rs10050691
+- Kennedy, R. E., Yang, Z., & Cohen, W. B. (2010). Detecting trends in forest disturbance and recovery using yearly Landsat time series: 1. LandTrendr. *Remote Sensing of Environment, 114*, 2897–2910. https://doi.org/10.1016/j.rse.2010.07.008
+- Key, C. H., & Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., *FIREMON: Fire effects monitoring and inventory system* (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. https://research.fs.usda.gov/treesearch/24066
 - Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. *Remote Sensing of Environment, 148*, 42–57. https://doi.org/10.1016/j.rse.2014.02.015
 - Pontius, R. G., & Millones, M. (2011). Death to Kappa: Birth of quantity disagreement and allocation disagreement for accuracy assessment. *International Journal of Remote Sensing, 32*(15), 4407–4429. https://doi.org/10.1080/01431161.2011.552923
-- Singh, A. (1989). Digital change detection techniques using remotely-sensed data. *International Journal of Remote Sensing, 10*(6), 989–1003. https://doi.org/10.1080/01431168908903939
 - Pontius, R. G., Shusas, E., & McEachern, M. (2004). Detecting important categorical land changes while accounting for persistence. *Agriculture, Ecosystems & Environment, 101*(2–3), 251–268. https://doi.org/10.1016/j.agee.2003.09.008
-- Key, C. H., & Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., *FIREMON: Fire effects monitoring and inventory system* (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. https://research.fs.usda.gov/treesearch/24066
+- Singh, A. (1989). Digital change detection techniques using remotely-sensed data. *International Journal of Remote Sensing, 10*(6), 989–1003. https://doi.org/10.1080/01431168908903939
+- Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor compliance and exemptions facilitate ongoing deforestation. *Conservation Biology*, e14354. https://doi.org/10.1111/cobi.14354 (article review notes)
 - White, J. C., Wulder, M. A., Hermosilla, T., Coops, N. C., & Hobart, G. W. (2017). A nationwide annual characterization of 25 years of forest disturbance and recovery for Canada using Landsat time series. *Remote Sensing of Environment, 194*, 303–321. https://doi.org/10.1016/j.rse.2017.03.035
+- Zhu, Z., & Woodcock, C. E. (2014). Continuous change detection and classification of land cover using all available Landsat data. *Remote Sensing of Environment, 144*, 152–171. https://doi.org/10.1016/j.rse.2014.01.011
 
 ## Full scripts
 
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac05a_transition_matrix.js</strong> (303 lines)</summary>
+<summary><strong>prac05a_transition_matrix.js</strong> (298 lines)</summary>
 
 ```javascript
-/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (for AT1)
+/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (topic C and AT4)
  * ENV306 Environmental Monitoring and Modelling (2027)
- * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your AT1 years (MY_AT1_YEAR_A,
- *         MY_AT1_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
+ * Inputs: STUDENT_NUMBER only. The script uses your tile (MY_TILE) and your change-detection years (MY_CHANGE_YEAR_A,
+ *         MY_CHANGE_YEAR_B) from the MY ALLOCATION block, and builds its own training points from WorldCover.
  *         Optional: USE_MY_TRAINING = true trains on your own Prac 04a polygons instead (section 0).
  * Method: WorldCover 2021 training points or your Prac 04a polygons (7 classes) → Landsat 8/9 dry-season composites →
  *         Random Forest trained on the 2021 composite → classify YEAR_A and YEAR_B with that one model
  *         → cross-tabulate (from-class × to-class) areas → transition matrix and change map.
- * AT1 (in class, last hour of the Week 6 lab): short answers about THIS matrix. Bring the printed table and the export.
+ * Your matrix is part of group topic C (AT2, AT3) if that is your topic, and of your AT4 oral (part 1).
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks: how much of your tile changed from one land-cover class to another between YEAR_A and YEAR_B?
@@ -181,16 +183,16 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   your own Prac 04a polygons). It trains a Random Forest on a 2021
  *   dry-season Landsat composite (the year of the labels), classifies the YEAR_A and YEAR_B composites with that one
  *   model, and counts the hectares in every from-class → to-class combination.
- *   The result is YOUR transition matrix (7 × 7) — the table you bring to the in-class AT1.
+ *   The result is YOUR transition matrix (7 × 7) — record it in your results log.
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
  *   (2) Set STUDENT_NUMBER in the MY ALLOCATION block (the same number as in prac00). There is no teaching-example
- *       switch: the script always runs on your tile and your AT1 years. Optional: in section 0 set
+ *       switch: the script always runs on your tile and your change-detection years. Optional: in section 0 set
  *       USE_MY_TRAINING = true and paste your Prac 04a polygon asset ID into MY_TRAINING_ASSET.
  *   (3) Click Run.
  *   (4) Read the training points, accuracy and the transition matrix in the Console (right panel), turn layers on/off
- *       in the Map's Layers list, and start the export in the Tasks tab. The exported CSV is what you bring to AT1.
+ *       in the Map's Layers list, and start the export in the Tasks tab. Keep the exported CSV with your results log.
  *
  * WHAT YOU WILL SEE:
  *   Map layers: composites for 2021, YEAR_A and YEAR_B; land cover for YEAR_A and YEAR_B; Tree cover → Cropland (red);
@@ -206,7 +208,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md
- *   Assessment: Prac 05; AT1 (your transition matrix).
+ *   Assessment: Prac 05; AT2 and AT3, group topic C, and AT4 (your transition matrix).
  *
  * KEY GEE IDEAS:
  *   - Post-classification comparison: classify each date, then compare the maps pixel by pixel.
@@ -218,32 +220,27 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -260,17 +257,17 @@ var MY_TILE = ee.Feature(MY_GRID.toList(MY_GRID.size()).get(MY_TILE_INDEX)).geom
 var MY_TILE_ID = ee.String('DALY-').cat(MY_TILE_INDEX.int().format('%03d'));
 print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // ===================== END MY ALLOCATION =====================
-// ---------- 0 Your tile, your AT1 years and the classes ----------
-// AT1 is about YOUR matrix, so this script always runs on your tile and your AT1 years from MY ALLOCATION.
+// ---------- 0 Your tile, your change-detection years and the classes ----------
+// This prac is about YOUR matrix, so this script always runs on your tile and your change-detection years from MY ALLOCATION.
 // The only thing you may edit here is the optional TRAINING DATA setting below.
 var AREA = MY_TILE;
-var YEAR_A = MY_AT1_YEAR_A;   // the earlier year
-var YEAR_B = MY_AT1_YEAR_B;   // the later year
+var YEAR_A = MY_CHANGE_YEAR_A;   // the earlier year
+var YEAR_B = MY_CHANGE_YEAR_B;   // the later year
 var TRAIN_YEAR = 2021;        // the year of the training labels: the classifier is trained on this year's composite
 // TRAINING DATA (the only optional setting in this script):
 //   false = training points sampled from ESA WorldCover 2021 (default; nothing to prepare).
 //   true  = YOUR OWN polygons drawn for your tile in Prac 04a and exported there as the asset prac04_my_polygons
-//           (Prac 04, Activity 4.1 step 12). A tutor should check that the asset loads BEFORE the Week 6 lab (AT1).
+//           (Prac 04, Activity 4.1 step 12). A tutor should check that the asset loads BEFORE the Week 6 lab.
 var USE_MY_TRAINING = false;   // <-- EDIT (optional): true to train on your own Prac 04a polygons
 var MY_TRAINING_ASSET = 'projects/YOUR_PROJECT/assets/prac04_my_polygons';   // <-- EDIT if true: paste your asset ID
 // If the ID still contains YOUR_PROJECT the script warns you and uses WorldCover instead, so it never stops here.
@@ -280,7 +277,7 @@ if (USE_MY_TRAINING && !TRAINING_IS_MINE) {
         'Paste your asset ID (Assets tab → click the asset → copy the Table ID). Using WorldCover training points instead.');
 }
 print('Running on', MY_TILE_ID);
-print('AT1 years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
+print('Change-detection years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
 // Size of your tile, for self-checks (a 20 km tile is 400 km² = 40,000 ha).
 print('Tile area (ha)', AREA.area(10).divide(1e4).round());
 
@@ -295,8 +292,8 @@ Map.centerObject(AREA, 12);
 // and vegetation differences (woodland vs cleared land) are clearest.
 function prep(img) {
   var qa = img.select('QA_PIXEL');
-  // parseInt('11111', 2) = 31: checks bits 0–4 together. Keep a pixel only if all five flags are off.
-  var mask = qa.bitwiseAnd(parseInt('11111', 2)).eq(0);   // fill, dilated cloud, cirrus, cloud, shadow
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow (as in every prac). Keep pixels where all three are off.
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Select six reflectance bands and give them readable names (blue, green, ...).
   var sr = img.select(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'], ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'])
     .multiply(0.0000275).add(-0.2);   // Collection 2 scale factor and offset → surface reflectance (0–1)
@@ -305,7 +302,7 @@ function prep(img) {
 function composite(year) {
   var med = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2').merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
     // median: robust to leftover cloud and shadow
-    .filterBounds(AREA).filterDate(year + '-05-01', year + '-10-31').map(prep).median();
+    .filterBounds(AREA).filterDate(year + '-05-01', year + '-11-01').map(prep).median();
   // Note: Landsat 9 starts in late 2021; for years before 2021 the composite is Landsat 8 only.
   // Add three indices as extra predictors: NDVI (greenness), MNDWI (water), NDBI (built-up/bare).
   return med.addBands(med.normalizedDifference(['nir', 'red']).rename('NDVI'))
@@ -423,7 +420,7 @@ IDX.forEach(function(j) {
 totals.row_total = grandTotal.round();
 rows.push(ee.Feature(null, totals));
 var matrix = ee.FeatureCollection(rows);
-// THIS IS YOUR AT1 MATRIX. Diagonal cells (Water → Water, ...) = persistence; off-diagonal cells = change.
+// THIS IS YOUR TRANSITION MATRIX. Diagonal cells (Water → Water, ...) = persistence; off-diagonal cells = change.
 // Cells are rounded to whole hectares, so a total can differ from the sum of its rounded cells by a few ha.
 print(ui.Chart.feature.byFeature(matrix, 'from_class', COLS.concat(['row_total'])).setChartType('Table')
   .setOptions({title: 'Transition matrix (ha): rows = ' + YEAR_A + ', columns = ' + YEAR_B}));
@@ -454,11 +451,11 @@ NAMES.forEach(function(n, i) {   // client-side loop over the JavaScript list
 });
 Map.add(legend);
 
-// ---------- 7 Export (bring to AT1) ----------
+// ---------- 7 Export (keep with your results log) ----------
 // Saves the transition matrix as a CSV (the default format) to the GEE_NT folder in Google Drive.
 // selectors fixes the column order: from_class, the 7 'to_' columns, row_total.
-// Go to the Tasks tab and click Run. Bring this CSV (and the printed Console table) to the in-class AT1.
-Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' + YEAR_A + '_' + YEAR_B, folder: 'GEE_NT',
+// Go to the Tasks tab and click Run. Keep this CSV (and the printed Console table) with your results log.
+Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matrix_' + YEAR_A + '_' + YEAR_B, folder: 'GEE_NT',
   selectors: ['from_class'].concat(COLS).concat(['row_total'])});
 
 // Known error sources (see the prac page): labels come from another map (WorldCover) or from your own reading of the
@@ -472,7 +469,7 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
 </details>
 
 <details>
-<summary><strong>prac05b_landtrendr_ccdc.js</strong> (338 lines)</summary>
+<summary><strong>prac05b_landtrendr_ccdc.js</strong> (334 lines)</summary>
 
 ```javascript
 /**** Prac 05b — Change detection: LandTrendr and CCDC (Douglas–Daly, NT, or your Daly tile)
@@ -481,8 +478,8 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
  *
  * WHAT THIS SCRIPT DOES:
  *   Asks when, how much and how often the landscape changed between 1988 and 2025, and how much regrew, in a
- *   Douglas–Daly teaching rectangle or (USE_MY_TILE = true) in your own 20 km tile with your AT1 years and your
- *   AT4 clearing period.
+ *   Douglas–Daly teaching rectangle or (USE_MY_TILE = true) in your own 20 km tile with your change-detection years and your
+ *   clearing period.
  *   It builds a cleaned Landsat 5/7/8/9 time series, maps a two-date dNBR (YEAR_A → YEAR_B), then runs two
  *   time-series change algorithms:
  *   LandTrendr (fits straight-line segments to one dry-season NBR value per year; falling segments = disturbance,
@@ -491,7 +488,7 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository and set STUDENT_NUMBER in the MY ALLOCATION block.
- *   (2) Settings (RUN ON block): USE_MY_TILE (false = teaching example, true = your tile and AT1 years);
+ *   (2) Settings (RUN ON block): USE_MY_TILE (false = teaching example, true = your tile and change-detection years);
  *       optional MY_PROBE (the point charted) and CCDC_ASSET (reuse a saved CCDC result).
  *       Optional EDIT lines: MAG_T (section 5) and REC_T (section 5b).
  *   (3) Click Run. LandTrendr and CCDC are heavy — tiles can take a minute or more to draw. Zoom in before
@@ -513,7 +510,7 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
  *   - Landsat 9 OLI-2 C2 L2, LANDSAT/LC09/C02/T1_L2, 30 m, 2021–present.
  *
  * LINKS: pracs/prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.md (course repository).
- *   Feeds Prac 05 and AT4 Parts 2 and 3 (run with USE_MY_TILE = true).
+ *   Feeds Prac 05, group topic C (AT2, AT3) and AT4 (run with USE_MY_TILE = true).
  *
  * KEY GEE IDEAS:
  *   - map() a function over an ImageCollection to mask clouds, rescale and rename bands for every image.
@@ -525,32 +522,27 @@ Export.table.toDrive({collection: matrix, description: 'AT1_transition_matrix_' 
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -579,13 +571,13 @@ var TEACHING_PROBE = ee.Geometry.Point([131.19, -13.83]);                      /
 var MY_PROBE = null;   // <-- EDIT (optional): [lon, lat] inside your tile
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 var probe = !USE_MY_TILE ? TEACHING_PROBE : (MY_PROBE ? ee.Geometry.Point(MY_PROBE) : MY_TILE.centroid(1));
-// Bi-temporal years (section 4): teaching example 2017 and 2024; your tile = your AT1 years from MY ALLOCATION.
-var YEAR_A = USE_MY_TILE ? MY_AT1_YEAR_A : 2017;   // "before"
-var YEAR_B = USE_MY_TILE ? MY_AT1_YEAR_B : 2024;   // "after"
+// Bi-temporal years (section 4): teaching example 2017 and 2024; your tile = your change-detection years from MY ALLOCATION.
+var YEAR_A = USE_MY_TILE ? MY_CHANGE_YEAR_A : 2017;   // "before"
+var YEAR_B = USE_MY_TILE ? MY_CHANGE_YEAR_B : 2024;   // "after"
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Douglas–Daly box');
 print('Bi-temporal years: YEAR_A, YEAR_B', YEAR_A, YEAR_B);
 // Change period for the disturbance and regrowth tables (section 5b): teaching example 2019–2023;
-// your tile = your AT4 Part 2 clearing period (MY_CLEARING_START to MY_CLEARING_START + 4) from MY ALLOCATION.
+// your tile = your clearing period (MY_CLEARING_START to MY_CLEARING_START + 4) from MY ALLOCATION.
 var PERIOD_FIRST = USE_MY_TILE ? MY_CLEARING_START : 2019;
 var PERIOD_LAST = PERIOD_FIRST + 4;
 print('Change period (disturbance and regrowth tables)', PERIOD_FIRST + '–' + PERIOD_LAST);
@@ -606,16 +598,16 @@ print('Study area (ha)', AREA.area(10).divide(1e4).round());
 // common names (blue … swir2) and convert to surface reflectance, so all four sensors can be merged.
 function prepL57(img) {
   var qa = img.select('QA_PIXEL');   // quality band: each bit is a yes/no flag
-  // Bit 3 = cloud, bit 4 = cloud shadow. Keep pixels where both bits are 0 (clear).
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));
+  // Bit 1 = dilated cloud, bit 3 = cloud, bit 4 = cloud shadow. Keep pixels where all three bits are 0 (clear).
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   return img.select(['SR_B1', 'SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B7'], ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'])
     // Collection 2 scale factor and offset: reflectance = DN × 0.0000275 − 0.2 (unitless, about 0–1).
     // copyProperties keeps the image date, which is lost after maths on an image.
     .multiply(0.0000275).add(-0.2).updateMask(mask).copyProperties(img, ['system:time_start']);
 }
 function prepL89(img) {
-  var qa = img.select('QA_PIXEL');   // same QA bits as Landsat 5/7: bit 3 cloud, bit 4 shadow
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));
+  var qa = img.select('QA_PIXEL');   // same QA bits as Landsat 5/7: bit 1 dilated cloud, bit 3 cloud, bit 4 shadow
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));
   // Landsat 8/9 band numbers are shifted by one (B2 = blue), so the same names map to different bands.
   return img.select(['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'], ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'])
     .multiply(0.0000275).add(-0.2).updateMask(mask).copyProperties(img, ['system:time_start']);
@@ -759,6 +751,7 @@ print(ui.Chart.feature.byFeature(probeFc, 'year', ['raw', 'fitted'])
 // starts a new curve when several observations in a row depart from the prediction (a "break").
 // CCDC is slow: ZOOM IN to a small part of AREA before you tick the CCDC layers, or export it once as an asset
 // (section 8) and set CCDC_ASSET.
+// CCDC uses 2000–2024 (end date exclusive); the LandTrendr series above runs to 2025.
 var ccdcInput = col.filterDate('2000-01-01', '2025-01-01').map(function(img) {
   var ndvi = img.normalizedDifference(['nir', 'red']).rename('ndvi');   // NDVI added as an extra band to model (unitless)
   return img.select(['green', 'red', 'nir', 'swir1', 'swir2']).addBands(ndvi);
@@ -797,7 +790,7 @@ Map.addLayer(probe, {color: 'blue'}, 'Probe point (chart in Console)');
 Export.image.toDrive({image: yod.addBands(dist.select('mag')).addBands(regrowthOnset).addBands(regrowthMag)
     .addBands(lastBreak).addBands(nBreaks).toFloat(),
   description: 'Prac05b_LT_CCDC_' + RUN_TAG, folder: 'GEE_NT', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
-// (b) The disturbance and regrowth table (section 5b) as a CSV, for AT4 Parts 2 and 3.
+// (b) The disturbance and regrowth table (section 5b) as a CSV, for group topic C (AT2, AT3) and AT4.
 Export.table.toDrive({collection: changeTable, description: 'Prac05b_disturbance_regrowth_' + RUN_TAG, folder: 'GEE_NT',
   selectors: ['year', 'disturbance_ha', 'regrowth_ha']});
 // (c) The full CCDC result as an Earth Engine asset, because recomputing CCDC is slow. Start it in the Tasks tab,

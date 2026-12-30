@@ -23,9 +23,8 @@ STYLE = ('<style>body{font:16px/1.55 Arial,Helvetica,sans-serif;color:#1d2733;ma
 # Week module -> prac pages placed in it (a prac that spans two weeks sits in its first week's module).
 DAY_PRACS = {1: ['01'], 2: [], 3: ['02'], 4: ['03'], 5: ['04'], 6: ['05'], 7: ['06'], 8: [], 9: ['07'], 10: ['08'],
              11: ['09', 'E1', 'E2', 'E3'], 12: []}       # Week 8 is AT2; optional extensions E1-E3 sit in the Week 11 module
-if os.path.basename(ROOT) == 'env306':                               # ENV306 is frozen at the 2026-style numbering
-    DAY_PRACS = {1: ['01'], 2: [], 3: ['02'], 4: ['03'], 5: ['04'], 6: ['05'], 7: ['06'], 8: ['07'], 9: ['08'],
-                 10: ['11', '10'], 11: ['12'], 12: ['13', '09']}
+if os.path.basename(ROOT) == 'env306':                               # ENV306 (since 30 Dec 2026): Pracs 01-09, no extensions
+    DAY_PRACS = {**DAY_PRACS, 11: ['09']}
 PRAC_FILES = {f[4:6]: 'pracs/' + f for f in os.listdir(os.path.join(ROOT, 'pracs')) if f.startswith('prac')}
 PRAC_DAY = {p: d for d, ps in DAY_PRACS.items() for p in ps}
 SCRIPTS = sorted(f for f in os.listdir(os.path.join(ROOT, 'scripts')) if f.endswith('.js'))

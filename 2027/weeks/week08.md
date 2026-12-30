@@ -18,14 +18,14 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT2 group presentations**, to the class, 9:00 am – 1:00 pm | 15 minutes per group (10 presenting, 5 questions), in the posted order, with a short break mid-morning. Stay for the whole session and ask other groups questions. |
+| 1 | **AT2 group presentations**, to the class, 9:00 am – 1:00 pm | ENV306 12 minutes per group, 8 presenting and 4 questions; ENV506 15 minutes per group, 10 presenting and 5 questions. Groups present in the posted order, with a short break mid-morning. Stay for the whole session and ask other groups questions. |
 
 **Assessment this week:** **AT2 group presentations, Wed 15 Sep. AT2 slides and AT3 report due Fri 17 Sep, 11:59 pm (20 % + 20 %).** See the [assessment details](../assessments/README.md).
 
 **End-of-week checklist:**
 
 - [ ] AT2 slides and contribution statement submitted (one per group).
-- [ ] AT3 report submitted (Word, 1500 words maximum).
+- [ ] AT3 report submitted (Word; ENV306 1000 words maximum; ENV506 1500 words maximum).
 
 **Get ready for next week:**
 

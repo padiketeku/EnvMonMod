@@ -1,12 +1,12 @@
 # ENV306/506 Environmental Monitoring and Modelling
 
-**Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
+**Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm**
 
-> **Students: use the version for your unit.** [ENV306 (undergraduate)](env306/README.md) shows the core work; its 2027 assessment is still being set, so follow Learnline for ENV306 assessment details. [ENV506 (postgraduate)](env506/README.md) shows everything, with an "ENV506: what is extra for you" box on every prac page and one complete requirement list per assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run `python3 tools/levels/build_levels.py`).
+> **Students: use the version for your unit.** [ENV306 (undergraduate)](env306/README.md) shows Pracs 01–09 and the ENV306 assessment. [ENV506 (postgraduate)](env506/README.md) shows everything, with the optional Extensions E1–E3, the ENV506 challenge code, an "ENV506: what this prac gives you" box on every prac page and the ENV506 assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run `python3 tools/levels/build_levels.py`).
 
-> **Start here each week: the [Weekly guide](weeks/README.md).** The week pages (classes in Weeks 1–11; ENV506 AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
+> **Start here each week: the [Weekly guide](weeks/README.md).** The week pages (classes in Weeks 1–11; AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.
 
-ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of the pracs are in [`alternatives/`](alternatives); a few steps are Code Editor only.**
+ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in **Semester 2, 2027**, from **Mon 19 Jul to Fri 15 Oct 2027** (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. **The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of the pracs are in [`alternatives/`](alternatives); a few steps are Code Editor only.**
 
 | Data family | Sensors | Pracs |
 | --- | --- | --- |
@@ -20,10 +20,11 @@ ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught togeth
 
 | ULO | Statement |
 | --- | --- |
-| 1 | Understand the basic concepts of landscape ecology and its relevance to environmental management. |
-| 2 | Understand the principles of image enhancement, image management, image rectification and registration, image transformation, image analysis and image classification techniques. |
-| 3 | Apply these techniques to a variety of natural and environmental resource management issues, enabling students to evaluate spatial technologies and their role in assisting policy and decision making. |
-| 4 | Acquire technical competency in the use of digital image processing, GIS and spatial pattern analysis techniques. |
+| 1 | Evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics. |
+| 2 | Analyse spatial and temporal datasets to identify patterns and trends in environmental systems. |
+| 3 | Apply appropriate modelling techniques to investigate environmental change in research and applied contexts. |
+| 4 | Collaborate effectively with peers to complete analytical tasks and projects. |
+| 5 | Communicate the results of environmental change analyses through maps, visualisations, and written reports to both specialist and non-specialist audiences. |
 
 **ENV506 (postgraduate)**
 
@@ -35,7 +36,7 @@ ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught togeth
 | 4 | Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems. |
 | 5 | Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports. |
 
-ENV306 students complete the **Core** activities and questions. ENV506 students also complete the **Extension (ENV506)** items, which require critique, independent design, uncertainty quantification and synthesis with the literature. ENV506 has its own assessment of four tasks (below); the ENV306 assessment is being set.
+ENV306 students complete the **Core** activities and questions. ENV506 students also complete the **Extension (ENV506)** items, which require critique, independent design, uncertainty quantification and synthesis with the literature. Both units do the same four assessment tasks on the same dates; ENV306 has shorter lengths and times (AT1 700 words, AT2 12 minutes, AT3 1000 words, AT4 12 minutes) and does not see the optional Extensions E1–E3. The 2027 ULO numbers (the same for both units) are on the ENV306 and ENV506 prac and week pages; the master prac and week pages here still carry the 2026 ENV306 numbers, which `tools/levels/build_levels.py` converts.
 
 ## How each prac is organised
 
@@ -80,7 +81,7 @@ The course moves from tools to drivers, then to change, sensors and finally mode
 
 Code Editor scripts are in [`scripts/`](scripts). Run [`prac00_my_study_tile.js`](scripts/prac00_my_study_tile.js) in the Week 2 lab (Prac 01, Activity 1.0) to get your personal Daly tile, years and settings.
 
-- **Summative assessment** (ENV506: AT1–AT4, each with its description, weight, ULOs and rubric): [assessments/README.md](assessments/README.md). The ENV306 assessment is being set; the ENV306 pages are frozen until then.
+- **Summative assessment** (AT1–AT4, each with its description, weight, ULOs and rubric): ENV506 [assessments/README.md](assessments/README.md) (master copy); ENV306 [env306/assessments/README.md](env306/assessments/README.md), made from the master by `tools/levels/assessment_306.py`.
 - **Reading list:** [reference/reading-list.md](reference/reading-list.md)
 - **Article review reading list and summary notes:** [reference/article-review-notes.md](reference/article-review-notes.md)
 - **Datasets and troubleshooting:** [reference/datasets-and-troubleshooting.md](reference/datasets-and-troubleshooting.md)

@@ -3,7 +3,7 @@
 
 # Article review reading list and summary notes
 
-Three article reviews run during the semester, in the Week 2, Week 8 and Week 11 labs. Each one is a guided discussion of three or four recent, peer-reviewed articles that connect the pracs to the research literature and to land management in the Northern Territory (NT). Read the articles for a review before its lab, and use these notes to guide your reading. The notes do not replace the articles: they point you to what matters for this unit and give you questions to bring to class.
+The three article reviews are **self-study**, in keeping with the unit's flipped-classroom approach: no class time is set aside for them. Article review 1 is done before the Week 2 class, Article review 2 before the Week 9 class and Article review 3 before the Week 11 class. Each one is a guided reading of three or four recent, peer-reviewed articles that connect the pracs to the research literature and to land management in the Northern Territory (NT). Use these notes to guide your reading. The notes do not replace the articles: they point you to what matters for this unit and give you questions to think through.
 
 All articles have a DOI and are available through the CDU Library: search the title or paste the DOI into the Library search.
 
@@ -16,18 +16,23 @@ The same notes are linked from the pracs: each relevant prac starts with a "Read
 | First pass (10 min) | Read the title, abstract, figures and their captions, and the conclusion. Write one sentence on what the paper claims. |
 | Second pass (20–30 min) | Read the methods and results. Note the data (sensor, resolution, period, study area), the method, and how the authors checked accuracy or uncertainty. |
 | Third pass (10 min) | Ask: is the conclusion supported by the evidence? What would change if the study were done in your Daly River tile? What would you do differently? |
-| Bring to class | Your one-sentence claim, one strength, one limitation, and one question for each article. |
+| Write it down | In your results log: your one-sentence claim, one strength, one limitation, and one question for each article. |
 
-## How the article reviews run
+## How the self-study reviews work
 
-Reviews 1 and 3 use a jigsaw format (Review 2 is a small-group discussion followed by a whole-class wrap-up). In the first 45 minutes of a jigsaw, small "expert" groups each take one article and agree its claim, evidence and limitations. Groups then re-mix so each new group has an expert on every article, and the review closes with a whole-class discussion that links the articles to the pracs and to your assessments.
+1. Read the articles for the review in your own time, using the three passes above and the summary notes below (about 2 hours per review).
+2. Work through the **Discussion questions** for each article on your own, and write short answers in your results log.
+3. Post one question per review in the Learnline discussion board. Common questions are answered at the start of the next lecture.
+4. Use what you learn: the articles are good references for your assessment tasks, and the "Read first" boxes in the pracs point back to them.
+
+The reviews are not marked on their own.
 
 ## Article review 1: Landscape ecology and remote sensing
 
-- **When:** [Week 2](../weeks/week02.md) lab (Wed 28 Jul)
-- **Learning outcomes:** ULO 1 (landscape ecology concepts and management relevance) and ULO 2 (image management and processing principles)
+- **When:** self-study, before the [Week 2](../weeks/week02.md) class (Wed 28 Jul)
+- **Learning outcomes:** ULO 1 (concepts, scale and uncertainty in Earth observation)
 - **Linked pracs:** Prac 01 (Earth Engine, image processing, vegetation dynamics) and Prac 04 (land cover and landscape metrics)
-- **Focus question:** Why is remote sensing central to landscape ecology, what can it measure well, and what can it not measure? This review sets up the pattern–process–scale thinking you will use in every prac and in AT4.
+- **Focus question:** Why is remote sensing central to landscape ecology, what can it measure well, and what can it not measure? This review sets up the pattern–process–scale thinking you will use in every prac and assessment task.
 
 ### 1.1 Remote sensing in landscape ecology
 
@@ -35,7 +40,7 @@ Foody, G. M. (2023). Remote sensing in landscape ecology. Landscape Ecology, 38(
 
 **Type:** Perspective (short review article) **Access:** CDU Library.
 
-**Used in the pracs:** Prac 01 (Read first; Activities 1.1–1.2), Prac 04 (Read first; Activity 4.2) and Prac 13 (Read first; few-shot and similarity steps).
+**Used in the pracs:** Prac 01 (Read first; Activities 1.1–1.2) and Prac 04 (Read first; Activity 4.2).
 
 **Why we read it.** A short, readable overview of how landscape ecologists use remote sensing today. It explains why the field relies on satellite and drone data, and warns about the pitfalls of using imagery without specialist knowledge.
 
@@ -45,16 +50,16 @@ Foody, G. M. (2023). Remote sensing in landscape ecology. Landscape Ecology, 38(
 
 **Key findings.**
 
-- Landscape ecology still centres on spatial heterogeneity and scale: how landscape pattern affects ecological process across scales. Remote sensing is the main source of data on pattern.
+- Landscape ecology still centres on spatial heterogeneity and scale: how landscape pattern affects ecological process across scales. Remote sensing is "a foundation of landscape ecology" and a major source of data on pattern.
 - Three reasons for its continued use: (1) far more data are available, from sub-pixel to global scales and at many spatial, temporal and spectral resolutions; (2) it is easier to use, through analysis-ready data, free software and cloud platforms such as Google Earth Engine; (3) much of it is free (Landsat, Sentinel, MODIS) or cheap (archived commercial imagery, drones).
 - The range of sources now includes the 50-year Landsat archive, the Sentinel constellation (optical and radar), lidar and GEDI for 3D structure, hyperspectral sensors, drones and commercial constellations such as Planet.
 - Machine learning (random forests, support vector machines, neural networks), citizen science and cloud computing have expanded what can be analysed.
 - Specialist knowledge still matters. Acquisition timing, sensor calibration and spatial resolution all affect results; for example, very fine resolution imagery can be less useful than imagery aggregated to a coarser grain for some applications.
 - Future directions include near real-time monitoring, multi-sensor data fusion, new missions (for example Landsat Next) and artificial intelligence.
 
-**Link to the NT and this unit.** In this unit you work at several grains and extents: 10 m Sentinel-2, 30 m Landsat, 250–500 m MODIS, and GEDI footprints, across a 20 km tile and the whole Daly catchment. Foody's point about choosing an appropriate resolution applies directly to your land cover map (Prac 04).
+**Link to the NT and this unit.** In this unit you work at several grains and extents: 10 m Sentinel-2, 30 m Landsat, 250–500 m MODIS, and GEDI footprints, across a 20 km tile and the whole Daly catchment. Foody's point about choosing an appropriate resolution applies directly to your land cover map (Prac 04) and to the scale questions in your assessment tasks.
 
-**Limitations to think about.** A perspective, not a systematic review: the examples come mainly from one journal, and the article does not test how often the pitfalls it describes actually occur. Australian savanna applications are not discussed.
+**Limitations to think about.** A perspective, not a systematic review: most examples come from papers in *Landscape Ecology* itself, and the article does not test how often the pitfalls it describes actually occur. Australian savanna applications are not discussed.
 
 **Key terms.** spatial heterogeneity; scale (grain and extent); analysis-ready data; data fusion; spatial, temporal, spectral and radiometric resolution
 
@@ -80,12 +85,12 @@ Ma, J., Li, J., Wu, W., & Liu, J. (2023). Global forest fragmentation change fro
 
 **Key findings.**
 
-- About 75 % of the world's forests showed decreasing fragmentation between 2000 and 2020, and about 25 % showed increasing fragmentation.
+- About 75 % (75.1 %) of the world's forests showed decreasing fragmentation between 2000 and 2020; fragmentation increased mainly in the tropics.
 - Tropical forests were the least fragmented in 2000 but had the most severe increases in fragmentation, often together with forest loss (for example in the Amazon, the Congo Basin and South-East Asia).
 - Subtropical forests were the most fragmented, but many showed recovery; temperate and boreal forests often gained cover and became less fragmented.
 - Drivers differed between regions: cropland change and socioeconomic development (night-time lights) in some regions, and wildfire frequency in others, with wildfire reported as a strong influence in tropical Africa and Australia.
 
-**Link to the NT and this unit.** Edge density, patch density and patch area are among the metrics you calculate for your Daly tile in Prac 04 and report in AT4 Part 1. The paper's approach (map land cover, compute metrics in a grid, compare two dates, then explain the change) is the same logic as AT4 Parts 1–3 at a much smaller extent.
+**Link to the NT and this unit.** Edge density, patch density and patch area are among the metrics you calculate for your Daly tile in Prac 04, and present in AT2 and AT3 if your group topic is B (land cover and landscape pattern). The paper's approach (map land cover, compute metrics, compare two dates, then explain the change) is the same logic as your work on land cover and change for AT4 part 1, at a much smaller extent.
 
 **Limitations to think about.** Only two dates, so short-lived changes are missed. A 5 km grid hides fine-scale fragmentation such as narrow clearing lines. A tree-height threshold for "forest" does not suit open savanna woodland well. Most importantly, the result depends on the choice of metrics: a 2025 study using connectivity-based metrics (Zou et al., see Further reading) concluded that more than half of the world's forests became more fragmented over the same period.
 
@@ -103,7 +108,7 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 
 **Type:** Research article (expert review and ranking) **Access:** CDU Library.
 
-**Used in the pracs:** Prac 01 (Read first; Activity 1.3), Prac 02 (Read first; Activities 2.1–2.2) and Prac 11 (Read first; Activities 11.1–11.2).
+**Used in the pracs:** Prac 01 (Read first; Activity 1.3), Prac 02 (Read first; Activities 2.1–2.2) and Prac 08 (Read first; Activity 8.4).
 
 **Why we read it.** This paper asks which aspects of biodiversity can actually be monitored from space. It links remote sensing products to the essential biodiversity variable (EBV) framework and helps you judge what your satellite-based results can and cannot say about ecology.
 
@@ -118,7 +123,7 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 - Some EBVs cannot be measured directly from space, especially genetic composition.
 - Better alignment between the EBV framework and remote sensing products would allow satellite data to fill gaps between field observations.
 
-**Link to the NT and this unit.** Most of what you measure in this unit falls in the "ecosystem structure" and "ecosystem function" classes: land cover and fragmentation (Prac 04), canopy height from GEDI (Prac 11), and vegetation condition, phenology and disturbance (Pracs 02, 06 and 07). The paper helps you frame what these results do and do not tell an ecologist, for example in your AT3 magazine article.
+**Link to the NT and this unit.** Most of what you measure in this unit falls in the "ecosystem structure" and "ecosystem function" classes: land cover and fragmentation (Prac 04), canopy height from GEDI (Prac 08), and vegetation condition, phenology and disturbance (Pracs 02, 06 and 07). The paper helps you frame what these results do and do not tell an ecologist, for example when you present a management message in AT2 or your recommendation in AT4.
 
 **Limitations to think about.** Rankings come from expert judgement, which may favour well-studied temperate and boreal systems. Feasibility and accuracy differ between ecosystems; for example, mapping canopy structure in an open savanna is harder than in a closed forest.
 
@@ -132,8 +137,8 @@ Skidmore, A. K., Coops, N. C., Neinavaz, E., Ali, A., Schaepman, M. E., et al. (
 
 ## Article review 2: Land clearing and fire in northern Australia
 
-- **When:** [Week 8](../weeks/week08.md) lab (Wed 15 Sep): small-group discussion, then a whole-class wrap-up.
-- **Learning outcomes:** ULO 1 (landscape ecology and management) and ULO 3 (evaluating spatial technologies in policy and decision making)
+- **When:** self-study, before the [Week 9](../weeks/week09.md) class (Wed 22 Sep), after Prac 06 (clearing) and before Prac 07 (fire)
+- **Learning outcomes:** ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 2 (patterns and trends in clearing and fire data)
 - **Linked pracs:** Prac 05 (change detection), Prac 06 (land clearing) and Prac 07 (fire regime, burn severity and seasonality)
 - **Focus question:** How have land clearing and fire management changed northern Australian landscapes, how do we measure these changes with satellites, and how well does the evidence support policy?
 
@@ -145,7 +150,7 @@ Evans, J., & Russell-Smith, J. (2020). Delivering effective savanna fire managem
 
 **Used in the pracs:** Prac 07 (Read first; Activity 7.2).
 
-**Why we read it.** An NT case study that tests whether a regional fire management program actually achieved its ecological targets. It shows how satellite fire mapping is turned into "ecological threshold" metrics, which links directly to your fire regime analysis in Prac 07 and AT4 Part 3.
+**Why we read it.** An NT case study that tests whether a regional fire management program actually achieved its ecological targets. It shows how satellite fire mapping is turned into "ecological threshold" metrics, which links directly to your fire regime analysis in Prac 07 and, if you choose fire for part 2, in AT4.
 
 **Aim.** To document changes in the fire regime of western Arnhem Land since active, conservation-based fire management began in 2006, and to assess whether ecological fire management targets are being met.
 
@@ -158,7 +163,7 @@ Evans, J., & Russell-Smith, J. (2020). Delivering effective savanna fire managem
 - Most ecological threshold metrics improved, except those describing the maintenance of longer-unburnt habitat.
 - Defining, delivering, monitoring and evaluating heterogeneity (patchiness) targets remains a challenge.
 
-**Link to the NT and this unit.** This is the regional context for the EDS/LDS convention you compare with dNBR classes (Key & Benson) in Prac 07. It also shows why "area burnt" alone is a poor indicator, and why AT4 asks for frequency, seasonality and severity together.
+**Link to the NT and this unit.** This is the regional context for the EDS/LDS convention you compare with dNBR classes (Key & Benson) in Prac 07. It also shows why "area burnt" alone is a poor indicator, and why fire results in your AT4 oral should report frequency, seasonality and severity together.
 
 **Limitations to think about.** A single region with a long-running, well-resourced program, so results may not transfer to pastoral land such as much of the Daly catchment. Fire-scar mapping from coarse sensors can miss small, patchy EDS burns, which affects patchiness and longer-unburnt metrics.
 
@@ -243,21 +248,21 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 
 **Used in the pracs:** Prac 05 (Activity 5.2) and Prac 06 (Read first; Parts A and B).
 
-**Why we read it.** A recent study of land clearing in northern Australia, including the NT, that combines satellite clearing data with legal records to ask whether clearing complied with the law. It is a direct example of ULO 3: using spatial technology to evaluate policy, which you will do with your own clearing results in Prac 06 and AT4 Part 2.
+**Why we read it.** A recent study of land clearing in northern Australia, including the NT, that combines satellite clearing data with legal records to ask whether clearing complied with the law. It is a direct example of using spatial technology to evaluate policy, which you will do with your own clearing results in Prac 06 and, if you choose clearing for part 2, in AT4.
 
 **Aim.** To assess whether land clearing in northern Australia between 2014 and 2021 complied with the state, territory and federal (EPBC Act) laws that applied to it, and how much clearing was approved, exempt or potentially non-compliant.
 
-**Data and methods.** Satellite-mapped clearing events larger than 20 ha in northern Australia (about 1.5 million ha in total) were matched with the vegetation management, planning and environmental laws that applied to each site, and with public records of permits, exemptions and EPBC Act referrals.
+**Data and methods.** Satellite-mapped clearing events larger than 20 ha in Queensland and the Northern Territory (about 1.5 million ha in total; Western Australia could not be examined) were matched with the vegetation management, planning and environmental laws that applied to each site, and with public records of permits, exemptions and EPBC Act referrals.
 
 **Key findings.**
 
 - About 65 % of the clearing examined was potentially non-compliant with at least one applicable law.
 - Of the clearing that was compliant, only about 19 % had explicit assessment and approval; the rest relied on exemptions.
-- Less than a quarter (about 22 %) of clearing had publicly available evidence of a referral under the EPBC Act.
+- Of the clearing to which the EPBC Act was likely relevant, less than a quarter (about 22 %) had publicly available evidence of a referral under that Act.
 - Most clearing in the Northern Territory went through assessment, but assessed clearing was almost always approved, so better compliance alone may not reduce clearing rates. In Queensland, most clearing was exempt from assessment under state law.
 - Agricultural development, especially pasture for beef cattle, was a major driver of clearing.
 
-**Link to the NT and this unit.** Clearing for agriculture in the Daly catchment is the focus of Prac 06 and AT4 Part 2. This paper shows what happens next with clearing maps: they are compared with permits and threatened species habitat to test whether the law is working. Think about how your own clearing estimate could support (or fail to support) a decision by the hypothetical Daly advisory group.
+**Link to the NT and this unit.** Clearing for agriculture in the Daly catchment is the focus of Prac 06 and of the clearing option in AT4. This paper shows what happens next with clearing maps: they are compared with permits and threatened species habitat to test whether the law is working. Think about how your own clearing estimate could support (or fail to support) a decision by the hypothetical Daly advisory group.
 
 **Limitations to think about.** Only clearing larger than 20 ha was assessed, so small or incremental clearing is missed. "Potentially non-compliant" is based on public records, which may be incomplete; it is not a legal finding. Results depend on the accuracy of the satellite clearing maps and on separating clearing from fire or regrowth.
 
@@ -271,9 +276,9 @@ Thomas, H., Ward, M., Simmonds, J., Taylor, M., & Maron, M. (2024). Poor complia
 
 ## Article review 3: Species–landscape relationships
 
-- **When:** [Week 11](../weeks/week11.md) lab (Wed 6 Oct)
-- **Learning outcomes:** ULO 1 (landscape ecology), ULO 3 (applying spatial technologies to management) and ULO 4 (spatial pattern analysis)
-- **Linked pracs:** Prac 12 (species distribution modelling and spatial cross-validation), Prac 13 (AlphaEarth) and Prac 09 (crocodile biomass)
+- **When:** self-study, before the [Week 11](../weeks/week11.md) class (Wed 6 Oct); it is the "Read first" for Prac 09, which is option (e) of AT4 part 4 (habitat suitability)
+- **Learning outcomes:** ULO 1 (concepts) and ULO 3 (applying species distribution models)
+- **Linked pracs:** Prac 09 (species distribution modelling and spatial cross-validation), and Prac 08 (canopy structure and habitat, note 3.1)
 - **Focus question:** How do landscape pattern, disturbance and habitat condition shape where species occur, and how do we model these relationships with remote sensing without fooling ourselves?
 
 ### 3.1 Bottom-up and top-down processes influence contemporary patterns of mammal species richness in Australia's monsoonal tropics
@@ -282,7 +287,7 @@ Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hil
 
 **Type:** Research article **Access:** CDU Library.
 
-**Used in the pracs:** Prac 11 (Read first; Activities 11.1–11.2) and Prac 12 (Read first; Activities 12.1–12.2).
+**Used in the pracs:** Prac 08 (Read first; Activity 8.4) and Prac 09 (Read first; Activity 9.1 and model test P3).
 
 **Why we read it.** A large NT field study, carried out with Indigenous ranger groups, that links native mammal richness to habitat condition, fire, feral herbivores and predators. It shows the ecological processes behind the landscape patterns you map, in the same savannas as your study tile.
 
@@ -294,10 +299,10 @@ Stobo-Wilson, A. M., Stokeld, D., Einoder, L. D., Davies, H. F., Fisher, A., Hil
 
 - Feral herbivore abundance, dingo abundance and feral cat occupancy were the best predictors of small mammal richness; richness declined as each of these pressures increased.
 - Frequent large fires and overgrazing by feral herbivores remove shelter and food for native mammals.
-- Feral cats were less likely to occur where vegetation was more complex, so the impact of cats increases where frequent fire and grazing have degraded habitat.
+- The authors suggest that disturbance (frequent fire, grazing) reduces habitat complexity and productivity, which raises predation pressure. Their companion paper showed that feral cats and dingoes occur more in open, less complex habitat (Stobo-Wilson, A. M., et al. (2020). Habitat structural complexity explains patterns of feral cat and dingo occurrence in monsoonal Australia. *Diversity and Distributions, 26*, 832–842. https://doi.org/10.1111/ddi.13065).
 - The authors conclude that long-term recovery of mammal diversity is unlikely without restoring habitat, especially through better management of fire and feral herbivores.
 
-**Link to the NT and this unit.** Many of the drivers here can be mapped from space: fire frequency and seasonality (Prac 07), vegetation structure (Prac 11, GEDI), and grazing pressure through changes in ground cover and vegetation condition (Prac 02). The species in the AT4 elective (a) list, such as the northern quoll and black-footed tree-rat, belong to this declining fauna.
+**Link to the NT and this unit.** Many of the drivers here can be mapped from space: fire frequency and seasonality (Prac 07), vegetation structure (Prac 08, GEDI), and grazing pressure through changes in ground cover and vegetation condition (Prac 02). The species in the Prac 09 list, such as the northern quoll and black-footed tree-rat, belong to this declining fauna.
 
 **Limitations to think about.** A correlative study: the predictors are linked and can stand in for each other (for example, fire and grazing both reduce ground cover). Richness can hide changes in individual species. Detection by cameras and traps varies between species and habitats.
 
@@ -315,9 +320,9 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 
 **Type:** Review article **Access:** CDU Library (an open access version is also available).
 
-**Used in the pracs:** Prac 12 (Read first; Activity 12.1) and Prac 13 (Read first; few-shot and similarity steps).
+**Used in the pracs:** Prac 09 (Read first; Activity 9.1).
 
-**Why we read it.** A review of how remote sensing data can improve species distribution models (SDMs). It explains what satellite predictors add beyond climate, which is exactly what you test when you build the Gouldian finch model in Prac 12.
+**Why we read it.** A review of how remote sensing data can improve species distribution models (SDMs). It explains what satellite predictors add beyond climate, which is exactly what you test when you build the Gouldian finch model in Prac 09.
 
 **Aim.** To survey the remote sensing data available to ecological modellers for predicting species distributions and range dynamics, and to discuss how ecological modelling and Earth observation communities can work together to monitor biodiversity.
 
@@ -329,7 +334,7 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 - Satellite data can capture biophysical processes that climate-only models miss, including land cover change, habitat structure and disturbance.
 - Closer collaboration between ecological modellers and the Earth observation community is needed to make biodiversity monitoring useful for global targets such as the UN Sustainable Development Goals and the post-2020 global biodiversity framework.
 
-**Link to the NT and this unit.** In Prac 12 you combine climate layers with remotely sensed predictors (land cover, vegetation indices, fire history) to model the Gouldian finch. In Prac 13 you test whether AlphaEarth embeddings can replace hand-picked predictors. This review gives you the reasons for each choice.
+**Link to the NT and this unit.** In Prac 09 you combine climate layers with remotely sensed predictors (land cover, vegetation indices, fire history) to model the Gouldian finch. This review gives you the reasons for each choice.
 
 **Limitations to think about.** A broad review: it does not test which predictors work best for any particular species or region. Remote sensing predictors bring their own errors (classification errors, cloud gaps, mismatched dates between records and imagery) that pass into the SDM.
 
@@ -339,15 +344,14 @@ Randin, C. F., Ashcroft, M. B., Bolliger, J., Cavender-Bares, J., Coops, N. C., 
 
 1. List three remotely sensed predictors you could add to a climate-only model of the Gouldian finch, and say what ecological process each represents.
 2. Records from the Atlas of Living Australia span decades. Why does the date of each record matter when you use satellite predictors?
-3. Do AlphaEarth embeddings (Prac 13) fit the "process-based predictor" approach this review argues for? Why or why not?
 
-### 3.3 Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., & Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology.
+### 3.3 Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia
 
 Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J. C. Z., & Gillespie, G. R. (2023). Long term monitoring reveals the importance of large, long unburnt areas and smaller fires in moderating mammal declines in fire-prone savanna of northern Australia. Journal of Applied Ecology. https://doi.org/10.1111/1365-2664.14482
 
 **Type:** Research article **Access:** CDU Library. The data are published in the Dryad repository (https://doi.org/10.5061/dryad.6m905qg4q).
 
-**Used in the pracs:** Prac 07 (Read first; Activity 7.2) and Prac 12 (Read first; Activities 12.1–12.2).
+**Used in the pracs:** Prac 07 (Read first; Activity 7.2) and Prac 09 (Read first; Activity 9.1 and model test P3).
 
 **Why we read it.** A 24-year study in NT national parks that links mammal decline to the spatial pattern of fire: fire size, the amount of long-unburnt vegetation and the distance to large long-unburnt patches. It connects fire mosaics that you can map from satellites (Prac 07) directly to species outcomes, which is the core idea of species–landscape relationships.
 
@@ -379,5 +383,5 @@ Einoder, L. D., Fisher, A., Hill, B. M., Buckley, K., de Laive, A., Woinarski, J
 - Zou, Y., et al. (2025). Fragmentation increased in over half of global forests from 2000 to 2020. Science. https://doi.org/10.1126/science.adr6450 (read with Ma et al., 2023: same period, different metrics, opposite headline).
 - Wulder, M. A., Roy, D. P., Radeloff, V. C., Loveland, T. R., Anderson, M. C., et al. (2022). Fifty years of Landsat science and impacts. Remote Sensing of Environment, 280, 113195. https://doi.org/10.1016/j.rse.2022.113195
 - Ward, M. S., Simmonds, J. S., Reside, A. E., Watson, J. E. M., Rhodes, J. R., Possingham, H. P., Trezise, J., Fletcher, R., File, L., & Taylor, M. (2019). Lots of loss with little scrutiny: The attrition of habitat critical for threatened species in Australia. Conservation Science and Practice, 1(11), e117. https://doi.org/10.1111/csp2.117
-- Valavi, R., Guillera-Arroita, G., Lahoz-Monfort, J. J., & Elith, J. (2022). Predictive performance of presence-only species distribution models: A benchmark study with reproducible code. Ecological Monographs, 92(1), e01486. https://doi.org/10.1002/ecm.1486 (also on the Prac 12 reading list).
+- Valavi, R., Guillera-Arroita, G., Lahoz-Monfort, J. J., & Elith, J. (2022). Predictive performance of presence-only species distribution models: A benchmark study with reproducible code. Ecological Monographs, 92(1), e01486. https://doi.org/10.1002/ecm.1486 (also on the Prac 09 reading list).
 - Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., & Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. Remote Sensing of Environment, 148, 42–57. https://doi.org/10.1016/j.rse.2014.02.015

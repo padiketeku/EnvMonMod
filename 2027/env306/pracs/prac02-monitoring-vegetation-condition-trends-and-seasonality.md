@@ -3,14 +3,14 @@
 
 # Prac 02: Monitoring vegetation condition: trends and seasonality
 
-**When:** [Week 3](../weeks/week03.md) lab (Wed 4 Aug; trends, Activity 2.1; seasonality, Activity 2.2) · **Scripts:** [`prac02a_trend_sens_mk.js`](../scripts/prac02a_trend_sens_mk.js), [`prac02b_harmonic_regression.js`](../scripts/prac02b_harmonic_regression.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 3](../weeks/week03.md) lab (Wed 4 Aug; trends, Activity 2.1; seasonality, Activity 2.2) · **Scripts:** [`prac02a_trend_sens_mk.js`](../scripts/prac02a_trend_sens_mk.js), [`prac02b_harmonic_regression.js`](../scripts/prac02b_harmonic_regression.js) · **ULOs (ENV306):** 1, 2
 
 > **Before you start.**
 >
 > 1. Open each script in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from [`scripts/`](../scripts)) into a new script (set-up help: [Getting the scripts into the Code Editor](../README.md#getting-the-scripts-into-the-code-editor)).
-> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history is assessment evidence.
-> 3. Set `STUDENT_NUMBER` at the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
-> 4. Both scripts have a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). Leave it `false` for the class example; set it to `true` for your own tile (AT3 work).
+> 2. Click **Save** (or **Save as**) into your **Owner** repository (**Scripts → Owner**); its version history helps show that the work is yours.
+> 3. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top of the script (the line marked `<-- EDIT HERE`) to the same number you used in `prac00`. The Console then prints `MY ALLOCATION — student` with your number and tile.
+> 4. Both scripts have a `USE_MY_TILE` switch (block `RUN ON: the teaching example, or MY TILE`). Leave it `false` for the class example; set it to `true` for your own tile (assessment work).
 
 **Also available in:** Python [`prac02_05_trends_seasonality_change.py`](../../alternatives/python/prac02_05_trends_seasonality_change.py) · R [`prac02_05_trends_seasonality_change.R`](../../alternatives/r/prac02_05_trends_seasonality_change.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
@@ -60,12 +60,13 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 | Step | Method used here | Why this method | Main alternative | Reference |
 |---|---|---|---|---|
-| Annual values | One dry-season (or annual) value per year before testing for trend | Removes the seasonal cycle, which would otherwise swamp a slow trend | Test the full time series with a seasonal model (Prac 02b) | Forkel et al. (2013) |
+| Annual values | One value per year (here the annual mean NDVI) before testing for trend | Removes the seasonal cycle, which would otherwise swamp a slow trend | Test the full time series with a seasonal model (Prac 02b) | Forkel et al. (2013) |
 | Trend size | Sen's slope (median of all pairwise slopes) | Robust to outliers and does not assume normal residuals | Ordinary least-squares slope | Sen (1968) |
 | Trend significance | Mann–Kendall test | Non-parametric: tests for a monotonic trend from ranks only | t-test on the OLS slope | Mann (1945); Kendall (1975) |
 | Seasonality | Harmonic (sine and cosine) regression | Describes the seasonal cycle with a few interpretable terms: amplitude and timing | Phenology metrics from smoothed curves (e.g. TIMESAT) | Roerink et al. (2000); Zhu & Woodcock (2014) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
 Keep a **results log** open while you work. Every "Record" step says what to copy into it.
@@ -76,7 +77,7 @@ Keep a **results log** open while you work. Every "Record" step says what to cop
 2. The script computes Sen's slope, Mann–Kendall S, Z and p, and Kendall's tau for annual mean NDVI (MOD13A3, 2001–2024) in every 1 km pixel. Turn on `"Sen's slope (NDVI/yr), all pixels"` and `'Mann–Kendall p-value'`, then compare them with `"Sen's slope where p < 0.05"` (on by default; the name shows the value of `ALPHA`).
 3. Console: record `Size of AREA (km²)`, `Area with significant greening (km²)` and `Area with significant browning (km²)`. **Check:** greening + browning is less than `Size of AREA (km²)`.
 4. Console: chart `Annual NDVI at probe` (a Douglas–Daly pixel) and `Probe: Sen slope / tau / p`. Record slope, tau and p. **Check:** p lies between 0 and 1 and tau between −1 and 1. Click any other pixel on the map to get a `Clicked pixel: Sen slope / tau / p` line and a chart for it.
-5. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The map layers, area totals, probe (now your tile's centre) and export now use your tile. Record `AT3 focus year (MY_AT3_YEAR)`, `Size of AREA (km²)`, `Area with significant greening (km²)`, `Area with significant browning (km²)` and the probe's slope, tau and p. Read the value for your focus year on the chart `Annual NDVI, mean of my tile`. Click two or three pixels inside `'AREA outline'` to compare trends within the tile. In the Tasks tab click **RUN** next to `Prac02a_NDVI_trend_mytile`. **Check:** `Size of AREA (km²)` is close to 400 (a 20 km × 20 km tile), and greening + browning is not more than that.
+5. **Your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` and click **Run**. The map layers, area totals, probe (now your tile's centre) and export now use your tile. Record `Focus year (MY_FOCUS_YEAR)`, `Size of AREA (km²)`, `Area with significant greening (km²)`, `Area with significant browning (km²)` and the probe's slope, tau and p. Read the value for your focus year on the chart `Annual NDVI, mean of my tile`. Click two or three pixels inside `'AREA outline'` to compare trends within the tile. In the Tasks tab click **RUN** next to `Prac02a_NDVI_trend_mytile`. **Check:** `Size of AREA (km²)` is close to 400 (a 20 km × 20 km tile), and greening + browning is not more than that.
 
 > **Reading link (notes 1.3, Skidmore et al. 2021).** Activity 2.1 maps where NDVI is greening or browning. Use discussion question 3 in the notes: is greening in your tile evidence of better biodiversity condition, or could it be woody thickening, invasive grasses or a run of wet years (Prac 03)?
 
@@ -86,7 +87,7 @@ Keep a **results log** open while you work. Every "Record" step says what to cop
 2. Map: `'Seasonality (hue = peak timing, sat = amplitude, value = constant term)'` is on. View `'Amplitude'`, `'Day of year of peak NDVI'`, `'Linear trend term (NDVI/yr)'` and `'Regression RMSE (NDVI units)'` one at a time (layers cover each other, so untick the others). The constant term is the level of the fitted trend line on 1 January 2014 (t = 0), not the mean NDVI of the period.
 3. Console: the three charts `Howard Springs savanna: observed vs harmonic fit`, `Adelaide River floodplain: observed vs harmonic fit` and `Mixed rural blocks: observed vs harmonic fit`. Record which site has the largest seasonal swing, and the number printed after `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 1`.
    Then set `HARMONICS = 2` and click **Run** again. Record the number after `Mean regression RMSE over AREA (NDVI units, 90 m), HARMONICS = 2` and compare it with the HARMONICS = 1 value; look at where `'Regression RMSE (NDVI units)'` changed. **Check:** RMSE values are 0 or more; `'Day of year of peak NDVI'` values lie between 0 and 366 (the script wraps them into one year).
-4. **AT3: your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` (and `HARMONICS` back to the value you will report) and click **Run**. The model is fitted inside `'AREA outline'` and the Console shows `My tile centre: observed vs harmonic fit`. To compare land covers, switch the basemap to **Satellite** (untick the result layers to see it) and click once on each of two different land covers inside the outline (for example woodland and a cleared paddock or floodplain). Each click prints a chart and a line `Clicked <lon>, <lat>: amplitude / peak_doy / rmse`. Record the land cover, lon/lat, amplitude and peak_doy for each, and the tile's mean RMSE. In the Tasks tab click **RUN** next to `Prac02b_harmonic_coefs_mytile`. **Check:** each clicked point lies inside `'AREA outline'` (outside it the chart is empty).
+4. **Your tile (assessment work: can be finished after class).** Set `USE_MY_TILE = true` (and `HARMONICS` back to the value you will report) and click **Run**. The model is fitted inside `'AREA outline'` and the Console shows `My tile centre: observed vs harmonic fit`. To compare land covers, switch the basemap to **Satellite** (untick the result layers to see it) and click once on each of two different land covers inside the outline (for example woodland and a cleared paddock or floodplain). Each click prints a chart and a line `Clicked <lon>, <lat>: amplitude / peak_doy / rmse`. Record the land cover, lon/lat, amplitude and peak_doy for each, and the tile's mean RMSE. In the Tasks tab click **RUN** next to `Prac02b_harmonic_coefs_mytile`. **Check:** each clicked point lies inside `'AREA outline'` (outside it the chart is empty).
 
 > **Reading link (notes 1.3, Skidmore et al. 2021).** Amplitude and day of peak greenness (Activity 2.2) are phenology metrics, part of the ecosystem function class. Differences between land covers in step 4 are the kind of functional signal satellites capture well.
 
@@ -101,7 +102,7 @@ var sens = annual.map(function(img) {
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT3 and AT4 Part 3.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT1, AT2 and AT3.
 
 **Core**
 
@@ -112,8 +113,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT3:** the trend and seasonality maps of your tile are the core of your magazine article.
-- **AT4 Part 3:** the same trend methods, applied to your clearing period and fire window, help separate climate-driven change from clearing and fire (AT4 does not reuse your AT3 results).
+- **AT1 (report, due Week 3):** the trend and significance maps for your tile, with the area greening and browning (Activity 2.1 step 5).
+- **AT2 and AT3, topic A (seasonality and drought):** the normal seasonal cycle of your tile from Activity 2.2 (amplitude and peak timing, 2014–2024), set against how far your focus year departed from normal in Prac 03. Your AT1 trend map (Activity 2.1) is not an AT2 or AT3 result.
 
 ## 5. Reading
 
@@ -134,7 +135,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac02a_trend_sens_mk.js</strong> (210 lines)</summary>
+<summary><strong>prac02a_trend_sens_mk.js</strong> (205 lines)</summary>
 
 ```javascript
 /**** Prac 02a — Non-parametric trend analysis: Sen's slope and Mann–Kendall (Northern Territory)
@@ -149,7 +150,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Set USE_MY_TILE (RUN ON block): false = the whole NT (class example), true = your own tile (AT3).
+ *   (2) Set USE_MY_TILE (RUN ON block): false = the whole NT (class example), true = your own tile (your assessment tasks).
  *       Optional edits: START and END years (section 1) and ALPHA (significance level, section 3b). Click the map to
  *       chart any pixel.
  *   (3) Click Run. The NT-wide calculations can take a minute or two.
@@ -167,7 +168,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; AT3 (trend and seasonality); AT4 Part 3.
+ *   Assessment: Prac 02; AT1 (trend and significance map for your tile).
  *
  * KEY GEE IDEAS:
  *   - Building a new ImageCollection with ee.List.sequence(...).map() (one image per year).
@@ -179,32 +180,27 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -226,7 +222,7 @@ print('MY ALLOCATION — student', STUDENT_NUMBER, 'tile', MY_TILE_ID);
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 // The teaching example is the whole NT. With true, every map layer, area total, probe and the export use MY_TILE.
-// The trend years (START–END below) include every AT3 focus year (MY_AT3_YEAR is between 2005 and 2024).
+// The trend years (START–END below) include every focus year (MY_FOCUS_YEAR is between 2005 and 2024).
 
 // ---------- 1 Study area ----------
 // The study area (AREA), and the range of years to analyse.
@@ -234,7 +230,7 @@ var nt = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM1_
 var TEACHING_AREA = nt.geometry();   // teaching example: the whole Northern Territory
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: whole Northern Territory');
-print('AT3 focus year (MY_AT3_YEAR)', MY_AT3_YEAR);
+print('Focus year (MY_FOCUS_YEAR)', MY_FOCUS_YEAR);
 // Size of AREA, for checking: greening + browning (section 4) can never be more than this.
 print('Size of AREA (km²)', AREA.area(1000).divide(1e6));
 Map.centerObject(AREA, USE_MY_TILE ? 11 : 5);
@@ -323,7 +319,7 @@ Map.onClick(function(coords) {
                  trendlines: {0: {color: 'red'}}, pointSize: 4}));
   print('Clicked pixel: Sen slope / tau / p', sens.select('slope').addBands(tau).addBands(p).reduceRegion(ee.Reducer.first(), pt, 1000));
 });
-// Your tile only: annual NDVI averaged over the whole tile, so you can read the value for your focus year (MY_AT3_YEAR).
+// Your tile only: annual NDVI averaged over the whole tile, so you can read the value for your focus year (MY_FOCUS_YEAR).
 if (USE_MY_TILE) {
   print(ui.Chart.image.series(annual, AREA, ee.Reducer.mean(), 1000, 'year')
     .setOptions({title: 'Annual NDVI, mean of my tile', trendlines: {0: {color: 'red'}}, pointSize: 4}));
@@ -346,13 +342,13 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
 
 // Q: Where is the NT greening or browning? Propose landscape processes (rainfall trend, woody thickening, clearing, fire).
 // Q: Why use Sen's slope and Mann–Kendall rather than OLS regression for NDVI?
-// Q: About 5% of pixels will be "significant" by chance at α = 0.05. Why is this a problem for a map with ~1.4 million pixels?
+// Q: Even with no real trends, about 5% of pixels would test "significant" by chance at α = 0.05. Why is this a problem for a map of ~1.4 million pixels?
 ```
 
 </details>
 
 <details>
-<summary><strong>prac02b_harmonic_regression.js</strong> (220 lines)</summary>
+<summary><strong>prac02b_harmonic_regression.js</strong> (215 lines)</summary>
 
 ```javascript
 /**** Prac 02b — Harmonic regression of seasonality (Northern Territory)
@@ -367,7 +363,7 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
  *
  * HOW TO USE IT:
  *   (1) Save a copy in your Owner repository.
- *   (2) Set USE_MY_TILE (RUN ON block): false = Darwin hinterland (class example), true = your own tile (AT3).
+ *   (2) Set USE_MY_TILE (RUN ON block): false = Darwin hinterland (class example), true = your own tile (your assessment tasks).
  *       Edit the line marked HARMONICS (section 1): 1 = one peak per year, 2 = allows a second peak.
  *       Click the map to chart observed vs fitted NDVI for any pixel inside the area.
  *   (3) Click Run.
@@ -386,7 +382,7 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
  *
  * LINKS:
  *   Prac page: pracs/prac02-monitoring-vegetation-condition-trends-and-seasonality.md
- *   Assessment: Prac 02; AT3 (trend and seasonality); AT4 Part 3.
+ *   Assessment: Prac 02; AT2 and AT3, group topic A (seasonal cycle of your tile: amplitude and peak timing).
  *
  * KEY GEE IDEAS:
  *   - map() to add predictor bands (constant, time, cos, sin) to every image.
@@ -399,32 +395,27 @@ Export.image.toDrive({image: sens.select('slope').addBands([tau, p, Z.clip(AREA)
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();

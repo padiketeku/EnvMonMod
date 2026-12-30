@@ -1,4 +1,4 @@
-/**** Prac 11 — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)
+/**** Prac 08b — Lidar: canopy height and biomass from GEDI, and optical–SAR–lidar fusion (NT savanna)
  * GEDI = full-waveform spaceborne lidar on the ISS (2019–2023, resumed 2024), ~25 m footprints, 51.6°N–51.6°S.
  * Part A: explore GEDI L2A canopy height (rh98) and L4A biomass footprints along the NT rainfall gradient.
  * Part B: wall-to-wall canopy height — train Random Forest regression on GEDI footprints with
@@ -36,14 +36,14 @@
  *   - LARSE/GEDI/GEDI04_A_002_MONTHLY — GEDI L4A aboveground biomass density (agbd, Mg/ha), ~25 m footprints, same period.
  *   - LARSE/GEDI/GEDI04_B_002 — GEDI L4B gridded mean biomass (MU, Mg/ha), 1 km, mission-period mean.
  *   - COPERNICUS/S2_SR_HARMONIZED — Sentinel-2 surface reflectance, 10–20 m, May–Sep 2021.
- *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ cloud probability for Sentinel-2.
+ *   - GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED — Cloud Score+ clear-sky score (cs_cdf) for Sentinel-2.
  *   - COPERNICUS/S1_GRD_FLOAT — linear σ⁰; Sentinel-1 C-band SAR, VV/VH, 10 m, May–Sep 2021.
  *   - JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH — ALOS PALSAR-2 L-band HH/HV yearly mosaic, 25 m, 2021.
  *   - NASA/NASADEM_HGT/001 — NASADEM elevation, 30 m.
  *   - ESA/WorldCover/v200 — ESA WorldCover land cover 2021, 10 m (section 6: GEDI height by land cover class).
  *
- * LINKS: pracs/prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.md
- *   Feeds Prac 11 and AT4 Part 4.
+ * LINKS: pracs/prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.md
+ *   (course repository). Feeds Prac 08 (Activities 8.2–8.4) and AT4 (option (b), lidar, Activity 8.4).
  *
  * KEY GEE IDEAS:
  *   - Quality-masking each image with map() before mosaicking an ImageCollection.
@@ -67,32 +67,27 @@
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -144,11 +139,11 @@ function qaL2A(img) {
 // rh98 = height (m) above ground at which 98 % of the returned laser energy has been received ≈ top-of-canopy height.
 // mosaic() stacks all months into one image of footprints.
 var gediH = ee.ImageCollection('LARSE/GEDI/GEDI02_A_002_MONTHLY').filterBounds(AREA)
-  .filterDate('2019-04-01', '2023-03-31').map(qaL2A).select('rh98').mosaic().clip(AREA).rename('height');
+  .filterDate('2019-04-01', '2023-04-01').map(qaL2A).select('rh98').mosaic().clip(AREA).rename('height');
 // L4A monthly biomass footprints (Mg/ha)
 // agbd = aboveground biomass density in Mg/ha (1 Mg = 1 tonne). Same quality idea, with L4A's own flag.
 var gediB = ee.ImageCollection('LARSE/GEDI/GEDI04_A_002_MONTHLY').filterBounds(AREA)
-  .filterDate('2019-04-01', '2023-03-31')
+  .filterDate('2019-04-01', '2023-04-01')
   .map(function(img) { return img.updateMask(img.select('l4_quality_flag').eq(1)).updateMask(img.select('degrade_flag').eq(0)); })
   .select('agbd').mosaic().clip(AREA);
 // L4B gridded 1 km mean biomass for the whole NT
@@ -172,11 +167,11 @@ Map.addLayer(gediB, {min: 0, max: 120, palette: ['#fff7bc', '#fe9929', '#993404'
 var transect = ee.FeatureCollection([
   ee.Feature(ee.Geometry.Point([131.15, -12.50]).buffer(20000), {site: '1 Darwin hinterland (~1700 mm)'}),
   ee.Feature(ee.Geometry.Point([132.26, -14.47]).buffer(20000), {site: '2 Katherine (~1100 mm)'}),
-  ee.Feature(ee.Geometry.Point([133.40, -16.60]).buffer(20000), {site: '3 Daly Waters (~650 mm)'}),
+  ee.Feature(ee.Geometry.Point([133.37, -16.25]).buffer(20000), {site: '3 Daly Waters (~650 mm)'}),
   ee.Feature(ee.Geometry.Point([134.19, -19.65]).buffer(20000), {site: '4 Tennant Creek (~450 mm)'})
 ]);
 var gediAll = ee.ImageCollection('LARSE/GEDI/GEDI02_A_002_MONTHLY').filterBounds(transect)
-  .filterDate('2019-04-01', '2023-03-31').map(qaL2A).select('rh98').mosaic();
+  .filterDate('2019-04-01', '2023-04-01').map(qaL2A).select('rh98').mosaic();
 // reduceRegions: statistics for every site at once. combine() joins reducers so one pass gives the median,
 // the 90th percentile (tallest trees) and the number of footprints. scale: 25 m ≈ GEDI footprint size.
 // Output properties are named 'median', 'p90' and 'count'.
@@ -197,7 +192,7 @@ print(ui.Chart.feature.byFeature(transectStats, 'site', ['median', 'p90']).setCh
 // ≥ 0.6 is a common starting value — test others. ÷ 10000 converts the stored integers to reflectance (0–1).
 // median() over the dry season removes leftover cloud and haze.
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
-var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA).filterDate('2021-05-01', '2021-09-30')
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA).filterDate('2021-05-01', '2021-10-01')
   .linkCollection(csPlus, ['cs_cdf'])
   .map(function(img) { return img.updateMask(img.select('cs_cdf').gte(0.6)).divide(10000); }).median();
 // Blue, green, red, red-edge, NIR and two SWIR bands, plus NDVI (greenness) and NDMI (canopy moisture), both unitless −1 to 1.
@@ -218,7 +213,7 @@ var optical = s2.select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11', 'B12'])
 function toDb(img) { return ee.Image(img).log10().multiply(10); }                                                    // display only
 function dbToLin(x) { return Math.pow(10, x / 10); }   // not used in this script; kept so all SAR scripts share the same helpers
 // Sentinel-1 dry-season 2021: IW mode, dual-pol (VV+VH), already linear σ⁰ (S1_GRD_FLOAT), so the median is of power values.
-var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT').filterBounds(AREA).filterDate('2021-05-01', '2021-09-30')
+var s1 = ee.ImageCollection('COPERNICUS/S1_GRD_FLOAT').filterBounds(AREA).filterDate('2021-05-01', '2021-10-01')
   .filter(ee.Filter.eq('instrumentMode', 'IW')).filter(ee.Filter.listContains('transmitterReceiverPolarisation', 'VH'))
   .select(['VV', 'VH']).median();   // median of linear σ⁰
 // VH/VV: cross-pol (volume scattering from branches and leaves) relative to co-pol. A ratio must use linear values.
@@ -236,7 +231,7 @@ var palsar = ee.ImageCollection('JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH').filterDate(
 var sarL = palsar.select(['HH', 'HV']).pow(2).multiply(Math.pow(10, -8.3)).rename(['L_HH', 'L_HV']);   // linear γ⁰
 // False-colour SAR displays: converted to dB for display only; per-band min/max in dB.
 // NOTE: the PALSAR display uses [HV, HH, HV] and the S1 display uses [VH, VV, VH].
-//       A band cannot be shown in two colours, so duplicate it under a new name (as in Prac 10).
+//       A band cannot be shown in two colours, so duplicate it under a new name.
 // select the specific band and rename with a '2' suffix
 var sarL_HV = sarL.select('L_HV').rename('L_HV2');
 // create a separate display image with the duplicate band
@@ -354,16 +349,16 @@ Map.addLayer(heightMap, hVis, 'B: Predicted canopy height 10 m (m)');
 // Save the height map as a GeoTIFF to Google Drive (start it in the Tasks tab).
 // scale: 10 m (Sentinel-2 resolution); crs 'EPSG:3577' = GDA94 / Australian Albers (metres, valid for the whole NT).
 // The task name ends in _example (teaching area) or _mytile (your tile).
-Export.image.toDrive({image: heightMap.float(), description: 'Prac11_canopy_height_' + (USE_MY_TILE ? 'mytile' : 'example'),
+Export.image.toDrive({image: heightMap.float(), description: 'Prac08b_canopy_height_' + (USE_MY_TILE ? 'mytile' : 'example'),
   folder: 'GEE_NT', region: AREA, scale: 10, crs: 'EPSG:3577', maxPixels: 1e11});
 
 //--------------------------------------------------
 /*
 //--------------------------------------------------
 
-// ---------- 6 GEDI canopy height by land cover class in AREA (AT4 Part 4) ----------
+// ---------- 6 GEDI canopy height by land cover class in AREA (AT4 lidar) ----------
 // Uses only real GEDI measurements (no model): the quality-filtered rh98 footprints (gediH, section 2) inside AREA,
-// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the AT4 Part 4 table for your tile.
+// grouped by ESA WorldCover v200 class (2021). With USE_MY_TILE = true this is the canopy table for your tile (AT4 lidar).
 // WorldCover is a 2021 map, inside the GEDI period (2019–2023) used here.
 var WC_NAMES = ee.Dictionary({'10': 'Tree cover', '20': 'Shrubland', '30': 'Grassland', '40': 'Cropland',
   '50': 'Built-up', '60': 'Bare / sparse vegetation', '70': 'Snow and ice', '80': 'Permanent water bodies',
@@ -394,5 +389,5 @@ print('6: Total quality-filtered GEDI footprints in AREA', gediH.reduceRegion({r
 
 // Q: How do lidar, SAR and optical sensors "see" vegetation differently (height vs structure/moisture vs greenness)?
 // Q: How does canopy height change along the rainfall gradient? Link to savanna structure and fire.
-// Q: Which sensor combination predicts canopy height best? Why does L-band SAR help more than C-band in woodland?
+// Q: Which sensor combination predicts canopy height best? Does L-band SAR help more than C-band here, and why would it be expected to in woodland?
 // Q: Where does the model under- or over-predict (tall riparian forest, burnt areas)? Why does saturation occur?

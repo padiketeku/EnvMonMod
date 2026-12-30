@@ -44,11 +44,13 @@
  *   - Dynamic World, GOOGLE/DYNAMICWORLD/V1, 10 m, May–Sep of the first composite year (tree probability, woody baseline).
  *   - Permit PLC21/02 outline (Part C): from "Areas of pastoral land permitted to clear under the Pastoral Land Act",
  *     Northern Territory Government, data.nt.gov.au (downloaded 29 Dec 2026), CC BY 4.0. Its 11 polygons are copied
- *     into this script (simplified to 5 m; 928.6 ha), so no asset is needed. The ABC reported (11 Jan 2023 and
- *     29 Jan 2024) that satellite images showed land at Claravale Station cleared, allegedly without a permit, between
- *     June and September 2021, and that a permit for part of the property was then issued retrospectively.
+ *     into this script (simplified to 5 m; 928.6 ha), so no asset is needed. The permit was lodged 9 Jul 2021 and
+ *     approved 13 Sep 2021. Separately, on the neighbouring Claravale Farm (freehold, NT Portion 1188), the ABC reported
+ *     (Jan 2023) almost 200 ha cleared without approval between July and September 2021; the NT Government took legal
+ *     action in Nov 2023 and settled the case in Mar 2025. That case concerns the Farm, not permit PLC21/02. More clearing
+ *     on Claravale Station and Farm was approved in 2025 and began in Jun 2026, after the years analysed here (to 2024).
  *
- * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT4 Part 2.
+ * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT4 (the clearing option).
  *
  * KEY GEE IDEAS:
  *   - Grouped reducers: Reducer.sum().group() inside reduceRegion gives area per class (here per year).
@@ -60,32 +62,27 @@
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -110,7 +107,7 @@ var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 var TEACHING_AREA = ee.Geometry.Rectangle([131.70, -14.21, 131.82, -14.09]);
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Claravale, Daly River (permit PLC21/02)');
-// Years. Your AT4 clearing period is MY_CLEARING_START to MY_CLEARING_START + 4 (from MY ALLOCATION).
+// Years. Your clearing period is MY_CLEARING_START to MY_CLEARING_START + 4 (from MY ALLOCATION).
 //   Part A (Hansen): teaching example = all loss years 2001–2024; your tile = your clearing period only.
 //   Part B (Sentinel-2): clearing in year t needs the composite of year t − 1 (before) and year t + 1 (persistence),
 //   so the composites run from one year before to one year after the years you want detected.
@@ -168,16 +165,16 @@ print('A: Hansen loss total (ha) in the years summarised', lossFc.aggregate_sum(
 // prepLs takes the NIR and red band names as arguments because Landsat 5 and 8/9 number them differently.
 function prepLs(img, nir, red) {
   var qa = img.select('QA_PIXEL');
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));   // bit 3 = cloud, bit 4 = shadow; 0 = clear
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));   // bit 1 = dilated cloud, 3 = cloud, 4 = shadow; 0 = clear
   var sr = img.select('SR_B.').multiply(0.0000275).add(-0.2);   // all SR bands (regex); C2 scale × 0.0000275, offset −0.2
   return sr.normalizedDifference([nir, red]).rename('NDVI').updateMask(mask);   // NDVI is unitless, −1 to 1
 }
 // Median of all clear dry-season (May–Sep) images in each year: less cloud and a robust "typical" value.
-var ndvi2005 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2').filterBounds(AREA).filterDate('2005-05-01', '2005-09-30')
+var ndvi2005 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2').filterBounds(AREA).filterDate('2005-05-01', '2005-10-01')
   .map(function(i) { return prepLs(i, 'SR_B4', 'SR_B3'); }).median();   // Landsat 5: B4 = NIR, B3 = red
 var ndvi2023 = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2').merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
   // Landsat 8/9: B5 = NIR, B4 = red
-  .filterBounds(AREA).filterDate('2023-05-01', '2023-09-30').map(function(i) { return prepLs(i, 'SR_B5', 'SR_B4'); }).median();
+  .filterBounds(AREA).filterDate('2023-05-01', '2023-10-01').map(function(i) { return prepLs(i, 'SR_B5', 'SR_B4'); }).median();
 // Red = NDVI fell (possible clearing), blue = NDVI rose.
 Map.addLayer(ndvi2023.subtract(ndvi2005).clip(AREA), {min: -0.4, max: 0.4, palette: ['#b2182b', '#f7f7f7', '#2166ac']}, 'A: Landsat dNDVI 2005→2023', false);
 
@@ -193,7 +190,7 @@ var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');   /
 // found 6–37 scenes for every pixel of the Daly catchment in May–Sep 2018; still check the printed counts for your AREA.
 function s2Dry(year) {
   var c = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA)
-    .filterDate(ee.Date.fromYMD(year, 6, 1), ee.Date.fromYMD(year, 9, 30))
+    .filterDate(ee.Date.fromYMD(year, 6, 1), ee.Date.fromYMD(year, 10, 1))   // 1 Jun – 30 Sep (end date exclusive)
     .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band to each S2 image
     .map(function(img) {
       // cs_cdf runs 0 (cloudy) to 1 (clear); keep ≥ 0.6 (a common starting value — test others).
@@ -218,7 +215,7 @@ print('B: Sentinel-2 scenes per dry-season composite (year: number of scenes)',
 // Woody vegetation baseline: Dynamic World tree probability in the first composite year (YEARS[0])
 // Mean 'trees' probability > 0.4 = woody (a starting value — test others). Only woody pixels can be "cleared".
 var woodyBase = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA)
-  .filterDate(ee.Date.fromYMD(YEARS[0], 5, 1), ee.Date.fromYMD(YEARS[0], 9, 30)).select('trees').mean().gt(0.4).clip(AREA);
+  .filterDate(ee.Date.fromYMD(YEARS[0], 5, 1), ee.Date.fromYMD(YEARS[0], 10, 1)).select('trees').mean().gt(0.4).clip(AREA);
 
 // Rules (teaching thresholds — test them!):
 //  cleared in year t if NDVI fell by > 0.20 from year t−1, NDVI(t) < 0.30, BSI rose by > 0.05,

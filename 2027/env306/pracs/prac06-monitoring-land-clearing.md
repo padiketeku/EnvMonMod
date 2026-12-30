@@ -3,13 +3,13 @@
 
 # Prac 06: Monitoring land clearing
 
-**When:** [Week 7](../weeks/week07.md) lab (Wed 1 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs:** 1, 2, 3, 4
+**When:** [Week 7](../weeks/week07.md) lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · **Script:** [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) · **ULOs (ENV306):** 1, 2
 
 **Also available in:** Python [`prac06_land_clearing.py`](../../alternatives/python/prac06_land_clearing.py) · R [`prac06_land_clearing.R`](../../alternatives/r/prac06_land_clearing.R) · QGIS [recipe](../alternatives/qgis/README.md). The Code Editor remains the main environment.
 
-**Purpose.** Map historic and recent land clearing in the Daly River Catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.
+**Purpose.** Map historic and recent land clearing in the Daly River catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.
 
-> **Before you start.** Open [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` at the top (the same number as in prac00). Keep a results log (a document or spreadsheet) open for every number you record.
+> **Before you start.** Open [`prac06_land_clearing.js`](../scripts/prac06_land_clearing.js) in the Code Editor: paste it from this page's [Full scripts](#full-scripts) section (or from `scripts/`) into a new script, then **Save as** in your Owner repository. Set `STUDENT_NUMBER` in the `MY ALLOCATION` block near the top (the same number as in `prac00`). Keep a results log (a document or spreadsheet) open for every number you record.
 
 > **Read first (about 15 min).** Before you start, read these summary notes in the *Article review reading list and summary notes* (Learnline, and [reference/article-review-notes.md](../reference/article-review-notes.md)):
 >
@@ -54,9 +54,10 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 | Reporting | Patch polygons with area and year; area per patch-size class | Evidence that can be checked against approvals and the 20 ha cut-off used in compliance studies | Pixel counts only | Thomas et al. (2024); Olofsson et al. (2014) |
 
 **Your turn:** in your results log, write that one-sentence justification, with a reference, for each method you use in an assessment. Assessors look for it.
+
 ## 2. Practical activities
 
-**The teaching example: a known clearing.** Parts A–C run on a 13 × 13 km box on the Daly River around pastoral land clearing permit **PLC21/02, Claravale Station** (NT Portion 1169): 11 areas, **926.85 ha**, approved **13 September 2021**. The ABC reported that satellite images showed land at Claravale Station cleared, allegedly without a permit, between June and September 2021, and that a permit for part of the property was then issued retrospectively (ABC News, 2023, 2024). The permit outline comes from the NT Government's open dataset of permitted clearing areas (Northern Territory Government, 2026) and is built into the script. A permit shows where clearing is *allowed*; it does not say when, or whether, each part was cleared. Finding that out is the point of Part C.
+**The teaching example: a known clearing.** Parts A–C run on a 13 × 13 km box on the Daly River around pastoral land clearing permit **PLC21/02, Claravale Station** (NT Portion 1169): 11 areas, **926.85 ha**, lodged 9 July 2021 and approved **13 September 2021** (Northern Territory Government, 2026). On the neighbouring Claravale Farm (freehold land, NT Portion 1188), the ABC's 7.30 reported in January 2023 that satellite images showed almost 200 ha cleared without approval between July and September 2021, and that approval was granted on 23 September 2021 for land already cleared (ABC News, 2023; Beef Central, 2025). The NT Government took legal action against the Farm's owners in November 2023 under the *Planning Act 1999* and settled the case in March 2025 (Beef Central, 2025). That case concerns the Farm, not permit PLC21/02 on the Station, which was approved before the clearing it permits. More clearing on Claravale Station and Farm was approved in 2025 and began in June 2026 (Northern Land Council, 2026), after the years this prac analyses (Hansen loss to 2024, Sentinel-2 composites to 2024). The permit outline comes from the NT Government's open dataset of permitted clearing areas and is built into the script. A permit shows where clearing is *allowed*; it does not say when, or whether, each part was cleared. Finding that out is the point of Part C.
 
 **Part A – Historic loss (Hansen, 2001–2024; your tile: your clearing period only).**
 
@@ -82,6 +83,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
    - If these patch lines time out (the Console shows an error instead of a number), start the patch export in step 6 and open the shapefile in a GIS.
 5. Turn on `B: 10 largest patches (cyan)` and the satellite basemap (top right of the Map). Open `B: 10 largest patches (area_ha, clear_year, centroid lon/lat)` in the Console; for three patches, type the lat, lon into the Code Editor search box or zoom to the cyan outline, and record what replaced the woodland (cropping, pasture, mining, infrastructure).
 6. Open the **Tasks** tab and start `Prac06_S2_clearing_patches_example` (shapefile to Drive) and `Prac06_patches_asset_example` (Earth Engine asset). `Prac06_Hansen_lossyear_example` is the Hansen loss-year GeoTIFF.
+
 **Part C – Check against the known clearing (teaching example only).** Part C runs only while `USE_MY_TILE = false`.
 
 1. Turn on `C: Permit PLC21/02 (magenta outline)` and the satellite basemap. Read `C: Permit PLC21/02 area (ha) from its outline (926.85 ha on the permit)` and record it.
@@ -105,9 +107,10 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 // false = the teaching example used in class. true = your own tile and years (assessment work).
 // Nothing else needs editing to switch: every section below uses AREA and the years set here.
 var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
-var TEACHING_AREA = ee.Geometry.Rectangle([130.9, -14.2, 131.6, -13.6]);   // teaching example: Douglas–Daly box
+// Teaching example: a 13 × 13 km box (about 17,200 ha) around clearing permit PLC21/02, Claravale Station, Daly River.
+var TEACHING_AREA = ee.Geometry.Rectangle([131.70, -14.21, 131.82, -14.09]);
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
-print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Douglas–Daly box');
+print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Claravale, Daly River (permit PLC21/02)');
 // ...
 var NDVI_DROP = 0.20, NDVI_LOW = 0.30, BSI_RISE = 0.05, PERSIST = 0.35;   // EDIT: all NDVI/BSI units (unitless)
 var clearingYear = ee.Image(0);   // start with 0 everywhere = "not cleared"
@@ -127,7 +130,7 @@ clearingYear = clearingYear.selfMask().rename('clear_year');   // selfMask hides
 
 ## 3. Challenge questions (knowledge check)
 
-Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4 Part 2.
+Write your answers, and every number you report, in your results log. These questions are not submitted or marked on their own; they prepare you for AT4.
 
 **Core**
 
@@ -139,7 +142,8 @@ Write your answers, and every number you report, in your results log. These ques
 
 ## 4. Link to summative assessment
 
-- **AT4 Part 2:** map clearing in your Daly tile over your clearing period (from `prac00`) with this prac; regrowth over the same period comes from Prac 05 (Activity 5.2 steps 4 and 7–8).
+- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 7, which uses your clearing period as its change period).
+- **AT2 and AT3:** Prac 06 is not part of the group topics; the group project uses Pracs 02–05.
 
 ## 5. Reading
 
@@ -152,7 +156,8 @@ Write your answers, and every number you report, in your results log. These ques
 - Singh, A. (1989). Digital change detection techniques using remotely-sensed data. *International Journal of Remote Sensing, 10*(6), 989–1003. https://doi.org/10.1080/01431168908903939
 - Tucker, C. J. (1979). Red and photographic infrared linear combinations for monitoring vegetation. *Remote Sensing of Environment, 8*(2), 127–150. https://doi.org/10.1016/0034-4257(79)90013-0
 - ABC News. (2023, 11 January). *Images suggest land being cleared for cotton farming before permits granted.* https://www.abc.net.au/news/2023-01-11/land-cleared-for-cotton-farming-northern-territory/101651092
-- ABC News. (2024, 29 January). *NT government launches legal action against Claravale Station over alleged unpermitted land clearing.* https://www.abc.net.au/news/2024-01-29/nt-government-legal-action-against-cotton-station-claravale/103371888
+- Beef Central. (2025, 19 March). *NT Govt settles Claravale Farm land clearing case.* https://www.beefcentral.com/?p=239843
+- Northern Land Council. (2026, 14 July). *"Our voices have been ignored": Traditional Owners stand up against Claravale land clearing.* https://www.nlc.org.au/our-voices-have-been-ignored-traditional-owners-stand-up-against-claravale-land-clearing
 - Northern Territory Government. (2026). *Areas of pastoral land permitted to clear under the Pastoral Land Act* [Data set; downloaded 29 December 2026]. NTG Open Data Portal. CC BY 4.0. https://data.nt.gov.au/dataset/areas-of-pastoral-land-permitted-to-clear-under-the-pastoral-land-act
 - Saura, S. (2002). Effects of minimum mapping unit on land cover data spatial configuration and composition. *International Journal of Remote Sensing, 23*(22), 4853–4880. https://doi.org/10.1080/01431160110114493
 
@@ -161,7 +166,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac06_land_clearing.js</strong> (374 lines)</summary>
+<summary><strong>prac06_land_clearing.js</strong> (371 lines)</summary>
 
 ```javascript
 /**** Prac 06 — Land clearing: historic and recent clearing in the Daly Basin (Northern Territory)
@@ -210,11 +215,13 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *   - Dynamic World, GOOGLE/DYNAMICWORLD/V1, 10 m, May–Sep of the first composite year (tree probability, woody baseline).
  *   - Permit PLC21/02 outline (Part C): from "Areas of pastoral land permitted to clear under the Pastoral Land Act",
  *     Northern Territory Government, data.nt.gov.au (downloaded 29 Dec 2026), CC BY 4.0. Its 11 polygons are copied
- *     into this script (simplified to 5 m; 928.6 ha), so no asset is needed. The ABC reported (11 Jan 2023 and
- *     29 Jan 2024) that satellite images showed land at Claravale Station cleared, allegedly without a permit, between
- *     June and September 2021, and that a permit for part of the property was then issued retrospectively.
+ *     into this script (simplified to 5 m; 928.6 ha), so no asset is needed. The permit was lodged 9 Jul 2021 and
+ *     approved 13 Sep 2021. Separately, on the neighbouring Claravale Farm (freehold, NT Portion 1188), the ABC reported
+ *     (Jan 2023) almost 200 ha cleared without approval between July and September 2021; the NT Government took legal
+ *     action in Nov 2023 and settled the case in Mar 2025. That case concerns the Farm, not permit PLC21/02. More clearing
+ *     on Claravale Station and Farm was approved in 2025 and began in Jun 2026, after the years analysed here (to 2024).
  *
- * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT4 Part 2.
+ * LINKS: pracs/prac06-monitoring-land-clearing.md (course repository). Feeds Prac 06 and AT4 (the clearing option).
  *
  * KEY GEE IDEAS:
  *   - Grouped reducers: Reducer.sum().group() inside reduceRegion gives area per class (here per year).
@@ -226,32 +233,27 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  ****/
 
 // ===================== MY ALLOCATION — edit STUDENT_NUMBER only =====================
-// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR AT4 settings from
+// This block is identical in every prac script. It works out YOUR tile, YOUR years and YOUR settings from
 // your student number, exactly as prac00 does, so you never need to paste a polygon or load an asset.
 // EDIT the next line: your digits only (s123456 → 123456). Use the same number in every script.
 var STUDENT_NUMBER = 123456;   // <-- EDIT HERE
 var COHORT_SALT = 2027;        // staff only: rotates allocations between cohorts. Do not change.
 if (STUDENT_NUMBER === 123456) {
-  print('⚠ STUDENT_NUMBER is still the example (123456). Edit it at the top of the script, or your results are not for your tile.');
+  print('⚠ STUDENT_NUMBER is still the example (123456). Edit STUDENT_NUMBER in the MY ALLOCATION block, or your results are not for your tile.');
 }
 // pickC: the same deterministic pick as prac00, done in your browser (plain JavaScript numbers).
 function pickC(list, k) { return list[(STUDENT_NUMBER * k + COHORT_SALT) % list.length]; }
 function rangeC(a, b) { var out = []; for (var y = a; y <= b; y++) out.push(y); return out; }
 // Your personal years and settings (plain numbers and text, usable anywhere in the script).
-var MY_AT3_YEAR = pickC(rangeC(2005, 2024), 31);                     // AT3 focus year (Pracs 02–03)
-var MY_AT1_GAP = pickC([5, 6, 7, 8], 17);
-var MY_AT1_YEAR_A = pickC(rangeC(2014, 2024 - MY_AT1_GAP), 37);      // AT1 years (Prac 05)
-var MY_AT1_YEAR_B = MY_AT1_YEAR_A + MY_AT1_GAP;
-var MY_CLEARING_START = pickC([2019, 2020], 13);                     // AT4 Part 2 clearing period: START to START + 4
-var MY_FIRE_START = pickC([2010, 2011], 11);                         // AT4 Part 3 fire window: START to START + 9 (ends 2019 or 2020)
-var MY_CROC_RIVER = pickC(['Adelaide', 'Mary', 'Daly', 'Liverpool', 'Blyth', 'Glyde'], 19);   // elective (c)
-var MY_URBAN_SITE = pickC(['Palmerston', 'Darwin northern suburbs', 'Litchfield rural fringe', 'Katherine',
-                           'Alice Springs', 'Nhulunbuy'], 23);                                  // elective (d)
-var MY_URBAN_PAIR = pickC([[2016, 2024], [2017, 2025], [2018, 2025], [2016, 2023]], 29);        // elective (d)
+var MY_FOCUS_YEAR = pickC(rangeC(2005, 2024), 31);                     // focus year (Pracs 02–03)
+var MY_CHANGE_GAP = pickC([5, 6, 7, 8], 17);
+var MY_CHANGE_YEAR_A = pickC(rangeC(2014, 2024 - MY_CHANGE_GAP), 37);      // change-detection years (Prac 05)
+var MY_CHANGE_YEAR_B = MY_CHANGE_YEAR_A + MY_CHANGE_GAP;
+var MY_CLEARING_START = pickC([2019, 2020], 13);                     // clearing period (Prac 06): START to START + 4
+var MY_FIRE_START = pickC([2010, 2011], 11);                         // fire window (Prac 07): START to START + 9 (ends 2019 or 2020)
 var MY_SPECIES = pickC(['Gouldian finch (Erythrura gouldiae)', 'Partridge pigeon (Geophaps smithii)',
   'Northern quoll (Dasyurus hallucatus)', 'Black-footed tree-rat (Mesembriomys gouldii)',
-  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // elective (a)
-var MY_ALPHA_PAIR = pickC([[2018, 2024], [2019, 2024], [2018, 2023], [2019, 2023]], 41);        // elective (b)
+  'Brush-tailed rabbit-rat (Conilurus penicillatus)', 'Red goshawk (Erythrotriorchis radiatus)'], 43);   // Prac 09
 // Your tile: the same 20 km grid over the Daly catchment as prac00 (computed on Google's servers).
 var MY_DALY = ee.FeatureCollection('WWF/HydroATLAS/v1/Basins/level05')
   .filterBounds(ee.Geometry.Point([131.25, -14.07])).geometry();
@@ -276,7 +278,7 @@ var USE_MY_TILE = false;   // <-- EDIT: true for your own tile
 var TEACHING_AREA = ee.Geometry.Rectangle([131.70, -14.21, 131.82, -14.09]);
 var AREA = USE_MY_TILE ? MY_TILE : TEACHING_AREA;
 print('Running on', USE_MY_TILE ? MY_TILE_ID : 'teaching example: Claravale, Daly River (permit PLC21/02)');
-// Years. Your AT4 clearing period is MY_CLEARING_START to MY_CLEARING_START + 4 (from MY ALLOCATION).
+// Years. Your clearing period is MY_CLEARING_START to MY_CLEARING_START + 4 (from MY ALLOCATION).
 //   Part A (Hansen): teaching example = all loss years 2001–2024; your tile = your clearing period only.
 //   Part B (Sentinel-2): clearing in year t needs the composite of year t − 1 (before) and year t + 1 (persistence),
 //   so the composites run from one year before to one year after the years you want detected.
@@ -334,16 +336,16 @@ print('A: Hansen loss total (ha) in the years summarised', lossFc.aggregate_sum(
 // prepLs takes the NIR and red band names as arguments because Landsat 5 and 8/9 number them differently.
 function prepLs(img, nir, red) {
   var qa = img.select('QA_PIXEL');
-  var mask = qa.bitwiseAnd(1 << 3).eq(0).and(qa.bitwiseAnd(1 << 4).eq(0));   // bit 3 = cloud, bit 4 = shadow; 0 = clear
+  var mask = qa.bitwiseAnd(1 << 1).eq(0).and(qa.bitwiseAnd(1 << 3).eq(0)).and(qa.bitwiseAnd(1 << 4).eq(0));   // bit 1 = dilated cloud, 3 = cloud, 4 = shadow; 0 = clear
   var sr = img.select('SR_B.').multiply(0.0000275).add(-0.2);   // all SR bands (regex); C2 scale × 0.0000275, offset −0.2
   return sr.normalizedDifference([nir, red]).rename('NDVI').updateMask(mask);   // NDVI is unitless, −1 to 1
 }
 // Median of all clear dry-season (May–Sep) images in each year: less cloud and a robust "typical" value.
-var ndvi2005 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2').filterBounds(AREA).filterDate('2005-05-01', '2005-09-30')
+var ndvi2005 = ee.ImageCollection('LANDSAT/LT05/C02/T1_L2').filterBounds(AREA).filterDate('2005-05-01', '2005-10-01')
   .map(function(i) { return prepLs(i, 'SR_B4', 'SR_B3'); }).median();   // Landsat 5: B4 = NIR, B3 = red
 var ndvi2023 = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2').merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
   // Landsat 8/9: B5 = NIR, B4 = red
-  .filterBounds(AREA).filterDate('2023-05-01', '2023-09-30').map(function(i) { return prepLs(i, 'SR_B5', 'SR_B4'); }).median();
+  .filterBounds(AREA).filterDate('2023-05-01', '2023-10-01').map(function(i) { return prepLs(i, 'SR_B5', 'SR_B4'); }).median();
 // Red = NDVI fell (possible clearing), blue = NDVI rose.
 Map.addLayer(ndvi2023.subtract(ndvi2005).clip(AREA), {min: -0.4, max: 0.4, palette: ['#b2182b', '#f7f7f7', '#2166ac']}, 'A: Landsat dNDVI 2005→2023', false);
 
@@ -359,7 +361,7 @@ var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');   /
 // found 6–37 scenes for every pixel of the Daly catchment in May–Sep 2018; still check the printed counts for your AREA.
 function s2Dry(year) {
   var c = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED').filterBounds(AREA)
-    .filterDate(ee.Date.fromYMD(year, 6, 1), ee.Date.fromYMD(year, 9, 30))
+    .filterDate(ee.Date.fromYMD(year, 6, 1), ee.Date.fromYMD(year, 10, 1))   // 1 Jun – 30 Sep (end date exclusive)
     .linkCollection(csPlus, ['cs_cdf'])   // attach the matching Cloud Score+ band to each S2 image
     .map(function(img) {
       // cs_cdf runs 0 (cloudy) to 1 (clear); keep ≥ 0.6 (a common starting value — test others).
@@ -384,7 +386,7 @@ print('B: Sentinel-2 scenes per dry-season composite (year: number of scenes)',
 // Woody vegetation baseline: Dynamic World tree probability in the first composite year (YEARS[0])
 // Mean 'trees' probability > 0.4 = woody (a starting value — test others). Only woody pixels can be "cleared".
 var woodyBase = ee.ImageCollection('GOOGLE/DYNAMICWORLD/V1').filterBounds(AREA)
-  .filterDate(ee.Date.fromYMD(YEARS[0], 5, 1), ee.Date.fromYMD(YEARS[0], 9, 30)).select('trees').mean().gt(0.4).clip(AREA);
+  .filterDate(ee.Date.fromYMD(YEARS[0], 5, 1), ee.Date.fromYMD(YEARS[0], 10, 1)).select('trees').mean().gt(0.4).clip(AREA);
 
 // Rules (teaching thresholds — test them!):
 //  cleared in year t if NDVI fell by > 0.20 from year t−1, NDVI(t) < 0.30, BSI rose by > 0.05,
