@@ -107,11 +107,11 @@ Keep a **results log** (a document or spreadsheet) open while you work. Every "R
 
 **Part A – Sentinel-1 flood-mapping workflow (one wet season; class example Adelaide River, Sep–Oct 2018 vs Feb–Mar 2019).**
 
-The method, as in the script's `oneOrbit()`, `boxcar()` and `floodMap()` functions: Sentinel-1 IW, DESCENDING pass, 10 m, VH (linear σ⁰ from `COPERNICUS/S1_GRD_FLOAT`, as in Prac 08), from the one relative orbit seen most often in the wet season, so baseline and wet season share one viewing angle. Every image first gets a 3 × 3 boxcar mean (smoothing before combining avoids the low bias of taking the minimum of speckled images). The dry-season baseline is then the per-pixel median of September–October of `PART_A_YEAR` − 1 (floodplain driest); the wet season is the per-pixel minimum (darkest = most flooded) of February–March of `PART_A_YEAR`. Pixels that darken by at least `DROP_DB` = 3 dB (linear wet ÷ baseline < 0.50) are flagged. Permanent water (JRC seasonality ≥ 10 months), patches of fewer than 8 connected pixels (0.08 ha at 10 m) and slopes above 5° (DEM-H) are removed.
+The method, as in the script's `oneOrbit()`, `boxcar()` and `floodMap()` functions: Sentinel-1 IW, DESCENDING pass, 10 m, VH (linear σ⁰ from `COPERNICUS/S1_GRD_FLOAT`, as in Prac 08), from the one relative orbit seen most often in the wet season, so baseline and wet season share one viewing angle (if that orbit covers only part of a floodplain zone, the flooded area is for that part only: check that the VH layers cover the whole zone). Every image first gets a 3 × 3 boxcar mean (smoothing before combining avoids the low bias of taking the minimum of speckled images). The dry-season baseline is then the per-pixel median of September–October of `PART_A_YEAR` − 1 (floodplain driest); the wet season is the per-pixel minimum (darkest = most flooded) of February–March of `PART_A_YEAR`. Pixels that darken by at least `DROP_DB` = 3 dB (linear wet ÷ baseline < 0.50) are flagged. Permanent water (JRC seasonality ≥ 10 months), patches of fewer than 8 connected pixels (0.08 ha at 10 m) and slopes above 5° (DEM-H) are removed.
 
 1. Leave `USE_MY_TILE = false` and `PART_A_YEAR = 2019`. Click **Run**. **Check:** `Running on` shows `teaching example: Adelaide River`, and `A: Part A river, baseline year (Sep–Oct), wet-season year (Feb–Mar)` shows Adelaide, 2018, 2019.
 2. Read `A: Sentinel-1 scenes in one relative orbit (baseline, wet season) — both must be above 0`. Record both numbers. **Check:** both are above 0. If either is 0, the Part A layers cannot be built: set `PART_A_YEAR` to another year between 2016 and 2022 and run again.
-3. In the Layers list tick `A: VH dry baseline Sep–Oct (median, dB)` and `A: VH wet season Feb–Mar (darkest, dB)` (both are off by default). Switch between them: dark = smooth surfaces such as open water.
+3. In the Layers list tick `A: VH dry baseline Sep–Oct (median, dB)` and `A: VH wet season Feb–Mar (darkest, dB)` (both are off by default). Switch between them: dark = smooth surfaces such as open water. **Check:** both layers cover the whole `A: Floodplain zone (Part A river)`; if part of the zone is blank, the one orbit used does not reach it, and the flooded area in step 5 is for the covered part only.
 4. Tick `A: VH change 10·log10(wet/baseline) (dB)`. Blue = darker in the wet season (possible new water), red = brighter.
 5. Look at `A: Flooded area (wet season)` (on by default) inside `A: Floodplain zone (Part A river)`. Read `A: Flooded area in the Part A zone (ha)` and **record** it (also for the optional group poster). **Check:** it is smaller than the Part A river's zone area in `B1: Floodplain zones (km²) — note shared zones` × 100 (km² → ha).
 6. Set `DROP_DB` to 2, then 4 (block `Sentinel-1 flood-mapping settings`, below `POSTER SETTINGS`), run each time and **record** the flooded area. **Check:** the area with `DROP_DB = 2` is at least as large as with 3, and with 3 at least as large as with 4 (a smaller drop flags more pixels). Set `DROP_DB` back to 3.
@@ -193,7 +193,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>pracE1_crocodile_biomass.js</strong> (447 lines)</summary>
+<summary><strong>pracE1_crocodile_biomass.js</strong> (449 lines)</summary>
 
 ```javascript
 /**** Extension E1 — Crocodile biomass modelling with SAR floodplain inundation (eight NT tidal rivers, 2009–2022)
@@ -439,9 +439,11 @@ function boxcar(img) {
 }
 // oneOrbit(): keep only the relative orbit seen most often in the wet-season images, in BOTH periods, so before and
 // after share one viewing angle. Returns [baseline, wet] collections, smoothed image by image.
+// Limitation: if that orbit's swath covers only part of a floodplain zone, the flooded area is for that part only.
+// Check that the Part A VH layers cover the whole zone; if they do not, say so when you report the area.
 function oneOrbit(base, wet) {
   var orbits = wet.aggregate_array('relativeOrbitNumber_start');
-  var orbit = ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1);   // −1 = no wet images
+  var orbit = ee.Number(ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1)).int();   // −1 = no wet images; int() so it matches the integer property
   var f = ee.Filter.eq('relativeOrbitNumber_start', orbit);
   return [base.filter(f).map(boxcar), wet.filter(f).map(boxcar)];
 }
