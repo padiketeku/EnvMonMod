@@ -48,7 +48,7 @@ These concepts are relevant to management because decisions on clearing, burning
 
 | Family | How it works | Strengths | Limitations | In this unit |
 | --- | --- | --- | --- | --- |
-| **Optical** (passive) | Measures reflected sunlight in visible to shortwave-infrared bands | Spectral detail (chlorophyll, water, char); long archive (Landsat since 1984) | Blocked by cloud and smoke, which is a big problem in the NT wet season | Landsat, Sentinel-2, MODIS |
+| **Optical** (passive) | Measures reflected sunlight in visible to shortwave-infrared bands | Spectral detail (chlorophyll, water, char); long archive (Landsat since 1972; surface reflectance from 1982) | Blocked by cloud and smoke, which is a big problem in the NT wet season | Landsat, Sentinel-2, MODIS |
 | **SAR** (active microwave) | Sends microwave pulses and records the backscatter | Works day and night through cloud; sensitive to structure, roughness and moisture | Speckle; geometric distortions; harder to interpret | Sentinel-1 (C-band), ALOS PALSAR-2 (L-band) |
 | **Lidar** (active laser) | Times laser pulses to measure 3-D structure | Direct canopy height and vertical profile | Sparse footprints from space; airborne surveys are costly | GEDI |
 
