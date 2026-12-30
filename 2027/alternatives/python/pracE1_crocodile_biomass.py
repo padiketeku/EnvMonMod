@@ -41,7 +41,7 @@ def one_orbit(base, wet):
     """As oneOrbit() in the .js: keep the relative orbit seen most often in the wet season, in both periods, and
     smooth EACH image (the minimum of unsmoothed images picks the darkest speckle and is biased low)."""
     orbits = wet.aggregate_array("relativeOrbitNumber_start")
-    orbit = ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1)
+    orbit = ee.Number(ee.Algorithms.If(orbits.size().gt(0), orbits.reduce(ee.Reducer.mode()), -1)).int()   # int: matches the property
     f = ee.Filter.eq("relativeOrbitNumber_start", orbit)
     return base.filter(f).map(boxcar), wet.filter(f).map(boxcar)
 
