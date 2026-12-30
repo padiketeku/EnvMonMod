@@ -119,7 +119,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 </tbody>
 </table>
-<p>ENV306 students complete the <strong>Core</strong> activities and questions. ENV506 students also complete the <strong>Extension (ENV506)</strong> items, which require critique, independent design, uncertainty quantification and synthesis with the literature. Both units do the same four assessment tasks on the same dates; ENV306 has shorter lengths and times (AT1 700 and AT3 1000 words, each ± 10 %, against ENV506's 1000 and 1500 words ± 10 %; AT2 and AT4 12 minutes against 15) and does not see the optional Extensions E1–E3. The 2027 ULO numbers (the same for both units) are on the ENV306 and ENV506 prac and week pages; the master prac and week pages here still carry the 2026 ENV306 numbers, which <code>tools/levels/build_levels.py</code> converts.</p>
+<p>ENV306 students complete the <strong>Core</strong> activities and questions. ENV506 students also complete the <strong>Extension (ENV506)</strong> items, which require critique, independent design, uncertainty quantification and synthesis with the literature. Both units do the same four assessment tasks on the same dates; ENV306 has shorter lengths and times (AT1 700 and AT3 1000 words, each ± 10 %, against ENV506's 1000 and 1500 words ± 10 %; AT2 and AT4 12 minutes against 15) and does not see the optional Extensions E1–E3. The prac and week pages give the 2027 ULO numbers, which are the same for both units (the statements differ: see the tables above).</p>
 <h2 id="how-each-prac-is-organised">How each prac is organised</h2>
 <ol type="1">
 <li><strong>Concept notes:</strong> the theory, key formulas and NT context.</li>
@@ -283,7 +283,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="getting-the-scripts-into-the-code-editor">Getting the scripts into the Code Editor</h2>
 <ol type="1">
 <li>Sign up for Earth Engine with a Google account and select or create a Cloud project (noncommercial and academic use is free).</li>
-<li>Open the shared course repository in the Code Editor (<strong>Scripts → Reader</strong>), or create a new script and paste in any file from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a>. Each prac page also ends with a <strong>Full scripts</strong> section holding a copy of every script for that prac.</li>
+<li>Open the course repository for <strong>your unit</strong> in the Code Editor (<strong>Scripts → Reader</strong>): ENV306 and ENV506 each have their own, shared by staff in Learnline (the ENV506 one also holds the Extension E1–E3 scripts and the ENV506 challenge code). Or create a new script and paste in any file from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a>. Each prac page also ends with a <strong>Full scripts</strong> section holding a copy of every script for that prac.</li>
 <li><strong>Save as</strong> your own copy in your <strong>Owner</strong> repository before editing. Its version history helps show that the work is yours.</li>
 <li>Create a Google Drive folder called <code>GEE_NT</code>. All exports go there.</li>
 <li><strong>Set your student number in every script.</strong> Every script from <code>prac01a</code> onwards has a <code>MY ALLOCATION</code> block near the top, just below the header comments. Change only <code>STUDENT_NUMBER</code> (it must be the same number you used in <code>prac00</code>); the block then works out your tile, years and settings itself, so you never paste geometries or asset paths. If the Console prints a ⚠ line saying the number is still the example (123456), you have not changed it.</li>
@@ -591,7 +591,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Planning figure: 30 students, 15 ENV306 and 15 ENV506. Groups are formed within each unit (the two units' AT2 lengths differ): five groups of three in each unit, ten groups in all, formed in the Week 5 lab and posted with the AT2 running order by Fri 20 Aug.</li>
 <li>AT2: all ten groups present to the class in Week 8 (Wed 15 Sep, 9:00 am – 1:00 pm, no lecture), one examiner, in one running order: ENV506 15 minutes per group (10 presenting, 5 questions), ENV306 12 minutes (8 presenting, 4 questions), each with a 5-minute changeover. Five ENV506 groups take 100 minutes and five ENV306 groups 85 minutes; with a 15-minute break that is 200 of the 240 minutes. Keep groups at 3.</li>
 <li>Weeks 9–11: Week 8 has no prac, so Prac 07 (fire) is in Week 9. Radar and lidar share one prac (Prac 08, Week 10: flood mapping, GEDI, sensor fusion and the tile check in class; surface water and mangroves in the students' own time), and species distribution modelling is Prac 09 in Week 11. AT4 part 4 is a choice of five options (radar, lidar, surface water and wetlands, mangroves, habitat suitability): each student presents the one their tile permits, decided by the tile check in Prac 08 (Activity 8.5 step 1). AT2 slides and AT3 reports are both due Fri 17 Sep; feedback for both by Fri 1 Oct, 12 days before the first AT4 orals.</li>
-<li>AT4: 30 individual orals on Wed 13 Oct and Wed 20 Oct, one examiner in the usual class room, booked by Fri 1 Oct: ENV506 15 minutes, ENV306 12 minutes. With 3-minute changeovers the 30 orals need 495 minutes, more than the 480 minutes of two 9:00 am – 1:00 pm sessions. Plan: 2-minute changeovers (17-minute ENV506 and 14-minute ENV306 cycles) and about half of each unit each day (Wed 13 Oct: 8 ENV506 + 7 ENV306 = 234 minutes; Wed 20 Oct: 7 ENV506 + 8 ENV306 = 231 minutes). That leaves no break for the examiner: if one is wanted, add a second examiner for part of a day or finish at about 1:15 pm (and change the times in the assessment details). Week 13 is in the CDU exam period: check slots against students' exams in other units. Make-ups by Fri 29 Oct. Recording the orals for moderation is recommended (a 50 % task).</li>
+<li>AT4: 30 individual orals on Wed 13 Oct and Wed 20 Oct, one examiner in the usual class room, booked by Fri 1 Oct: ENV506 15 minutes, ENV306 12 minutes. With 3-minute changeovers the 30 orals would need 495 minutes, more than the 480 minutes of two 9:00 am – 1:00 pm sessions, so (decided 30 Dec 2026) the orals use 2-minute changeovers (17-minute ENV506 and 14-minute ENV306 cycles) and about half of each unit each day (Wed 13 Oct: 8 ENV506 + 7 ENV306 = 234 minutes; Wed 20 Oct: 7 ENV506 + 8 ENV306 = 231 minutes). That leaves 6–9 minutes spare each day and no break for the examiner. Week 13 is in the CDU exam period: check slots against students' exams in other units. Make-ups by Fri 29 Oct. Recording the orals for moderation is recommended (a 50 % task).</li>
 <li>Article reviews: self-study, not in class (flipped classroom). Article review 1 before Week 2, Article review 2 before Week 9, Article review 3 before Week 11. Students post one question per review in the Learnline discussion board; answer common questions at the start of the next lecture. The reviews are not marked.</li>
 <li>Guest lecture: Week 10 lecture slot (Wed 29 Sep, 9:00–10:00 am), speaker TBC.</li>
 <li>Prac 09 (species distribution model) needs each student's Atlas of Living Australia download uploaded as an Earth Engine asset before the Week 11 class (set in Week 10). Before the cohort starts, staff check the ALA record counts of the six assigned species for the Daly tiles; students with fewer than 30 thinned presences who choose the habitat option use the Gouldian finch. Check also that every tile permits at least one AT4 option (most Daly tiles suit lidar or habitat; few have mangroves).</li>
@@ -1900,8 +1900,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You receive the personal Daly River tile you will use in every assessment task and build its NDVI time series (part of AT1). Article review 1 is self-study before class.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Build an NDVI time series and describe savanna phenology (ULO 4).</li>
-<li>Run <code>prac00</code> and record your tile, years and settings (ULO 4).</li>
+<li>Build an NDVI time series and describe savanna phenology (ULO 2).</li>
+<li>Run <code>prac00</code> and record your tile, years and settings (ULO 2).</li>
 <li>Profile your tile: its dominant surface type, other land cover, water and mangroves (ULO 1).</li>
 <li>Explain how remote sensing supports landscape ecology and biodiversity monitoring, from Article review 1 (ULO 1).</li>
 </ul>
@@ -1952,8 +1952,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You test where vegetation is greening or browning and describe its seasonal cycle. Your trend map goes into AT1, due this Friday; the seasonal cycle is used later in group topic A.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Calculate Sen's slope and Mann–Kendall significance (ULO 4).</li>
-<li>Fit a harmonic seasonality model and interpret amplitude and timing (ULO 4).</li>
+<li>Calculate Sen's slope and Mann–Kendall significance (ULO 2).</li>
+<li>Fit a harmonic seasonality model and interpret amplitude and timing (ULO 2, 3).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
@@ -2001,8 +2001,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You link vegetation condition to rainfall, drought, heat and water use for your focus year: group topic A for AT2 and AT3, and the climate evidence for the drivers part of your AT4 oral.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Calculate rainfall anomalies and drought indices for your focus year (ULO 3, 4).</li>
-<li>Interpret land surface temperature and evapotranspiration (ULO 2, 4).</li>
+<li>Calculate rainfall anomalies and drought indices for your focus year (ULO 2).</li>
+<li>Interpret land surface temperature and evapotranspiration (ULO 1, 2).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
@@ -2047,8 +2047,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You classify land cover, test its accuracy, and turn the map into landscape metrics: group topic B for AT2 and AT3, and the land cover part of your AT4 oral. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Classify land cover with Random Forest and SVM, and assess accuracy with an error matrix (ULO 2, 4).</li>
-<li>Calculate landscape metrics and explain how grain and metric choice change the result (ULO 1, 4).</li>
+<li>Classify land cover with Random Forest and SVM, and assess accuracy with an error matrix (ULO 2, 3).</li>
+<li>Calculate landscape metrics and explain how grain and metric choice change the result (ULO 1, 2).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
@@ -2107,8 +2107,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You measure change between two dates in your own tile with a transition matrix, and learn where the uncertainty of change maps comes from. Your transition matrix is group topic C for AT2 and AT3, and the change part of your AT4 oral.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Build and interpret a land cover transition matrix for your tile (ULO 2, 4).</li>
-<li>Explain sources of uncertainty in remotely sensed change (ULO 2, 3).</li>
+<li>Build and interpret a land cover transition matrix for your tile (ULO 2).</li>
+<li>Explain sources of uncertainty in remotely sensed change (ULO 1).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
@@ -2154,8 +2154,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You map disturbance and regrowth over decades with LandTrendr and CCDC, then map land clearing in the Daly catchment. LandTrendr and CCDC complete group topic C; clearing is part of your AT4 oral.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Map disturbance history and regrowth with LandTrendr and CCDC (ULO 4).</li>
-<li>Map clearing with Hansen GFC and annual Sentinel-2 rules, and separate it from fire (ULO 3, 4).</li>
+<li>Map disturbance history and regrowth with LandTrendr and CCDC (ULO 2, 3).</li>
+<li>Map clearing with Hansen GFC and annual Sentinel-2 rules, and separate it from fire (ULO 2).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
@@ -2243,8 +2243,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You describe the fire regime of your tile: severity, frequency and season (the fire option in your AT4 oral).</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Map burn severity with dNBR and compare it with the NT early and late dry season classes (ULO 2, 3).</li>
-<li>Describe fire frequency, seasonality and time since fire in your tile (ULO 1, 4).</li>
+<li>Map burn severity with dNBR and compare it with the NT early and late dry season classes (ULO 1, 2).</li>
+<li>Describe fire frequency, seasonality and time since fire in your tile (ULO 2).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
@@ -2288,9 +2288,9 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Theme.</strong> You add the two other sensor families in one session: radar (Sentinel-1) to map floods through cloud, and lidar (GEDI) to measure canopy height, then combine optical, radar and lidar to map height everywhere. Surface water, wetlands and mangroves are covered too. Your AT4 oral uses the one option your tile permits; the tile check in class tells you which.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 2).</li>
-<li>Map wet-season flooding with Sentinel-1, and track surface water, wetlands and mangroves (ULO 3, 4).</li>
-<li>Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 4).</li>
+<li>Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 1).</li>
+<li>Map wet-season flooding with Sentinel-1, and track surface water, wetlands and mangroves (ULO 2).</li>
+<li>Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 3).</li>
 <li>Explain what canopy structure means for habitat (ULO 1).</li>
 </ul>
 <p><strong>Before class:</strong></p>
@@ -2401,7 +2401,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>This week you will:</strong></p>
 <ul>
 <li>Present how your tile has changed and why, with the option your tile permits and a recommendation (ULO 1, 2, 5).</li>
-<li>Justify your methods and explain your own code (ULO 3).</li>
+<li>Justify your methods and explain your own code (ULO 2, 3).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
@@ -2440,7 +2440,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics">
 <h1 id="prac-01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics">Prac 01: Earth Engine, image processing fundamentals and vegetation dynamics</h1>
-<p><strong>When:</strong> <a href="#page-week01">Week 1</a> lab (Wed 21 Jul; Activities 1.1–1.2) and <a href="#page-week02">Week 2</a> lab (Wed 28 Jul; Activity 1.0 (<code>prac00</code>), after the Week 2 lecture, then Activity 1.3) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac00_my_study_tile.js"><code>prac00_my_study_tile.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac01a_gee_basics.js"><code>prac01a_gee_basics.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac01b_image_processing_fundamentals.js"><code>prac01b_image_processing_fundamentals.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac01c_vegetation_dynamics_ndvi_evi.js"><code>prac01c_vegetation_dynamics_ndvi_evi.js</code></a> · <strong>ULOs:</strong> 1, 2, 4</p>
+<p><strong>When:</strong> <a href="#page-week01">Week 1</a> lab (Wed 21 Jul; Activities 1.1–1.2) and <a href="#page-week02">Week 2</a> lab (Wed 28 Jul; Activity 1.0 (<code>prac00</code>), after the Week 2 lecture, then Activity 1.3) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac00_my_study_tile.js"><code>prac00_my_study_tile.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac01a_gee_basics.js"><code>prac01a_gee_basics.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac01b_image_processing_fundamentals.js"><code>prac01b_image_processing_fundamentals.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac01c_vegetation_dynamics_ndvi_evi.js"><code>prac01c_vegetation_dynamics_ndvi_evi.js</code></a> · <strong>ULOs:</strong> 1, 2</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
 <ol type="1">
@@ -3779,7 +3779,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac02-monitoring-vegetation-condition-trends-and-seasonality">
 <h1 id="prac-02-monitoring-vegetation-condition-trends-and-seasonality">Prac 02: Monitoring vegetation condition: trends and seasonality</h1>
-<p><strong>When:</strong> <a href="#page-week03">Week 3</a> lab (Wed 4 Aug; trends, Activity 2.1; seasonality, Activity 2.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac02a_trend_sens_mk.js"><code>prac02a_trend_sens_mk.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac02b_harmonic_regression.js"><code>prac02b_harmonic_regression.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week03">Week 3</a> lab (Wed 4 Aug; trends, Activity 2.1; seasonality, Activity 2.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac02a_trend_sens_mk.js"><code>prac02a_trend_sens_mk.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac02b_harmonic_regression.js"><code>prac02b_harmonic_regression.js</code></a> · <strong>ULOs:</strong> 1, 2</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
 <ol type="1">
@@ -4515,7 +4515,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et">
 <h1 id="prac-03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et">Prac 03: Climate and hydrology drivers: rainfall anomalies, drought indices, LST and ET</h1>
-<p><strong>When:</strong> <a href="#page-week04">Week 4</a> lab (Wed 11 Aug; rainfall anomalies and drought indices, Activities 3.1–3.2; land surface temperature and evapotranspiration, Activity 3.3) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac03a_rainfall_anomaly.js"><code>prac03a_rainfall_anomaly.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac03b_drought_indices.js"><code>prac03b_drought_indices.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac03c_lst_et.js"><code>prac03c_lst_et.js</code></a> · <strong>ULOs:</strong> 1, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week04">Week 4</a> lab (Wed 11 Aug; rainfall anomalies and drought indices, Activities 3.1–3.2; land surface temperature and evapotranspiration, Activity 3.3) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac03a_rainfall_anomaly.js"><code>prac03a_rainfall_anomaly.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac03b_drought_indices.js"><code>prac03b_drought_indices.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac03c_lst_et.js"><code>prac03c_lst_et.js</code></a> · <strong>ULOs:</strong> 1, 2, 3</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
 <ol type="1">
@@ -5614,7 +5614,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac04-land-cover-mapping-and-landscape-metrics">
 <h1 id="prac-04-land-cover-mapping-and-landscape-metrics">Prac 04: Land cover mapping and landscape metrics</h1>
-<p><strong>When:</strong> <a href="#page-week05">Week 5</a> lab (Wed 18 Aug; land cover mapping, Activity 4.1 steps 1–8; your own polygons, accuracy assessment and landscape metrics, Activity 4.1 steps 9–12 and Activity 4.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac04a_landcover_classification.js"><code>prac04a_landcover_classification.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac04b_landscape_metrics.js"><code>prac04b_landscape_metrics.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week05">Week 5</a> lab (Wed 18 Aug; land cover mapping, Activity 4.1 steps 1–8; your own polygons, accuracy assessment and landscape metrics, Activity 4.1 steps 9–12 and Activity 4.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac04a_landcover_classification.js"><code>prac04a_landcover_classification.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac04b_landscape_metrics.js"><code>prac04b_landscape_metrics.js</code></a> · <strong>ULOs:</strong> 1, 2, 3</p>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac04_landcover_landscape_metrics.py"><code>prac04_landcover_landscape_metrics.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac04_landcover_landscape_metrics.R"><code>prac04_landcover_landscape_metrics.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
 <p><strong>Purpose.</strong> Classify land cover with Random Forest and SVM, assess accuracy, and quantify landscape pattern with metrics, first for a teaching area and then for your own Daly tile.</p>
 <blockquote>
@@ -6567,7 +6567,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc">
 <h1 id="prac-05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc">Prac 05: Change detection: bi-temporal transitions, LandTrendr and CCDC</h1>
-<p><strong>When:</strong> <a href="#page-week06">Week 6</a> lab (Wed 1 Sep; transition matrix, Activity 5.1, for group topic C and AT4) and <a href="#page-week07">Week 7</a> lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac05a_transition_matrix.js"><code>prac05a_transition_matrix.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac05b_landtrendr_ccdc.js"><code>prac05b_landtrendr_ccdc.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week06">Week 6</a> lab (Wed 1 Sep; transition matrix, Activity 5.1, for group topic C and AT4) and <a href="#page-week07">Week 7</a> lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac05a_transition_matrix.js"><code>prac05a_transition_matrix.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac05b_landtrendr_ccdc.js"><code>prac05b_landtrendr_ccdc.js</code></a> · <strong>ULOs:</strong> 1, 2, 3</p>
 <p><strong>Also available in:</strong> Python and R versions of LandTrendr in <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac02_05_trends_seasonality_change.py"><code>prac02_05_trends_seasonality_change.py</code></a> and <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac02_05_trends_seasonality_change.R"><code>prac02_05_trends_seasonality_change.R</code></a>; QGIS <a href="#page-qgis">recipe</a>. The transition matrix (<code>prac05a</code>) is Code Editor only.</p>
 <p><strong>Purpose.</strong> Detect change between two dates in your own tile (your transition matrix), then over decades with LandTrendr and CCDC.</p>
 <blockquote>
@@ -7442,7 +7442,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac06-monitoring-land-clearing">
 <h1 id="prac-06-monitoring-land-clearing">Prac 06: Monitoring land clearing</h1>
-<p><strong>When:</strong> <a href="#page-week07">Week 7</a> lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac06_land_clearing.js"><code>prac06_land_clearing.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week07">Week 7</a> lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac06_land_clearing.js"><code>prac06_land_clearing.js</code></a> · <strong>ULOs:</strong> 1, 2</p>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac06_land_clearing.py"><code>prac06_land_clearing.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac06_land_clearing.R"><code>prac06_land_clearing.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
 <p><strong>Purpose.</strong> Map historic and recent land clearing in the Daly River catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.</p>
 <blockquote>
@@ -7626,7 +7626,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT4 (oral), part 2 — clearing (or fire, Prac 07):</strong> the clearing in your tile over your clearing period (Part D, <code>USE_MY_TILE = true</code>: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 7, which uses your clearing period as its change period).</li>
+<li><strong>AT4 (oral), part 2 — clearing (or fire, Prac 07):</strong> the clearing in your tile over your clearing period (Part D, <code>USE_MY_TILE = true</code>: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).</li>
 <li><strong>AT2 and AT3:</strong> Prac 06 is not part of the group topics; the group project uses Pracs 02–05.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
@@ -8036,7 +8036,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac07-fire-regime-burn-severity-frequency-and-seasonality">
 <h1 id="prac-07-fire-regime-burn-severity-frequency-and-seasonality">Prac 07: Fire regime: burn severity, frequency and seasonality</h1>
-<p><strong>When:</strong> <a href="#page-week09">Week 9</a> lab (Wed 22 Sep; Activities 7.1, 7.1b and 7.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac07a_dnbr_burn_severity.js"><code>prac07a_dnbr_burn_severity.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac07b_fire_frequency.js"><code>prac07b_fire_frequency.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week09">Week 9</a> lab (Wed 22 Sep; Activities 7.1, 7.1b and 7.2) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac07a_dnbr_burn_severity.js"><code>prac07a_dnbr_burn_severity.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac07b_fire_frequency.js"><code>prac07b_fire_frequency.js</code></a> · <strong>ULOs:</strong> 1, 2</p>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac07_fire_regime.py"><code>prac07_fire_regime.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac07_fire_regime.R"><code>prac07_fire_regime.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
 <p><strong>Purpose.</strong> Map burn severity with dNBR and compare it with the NT season classes, then describe fire frequency and seasonality from MCD64A1, checked against ESA FireCCI51.</p>
 <blockquote>
@@ -8879,7 +8879,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion">
 <h1 id="prac-08-radar-and-lidar-sentinel-1-floods-gedi-canopy-structure-and-sensor-fusion">Prac 08: Radar and lidar: Sentinel-1 floods, GEDI canopy structure and sensor fusion</h1>
-<p><strong>When:</strong> <a href="#page-week10">Week 10</a> lab (Wed 29 Sep, 10:00 am – 1:00 pm, after the guest lecture; Activities 8.1–8.3 and the tile check (Activity 8.5 step 1) in class; Activities 8.4–8.6 and the steps for your tile after class) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08a_flood_sentinel1.js"><code>prac08a_flood_sentinel1.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08b_lidar_gedi_canopy.js"><code>prac08b_lidar_gedi_canopy.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08c_surface_water_wetlands.js"><code>prac08c_surface_water_wetlands.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08d_mangrove_dynamics.js"><code>prac08d_mangrove_dynamics.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week10">Week 10</a> lab (Wed 29 Sep, 10:00 am – 1:00 pm, after the guest lecture; Activities 8.1–8.3 and the tile check (Activity 8.5 step 1) in class; Activities 8.4–8.6 and the steps for your tile after class) · <strong>Scripts:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08a_flood_sentinel1.js"><code>prac08a_flood_sentinel1.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08b_lidar_gedi_canopy.js"><code>prac08b_lidar_gedi_canopy.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08c_surface_water_wetlands.js"><code>prac08c_surface_water_wetlands.js</code></a>, <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac08d_mangrove_dynamics.js"><code>prac08d_mangrove_dynamics.js</code></a> · <strong>ULOs:</strong> 1, 2, 3</p>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac08_water_floods_mangroves.py"><code>prac08_water_floods_mangroves.py</code></a> and <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac08_lidar_gedi_canopy.py"><code>prac08_lidar_gedi_canopy.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac08_water_floods_mangroves.R"><code>prac08_water_floods_mangroves.R</code></a> and <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac08_lidar_gedi_canopy.R"><code>prac08_lidar_gedi_canopy.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
 <p><strong>Purpose.</strong> After seven optical pracs, this prac adds the two other sensor families in one session: radar (Sentinel-1), which sees water through cloud, and lidar (GEDI), which measures canopy height directly. You then combine optical, radar and lidar data to map canopy height across a whole landscape. Surface water, wetlands and mangroves complete the picture of NT water. Tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so your AT4 oral uses <strong>the one option your tile permits</strong>: the tile check (Activity 8.5 step 1) tells you which. Sentinel-1 flood mapping is reused in Extension E1 (crocodiles) and Extension E2 (urban areas).</p>
 <p><strong>How the session runs.</strong></p>
@@ -10481,7 +10481,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-prac09-species-distribution-modelling-gouldian-finch">
 <h1 id="prac-09-species-distribution-modelling-gouldian-finch-and-your-assigned-species">Prac 09: Species distribution modelling: Gouldian finch and your assigned species</h1>
-<p><strong>When:</strong> <a href="#page-week11">Week 11</a> lab (Wed 6 Oct, 10:00 am – 12:00 pm; then 12:00–1:00 pm preparing your AT4 oral). Before class: Activity 9.1 steps 1–13 (download and upload the records). In class: Activity 9.1 steps 14–21 and Activity 9.2 (Gouldian finch). After class: Activity 9.3 (your species and your tile), if habitat suitability is your AT4 option. · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac09_species_distribution_model.js"><code>prac09_species_distribution_model.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> <a href="#page-week11">Week 11</a> lab (Wed 6 Oct, 10:00 am – 12:00 pm; then 12:00–1:00 pm preparing your AT4 oral). Before class: Activity 9.1 steps 1–13 (download and upload the records). In class: Activity 9.1 steps 14–21 and Activity 9.2 (Gouldian finch). After class: Activity 9.3 (your species and your tile), if habitat suitability is your AT4 option. · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac09_species_distribution_model.js"><code>prac09_species_distribution_model.js</code></a> · <strong>ULOs:</strong> 1, 2, 3</p>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac09_species_distribution_model.py"><code>prac09_species_distribution_model.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac09_species_distribution_model.R"><code>prac09_species_distribution_model.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
 <p><strong>Purpose.</strong> Model habitat suitability with predictors of the kinds you met in earlier pracs (climate as in Prac 03, NDVI as in Pracs 01–02, tree cover as in Prac 04, fire as in Prac 07, surface water as in Prac 08; the script loads its own copies, at 1 km), then test it with spatial cross-validation and model comparison. Habitat suitability for your assigned species in your tile is option (e) for part 4 of your AT4 oral; unlike the radar, water and mangrove options, it suits any tile.</p>
 <blockquote>
@@ -11169,7 +11169,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation">
 <h1 id="extension-e1-crocodile-biomass-modelling-with-sar-floodplain-inundation">Extension E1: Crocodile biomass modelling with SAR floodplain inundation</h1>
-<p><strong>When:</strong> Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). The data come from Learnline only (restricted). · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/pracE1_crocodile_biomass.js"><code>pracE1_crocodile_biomass.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). The data come from Learnline only (restricted). · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/pracE1_crocodile_biomass.js"><code>pracE1_crocodile_biomass.js</code></a> · <strong>ULOs:</strong> 2, 3</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
 <ol type="1">
@@ -11860,7 +11860,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-pracE2-urban-sprawl-detection-with-sentinel-1">
 <h1 id="extension-e2-urban-sprawl-detection-with-sentinel-1">Extension E2: Urban sprawl detection with Sentinel-1</h1>
-<p><strong>When:</strong> Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/pracE2_urban_sprawl_sentinel1.js"><code>pracE2_urban_sprawl_sentinel1.js</code></a> · <strong>ULOs:</strong> 1, 2, 3, 4</p>
+<p><strong>When:</strong> Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/pracE2_urban_sprawl_sentinel1.js"><code>pracE2_urban_sprawl_sentinel1.js</code></a> · <strong>ULOs:</strong> 1, 2</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
 <ol type="1">
@@ -12336,7 +12336,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </section>
 <section id="page-pracE3-geospatial-foundation-models-validating-alphaearth">
 <h1 id="extension-e3-geospatial-foundation-models-validating-alphaearth">Extension E3: Geospatial foundation models: validating AlphaEarth</h1>
-<p><strong>When:</strong> Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/pracE3_alphaearth_foundation_model.js"><code>pracE3_alphaearth_foundation_model.js</code></a> · <strong>ULOs:</strong> 2, 3, 4</p>
+<p><strong>When:</strong> Optional extension (not timetabled in 2027; materials stay here for you to work through on your own). · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/pracE3_alphaearth_foundation_model.js"><code>pracE3_alphaearth_foundation_model.js</code></a> · <strong>ULOs:</strong> 1, 2, 3</p>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/pracE3_alphaearth_foundation_model.py"><code>pracE3_alphaearth_foundation_model.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/pracE3_alphaearth_foundation_model.R"><code>pracE3_alphaearth_foundation_model.R</code></a> · QGIS <a href="#page-qgis">recipe</a>. The Code Editor remains the main environment.</p>
 <p><strong>Purpose.</strong> Judge a geospatial foundation model against the methods you now know: spectral classification (Prac 04), change detection (Pracs 05–06), urban SAR mapping (Extension E2) and habitat modelling (Prac 09).</p>
 <blockquote>
@@ -12672,7 +12672,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">embYear</span>(y) {</span>
 <span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> emb<span class="op">.</span><span class="fu">filterDate</span>(ee<span class="op">.</span><span class="at">Date</span><span class="op">.</span><span class="fu">fromYMD</span>(y<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">1</span>)<span class="op">,</span> ee<span class="op">.</span><span class="at">Date</span><span class="op">.</span><span class="fu">fromYMD</span>(y <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">1</span>))<span class="op">.</span><span class="fu">filterBounds</span>(AREA)<span class="op">.</span><span class="fu">mosaic</span>()<span class="op">.</span><span class="fu">clip</span>(AREA)<span class="op">;</span></span>
 <span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> e <span class="op">=</span> <span class="fu">embYear</span>(YEAR_B)<span class="op">;</span></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> e <span class="op">=</span> <span class="fu">embYear</span>(YEAR_B)<span class="op">;</span>    <span class="co">// section 2: the later year&#39;s embeddings</span></span>
 <span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> bands <span class="op">=</span> e<span class="op">.</span><span class="fu">bandNames</span>()<span class="op">;</span>   <span class="co">// A00 … A63</span></span>
 <span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">&#39;Embedding bands&#39;</span><span class="op">,</span> bands)<span class="op">;</span></span>
 <span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="co">// Three of the 64 axes shown as red, green, blue. Values range about −1 to 1; ±0.3 is a display stretch.</span></span>
@@ -12891,7 +12891,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="article-review-1-landscape-ecology-and-remote-sensing">Article review 1: Landscape ecology and remote sensing</h2>
 <ul>
 <li><strong>When:</strong> self-study, before the <a href="#page-week02">Week 2</a> class (Wed 28 Jul)</li>
-<li><strong>Learning outcomes:</strong> ULO 1 (landscape ecology concepts and management relevance) and ULO 2 (image management and processing principles)</li>
+<li><strong>Learning outcomes:</strong> ULO 1 (concepts, scale and uncertainty in Earth observation)</li>
 <li><strong>Linked pracs:</strong> Prac 01 (Earth Engine, image processing, vegetation dynamics) and Prac 04 (land cover and landscape metrics)</li>
 <li><strong>Focus question:</strong> Why is remote sensing central to landscape ecology, what can it measure well, and what can it not measure? This review sets up the pattern–process–scale thinking you will use in every prac and assessment task.</li>
 </ul>
@@ -12978,7 +12978,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="article-review-2-land-clearing-and-fire-in-northern-australia">Article review 2: Land clearing and fire in northern Australia</h2>
 <ul>
 <li><strong>When:</strong> self-study, before the <a href="#page-week09">Week 9</a> class (Wed 22 Sep), after Prac 06 (clearing) and before Prac 07 (fire)</li>
-<li><strong>Learning outcomes:</strong> ULO 1 (landscape ecology and management) and ULO 3 (evaluating spatial technologies in policy and decision making)</li>
+<li><strong>Learning outcomes:</strong> ULO 1 (concepts and uncertainty in mapping clearing and fire) and ULO 3 (evaluating the methods behind clearing and fire evidence)</li>
 <li><strong>Linked pracs:</strong> Prac 05 (change detection), Prac 06 (land clearing) and Prac 07 (fire regime, burn severity and seasonality)</li>
 <li><strong>Focus question:</strong> How have land clearing and fire management changed northern Australian landscapes, how do we measure these changes with satellites, and how well does the evidence support policy?</li>
 </ul>
@@ -13089,7 +13089,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="article-review-3-specieslandscape-relationships">Article review 3: Species–landscape relationships</h2>
 <ul>
 <li><strong>When:</strong> self-study, before the <a href="#page-week11">Week 11</a> class (Wed 6 Oct); it is the "Read first" for Prac 09, which is option (e) of AT4 part 4 (habitat suitability)</li>
-<li><strong>Learning outcomes:</strong> ULO 1 (landscape ecology), ULO 3 (applying spatial technologies to management) and ULO 4 (spatial pattern analysis)</li>
+<li><strong>Learning outcomes:</strong> ULO 1 (concepts) and ULO 3 (evaluating species distribution models)</li>
 <li><strong>Linked pracs:</strong> Prac 09 (species distribution modelling and spatial cross-validation), Prac 08 (canopy structure and habitat, note 3.1), Extension E3 (AlphaEarth) and Extension E1 (crocodile biomass)</li>
 <li><strong>Focus question:</strong> How do landscape pattern, disturbance and habitat condition shape where species occur, and how do we model these relationships with remote sensing without fooling ourselves?</li>
 </ul>
@@ -13286,8 +13286,8 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 <tr class="even">
 <td>Terrain and hydrology</td>
-<td>NASADEM; DEM-H; HydroSHEDS and HydroATLAS basins; MERIT Hydro</td>
-<td><code>NASA/NASADEM_HGT/001</code>; <code>AU/GA/DEM_1SEC/v10/DEM-H</code>; <code>WWF/HydroSHEDS/v1/Basins/hybas_5</code>, <code>WWF/HydroATLAS/v1/Basins/level05</code> (the Daly catchment for every tile); <code>MERIT/Hydro/v1_0_1</code></td>
+<td>NASADEM; HydroSHEDS and HydroATLAS basins; MERIT Hydro; DEM-H (Extension E1)</td>
+<td><code>NASA/NASADEM_HGT/001</code>; <code>WWF/HydroSHEDS/v1/Basins/hybas_5</code>, <code>WWF/HydroATLAS/v1/Basins/level05</code> (the Daly catchment for every tile); <code>MERIT/Hydro/v1_0_1</code>; <code>AU/GA/DEM_1SEC/v10/DEM-H</code></td>
 <td>30–90 m; basins are vectors</td>
 <td>Many</td>
 </tr>
