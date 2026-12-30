@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ENV506 Summative assessment 2027 · ENV306/506</title><style>
+:root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
+nav.top{background:var(--accent);color:#fff;padding:10px 20px;font-size:14px}nav.top a{color:#fff;margin-right:14px;text-decoration:none;white-space:nowrap}
+nav.top a:hover{text-decoration:underline}nav.sub{background:#e8eef5;padding:6px 20px;font-size:13px}nav.sub a{color:#1f4e79}nav.sub span{color:#5b6672;margin-right:10px}
+h1{color:var(--accent);font-size:1.9em;line-height:1.25;margin:.6em 0 .4em}h2{color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:4px;margin-top:1.8em}
+h3{color:var(--accent);margin-top:1.4em}h4{margin-top:1.2em}a{color:#0b5cad;text-underline-offset:3px}a code{text-decoration:none;border-bottom:1px solid #9bb8d6}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:#dce6f1}tbody tr:nth-child(even){background:var(--soft)}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);padding:1px 4px;border-radius:3px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.45}pre code{background:none;padding:0}
+pre code span a{display:none}
+details{border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:6px 12px;background:#fafbfc}summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.copy{float:right;font-size:12px;margin:0 0 6px 8px;padding:3px 10px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+math[display=block]{display:block;overflow-x:auto;margin:10px 0}
+.kw{color:#a626a4}.dv,.fl,.bn{color:#986801}.st,.ss,.ch{color:#50a14f}.co{color:#7a828a;font-style:italic}.fu{color:#4078f2}.op{color:#0184bc}.cf{color:#a626a4}.at{color:#c18401}.va{color:#e45649}.ot{color:#383a42}
+li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}/*task-list*/
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
+@media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
+</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a><a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a><a href="pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Extension E1</a><a href="pracE2-urban-sprawl-detection-with-sentinel-1.html">Extension E2</a><a href="pracE3-geospatial-foundation-models-validating-alphaearth.html">Extension E3</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
+<div class="wrap">
+<h1 id="env506-summative-assessment-2027">ENV506 Summative assessment 2027</h1>
+<p>Charles Darwin University · Semester 2, 2027 · Wednesdays 9:00 am – 1:00 pm Darwin time (AT4 orals: 9:00 am – 1:30 pm) · The marking rubrics below are also in Learnline.</p>
+<h2 id="1-overview">1. Overview</h2>
+<p>The unit has <strong>four assessment tasks (AT1–AT4)</strong>, all on <strong>your own study tile</strong> in the Daly River catchment (from <code>prac00</code>, Week 2). AT2 and AT3 are one group project in two formats, so there are three pieces of work. Each one uses the pracs taught before it.</p>
+<ol type="1">
+<li><strong>A short report</strong> early in the semester (AT1).</li>
+<li><strong>A group project in two parts</strong>, submitted on the same day: the group presentation (AT2, slides) and your individual report (AT3, Word document).</li>
+<li><strong>A final individual oral examination</strong> on your tile and the whole unit (AT4).</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Description</th>
+<th>Weight</th>
+<th>ULOs</th>
+<th>Length</th>
+<th>Due</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AT1</strong> Vegetation condition of your study tile (report, individual)</td>
+<td>Your tile, its NDVI time series and its vegetation trend (Pracs 01–02)</td>
+<td>10 %</td>
+<td>1, 5</td>
+<td>1000 words (± 10 %)</td>
+<td>Fri 6 Aug 2027, 11:59 pm (Week 3)</td>
+</tr>
+<tr class="even">
+<td><strong>AT2</strong> Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint)</td>
+<td>Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05)</td>
+<td>20 %</td>
+<td>2, 4, 5</td>
+<td>15 min per group</td>
+<td>Presented to the class on Wed 15 Sep (Week 8), 9:00 am – 1:00 pm; slides submitted by Fri 17 Sep 2027, 11:59 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>AT3</strong> Vegetation and land cover in your tile: individual report (Word document)</td>
+<td>Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05)</td>
+<td>20 %</td>
+<td>2, 3, 5</td>
+<td>1500 words (± 10 %)</td>
+<td>Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides</td>
+</tr>
+<tr class="even">
+<td><strong>AT4</strong> Your tile and the unit: individual oral examination</td>
+<td>A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09)</td>
+<td>50 %</td>
+<td>1, 2, 3, 5</td>
+<td>15 min</td>
+<td>Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:30 pm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unit learning outcomes (ENV506).</strong> By the end of the unit you will be able to:</p>
+<ol type="1">
+<li>Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.</li>
+<li>Analyse and interpret complex, multi-source geospatial datasets to detect, quantify, and attribute environmental change across spatial and temporal scales.</li>
+<li>Critically evaluate modelling techniques to investigate environmental change in research and applied contexts.</li>
+<li>Collaborate within teams, exercising initiative and independent professional judgement to design solutions to real-world environmental monitoring problems.</li>
+<li>Communicate complex analyses and findings clearly and persuasively to specialist and non-specialist audiences using high-quality maps, visualisations, and technical reports.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>ULO</th>
+<th>AT1</th>
+<th>AT2</th>
+<th>AT3</th>
+<th>AT4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Concepts: scale, uncertainty, spatiotemporal dynamics</td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>2 Detect, quantify and attribute change with multi-source data</td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="odd">
+<td>3 Evaluate modelling techniques</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>4 Teamwork and professional judgement</td>
+<td></td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5 Communication: maps, visualisations, reports</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Grade bands</strong> (every task and every criterion): HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. A task's mark is the weighted sum of its criterion marks.</p>
+<h3 id="key-dates">Key dates</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Week</th>
+<th>Date</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>Wed 28 Jul</td>
+<td>Run <code>prac00</code> in the lab: your study tile and its settings</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Fri 6 Aug</td>
+<td><strong>AT1 due</strong> (11:59 pm)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Wed 18 Aug</td>
+<td>Groups for AT2 and AT3 formed in the lab; each group chooses its topic</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Fri 20 Aug</td>
+<td>AT1 feedback returned; groups and the AT2 running order posted in Learnline</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>23–27 Aug</td>
+<td>Semester break (no class)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Wed 15 Sep</td>
+<td><strong>AT2</strong> group presentations, all groups, to the class (9:00 am – 1:00 pm)</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Fri 17 Sep</td>
+<td><strong>AT2 slides and AT3 report due</strong> (11:59 pm)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Wed 29 Sep</td>
+<td>Guest lecture (9:00 am)</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Fri 1 Oct</td>
+<td>AT2 and AT3 feedback returned; book your AT4 slot in Learnline by today</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Wed 6 Oct</td>
+<td>Last teaching class</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>Wed 13 Oct</td>
+<td><strong>AT4</strong> orals, 9:00 am – 1:30 pm (no teaching)</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>Wed 20 Oct</td>
+<td><strong>AT4</strong> orals, 9:00 am – 1:30 pm (no teaching; CDU exam period)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>For every task.</strong> Use your own tile and years from <code>prac00</code>. In each script, set <code>USE_MY_TILE = true</code> where the script has it. Check that the Console shows your student number and tile (<code>MY ALLOCATION</code>) and your tile ID (<code>Running on</code>). Label every figure with your student ID and tile ID. Keep your scripts saved in your Owner repository: their version history shows your work.</p>
+<h2 id="2-at1--vegetation-condition-of-your-study-tile-report-10-">2. AT1 — Vegetation condition of your study tile (report, 10 %)</h2>
+<p><strong>ULOs 1, 5 · Individual · 1000 words (± 10 %, 900–1100) · Due Fri 6 Aug 2027, 11:59 pm (Week 3) · Submit in Learnline</strong></p>
+<p><strong>What it is.</strong> A short report on the vegetation of your study tile: what the tile is like, how its greenness changes through the year, and whether it has been greening or browning. It uses the work you do in the labs of Weeks 1–3. Its feedback comes back by Fri 20 Aug (Week 5), in time to use it in the group project (AT2 and AT3).</p>
+<p><strong>What to do:</strong></p>
+<ol type="1">
+<li>Run <code>prac00</code> (Prac 01, Activity 1.0) and note your tile ID and years.</li>
+<li>Describe your tile from your <strong>tile profile</strong> (<code>prac00</code>, Prac 01 Activity 1.0 step 4) and the Prac 01 imagery: the dominant surface type and the other main land cover types (with their % of the tile), rivers and water, roads and land use. Make a map of your tile.</li>
+<li>Build the NDVI or EVI time series at your tile centre (Prac 01, Activity 1.3 step 5). It is one 250 m MODIS pixel, so say so; use the trend map for the whole tile.</li>
+<li>Map the vegetation trend for your tile with Sen's slope and the Mann–Kendall test (Prac 02, Activity 2.1 step 5, done in the Week 3 lab). Record the area greening and browning.</li>
+<li>Write the report using the structure below.</li>
+</ol>
+<p><strong>Structure (suggested words):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Content</th>
+<th>Words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Title</td>
+<td>Your student ID and tile ID</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>1 Introduction and study area</td>
+<td>Why vegetation condition matters in the Daly catchment; your tile (location, dominant surface type and other land cover from your tile profile, land use); a map labelled with your student ID and tile ID</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>2 Data and methods</td>
+<td>The imagery, index and dates you used; how the time series and the trend were calculated; why these methods suit the question</td>
+<td>250</td>
+</tr>
+<tr class="even">
+<td>3 Results</td>
+<td>Your NDVI or EVI time series (figure) and your trend map (figure), with the area greening and browning</td>
+<td>300</td>
+</tr>
+<tr class="odd">
+<td>4 Discussion</td>
+<td>What explains the pattern (season, rainfall, fire, clearing, thickening); the main uncertainties (cloud, resolution, length of record)</td>
+<td>250</td>
+</tr>
+<tr class="even">
+<td>References</td>
+<td>At least five, with DOIs or stable URLs; at least three published since 2020</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Appendix (not counted)</td>
+<td>Links to your scripts; GenAI declaration</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The figures, captions, references and the appendix do not count towards the word limit.</p>
+<h3 id="at1-rubric">AT1 rubric</h3>
+<p><strong>C1 Introduction and study area (20 %, ULO 5)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>A clear purpose supported by the literature; the tile is described precisely, with a publication-quality labelled map</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>A clear purpose; a good description and map</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>The purpose is stated; the description and map are adequate</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>The purpose is vague; the description or map is incomplete</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>No clear purpose; no map, or not your tile</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C2 Data and methods (25 %, ULO 1)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Data, dates and methods are correct and fully described; the choice of index, trend test and period is justified with references, including its effect on scale and uncertainty</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Correct and clearly described; choices justified</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Mostly correct; justification limited</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Incomplete or partly incorrect</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Missing or incorrect</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C3 Results and interpretation (30 %, ULO 1)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>The time series and trend are correct for your tile; seasonal and long-term patterns are interpreted with evidence; alternative causes and uncertainties are weighed critically</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Correct results; sound interpretation with some critical discussion</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Correct results; interpretation mainly descriptive</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Results partly correct; little interpretation</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Results missing, incorrect or not for your tile</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C4 Communication and references (25 %, ULO 5)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Clear, concise scientific writing; figures with titles, legends, units and captions; at least five relevant, correctly cited references (three since 2020); within the word limit (900–1100 words)</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Clear writing and good figures; minor citation or formatting errors</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Generally clear; figures adequate; references meet the minimum</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Unclear in places; figures lack labels; references incomplete</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Hard to follow; figures missing; few or unverifiable references; well outside the word limit</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-the-group-project-at2-and-at3">3. The group project: AT2 and AT3</h2>
+<p>AT2 and AT3 are <strong>one project in two formats</strong>: your group presents it (AT2, PowerPoint), and each member writes up their own part (AT3, Word document). Both are submitted on the same day, <strong>Fri 17 Sep 2027</strong>, and use the pracs of Weeks 3–7.</p>
+<p><strong>Groups and topics.</strong> Staff form groups of 2–3 ENV506 students (mostly groups of three) in the Week 5 lab (Wed 18 Aug). ENV306 and ENV506 students are in separate groups, because the two units are marked against different learning outcomes, with different questions. Groups and the presentation running order (both units) are posted in Learnline by Fri 20 Aug. Each group chooses one topic; if too many groups choose the same topic, staff may ask some groups to change, so that no more than two groups of your unit take the same topic. With about 15 students in each unit (30 in all), expect five groups of three in each unit, ten groups in all. Each member analyses the topic in their own tile:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>What each member measures in their own tile</th>
+<th>Pracs</th>
+<th>Two methods to compare (for AT3)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A Seasonality and drought</td>
+<td>The seasonal cycle (amplitude and peak timing, Landsat 2014–2024), and how far your focus year departed from normal: rainfall anomaly, drought indices month by month, heat and water use</td>
+<td>02 (Activity 2.2), 03</td>
+<td>VCI (greenness only) vs VHI (greenness and temperature) as the drought indicator for your focus year</td>
+</tr>
+<tr class="even">
+<td>B Land cover and landscape pattern</td>
+<td>A land cover map with its accuracy, and landscape metrics</td>
+<td>04</td>
+<td>Random Forest vs SVM</td>
+</tr>
+<tr class="odd">
+<td>C Land cover change and regrowth</td>
+<td>Change between your two years, and disturbance and regrowth over decades</td>
+<td>05</td>
+<td>The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC)</td>
+</tr>
+</tbody>
+</table>
+<p>Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an AT2 or AT3 result. All groups present in the Week 8 class, after every prac the topics use has been taught.</p>
+<h2 id="4-at2--vegetation-and-land-cover-in-the-daly-group-presentation-20-">4. AT2 — Vegetation and land cover in the Daly (group presentation, 20 %)</h2>
+<p><strong>ULOs 2, 4, 5 · Groups of 2–3 · 15 minutes per group (10 minutes presenting, 5 minutes questions) · In the Week 8 class, Wed 15 Sep 2027, 9:00 am – 1:00 pm, to the class and one examiner, in the posted running order (ENV306 and ENV506 groups present in the same session) · Slides (PowerPoint) and contribution statement submitted in Learnline by Fri 17 Sep 2027, 11:59 pm</strong></p>
+<p><strong>What it is.</strong> Your group shows the catchment advisory group how your topic differs across the group's tiles, and what land managers should do about it.</p>
+<p><strong>Format:</strong></p>
+<ol type="1">
+<li><strong>Introduction (about 1 minute):</strong> the topic, why it matters in the Daly, the group's tiles on one map, and who did what.</li>
+<li><strong>Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):</strong> your own tile, with your maps, numbers and their uncertainty. Each member presents their own part.</li>
+<li><strong>Comparison and management message (about 2 minutes):</strong> how the tiles differ and why; one clear message for land managers, and how far it can be relied on.</li>
+<li><strong>Questions (5 minutes):</strong> the examiner asks each member at least one question on their own results, and a second question that asks them to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group's message); other students may ask a question if time allows. Questions from students are not marked.</li>
+</ol>
+<p>Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every group gets its turn. Stay for the whole session: you are the audience for the other groups.</p>
+<p><strong>Submit in Learnline by Fri 17 Sep 2027, 11:59 pm</strong> (one submission per group): the slides you presented, unchanged, and a one-page <strong>contribution statement</strong>, signed by every member, saying who did what.</p>
+<p><strong>Marks.</strong> Criteria G1–G4 (80 % of AT2) give one shared mark for the group. Criterion I1 (20 %) is marked for each member on their own answers. If the contribution statement or the examiner shows that a member did not contribute, staff may adjust that member's shared mark after discussing it with the group. A member absent with an approved reason presents their part and answers questions to the examiner within one week.</p>
+<h3 id="at2-rubric">AT2 rubric</h3>
+<p><strong>G1 Results and comparison across the group's tiles (30 %, ULO 2) — shared</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Correct results for every tile, with uncertainty; the differences between tiles are explained with evidence</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Correct results; a sound comparison with evidence</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Mostly correct results; the tiles are compared, but descriptively</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Results incomplete or with errors; a limited comparison</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Results missing or incorrect; no comparison</td>
+</tr>
+</tbody>
+</table>
+<p><strong>G2 Management message (20 %, ULO 4) — shared</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>A practical, specific message that follows from the results and states its confidence and limits; shows sound professional judgement</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>A clear, well-supported message</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>A reasonable but general message</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>A message weakly linked to the results</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>No message</td>
+</tr>
+</tbody>
+</table>
+<p><strong>G3 Teamwork and coherence (15 %, ULO 4) — shared</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>One integrated presentation: the same methods, figure styles and terms across members; smooth hand-overs; on time; roles clear and fair</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Well integrated, with minor inconsistencies; on time</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>The parts fit together but read as separate talks; roughly on time</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Weakly integrated; well under time, or stopped at 10 minutes before the main points were made</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>No evident teamwork</td>
+</tr>
+</tbody>
+</table>
+<p><strong>G4 Visual communication (15 %, ULO 5) — shared</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Publication-quality maps and figures (title, legend, scale, north arrow, units, student and tile IDs); clear to non-specialists without losing accuracy</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>High-quality visuals with minor issues</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Adequate visuals; some hard to read or too technical</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Visuals often unclear, unlabelled or cluttered</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Visuals missing or misleading</td>
+</tr>
+</tbody>
+</table>
+<p><strong>I1 Your answers to questions (20 %, ULOs 2, 4) — individual</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Accurate, specific answers about your own results and the group's comparison; recognises limitations and evaluates a method choice or alternative explanation critically</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Accurate answers with good judgement</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Mostly accurate answers; limited reflection</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Partly accurate answers</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Cannot answer for your own part</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-at3--vegetation-and-land-cover-in-your-tile-individual-report-20-">5. AT3 — Vegetation and land cover in your tile (individual report, 20 %)</h2>
+<p><strong>ULOs 2, 3, 5 · Individual · 1500 words (± 10 %, 1350–1650) · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline</strong></p>
+<p><strong>What it is.</strong> A short scientific report on your own part of the group project: your group's topic in your tile, with a comparison of two methods. It is your own work, even though the topic is shared with your group.</p>
+<p><strong>Structure (suggested words):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Content</th>
+<th>Words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Title</td>
+<td>Your student ID, tile ID and group topic</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>1 Introduction</td>
+<td>Why the topic matters in the Daly; your tile</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>2 Data and methods</td>
+<td>The data and methods you used, each justified with a reference, and the two methods you compare (see the topic table)</td>
+<td>350</td>
+</tr>
+<tr class="even">
+<td>3 Results</td>
+<td>Your maps, numbers and their uncertainty for your tile; the results of the two methods side by side</td>
+<td>450</td>
+</tr>
+<tr class="odd">
+<td>4 Discussion</td>
+<td>Which method works better for your tile, and why; how your tile compares with your group's tiles; limitations</td>
+<td>500</td>
+</tr>
+<tr class="even">
+<td>References</td>
+<td>At least 10 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 10)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Appendix (not counted)</td>
+<td>Links to your scripts; GenAI declaration</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Figures, tables, captions, references and the appendix do not count towards the word limit. Q1 means the journal is in the top quartile (Q1) of at least one of its subject categories in the SCImago Journal Rank (scimagojr.com) in the year of publication or the latest year listed. Several articles in the prac reading lists and the article review notes qualify, but check each journal's quartile yourself.</p>
+<h3 id="at3-rubric">AT3 rubric</h3>
+<p><strong>C1 Data and methods (20 %, ULO 2)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Data, periods and methods correct, fully described and justified with references; reproducible from the report and scripts</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Correct, clearly described and justified</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Mostly correct; justification limited</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Incomplete or partly incorrect</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Missing or incorrect</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C2 Results with uncertainty (35 %, ULO 2)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Correct, complete results for your tile, with accuracy or uncertainty for each; clear figures and tables</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Correct and complete; uncertainty reported for most results</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Mostly correct; uncertainty partly reported</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Incomplete or with errors</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Missing, incorrect, or not for your tile</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C3 Comparison of methods and discussion (25 %, ULO 3)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; comparison with the group's tiles and limitations are specific</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>A sound comparison and a justified choice; limitations discussed</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>A comparison mainly of numbers; limited justification</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>A weak comparison; choice asserted</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>No comparison</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C4 Writing, figures and references (20 %, ULO 5)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; at least 10 Q1 journal articles from 2017 or later, correctly cited; within the word limit (1350–1650 words)</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Clear writing and good figures; minor errors</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Generally clear; figures adequate</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Unclear in places; figures lack labels; references incomplete, or fewer than 10 Q1 articles from 2017 or later</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Hard to follow; figures missing; unverifiable references; well outside the word limit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Feedback</strong> on AT2 and AT3 is returned by Fri 1 Oct 2027, 12 days before the first AT4 orals.</p>
+<h2 id="6-at4--your-tile-and-the-unit-individual-oral-examination-50-">6. AT4 — Your tile and the unit (individual oral examination, 50 %)</h2>
+<p><strong>ULOs 1, 2, 3, 5 · Individual · 15 minutes (10 minutes presenting, 5 minutes questions) · Your booked slot on Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), between 9:00 am and 1:30 pm. Weeks 12 and 13 have no teaching · In person (online only for an approved reason, camera on)</strong></p>
+<p><strong>What it is.</strong> You present to an examiner how your tile has changed and why, using what you did across the unit, and then answer questions. It is the final, secured assessment: it shows that the work and the understanding are your own.</p>
+<p><strong>What to present</strong> (up to 8 slides, all for your own tile):</p>
+<ol type="1">
+<li><strong>Land cover and change:</strong> your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.</li>
+<li><strong>Clearing or fire:</strong> the clearing in your tile over your clearing period (Prac 06, with any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).</li>
+<li><strong>Drivers:</strong> how far the change is linked to climate (your focus-year rainfall anomaly and at least one drought index, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.</li>
+<li><strong>The option your tile permits:</strong> tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present <strong>one</strong> of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
+<ul>
+<li>(a) <strong>Radar:</strong> Sentinel-1 wet-season inundation, with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.</li>
+<li>(b) <strong>Lidar:</strong> GEDI canopy height by land cover class (Prac 08, Activity 8.4). Needs at least 20 % tree cover and 100 GEDI footprints.</li>
+<li>(c) <strong>Surface water and wetlands:</strong> the JRC water history and Sentinel-2 wet- and dry-season water (Prac 08, Activity 8.5 steps 8–9). Needs at least 100 ha where water was seen.</li>
+<li>(d) <strong>Mangrove change:</strong> mangrove extent and NDVI change (Prac 08, Activity 8.6 steps 6–7). Coastal tiles with at least 50 ha of mangrove only.</li>
+<li>(e) <strong>Habitat suitability:</strong> a species distribution model for your assigned species in your tile, with the spatial-block AUC (Prac 09, Activity 9.3). Any tile; if your species has fewer than 30 thinned presences, use the Gouldian finch and say so.</li>
+</ul></li>
+<li><strong>Recommendation:</strong> your advice for land managers, and how far it can be relied on.</li>
+</ol>
+<p>You may also use any optional extension (E1–E3) as extra evidence; it is not required and earns no extra marks on its own.</p>
+<p><strong>Questions (5 minutes).</strong> The examiner asks you to: explain or justify one of your results or methods; open your saved script and explain one step; discuss the limitations of your work; and evaluate critically an alternative: how a different method, dataset, scale or threshold would change your result and your recommendation, with reference to the literature.</p>
+<p><strong>Booking and submission.</strong> Book one 15-minute slot in Learnline by Fri 1 Oct 2027. ENV306 and ENV506 orals share the two days (about 15 orals for each unit, roughly half on each day), so book early. Week 13 (Wed 20 Oct) falls in the CDU exam period: choose a slot that does not clash with your exams in other units. Upload your slides in Learnline by 9:00 am on the day of your oral. Bring your laptop, signed in to the Code Editor with your saved scripts.</p>
+<p><strong>Conditions.</strong> Keep your presentation to 10 minutes: the examiner stops it at 10 minutes so the questions get their full 5 minutes. You may use your slides, but no notes, during the questions. With an approved reason (for example, illness), you sit the oral in a make-up slot by Fri 29 Oct 2027.</p>
+<h3 id="at4-rubric">AT4 rubric</h3>
+<p><strong>C1 Results across the unit (30 %, ULO 2)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>All five parts correct and complete for your tile; accuracy and uncertainty reported; the part 4 option justified for your tile and used well</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>All five parts correct; uncertainty reported for most results</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Most parts complete; uncertainty partly reported</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Several parts incomplete or with errors</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Results missing, wrong or not for your tile</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C2 Interpretation: drivers, scale and uncertainty (20 %, ULO 1)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Drivers weighed against alternative explanations; scale and uncertainty critically evaluated; links to the literature</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Sound interpretation of drivers, scale and uncertainty</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Reasonable but general interpretation</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Mainly restates the results</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>No interpretation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C3 Methods and their justification (15 %, ULO 3)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Every method is appropriate and justified against an alternative; strengths and limits are weighed convincingly</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Methods appropriate and justified</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Methods mostly appropriate; justification limited</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Some methods unsuitable or unjustified</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Methods cannot be justified</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C4 Recommendation (10 %, ULO 1)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>A specific, defensible recommendation for land managers that follows from the results, with its confidence and conditions stated</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>A clear, supported recommendation with its confidence stated</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>A reasonable recommendation, partly supported</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>A vague or weakly supported recommendation</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>No recommendation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C5 Communication (10 %, ULO 5)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Clear, well-paced and within time; publication-quality maps and figures</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Clear and within time; good figures</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Generally clear; figures adequate</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Hard to follow in places; well under time, or stopped at 10 minutes before the main points were made</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Unclear; figures missing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C6 Answers and understanding of your code (15 %, ULOs 2, 3)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Grade</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HD</td>
+<td>Accurate, confident answers; explains the chosen script step precisely and links it to the method; recognises limitations and evaluates an alternative critically, with evidence</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Accurate answers; explains the step clearly</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Mostly accurate answers; explains the step in general terms</td>
+</tr>
+<tr class="even">
+<td>P</td>
+<td>Partly accurate answers; partial explanation of the step</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>Cannot answer core questions or explain the code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-rules-for-all-tasks">7. Rules for all tasks</h2>
+<ul>
+<li><strong>Academic integrity and AI.</strong> Your personal tile and years, your saved scripts and their version history, the AT2 questions and the AT4 oral examination all show that the work is yours. This design follows TEQSA's <em>Assessment reform for the age of artificial intelligence</em> (Lodge et al., 2023).
+<ul>
+<li><em>Generative AI permitted:</em> debugging code, grammar, and explaining error messages.</li>
+<li><em>Generative AI not permitted:</em> generating analysis, interpretation, figures or references.</li>
+<li>Every written submission (AT1, AT3) includes a GenAI declaration.</li>
+</ul></li>
+<li><strong>Restricted data.</strong> The crocodile survey data and floodplain shapefiles (Extension E1) come from Learnline only. Do not post them publicly; share your Earth Engine assets only with your markers.</li>
+<li><strong>Earth Engine quota.</strong> Plan heavy runs early in a month (see <a href="datasets-and-troubleshooting.html#earth-engine-compute-quota-free-projects">Datasets and troubleshooting</a>); the quota resets at the start of each month.</li>
+<li><strong>Extensions and special consideration</strong> follow CDU policy; Learnline explains how to apply. Apply before the due date wherever you can.</li>
+</ul>
+<hr />
+<footer>ENV306/506 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027">padiketeku/EnvMonMod</a>.</footer></div><script>
+document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=function(){var t=p.innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Ctrl+C'});};p.parentNode.insertBefore(b,p);});
+</script></body></html>
