@@ -1,0 +1,54 @@
+"""Redraw three Week 12 figures for the 2027 ENV306/506 AT4 oral (same palette and size as the 2026 figures)."""
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+G, T, O, K, S, R = '#2e5e4e', '#4e9c94', '#d9822b', '#1b2a24', '#8a938e', '#b23a2e'
+plt.rcParams['font.family'] = 'DejaVu Sans'
+
+def box(ax, x, y, w, h, c, txt, fs=21):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0,rounding_size=0.32', fc=c, ec='none'))
+    ax.text(x + w / 2, y + h / 2, txt, ha='center', va='center', color='white', fontsize=fs)
+
+# 1 Six elements, one argument (1720 x 680 px)
+fig = plt.figure(figsize=(17.2, 6.8), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 17.2); ax.set_ylim(0, 6.8); ax.axis('off')
+labs = ['1 Land cover\nand change', '2 Clearing\nor fire', '3 Drivers', '4 The option\nyour tile permits', '5 Recommend-\nation']
+cols = [G, T, O, K, R]
+for i, (l, c) in enumerate(zip(labs, cols)):
+    x = 0.6 + i * 3.22
+    box(ax, x, 3.66, 3.0, 2.04, c, l)
+    ax.add_patch(FancyArrowPatch((x + 1.5, 3.6), (7.4 + i * 0.6, 2.5), arrowstyle='-|>', mutation_scale=28, color=S, lw=2.5))
+box(ax, 4.57, 0.65, 8.06, 1.78, R, 'Your AT4 oral: 15 minutes on your tile\n(10 presenting, 5 questions)', fs=22)
+fig.savefig('elements_2027.png', dpi=100, transparent=False, facecolor='white'); plt.close(fig)
+
+# 4 Week 4: from pracs to Element 3 (1560 x 560 px)
+fig = plt.figure(figsize=(15.6, 5.6), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 15.6); ax.set_ylim(0, 5.6); ax.axis('off')
+labs = ['Trend map\n(Prac 02)', 'Seasonality\n(Prac 02)', 'Rainfall and\ndrought (Prac 03)', 'LST and ET\n(Prac 03)', 'AT4:\ndrivers']
+for i, (l, c) in enumerate(zip(labs, [G, T, O, K, R])):
+    x = 0.93 + i * 2.74
+    box(ax, x, 1.5, 2.5, 2.6, c, l, fs=19)
+    if i < 4:
+        ax.add_patch(FancyArrowPatch((x + 2.36, 2.8), (x + 2.88, 2.8), arrowstyle='-|>', mutation_scale=24, color=S, lw=4))
+fig.savefig('w4_element3_2027.png', dpi=100, facecolor='white'); plt.close(fig)
+
+# 7 Week 12: carry uncertainty through (1212 x 620 px); illustrative numbers as in the 2026 figure
+fig, ax = plt.subplots(figsize=(12.12, 6.2), dpi=100)
+xs = [0, 1, 2]; lo = [0, 120, 260]
+for x, e in zip(xs, lo):
+    ax.errorbar(x, 860, yerr=e if e else None, fmt='o', color=R, ms=16, capsize=16, elinewidth=5, capthick=2)
+ax.set_xticks(xs); ax.set_xticklabels(['Pixel count', 'Area-adjusted\n(± 95 % CI)', 'Carried into the\nrecommendation'], fontsize=19, color=K)
+ax.set_ylabel('Cleared area (ha)', fontsize=19, color=K); ax.tick_params(axis='y', labelsize=18); ax.set_ylim(575, 1145); ax.set_xlim(-0.5, 2.5)
+for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
+for sp in ('left', 'bottom'): ax.spines[sp].set_color(S)
+ax.text(2.47, 588, 'Illustrative', ha='right', fontsize=14, color=S, style='italic')
+fig.tight_layout(); fig.savefig('uncertainty_2027.png', dpi=100, facecolor='white'); plt.close(fig)
+
+# 8 Week 12: from evidence to recommendation (1679 x 560 px)
+fig = plt.figure(figsize=(16.79, 5.6), dpi=100); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 16.79); ax.set_ylim(0, 5.6); ax.axis('off')
+labs = ['Evidence from\nparts 1–4', 'How certain?\n(accuracy, CIs,\nlimitations)', 'Options for the\ndecision-maker', 'Recommendation\n(named decision)', 'What to monitor\nnext']
+for i, (l, c) in enumerate(zip(labs, [G, T, O, K, R])):
+    x = 0.5 + i * 3.2
+    box(ax, x, 1.55, 2.75, 2.5, c, l, fs=18)
+    if i < 4:
+        ax.add_patch(FancyArrowPatch((x + 2.78, 2.8), (x + 3.17, 2.8), arrowstyle='-|>', mutation_scale=22, color=S, lw=4))
+fig.savefig('evidence_2027.png', dpi=100, facecolor='white'); plt.close(fig)
+print('ok3')
