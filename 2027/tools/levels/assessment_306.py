@@ -8,7 +8,7 @@ master page that breaks an edit is caught.
 ENV306                         ENV506 (master)
 AT1 report  700 words ± 10 %    1000 words ± 10 %
 AT2 group   12 min (8 + 4)      15 min (10 + 5); groups formed within each unit
-AT3 report  1000 words max.     1500 words max.
+AT3 report  1000 words ± 10 %   1500 words ± 10 %
 AT4 oral    12 min (8 + 4),     15 min (10 + 5), up to 8 slides
             up to 6 slides
 References  at least four       at least five
@@ -19,7 +19,7 @@ ENV306_EDITS = [
     ('# ENV506 Summative assessment 2027', '# ENV306 Summative assessment 2027'),
     ('| 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027', '| 10 % | 1, 5 | 700 words (± 10 %) | Fri 6 Aug 2027'),
     ('| 20 % | 2, 4, 5 | 15 min per group |', '| 20 % | 2, 4, 5 | 12 min per group |'),
-    ('| 20 % | 2, 3, 5 | 1500 words max. |', '| 20 % | 2, 3, 5 | 1000 words max. |'),
+    ('| 20 % | 2, 3, 5 | 1500 words (± 10 %) |', '| 20 % | 2, 3, 5 | 1000 words (± 10 %) |'),
     ('| 50 % | 1, 2, 3, 5 | 15 min |', '| 50 % | 1, 2, 3, 5 | 12 min |'),
     ('**Unit learning outcomes (ENV506).** By the end of the unit you will be able to:\n\n'
      '1. Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.\n'
@@ -48,11 +48,10 @@ ENV306_EDITS = [
      '| HD | Data, dates and methods are correct and fully described; the choice of index, trend test and period is justified with references, and its effect on uncertainty is explained |'),
     ('| HD | The time series and trend are correct for your tile; seasonal and long-term patterns are interpreted with evidence; alternative causes and uncertainties are weighed critically |',
      '| HD | The time series and trend are correct for your tile; seasonal and long-term patterns are interpreted with evidence; at least one alternative cause and the main uncertainties are discussed |'),
-    ('at least five relevant, correctly cited references (three since 2020); within the word limit |',
-     'at least four relevant, correctly cited references (two since 2020); within the word limit |'),
+    ('at least five relevant, correctly cited references (three since 2020); within the word limit (900–1100 words) |',
+     'at least four relevant, correctly cited references (two since 2020); within the word limit (630–770 words) |'),
     # ---------------------------------------------------------------- AT2 and AT3
-    ('**Groups and topics.** Staff form groups of 2–3 in the Week 5 lab (Wed 18 Aug).',
-     '**Groups and topics.** Staff form groups of 2–3 ENV306 students in the Week 5 lab (Wed 18 Aug); ENV306 and ENV506 students are in separate groups, because the two units\' presentations differ in length.'),
+    ('Staff form groups of 2–3 ENV506 students (mostly groups of three)', 'Staff form groups of 2–3 ENV306 students (mostly groups of three)'),
     ('**ULOs 2, 4, 5 · Groups of 2–3 · 15 minutes per group (10 minutes presenting, 5 minutes questions) ·',
      '**ULOs 2, 4, 5 · Groups of 2–3 · 12 minutes per group (8 minutes presenting, 4 minutes questions) ·'),
     ('3. **Comparison and management message (about 2 minutes):**', '3. **Comparison and management message (about 1 minute):**'),
@@ -64,17 +63,16 @@ ENV306_EDITS = [
      '| P | Weakly integrated; well under time, or stopped at 8 minutes before the main points were made |'),
     ('| HD | A practical, specific message that follows from the results and states its confidence and limits; shows sound professional judgement |',
      '| HD | A practical, specific message that follows from the results and states its confidence and limits |'),
-    ('**ULOs 2, 3, 5 · Individual · 1500 words maximum ·', '**ULOs 2, 3, 5 · Individual · 1000 words maximum ·'),
+    ('**ULOs 2, 3, 5 · Individual · 1500 words (± 10 %, 1350–1650) ·', '**ULOs 2, 3, 5 · Individual · 1000 words (± 10 %, 900–1100) ·'),
     ('| 1 Introduction | Why the topic matters in the Daly; your tile | 200 |', '| 1 Introduction | Why the topic matters in the Daly; your tile | 150 |'),
     ('the two methods you compare (see the topic table) | 350 |', 'the two methods you compare (see the topic table) | 250 |'),
     ('the results of the two methods side by side | 450 |', 'the results of the two methods side by side | 300 |'),
     ('how your tile compares with your group\'s tiles; limitations | 500 |', 'how your tile compares with your group\'s tiles; limitations | 300 |'),
-    ('| References | At least five, with DOIs or stable URLs | — |\n| Appendix (not counted) | Links to your scripts; GenAI declaration | — |\n\nFigures, tables, captions, references and the appendix do not count towards the 1500 words.',
-     '| References | At least four, with DOIs or stable URLs | — |\n| Appendix (not counted) | Links to your scripts; GenAI declaration | — |\n\nFigures, tables, captions, references and the appendix do not count towards the 1000 words.'),
+    ('| References | At least five, with DOIs or stable URLs | — |\n| Appendix (not counted) | Links to your scripts; GenAI declaration | — |',
+     '| References | At least four, with DOIs or stable URLs | — |\n| Appendix (not counted) | Links to your scripts; GenAI declaration | — |'),
     ('| HD | The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; comparison with the group\'s tiles and limitations are specific |',
      '| HD | The two methods are compared with evidence from your tile and the literature; the choice is justified; comparison with the group\'s tiles and limitations are specific |'),
-    ('correct references; within 1500 words |', 'correct references; within 1000 words |'),
-    ('unverifiable references; well over 1500 words |', 'unverifiable references; well over 1000 words |'),
+    ('correct references; within the word limit (1350–1650 words) |', 'correct references; within the word limit (900–1100 words) |'),
     # ---------------------------------------------------------------- AT4
     ('**ULOs 1, 2, 3, 5 · Individual · 15 minutes (10 minutes presenting, 5 minutes questions) ·',
      '**ULOs 1, 2, 3, 5 · Individual · 12 minutes (8 minutes presenting, 4 minutes questions) ·'),

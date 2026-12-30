@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | 1 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): land cover mapping of your Daly tile (Random Forest and SVM) | Activity 4.1 steps 1–8 (teaching example, then your tile). |
 | 2 | [Prac 04](../pracs/prac04-land-cover-mapping-and-landscape-metrics.md): your own polygons, accuracy assessment and landscape metrics | Activity 4.1 steps 9–12, then Activity 4.2. |
-| 3 | Groups for AT2 and AT3 | Meet your group of 2–3 (formed in this lab) and choose your topic: A seasonality and drought, B land cover and landscape pattern, or C land cover change. See AT2 and AT3 in the [assessment details](../assessments/README.md). |
+| 3 | Groups for AT2 and AT3 | Meet your group of 2–3 students from your own unit (formed in this lab; ENV306 and ENV506 groups are separate) and choose your topic: A seasonality and drought, B land cover and landscape pattern, or C land cover change. See AT2 and AT3 in the [assessment details](../assessments/README.md). |
 
 **ENV506 extra this week:**
 

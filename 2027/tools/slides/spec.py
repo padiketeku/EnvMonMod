@@ -125,11 +125,11 @@ W[5] = dict(name='Land cover and landscape pattern', slides=[
  (4, 10, {'text': {'AT1 this afternoon': 'The group project (AT2 + AT3)', '3:30': '2–3', 'in class today': 'per group',
                    'Your own transition matrix (export it this morning)': 'Topic A seasonality and drought (Pracs 02–03), B land cover (Prac 04), C change (Prac 05)',
                    'Short answers: what changed, which transitions you trust, why': 'AT2: group presentation to the class in Week 8: ENV306 12 min, ENV506 15 min (20 %)',
-                   'ENV306 400–500 words · ENV506 500–700 words': 'AT3: your own report comparing two methods: ENV306 1000, ENV506 1500 words max. (20 %)',
+                   'ENV306 400–500 words · ENV506 500–700 words': 'AT3: your own report comparing two methods: ENV306 1000, ENV506 1500 words, ± 10 % (20 %)',
                    'No generative AI · lockdown Learnline or paper': 'AT2 slides and AT3 report both due Fri 17 Sep'},
           'script': 'This week you join a group of two or three for the group project, which has two parts. Your group chooses one topic: A, seasonality '
                     'and drought; B, land cover and landscape pattern; or C, land cover change. Each member analyses it in their own tile. In assessment two, your group gives '
-                    'a presentation to the class in the Week 8 class: twelve minutes for ENV306 groups, eight presenting and four of questions, and fifteen minutes for Groups, ten presenting and five of questions. ENV306 and ENV506 students form separate groups. In assessment three, you write your own report, of up to one thousand words for ENV306 or fifteen hundred words for ENV506, '
+                    'a presentation to the class in the Week 8 class: twelve minutes for ENV306 groups, eight presenting and four of questions, and fifteen minutes for ENV506 groups, ten presenting and five of questions. ENV306 and ENV506 students form separate groups. In assessment three, you write your own report, of one thousand words for ENV306 or fifteen hundred words for ENV506, plus or minus ten percent, '
                     'on your tile, comparing two methods. Both are submitted on Friday the seventeenth of September. Groups and the running order are posted in Learnline this Friday.'}),
  (3, 17, {'text': {OLD_CREDIT: CREDIT}, 'script': REFS}),
  (3, 18, before(['Export your land cover map and error matrix (AT4)', 'Note two landscape metrics for your tile',

@@ -21,7 +21,7 @@
 
 | Part | Activity | What to do |
 | --- | --- | --- |
-| 1 | **AT4 individual oral examinations**, 9:00 am – 1:00 pm | 15 minutes each, 10 presenting and 5 questions. Your booked slot is on Wed 13 Oct or Wed 20 Oct. |
+| 1 | **AT4 individual oral examinations**, 9:00 am – 1:00 pm | 15 minutes each, 10 presenting and 5 questions. Your booked slot is on Wed 13 Oct or Wed 20 Oct; ENV306 and ENV506 orals share both days. |
 
 **Assessment this week:** **AT4 individual oral examination (50 %), Wed 13 Oct or Wed 20 Oct.** See the [assessment details](../assessments/README.md).
 

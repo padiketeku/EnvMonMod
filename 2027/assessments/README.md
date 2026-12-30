@@ -16,7 +16,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | ----------------- | ---------------------- | -------- | -------- | ---------- | ------------ |
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
 | **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class on Wed 15 Sep (Week 8), 9:00 am – 1:00 pm; slides submitted by Fri 17 Sep 2027, 11:59 pm |
-| **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words max. | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
+| **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words (± 10 %) | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
 | **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:00 pm |
 
 **Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
@@ -120,7 +120,7 @@ The figures, captions, references and the appendix do not count towards the word
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Clear, concise scientific writing; figures with titles, legends, units and captions; at least five relevant, correctly cited references (three since 2020); within the word limit |
+| HD | Clear, concise scientific writing; figures with titles, legends, units and captions; at least five relevant, correctly cited references (three since 2020); within the word limit (900–1100 words) |
 | D | Clear writing and good figures; minor citation or formatting errors |
 | C | Generally clear; figures adequate; references meet the minimum |
 | P | Unclear in places; figures lack labels; references incomplete |
@@ -130,7 +130,7 @@ The figures, captions, references and the appendix do not count towards the word
 
 AT2 and AT3 are **one project in two formats**: your group presents it (AT2, PowerPoint), and each member writes up their own part (AT3, Word document). Both are submitted on the same day, **Fri 17 Sep 2027**, and use the pracs of Weeks 3–7.
 
-**Groups and topics.** Staff form groups of 2–3 in the Week 5 lab (Wed 18 Aug). Groups and the presentation running order are posted in Learnline by Fri 20 Aug. Each group chooses one topic; if too many groups choose the same topic, staff may ask some groups to change, to keep about three groups per topic. Each member analyses the topic in their own tile:
+**Groups and topics.** Staff form groups of 2–3 ENV506 students (mostly groups of three) in the Week 5 lab (Wed 18 Aug). ENV306 and ENV506 students are in separate groups, because the two units' presentations differ in length. Groups and the presentation running order (both units) are posted in Learnline by Fri 20 Aug. Each group chooses one topic; if too many groups choose the same topic, staff may ask some groups to change, so that no more than two groups of your unit take the same topic. With about 15 students in each unit (30 in all), expect five groups of three in each unit, ten groups in all. Each member analyses the topic in their own tile:
 
 | Topic | What each member measures in their own tile | Pracs | Two methods to compare (for AT3) |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an
 
 ## 4. AT2 — Vegetation and land cover in the Daly (group presentation, 20 %)
 
-**ULOs 2, 4, 5 · Groups of 2–3 · 15 minutes per group (10 minutes presenting, 5 minutes questions) · In the Week 8 class, Wed 15 Sep 2027, 9:00 am – 1:00 pm, to the class and one examiner, in the posted running order · Slides (PowerPoint) and contribution statement submitted in Learnline by Fri 17 Sep 2027, 11:59 pm**
+**ULOs 2, 4, 5 · Groups of 2–3 · 15 minutes per group (10 minutes presenting, 5 minutes questions) · In the Week 8 class, Wed 15 Sep 2027, 9:00 am – 1:00 pm, to the class and one examiner, in the posted running order (ENV306 and ENV506 groups present in the same session) · Slides (PowerPoint) and contribution statement submitted in Learnline by Fri 17 Sep 2027, 11:59 pm**
 
 **What it is.** Your group shows the catchment advisory group how your topic differs across the group's tiles, and what land managers should do about it.
 
@@ -213,7 +213,7 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 
 ## 5. AT3 — Vegetation and land cover in your tile (individual report, 20 %)
 
-**ULOs 2, 3, 5 · Individual · 1500 words maximum · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline**
+**ULOs 2, 3, 5 · Individual · 1500 words (± 10 %, 1350–1650) · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline**
 
 **What it is.** A short scientific report on your own part of the group project: your group's topic in your tile, with a comparison of two methods. It is your own work, even though the topic is shared with your group.
 
@@ -229,7 +229,7 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 | References | At least five, with DOIs or stable URLs | — |
 | Appendix (not counted) | Links to your scripts; GenAI declaration | — |
 
-Figures, tables, captions, references and the appendix do not count towards the 1500 words.
+Figures, tables, captions, references and the appendix do not count towards the word limit.
 
 ### AT3 rubric
 
@@ -267,11 +267,11 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; correct references; within 1500 words |
+| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; correct references; within the word limit (1350–1650 words) |
 | D | Clear writing and good figures; minor errors |
 | C | Generally clear; figures adequate |
 | P | Unclear in places; figures lack labels; references incomplete |
-| F | Hard to follow; figures missing; unverifiable references; well over 1500 words |
+| F | Hard to follow; figures missing; unverifiable references; well outside the word limit |
 
 **Feedback** on AT2 and AT3 is returned by Fri 1 Oct 2027, 12 days before the first AT4 orals.
 
@@ -298,7 +298,7 @@ You may also use any optional extension (E1–E3) as extra evidence; it is not r
 
 **Questions (5 minutes).** The examiner asks you to: explain or justify one of your results or methods; open your saved script and explain one step; and discuss the limitations of your work.
 
-**Booking and submission.** Book one 15-minute slot in Learnline by Fri 1 Oct 2027. Week 13 (Wed 20 Oct) falls in the CDU exam period: choose a slot that does not clash with your exams in other units. Upload your slides in Learnline by 9:00 am on the day of your oral. Bring your laptop, signed in to the Code Editor with your saved scripts.
+**Booking and submission.** Book one 15-minute slot in Learnline by Fri 1 Oct 2027. ENV306 and ENV506 orals share the two days (about 15 orals for each unit, roughly half on each day), so book early. Week 13 (Wed 20 Oct) falls in the CDU exam period: choose a slot that does not clash with your exams in other units. Upload your slides in Learnline by 9:00 am on the day of your oral. Bring your laptop, signed in to the Code Editor with your saved scripts.
 
 **Conditions.** Keep your presentation to 10 minutes: the examiner stops it at 10 minutes so the questions get their full 5 minutes. You may use your slides, but no notes, during the questions. With an approved reason (for example, illness), you sit the oral in a make-up slot by Fri 29 Oct 2027.
 
