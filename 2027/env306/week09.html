@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves · ENV306</title><style>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 9 · Wednesday 22 September 2027: Fire regime · ENV306</title><style>
 :root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
@@ -19,22 +19,21 @@ math[display=block]{display:block;overflow-x:auto;margin:10px 0}
 li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}/*task-list*/
 footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
 @media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
-</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
+</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a><a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
-<h1 id="week-9--wednesday-22-september-2027-sar-water-floods-wetlands-and-mangroves">Week 9 · Wednesday 22 September 2027: SAR: water, floods, wetlands and mangroves</h1>
-<p><strong>Theme.</strong> You map surface water and floods with Landsat history and Sentinel-1, and track wetlands and mangroves.</p>
+<h1 id="week-9--wednesday-22-september-2027-fire-regime">Week 9 · Wednesday 22 September 2027: Fire regime</h1>
+<p><strong>Theme.</strong> You describe the fire regime of your tile: severity, frequency and season (the fire option in your AT4 oral).</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 2).</li>
-<li>Map wet-season flooding with Sentinel-1 (ULO 3, 4).</li>
-<li>Track wetland and mangrove change (ULO 3, 4).</li>
+<li>Map burn severity with dNBR and compare it with the NT early and late dry season classes (ULO 1, 2).</li>
+<li>Describe fire frequency, seasonality and time since fire in your tile (ULO 2).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
-<li>Group A: bring your Parts 1–2 and fire results for the check-in.</li>
-<li>Read the "Read first" box in <a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a>.</li>
+<li>Complete Article review 2 (self-study): read the four articles with <a href="article-review-notes.html">article review notes</a> 2.1–2.4 and write the claim, a strength, a limitation and a question for each article in your results log. Post one question in the Learnline discussion board and bring your questions to the lecture.</li>
+<li>Read <a href="article-review-notes.html">article review notes</a> 3.3 and the "Read first" box in <a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a>.</li>
 </ul>
-<p><strong>Lecture:</strong> Synthetic aperture radar (SAR): how radar sees water and land; linear units for statistics, dB for display.</p>
+<p><strong>Lecture:</strong> Fire regimes of north Australian savannas: burn severity, frequency, seasonality and fire management.</p>
 <p><strong>Laboratory:</strong></p>
 <table>
 <thead>
@@ -47,32 +46,22 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td><strong>AT4 check-in, Group A</strong> (during the lab, about 5 minutes each)</td>
-<td>Covers Parts 1–2 and the fire analysis in Part 3, as far as you have gone. Group B works on Prac 08.</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a>: surface water and Sentinel-1 flood mapping</td>
-<td>Activities 8.1–8.2.</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a>: wetlands and mangroves</td>
-<td>Activity 8.3.</td>
+<td><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a>: fire regime</td>
+<td>Activities 7.1, 7.1b and 7.2, including Activity 7.1b step 5 and Activity 7.2 step 6 for your tile (<code>USE_MY_TILE = true</code>).</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Assessment this week:</strong> Group A: first AT4 check-in (ungraded).</p>
+<p><strong>Assessment this week:</strong> No deadline this week. AT2 and AT3 feedback is returned by Fri 1 Oct.</p>
 <p><strong>End-of-week checklist:</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox" />Sentinel-1 flood map, with statistics in linear units.</label></li>
-<li><label><input type="checkbox" />Sentinel-1 wet-season change or inundation for your tile (AT4 Part 4; Prac 08, Activity 8.2 step 8).</label></li>
+<li><label><input type="checkbox" />Fire regime summary for your tile and fire window: frequency, late dry season share, years since last fire.</label></li>
+<li><label><input type="checkbox" />MCD64A1 and FireCCI51 burned area compared for your tile.</label></li>
+<li><label><input type="checkbox" />Key numbers in your results log (burned area, fire frequency) for your AT4 oral.</label></li>
 </ul>
 <p><strong>Get ready for next week:</strong></p>
 <ul>
-<li><strong>Group B:</strong> first AT4 check-in in the Week 10 lab.</li>
-<li><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a>: read the "Read first" notes (<a href="article-review-notes.html">article review notes</a> 1.3 and 3.1).</li>
-<li><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a> (urban sprawl, elective (d)) is also in the Week 10 lab: read its "Read first" box.</li>
+<li>Book your AT4 oral slot in Learnline by Fri 1 Oct.</li>
+<li><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a> (radar and lidar) next week: watch the recorded Week 10 lecture before class (the live slot is a guest lecture) and read its "Read first" box.</li>
 </ul>
 <hr />
 <footer>ENV306 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env306">padiketeku/EnvMonMod</a>.</footer></div><script>

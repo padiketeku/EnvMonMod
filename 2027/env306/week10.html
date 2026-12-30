@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 10 · Wednesday 29 September 2027: Canopy structure and cities · ENV306</title><style>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Week 10 · Wednesday 29 September 2027: Radar and lidar: floods, canopy structure and sensor fusion · ENV306</title><style>
 :root{--ink:#1d2733;--muted:#5b6672;--accent:#1f4e79;--line:#d5dde6;--soft:#f3f6f9;--code:#f6f8fa}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Calibri,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 20px 60px}
@@ -19,22 +19,23 @@ math[display=block]{display:block;overflow-x:auto;margin:10px 0}
 li:has(>input[type=checkbox]){list-style:none;margin-left:-1.3em}/*task-list*/
 footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:10px}
 @media print{nav.top,.copy{display:none}details{border:none}details>*{display:block}}
-</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-sar-and-water-surface-water-sentinel-1-flood-mapping-wetlands-and-mangroves.html">Prac 08</a><a href="prac09-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Prac 09</a><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a><a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a><a href="prac13-geospatial-foundation-models-validating-alphaearth.html">Prac 13</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
+</style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a><a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
-<h1 id="week-10--wednesday-29-september-2027-canopy-structure-and-cities">Week 10 · Wednesday 29 September 2027: Canopy structure and cities</h1>
-<p><strong>Theme.</strong> You measure canopy height with GEDI lidar, fuse optical, radar and lidar data, and map urban growth with radar.</p>
+<h1 id="week-10--wednesday-29-september-2027-radar-and-lidar-floods-canopy-structure-and-sensor-fusion">Week 10 · Wednesday 29 September 2027: Radar and lidar: floods, canopy structure and sensor fusion</h1>
+<p><strong>Theme.</strong> You add the two other sensor families in one session: radar (Sentinel-1) to map floods through cloud, and lidar (GEDI) to measure canopy height, then combine optical, radar and lidar to map height everywhere. Surface water, wetlands and mangroves are covered too. Your AT4 oral uses the one option your tile permits; the tile check in class tells you which.</p>
 <p><strong>This week you will:</strong></p>
 <ul>
-<li>Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 4).</li>
+<li>Explain how SAR sees water, and use linear units for statistics and dB for display (ULO 1).</li>
+<li>Map wet-season flooding with Sentinel-1, and track surface water, wetlands and mangroves (ULO 2).</li>
+<li>Measure canopy height with GEDI and predict it wall-to-wall with sensor fusion (ULO 2, 3).</li>
 <li>Explain what canopy structure means for habitat (ULO 1).</li>
-<li>Map urban expansion with Sentinel-1 time series (ULO 3, 4).</li>
 </ul>
 <p><strong>Before class:</strong></p>
 <ul>
-<li>Group B: bring your Parts 1–2 and fire results for the check-in.</li>
-<li>Read <a href="article-review-notes.html">article review notes</a> 1.3 and 3.1 for <a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a> (about 15 minutes).</li>
+<li>Watch the recorded Week 10 lecture, radar then lidar (Learnline; about 50 minutes).</li>
+<li>Read <a href="article-review-notes.html">article review notes</a> 1.3 and 3.1 (about 15 minutes): they are the "Read first" for <a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a>.</li>
 </ul>
-<p><strong>Lecture:</strong> Lidar and canopy structure (GEDI), sensor fusion, and SAR for urban growth.</p>
+<p><strong>Lecture:</strong> <strong>Guest lecture</strong> (speaker and topic TBC), 9:00–10:00 am. Recorded lecture in two parts (watch in Learnline before class): synthetic aperture radar (SAR), how radar sees water and land, with linear units for statistics and dB for display; then lidar (GEDI), canopy structure and why sensors are fused.</p>
 <p><strong>Laboratory:</strong></p>
 <table>
 <thead>
@@ -47,31 +48,36 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td><strong>AT4 check-in, Group B</strong> (during the lab, about 5 minutes each)</td>
-<td>Covers Parts 1–2 and the fire analysis in Part 3, as far as you have gone. Group A works on Prac 11.</td>
+<td><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a>: Sentinel-1 flood mapping</td>
+<td>Activity 8.1, steps 1–7 (10:00–10:50).</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td><a href="prac11-lidar-gedi-canopy-structure-and-optical-sar-lidar-fusion.html">Prac 11</a>: lidar canopy structure (GEDI) and sensor fusion</td>
-<td>Activities 11.1–11.2; Activity 11.3 (your tile, AT4 Part 4) can be finished after class.</td>
+<td><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a>: GEDI lidar and sensor fusion</td>
+<td>Activities 8.2–8.3 (10:50–12:40).</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td><a href="prac10-urban-sprawl-detection-with-sentinel-1.html">Prac 10</a>: urban sprawl with Sentinel-1 (elective (d))</td>
-<td>Activities 10.1–10.2.</td>
+<td><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a>: tile check, and choose your AT4 option</td>
+<td>Activity 8.5 step 1 (12:40–1:00).</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Assessment this week:</strong> Group B: first AT4 check-in (ungraded).</p>
+<p><strong>Assessment this week:</strong> <strong>Book your AT4 oral slot in Learnline by Fri 1 Oct.</strong> AT2 and AT3 feedback is returned by Fri 1 Oct. See the <a href="assessments.html">assessment details</a>.</p>
 <p><strong>End-of-week checklist:</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox" />GEDI canopy height summary for your tile (AT4 Part 4).</label></li>
-<li><label><input type="checkbox" />Urban expansion map, if you are considering elective (d).</label></li>
+<li><label><input type="checkbox" />Sentinel-1 flood map, with statistics in linear units.</label></li>
+<li><label><input type="checkbox" />Sensor-fusion model results recorded (RMSE and R² for the five predictor sets).</label></li>
+<li><label><input type="checkbox" />Tile check recorded and your AT4 option chosen (Activity 8.5 step 1).</label></li>
+<li><label><input type="checkbox" />Teaching-example steps of Activities 8.5 (surface water) and 8.6 (mangroves) done.</label></li>
+<li><label><input type="checkbox" />Your AT4 option for your tile, if it is from Prac 08: radar (8.1 step 8), lidar (8.4), surface water (8.5 steps 8–9) or mangroves (8.6 steps 6–7).</label></li>
+<li><label><input type="checkbox" />AT2 and AT3 feedback read.</label></li>
+<li><label><input type="checkbox" />AT4 slot booked.</label></li>
 </ul>
 <p><strong>Get ready for next week:</strong></p>
 <ul>
-<li>Week 11 lab: Article review 3 and <a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a>. Read <a href="article-review-notes.html">article review notes</a> 3.1–3.3 (about 30 minutes) and download Gouldian finch records from ala.org.au as set out in <a href="prac12-species-distribution-modelling-gouldian-finch.html">Prac 12</a> Activity 12.1.</li>
-<li><strong>Group A:</strong> second AT4 check-in in the Week 11 lab (Part 3 (fire and climate), Part 4 (SAR and lidar), your elective (results if its prac has been taught; otherwise your choice and plan) and your synthesis plan).</li>
+<li><strong>Before next week's class:</strong> do <a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a> Activity 9.1 steps 1–13 (download the Gouldian finch records from the Atlas of Living Australia and upload them to Earth Engine; about 30 minutes, and ALA emails the file, so start early). Without the uploaded asset you cannot run the model in class.</li>
+<li>Article review 3 (self-study, before Week 11): read the three articles with <a href="article-review-notes.html">article review notes</a> 3.1–3.3, which are the "Read first" for <a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a>.</li>
 </ul>
 <hr />
 <footer>ENV306 Environmental Monitoring and Modelling · Charles Darwin University · Semester 2, 2027. Scripts are also in the course GitHub repository: <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env306">padiketeku/EnvMonMod</a>.</footer></div><script>

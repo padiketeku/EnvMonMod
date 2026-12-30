@@ -22,14 +22,14 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a><a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a><a href="pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Extension E1</a><a href="pracE2-urban-sprawl-detection-with-sentinel-1.html">Extension E2</a><a href="pracE3-geospatial-foundation-models-validating-alphaearth.html">Extension E3</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
 <h1 id="env306506-environmental-monitoring-and-modelling">ENV306/506 Environmental Monitoring and Modelling</h1>
-<p><strong>Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm</strong></p>
+<p><strong>Charles Darwin University · Semester 2, 2027 · CDU teaching period Monday 19 July – Friday 15 October 2027 (semester break 23–27 August); classes in Weeks 1–11, AT4 orals in Weeks 12–13 · Wednesdays 9:00 am – 1:00 pm Darwin time: lecture 9–10 am, hands-on laboratory 10 am – 1 pm</strong></p>
 <blockquote>
-<p><strong>Students: use the version for your unit.</strong> <a href="env306/index.html">ENV306 (undergraduate)</a> shows the core work; its 2027 assessment is still being set, so follow Learnline for ENV306 assessment details. <a href="env506/index.html">ENV506 (postgraduate)</a> shows everything, with an "ENV506: what is extra for you" box on every prac page and one complete requirement list per assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run <code>python3 tools/levels/build_levels.py</code>).</p>
+<p><strong>Students: use the version for your unit.</strong> <a href="env306/index.html">ENV306 (undergraduate)</a> shows Pracs 01–09 and the ENV306 assessment. <a href="env506/index.html">ENV506 (postgraduate)</a> shows everything, with the optional Extensions E1–E3, the ENV506 challenge code, an "ENV506: what this prac gives you" box on every prac page and the ENV506 assessment. This page and the folders below it are the combined staff version: the master copy from which both are generated (edit here, then run <code>python3 tools/levels/build_levels.py</code>).</p>
 </blockquote>
 <blockquote>
-<p><strong>Start here each week: the <a href="weekly-guide.html">Weekly guide</a>.</strong> The week pages (classes in Weeks 1–11; ENV506 AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.</p>
+<p><strong>Start here each week: the <a href="weekly-guide.html">Weekly guide</a>.</strong> The week pages (classes in Weeks 1–11; AT4 orals in Weeks 12–13) tell you what to read before class, the lecture topic, what to do in the laboratory, what is due, and what to finish before the next week.</p>
 </blockquote>
-<p>ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in <strong>Semester 2, 2027</strong>, from <strong>Mon 19 Jul to Fri 15 Oct 2027</strong> (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, ENV506 AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. <strong>The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of the pracs are in <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/alternatives"><code>alternatives/</code></a>; a few steps are Code Editor only.</strong></p>
+<p>ENV306 (AQF 7, undergraduate) and ENV506 (AQF 9, postgraduate) are taught together in <strong>Semester 2, 2027</strong>, from <strong>Mon 19 Jul to Fri 15 Oct 2027</strong> (the CDU teaching period, with the semester break 23–27 Aug; classes in Weeks 1–11, AT4 orals in Weeks 12–13). Class times and rooms are in the CDU timetable and Learnline. The unit teaches landscape ecology, digital image processing and spatial modelling through Northern Territory (NT) case studies. <strong>The Google Earth Engine (GEE) Code Editor is the main environment, so there is nothing to install. Optional Python (earthengine-api + geemap), R (rgee) and QGIS (Earth Engine plugin + GRASS/SAGA/dzetsaka) versions of the pracs are in <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/alternatives"><code>alternatives/</code></a>; a few steps are Code Editor only.</strong></p>
 <table>
 <thead>
 <tr class="header">
@@ -68,19 +68,23 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>Understand the basic concepts of landscape ecology and its relevance to environmental management.</td>
+<td>Evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>Understand the principles of image enhancement, image management, image rectification and registration, image transformation, image analysis and image classification techniques.</td>
+<td>Analyse spatial and temporal datasets to identify patterns and trends in environmental systems.</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>Apply these techniques to a variety of natural and environmental resource management issues, enabling students to evaluate spatial technologies and their role in assisting policy and decision making.</td>
+<td>Apply appropriate modelling techniques to investigate environmental change in research and applied contexts.</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>Acquire technical competency in the use of digital image processing, GIS and spatial pattern analysis techniques.</td>
+<td>Collaborate effectively with peers to complete analytical tasks and projects.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Communicate the results of environmental change analyses through maps, visualisations, and written reports to both specialist and non-specialist audiences.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +119,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </tr>
 </tbody>
 </table>
-<p>ENV306 students complete the <strong>Core</strong> activities and questions. ENV506 students also complete the <strong>Extension (ENV506)</strong> items, which require critique, independent design, uncertainty quantification and synthesis with the literature. ENV506 has its own assessment of four tasks (below); the ENV306 assessment is being set.</p>
+<p>ENV306 students complete the <strong>Core</strong> activities and questions. ENV506 students also complete the <strong>Extension (ENV506)</strong> items, which require critique, independent design, uncertainty quantification and synthesis with the literature. Both units do the same four assessment tasks on the same dates; ENV306 has shorter lengths and times (AT1 700 words, AT2 12 minutes, AT3 1000 words, AT4 12 minutes) and does not see the optional Extensions E1–E3. The 2027 ULO numbers (the same for both units) are on the ENV306 and ENV506 prac and week pages; the master prac and week pages here still carry the 2026 ENV306 numbers, which <code>tools/levels/build_levels.py</code> converts.</p>
 <h2 id="how-each-prac-is-organised">How each prac is organised</h2>
 <ol type="1">
 <li><strong>Concept notes:</strong> the theory, key formulas and NT context.</li>
@@ -260,7 +264,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </table>
 <p>Code Editor scripts are in <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/scripts"><code>scripts/</code></a>. Run <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac00_my_study_tile.js"><code>prac00_my_study_tile.js</code></a> in the Week 2 lab (Prac 01, Activity 1.0) to get your personal Daly tile, years and settings.</p>
 <ul>
-<li><strong>Summative assessment</strong> (ENV506: AT1–AT4, each with its description, weight, ULOs and rubric): <a href="assessments.html">assessments/README.md</a>. The ENV306 assessment is being set; the ENV306 pages are frozen until then.</li>
+<li><strong>Summative assessment</strong> (AT1–AT4, each with its description, weight, ULOs and rubric): ENV506 <a href="assessments.html">assessments/README.md</a> (master copy); ENV306 <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/env306/assessments/README.md">env306/assessments/README.md</a>, made from the master by <code>tools/levels/assessment_306.py</code>.</li>
 <li><strong>Reading list:</strong> <a href="reading-list.html">reference/reading-list.md</a></li>
 <li><strong>Article review reading list and summary notes:</strong> <a href="article-review-notes.html">reference/article-review-notes.md</a></li>
 <li><strong>Datasets and troubleshooting:</strong> <a href="datasets-and-troubleshooting.html">reference/datasets-and-troubleshooting.md</a></li>
