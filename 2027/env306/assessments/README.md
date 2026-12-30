@@ -227,10 +227,10 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 | 2 Data and methods | The data and methods you used, each justified with a reference, and the two methods you compare (see the topic table) | 250 |
 | 3 Results | Your maps, numbers and their uncertainty for your tile; the results of the two methods side by side | 300 |
 | 4 Discussion | Which method works better for your tile, and why; how your tile compares with your group's tiles; limitations | 300 |
-| References | At least 10 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 10) | — |
+| References | At least 5 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 5) | — |
 | Appendix (not counted) | Links to your scripts; GenAI declaration | — |
 
-Figures, tables, captions, references and the appendix do not count towards the word limit. Q1 means the journal is in the top quartile (Q1) of at least one of its subject categories in the SCImago Journal Rank (scimagojr.com) in the year of publication or the latest year listed.
+Figures, tables, captions, references and the appendix do not count towards the word limit. Q1 means the journal is in the top quartile (Q1) of at least one of its subject categories in the SCImago Journal Rank (scimagojr.com) in the year of publication or the latest year listed. Several articles in the prac reading lists and the article review notes qualify, but check each journal's quartile yourself.
 
 ### AT3 rubric
 
@@ -268,10 +268,10 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; at least 10 Q1 journal articles from 2017 or later, correctly cited; within the word limit (900–1100 words) |
+| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; at least 5 Q1 journal articles from 2017 or later, correctly cited; within the word limit (900–1100 words) |
 | D | Clear writing and good figures; minor errors |
 | C | Generally clear; figures adequate |
-| P | Unclear in places; figures lack labels; references incomplete, or fewer than 10 Q1 articles from 2017 or later |
+| P | Unclear in places; figures lack labels; references incomplete, or fewer than 5 Q1 articles from 2017 or later |
 | F | Hard to follow; figures missing; unverifiable references; well outside the word limit |
 
 **Feedback** on AT2 and AT3 is returned by Fri 1 Oct 2027, 12 days before the first AT4 orals.

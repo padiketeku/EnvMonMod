@@ -152,7 +152,7 @@ Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an
 1. **Introduction (about 1 minute):** the topic, why it matters in the Daly, the group's tiles on one map, and who did what.
 2. **Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):** your own tile, with your maps, numbers and their uncertainty. Each member presents their own part.
 3. **Comparison and management message (about 2 minutes):** how the tiles differ and why; one clear message for land managers, and how far it can be relied on.
-4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results, and asks ENV506 members to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group's message); other students may ask a question if time allows. Questions from students are not marked.
+4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results, and a second question that asks them to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group's message); other students may ask a question if time allows. Questions from students are not marked.
 
 Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every group gets its turn. Stay for the whole session: you are the audience for the other groups.
 
@@ -206,7 +206,7 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Accurate, specific answers about your own results and the group's comparison; recognises limitations |
+| HD | Accurate, specific answers about your own results and the group's comparison; recognises limitations and evaluates a method choice or alternative explanation critically |
 | D | Accurate answers with good judgement |
 | C | Mostly accurate answers; limited reflection |
 | P | Partly accurate answers |
@@ -227,10 +227,10 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 | 2 Data and methods | The data and methods you used, each justified with a reference, and the two methods you compare (see the topic table) | 350 |
 | 3 Results | Your maps, numbers and their uncertainty for your tile; the results of the two methods side by side | 450 |
 | 4 Discussion | Which method works better for your tile, and why; how your tile compares with your group's tiles; limitations | 500 |
-| References | At least 15 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 15) | — |
+| References | At least 10 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 10) | — |
 | Appendix (not counted) | Links to your scripts; GenAI declaration | — |
 
-Figures, tables, captions, references and the appendix do not count towards the word limit. Q1 means the journal is in the top quartile (Q1) of at least one of its subject categories in the SCImago Journal Rank (scimagojr.com) in the year of publication or the latest year listed.
+Figures, tables, captions, references and the appendix do not count towards the word limit. Q1 means the journal is in the top quartile (Q1) of at least one of its subject categories in the SCImago Journal Rank (scimagojr.com) in the year of publication or the latest year listed. Several articles in the prac reading lists and the article review notes qualify, but check each journal's quartile yourself.
 
 ### AT3 rubric
 
@@ -268,10 +268,10 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; at least 15 Q1 journal articles from 2017 or later, correctly cited; within the word limit (1350–1650 words) |
+| HD | Clear, concise scientific writing; publication-quality figures with titles, legends, units and captions; at least 10 Q1 journal articles from 2017 or later, correctly cited; within the word limit (1350–1650 words) |
 | D | Clear writing and good figures; minor errors |
 | C | Generally clear; figures adequate |
-| P | Unclear in places; figures lack labels; references incomplete, or fewer than 15 Q1 articles from 2017 or later |
+| P | Unclear in places; figures lack labels; references incomplete, or fewer than 10 Q1 articles from 2017 or later |
 | F | Hard to follow; figures missing; unverifiable references; well outside the word limit |
 
 **Feedback** on AT2 and AT3 is returned by Fri 1 Oct 2027, 12 days before the first AT4 orals.
@@ -297,7 +297,7 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 You may also use any optional extension (E1–E3) as extra evidence; it is not required and earns no extra marks on its own.
 
-**Questions (5 minutes).** The examiner asks you to: explain or justify one of your results or methods; open your saved script and explain one step; discuss the limitations of your work; and, as ENV506 students, evaluate critically an alternative: how a different method, dataset, scale or threshold would change your result and your recommendation, with reference to the literature.
+**Questions (5 minutes).** The examiner asks you to: explain or justify one of your results or methods; open your saved script and explain one step; discuss the limitations of your work; and evaluate critically an alternative: how a different method, dataset, scale or threshold would change your result and your recommendation, with reference to the literature.
 
 **Booking and submission.** Book one 15-minute slot in Learnline by Fri 1 Oct 2027. ENV306 and ENV506 orals share the two days (about 15 orals for each unit, roughly half on each day), so book early. Week 13 (Wed 20 Oct) falls in the CDU exam period: choose a slot that does not clash with your exams in other units. Upload your slides in Learnline by 9:00 am on the day of your oral. Bring your laptop, signed in to the Code Editor with your saved scripts.
 

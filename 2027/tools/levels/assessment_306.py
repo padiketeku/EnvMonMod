@@ -11,7 +11,7 @@ AT1 report  700 words ± 10 %    1000 words ± 10 %
 AT2 group   15 min (10 + 5)      15 min (10 + 5); harder questions for ENV506; groups formed within each unit
 AT3 report  1000 words ± 10 %   1500 words ± 10 %
 AT4 oral    15 min, up to 8      15 min, up to 8 slides; one extra, harder question for ENV506
-References  AT1 four; AT3 ten   AT1 five; AT3 fifteen (AT3: Q1 journals, 2017 or later)
+References  AT1 four; AT3 five  AT1 five; AT3 ten (AT3: Q1 journals, 2017 or later)
 """
 
 ENV306_EDITS = [
@@ -67,16 +67,17 @@ ENV306_EDITS = [
      '| HD | Every method is appropriate and justified; its strengths and limits are explained |'),
     # ---------------------------------------------------------------- AT2, AT3 and AT4 (30 Dec 2026: same times as ENV506;
     # ENV506 gets harder questions; AT3 references ENV306 10, ENV506 15, from Q1 journals 2017 or later)
-    (' at least one question on their own results, and asks ENV506 members to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group\'s message);',
+    (' at least one question on their own results, and a second question that asks them to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group\'s message);',
      ' at least one question on their own results;'),
-    ('| References | At least 15 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 15) | — |',
-     '| References | At least 10 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 10) | — |'),
-    ('at least 15 Q1 journal articles from 2017 or later, correctly cited; within the word limit (1350–1650 words) |',
-     'at least 10 Q1 journal articles from 2017 or later, correctly cited; within the word limit (900–1100 words) |'),
-    ('references incomplete, or fewer than 15 Q1 articles from 2017 or later |', 'references incomplete, or fewer than 10 Q1 articles from 2017 or later |'),
-    ('; discuss the limitations of your work; and, as ENV506 students, evaluate critically an alternative: how a different method, dataset, scale or threshold would change your result and your recommendation, with reference to the literature.',
+    ('| References | At least 10 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 10) | — |',
+     '| References | At least 5 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 5) | — |'),
+    ('at least 10 Q1 journal articles from 2017 or later, correctly cited; within the word limit (1350–1650 words) |',
+     'at least 5 Q1 journal articles from 2017 or later, correctly cited; within the word limit (900–1100 words) |'),
+    ('references incomplete, or fewer than 10 Q1 articles from 2017 or later |', 'references incomplete, or fewer than 5 Q1 articles from 2017 or later |'),
+    ('; discuss the limitations of your work; and evaluate critically an alternative: how a different method, dataset, scale or threshold would change your result and your recommendation, with reference to the literature.',
      '; and discuss the limitations of your work.'),
     ('; recognises limitations and evaluates an alternative critically, with evidence |', '; recognises limitations |'),
+    ("group's comparison; recognises limitations and evaluates a method choice or alternative explanation critically |", "group's comparison; recognises limitations |"),
     # ---------------------------------------------------------------- rules
     ('- **Restricted data.** The crocodile survey data and floodplain shapefiles (Extension E1) come from Learnline only. Do not post them publicly; share your Earth Engine assets only with your markers.\n',
      '- **Sharing your work.** Share your Earth Engine assets and scripts only with your markers and, for AT2, your group.\n'),
