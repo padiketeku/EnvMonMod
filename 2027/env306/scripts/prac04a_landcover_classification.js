@@ -331,3 +331,4 @@ if (USE_MY_TILE && USING_MY_POLYGONS) {
 // Q: Which classifier has the highest overall accuracy? Which classes are confused most, and why (spectrally)?
 // Q: Which predictors does RF rank highest? Does the wet-season composite help?
 // Q: Why must SVM inputs be standardised but RF inputs need not be?
+// Q: Activity 4.3 (prac04c) estimates accuracy from an independent random sample of your map. Why can it differ from the hold-out accuracy here?

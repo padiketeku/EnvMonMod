@@ -29,6 +29,7 @@
 
 - [ ] Transition matrix exported (hectares, 7 classes: Tree cover, Shrub/grass, Cropland, Built-up, Bare, Water, Mangrove).
 - [ ] Your own-tile results for your group topic ready, with their uncertainty.
+- [ ] Topic C: area-adjusted change area with `prac04c` (Activity 5.1 step 8), before the AT2 presentations.
 
 **Get ready for next week:**
 

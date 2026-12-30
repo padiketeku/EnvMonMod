@@ -36,6 +36,7 @@
 
 - [ ] LandTrendr or CCDC disturbance map and the regrowth table for your tile (topic C; AT4).
 - [ ] Clearing patches for your clearing period exported (shapefile and asset).
+- [ ] If clearing is part 2 of your AT4 oral: area-adjusted cleared area with `prac04c` (Prac 06 Part D step 2), before your AT4 oral.
 
 **Get ready for next week:**
 

@@ -103,6 +103,8 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 
 1. Set `USE_MY_TILE = true` and click **Run**. Check that `Running on` shows your tile ID (the same as in prac00), `Study area (ha)` is about 40,000 ha (a 20 km tile is 400 km²), `A: Hansen loss years summarised` is your clearing period and `B: Sentinel-2 composite years` detects clearing in exactly your clearing period. Repeat Part A steps 3–4 and Part B steps 1–5, and record every number in your results log (Part C does not run on your tile). Start the exports, which now end in `_mytile`.
    - Check: `A: Hansen loss total (ha) in the years summarised` and `B: Sentinel-2 clearing total (ha), all detected years` are both smaller than `Study area (ha)`.
+2. **Area-adjusted clearing** (required if clearing is part 2 of your AT4 oral; otherwise optional; about 40 minutes). The Sentinel-2 total is a pixel count from fixed rules. Run the task `Prac06_patches_asset_mytile` (the asset `Prac06_clearing_patches_mytile`), then use `prac04c` exactly as in Prac 04, Activity 4.3 steps 1–5, with `MAP_SOURCE = 'clearing'` and this asset in `MAP_ASSET`. The sample has 25 points in the cleared patches and 50 elsewhere in your tile. For each point decide whether woody vegetation inside the square was cleared during your clearing period, by comparing `Ref: Sentinel-2 Jun–Sep <year before>` with `Ref: Sentinel-2 Jun–Sep <year after>`. A fire scar that has re-grown, or land that was already cleared before the period, is `Not cleared`. Record `5: Cleared area (ha): mapped …; estimated … ± …` and the user's and producer's accuracy of `Cleared`.
+   - Check: the mapped cleared area is close to `B: Sentinel-2 clearing total (ha), all detected years` (the patches are the same pixels, drawn as polygons).
 
 > **Reading link (notes 2.4, Thomas et al. 2024).** The persistence rule (`PERSIST`, NDVI still below 0.35 the next year) is how you separate permanent clearing from fire scars, the limitation flagged in the notes. Thomas et al. assessed only clearing larger than 20 ha: step 4 of Part B prints how much of your tile's clearing is in patches of 1–20 ha that such a study would miss. Your exported patches (step 6) are the kind of evidence that can be compared with permits and threatened species habitat.
 
@@ -149,12 +151,12 @@ Write your answers, and every number you report, in your results log. These ques
 **Extension (ENV506)**
 
 1. Calibrate `NDVI_DROP` and `BSI_RISE` with 30 cleared and 30 uncleared points you digitise yourself, choosing the values that maximise F1.
-2. Estimate area-adjusted clearing with a stratified random sample (Olofsson et al., 2014).
+2. In Part D step 2, most of the uncertainty usually comes from clearing missed in the large not-cleared stratum. Add a third stratum (a 100 m buffer around your patches) by editing `prac04c`, and compare the confidence interval of the estimated cleared area with the two-stratum design.
 3. Design a monthly near-real-time clearing alert for an NT regulator. Specify the latency, MMU and acceptable false-alarm rate, and justify each against the legal and compliance context.
 
 ## 4. Link to summative assessment
 
-- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).
+- **AT4 (oral), part 2 — clearing (or fire, Prac 07):** the clearing in your tile over your clearing period (Part D, `USE_MY_TILE = true`: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland, and the area-adjusted cleared area with its 95 % confidence interval from Part D step 2), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).
 - **AT2 and AT3:** Prac 06 is not part of the group topics; the group project uses Pracs 02–05.
 
 ## 5. Reading
