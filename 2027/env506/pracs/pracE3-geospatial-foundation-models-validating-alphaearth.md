@@ -157,7 +157,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>pracE3_alphaearth_foundation_model.js</strong> (307 lines)</summary>
+<summary><strong>pracE3_alphaearth_foundation_model.js</strong> (311 lines)</summary>
 
 ```javascript
 /**** Extension E3 — Validating a geospatial foundation model: AlphaEarth satellite embeddings (NT)
@@ -350,8 +350,12 @@ var s2Bands = s2.bandNames();
 // stratifiedSample: up to 400 points PER CLASS (balanced), with embedding, S2 and class values (seed 7 = repeatable).
 // randomColumn adds 'r' (0–1, seed 9): r ≥ 0.6 → fixed test set (40 %); r < 0.6 → pool to draw training labels from.
 // In a small area (your tile) some classes may have fewer than 400 points, or none at all.
-var pool = e.addBands(s2).addBands(labels).stratifiedSample({numPoints: 400, classBand: 'class', region: AREA,
-  scale: 10, seed: 7, geometries: true, tileScale: 4}).randomColumn('r', 9);
+// Two steps keep this quick (and stop the maps timing out): choose the points from the one-band label map, then
+// read the embedding and S2 values only at those points (points with a masked value are dropped).
+var poolPoints = labels.stratifiedSample({numPoints: 400, classBand: 'class', region: AREA,
+  scale: 10, seed: 7, geometries: true, tileScale: 4});
+var pool = e.addBands(s2).sampleRegions({collection: poolPoints, properties: ['class'], scale: 10,
+  geometries: true, tileScale: 4}).randomColumn('r', 9);
 var testSet = pool.filter(ee.Filter.gte('r', 0.6));
 var trainPool = pool.filter(ee.Filter.lt('r', 0.6));
 

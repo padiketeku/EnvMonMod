@@ -28,15 +28,19 @@ bands = X.bandNames()
 wc = ee.ImageCollection("ESA/WorldCover/v200").first().clip(aoi)
 labels = wc.remap([10, 20, 30, 40, 50, 60, 80, 90, 95], [0, 1, 1, 2, 3, 4, 5, 1, 6]).rename("class")
 names = ["Tree", "Shrub/grass", "Cropland", "Built", "Bare", "Water", "Mangrove"]
-samples = X.addBands(labels).stratifiedSample(numPoints=300, classBand="class", region=aoi, scale=10,
-                                              seed=42, geometries=True, tileScale=4).randomColumn("r", 7)
+# Two steps (quicker): choose the points from the one-band label map, then read the predictors at those points.
+pts = labels.stratifiedSample(numPoints=300, classBand="class", region=aoi, scale=10,
+                              seed=42, geometries=True, tileScale=4)
+samples = X.sampleRegions(collection=pts, properties=["class"], scale=10, geometries=True,
+                          tileScale=4).randomColumn("r", 7)
 train, test = samples.filter(ee.Filter.lt("r", 0.7)), samples.filter(ee.Filter.gte("r", 0.7))
 
 # %% Train two classifiers: Random Forest and SVM (standardise the inputs for SVM)
 rf = ee.Classifier.smileRandomForest(numberOfTrees=200, seed=1).train(train, "class", bands)
-mu = X.reduceRegion(ee.Reducer.mean(), aoi, 100, maxPixels=1e10)
-sd = X.reduceRegion(ee.Reducer.stdDev(), aoi, 100, maxPixels=1e10)
-Xz = X.subtract(ee.Image.constant(mu.values(bands)).rename(bands)).divide(ee.Image.constant(sd.values(bands)).rename(bands))
+# z-scores use the means and SDs of the TRAINING points (standard practice, and much quicker than the whole area)
+mu = bands.map(lambda b: train.aggregate_mean(b))
+sd = bands.map(lambda b: train.aggregate_total_sd(b))
+Xz = X.subtract(ee.Image.constant(mu).rename(bands)).divide(ee.Image.constant(sd).rename(bands))
 sz = Xz.addBands(labels).sampleRegions(collection=samples.select(["class", "r"]), properties=["class", "r"], scale=10, tileScale=4)
 svm = ee.Classifier.libsvm(kernelType="RBF", gamma=0.05, cost=10).train(sz.filter(ee.Filter.lt("r", 0.7)), "class", bands)
 
