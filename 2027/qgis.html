@@ -69,7 +69,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <tr class="even">
 <td>04 Land cover and metrics</td>
 <td>Export the predictor stack (S2 dry/wet + indices) and a WorldCover reference</td>
-<td>Digitise training polygons, classify with <strong>dzetsaka</strong> (RF and SVM) or <strong>SCP</strong>, and run the SCP <em>Accuracy</em> tool against your own validation points. <strong>Landscape metrics:</strong> GRASS <code>r.li.patchnum</code>, <code>r.li.mps</code>, <code>r.li.edgedensity</code>, <code>r.li.shannon</code> (set up with <code>r.li.setup</code>), compared across 10/30/90 m with <em>Align rasters</em></td>
+<td>Digitise training polygons, classify with <strong>dzetsaka</strong> (RF and SVM) or <strong>SCP</strong>, and run the SCP <em>Accuracy</em> tool against your own validation points. For area-adjusted accuracy and area (as in Activity 4.3), draw those points as a stratified random sample of your map (a fixed number per map class), and use the SCP Accuracy output's area-based estimates, or compute them with Olofsson et al. (2014). <strong>Landscape metrics:</strong> GRASS <code>r.li.patchnum</code>, <code>r.li.mps</code>, <code>r.li.edgedensity</code>, <code>r.li.shannon</code> (set up with <code>r.li.setup</code>), compared across 10/30/90 m with <em>Align rasters</em></td>
 <td>dzetsaka, SCP, GRASS r.li</td>
 </tr>
 <tr class="odd">

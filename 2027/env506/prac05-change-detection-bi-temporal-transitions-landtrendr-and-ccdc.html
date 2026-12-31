@@ -28,7 +28,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><em>For your assessment:</em> section 4 of this page says which assessment tasks this prac supports; the full requirements and rubrics are in the <a href="assessments.html">assessment details</a>.</p>
 <p><em>Extension questions:</em> 3 in section 3 (practice for your assessments; not submitted or marked on their own).</p>
 </blockquote>
-<p><strong>Also available in:</strong> Python and R versions of LandTrendr in <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac02_05_trends_seasonality_change.py"><code>prac02_05_trends_seasonality_change.py</code></a> and <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac02_05_trends_seasonality_change.R"><code>prac02_05_trends_seasonality_change.R</code></a>; QGIS <a href="qgis.html">recipe</a>. The transition matrix (<code>prac05a</code>) is Code Editor only.</p>
+<p><strong>Also available in:</strong> Python and R versions of LandTrendr in <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac02_05_trends_seasonality_change.py"><code>prac02_05_trends_seasonality_change.py</code></a> and <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac02_05_trends_seasonality_change.R"><code>prac02_05_trends_seasonality_change.R</code></a>; QGIS <a href="qgis.html">recipe</a>. The transition matrix (<code>prac05a</code>) and the area-adjusted change (<code>prac04c</code>, step 8) are Code Editor only.</p>
 <p><strong>Purpose.</strong> Detect change between two dates in your own tile (your transition matrix), then over decades with LandTrendr and CCDC.</p>
 <blockquote>
 <p><strong>Before you start.</strong></p>
@@ -125,20 +125,27 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Olofsson et al. (2014)</td>
 </tr>
 <tr class="odd">
+<td>Area of change (5.1 step 8)</td>
+<td>Stratified random sample of the change map (<code>prac04c</code>), labelled from the Landsat composites; area-weighted estimators with 95 % confidence intervals</td>
+<td>Change maps over-state change where either year is misclassified; a sample estimates the real change area and its uncertainty</td>
+<td>Mapped (pixel-count) change only</td>
+<td>Olofsson et al. (2014)</td>
+</tr>
+<tr class="even">
 <td>Two-date change</td>
 <td>dNBR (NBR before − after)</td>
 <td>Simple, widely used measure of vegetation loss</td>
 <td>dNDVI</td>
 <td>Key &amp; Benson (2006)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Disturbance and regrowth history</td>
 <td>LandTrendr temporal segmentation of annual NBR</td>
 <td>Fits straight-line segments, so each drop (disturbance) and rise (recovery) gets a year, size and duration</td>
 <td>CCDC; BFAST</td>
 <td>Kennedy et al. (2010, 2018); White et al. (2017)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Breaks in all observations</td>
 <td>CCDC (harmonic models with breaks)</td>
 <td>Uses every clear image, so it can date change within a year</td>
@@ -166,13 +173,17 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Record <code>Persistence (% of classified area)</code> and <code>Gross change (% of classified area)</code>. <strong>Check:</strong> the two add up to 100, and persistence equals the sum of the seven diagonal cells (Tree cover → Tree cover, …, Mangrove → Mangrove) ÷ <code>Classified area, both years (ha)</code> × 100.</li>
 <li>In the Layers list turn on <code>Land cover &lt;YEAR_A&gt;</code> and <code>Land cover &lt;YEAR_B&gt;</code> (your years; colours as in the legend), <code>Tree cover → Cropland</code> (red) and <code>Any change</code> (yellow). Use <code>Composite &lt;YEAR_A&gt;</code> and <code>Composite &lt;YEAR_B&gt;</code> (true colour) to judge whether a mapped change is real. Note in your results log where the largest changes are.</li>
 <li>In the <strong>Tasks</strong> tab run <code>Prac05a_transition_matrix_&lt;YEAR_A&gt;_&lt;YEAR_B&gt;</code>. The CSV goes to the GEE_NT folder of your Google Drive. Keep it, and the Console table from step 4, with your results log. <strong>Check:</strong> the CSV has the columns <code>from_class</code>, <code>to_Tree_cover</code>, <code>to_Shrub_grass</code>, <code>to_Cropland</code>, <code>to_Built_up</code>, <code>to_Bare</code>, <code>to_Water</code>, <code>to_Mangrove</code>, <code>row_total</code>, and 8 rows (7 classes and <code>Column total</code>).</li>
+<li><strong>Area-adjusted change</strong> (required if your group topic is C; otherwise optional; about 40 minutes, after class, before the AT2 presentations). The <code>Any change</code> area in your matrix is a pixel count, and change maps over-state change wherever either year is misclassified (see "Compounding errors" below). In the <strong>Tasks</strong> tab also run <code>Prac05a_change_asset_mytile</code> (the asset <code>prac05a_change_mytile</code>: 1 = any change, 0 = no change). Then use <code>prac04c</code> exactly as in Prac 04, Activity 4.3 steps 1–5, with <code>MAP_SOURCE = 'change'</code> and this asset in <code>MAP_ASSET</code>. The sample has 25 points in the changed class and 50 in the unchanged class; the changed class is below the 50–100 points that Olofsson et al. (2014) recommend for a rare class such as change, so say so when you report it (see the sample-size note in Prac 04, Activity 4.3). For each point decide whether the land cover inside the square changed between <code>YEAR_A</code> and <code>YEAR_B</code>, by comparing <code>Ref: Landsat May–Oct &lt;YEAR_A&gt;</code> with <code>Ref: Landsat May–Oct &lt;YEAR_B&gt;</code> (the basemap shows only one recent date). Record <code>5: Change area (ha): mapped …; estimated … ± …</code> and the user's and producer's accuracy of the <code>Change</code> class. <strong>Check:</strong> the mapped change area equals <code>Gross change (% of classified area)</code> × <code>Classified area, both years (ha)</code> ÷ 100, to within about 1 % (the asset is resampled to the Australian Albers grid).
+<ul>
+<li>A few changed points in the large unchanged class can double the estimated change and widen its confidence interval: that is the omission error a pixel count cannot show. Landsat at 30 m also makes small changes hard to see, so say how confident you were.</li>
+</ul></li>
 </ol>
 <p><strong>Known error sources in your matrix</strong> (use them when you interpret it):</p>
 <ul>
 <li><strong>Labels from another map, or from your own reading of the imagery.</strong> With WorldCover (default) the training labels are another map, not field data, so the hold-out accuracy measures agreement with WorldCover, not true accuracy. With your own polygons the accuracy measures agreement with your own labels; pixels inside one polygon are very similar, so even with the split by polygon the accuracy is usually optimistic.</li>
 <li><strong>Label date.</strong> The labels describe 2021, so the Random Forest is trained on the 2021 composite and then applied unchanged to YEAR_A and YEAR_B. This assumes each class looks the same in every year; rainfall, fire, green-up and the sensor mix (Landsat 9 data begin in late 2021, so earlier composites are Landsat 8 only) can break that assumption. The hold-out accuracy is for 2021 only.</li>
 <li><strong>Mixed pixels.</strong> A 30 m Landsat pixel can contain several 10 m WorldCover classes. Keeping only points in single-class 3 × 3 windows reduces this label error but does not remove it, and it leaves out the mixed edges where much real change happens. Your own polygons have the same problem at their edges.</li>
-<li><strong>Compounding errors.</strong> Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated.</li>
+<li><strong>Compounding errors.</strong> Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated. Step 8 measures how much, for your own map.</li>
 </ul>
 <p><strong>Activity 5.2 – Multi-temporal change (<code>prac05b</code>, Week 7 lab).</strong></p>
 <p>The RUN ON block has <code>USE_MY_TILE</code> (false = a Douglas–Daly teaching rectangle with years 2017 and 2024 and change period 2019–2023; true = your tile with your change-detection years and your clearing period as the change period). Optional settings: <code>MY_PROBE</code> (the point charted; default is the centre of your tile) and <code>CCDC_ASSET</code> (reuse a saved CCDC result, step 8).</p>
@@ -206,7 +217,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Core</strong></p>
 <ol type="1">
 <li>Give two reasons a bi-temporal comparison can show "change" where none occurred.</li>
-<li>If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix?</li>
+<li>If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix? If you did Activity 5.1 step 8, compare the estimated change area with the mapped change area.</li>
 <li>Why is NBR inverted for LandTrendr? How do the spike filter and dry-season window reduce false fire "disturbances"?</li>
 <li>Do LandTrendr and CCDC agree on when clearing happened? Why might they differ?</li>
 <li>In your regrowth table (Activity 5.2 step 4), which rises are likely to be woody regrowth and which are fire scars fading or a wet year? What evidence would separate them?</li>
@@ -214,12 +225,12 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <p><strong>Extension (ENV506)</strong></p>
 <ol type="1">
 <li>Run a sensitivity analysis of LandTrendr parameters (<code>maxSegments</code>, magnitude threshold), and validate the results against 100 points you interpret yourself.</li>
-<li>Estimate area-adjusted change (Olofsson et al., 2014) from a stratified sample of your changed and unchanged pixels.</li>
+<li>Activity 5.1 step 8 estimates any change. Stratify by the Tree cover → Cropland transition instead (export it as a 0/1 asset and use <code>prac04c</code> with <code>MAP_SOURCE = 'change'</code>), and compare the estimated woodland-to-cropland area with the mapped area in your matrix.</li>
 <li>Explain when a regulator should prefer a bi-temporal product over a multi-temporal one, and the reverse.</li>
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT2 and AT3, topic C (land cover change and regrowth):</strong> your transition matrix (Activity 5.1) and LandTrendr or CCDC disturbance and regrowth (Activity 5.2); the transition matrix against LandTrendr or CCDC, or LandTrendr against CCDC, is the comparison for AT3.</li>
+<li><strong>AT2 and AT3, topic C (land cover change and regrowth):</strong> your transition matrix (Activity 5.1), with the area-adjusted change area and its 95 % confidence interval (Activity 5.1 step 8), and LandTrendr or CCDC disturbance and regrowth (Activity 5.2); the transition matrix against LandTrendr or CCDC, or LandTrendr against CCDC, is the comparison for AT3.</li>
 <li><strong>AT4 (oral), part 1 — land cover and change:</strong> how your tile changed between your two years (Activity 5.1), with the disturbance and regrowth history (Activity 5.2) where it helps; if your group topic was C, show how you improved this work with your AT2/AT3 feedback.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
@@ -240,7 +251,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <h2 id="full-scripts">Full scripts</h2>
 <p>Each script is copied here from <a href="https://github.com/padiketeku/EnvMonMod/tree/main/2027/env506/scripts"><code>scripts/</code></a> so this page has everything in one place. The <code>.js</code> file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.</p>
 <details>
-<summary><strong>prac05a_transition_matrix.js</strong> (306 lines)</summary>
+<summary><strong>prac05a_transition_matrix.js</strong> (310 lines)</summary>
 
 <div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (topic C and AT4)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * ENV506 Environmental Monitoring and Modelling (2027)</span></span>
@@ -272,7 +283,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co"> * WHAT YOU WILL SEE:</span></span>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Map layers: composites for 2021, YEAR_A and YEAR_B; land cover for YEAR_A and YEAR_B; Tree cover → Cropland (red);</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   any change (yellow); your tile outline; a legend.</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"> *   any change (yellow); your tile outline; a legend. Tasks: the matrix (CSV) and the change map (asset, for prac04c).</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"> *   Console: your tile and years; tile area; training points per class; hold-out error matrix, overall accuracy and</span></span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co"> *   kappa; producer&#39;s and user&#39;s accuracy; the transition matrix (ha) as a table; classified area; persistence and</span></span>
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="co"> *   gross change (% of classified area).</span></span>
@@ -539,15 +550,19 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a><span class="co">// Go to the Tasks tab and click Run. Keep this CSV (and the printed Console table) with your results log.</span></span>
 <span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a>Export<span class="op">.</span><span class="at">table</span><span class="op">.</span><span class="fu">toDrive</span>({<span class="dt">collection</span><span class="op">:</span> matrix<span class="op">,</span> <span class="dt">description</span><span class="op">:</span> <span class="st">&#39;Prac05a_transition_matrix_&#39;</span> <span class="op">+</span> YEAR_A <span class="op">+</span> <span class="st">&#39;_&#39;</span> <span class="op">+</span> YEAR_B<span class="op">,</span> <span class="dt">folder</span><span class="op">:</span> <span class="st">&#39;GEE_NT&#39;</span><span class="op">,</span></span>
 <span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a>  <span class="dt">selectors</span><span class="op">:</span> [<span class="st">&#39;from_class&#39;</span>]<span class="op">.</span><span class="fu">concat</span>(COLS)<span class="op">.</span><span class="fu">concat</span>([<span class="st">&#39;row_total&#39;</span>])})<span class="op">;</span></span>
-<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a><span class="co">// Known error sources (see the prac page): labels come from another map (WorldCover) or from your own reading of the</span></span>
-<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a><span class="co">// imagery (your polygons), not field data; the model is</span></span>
-<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a><span class="co">// trained in 2021 and assumed to work unchanged in YEAR_A and YEAR_B; each map has its own errors, and they compound.</span></span>
-<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Which transition is largest after persistence? Is it real change or classification error? How would you tell?</span></span>
-<span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: If each map is 85 % accurate, roughly how accurate can the change map be? Why do errors compound?</span></span>
-<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Why is a cross-tabulation more informative than comparing the class totals in the two years?</span></span>
-<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Train a separate model on YEAR_B (with your own YEAR_B points) and compare the matrices.</span></span>
-<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Area-adjust the tree cover → cropland area with a stratified sample of change/no-change (Olofsson et al. 2014).</span></span></code></pre></div>
+<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a><span class="co">// The change map (1 = any change, 0 = no change) as an Earth Engine asset, for the area-adjusted accuracy of your</span></span>
+<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a><span class="co">// change map in prac04c (MAP_SOURCE = &#39;change&#39;, Prac 05 Activity 5.1 step 8). 30 m, Australian Albers.</span></span>
+<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a>Export<span class="op">.</span><span class="at">image</span><span class="op">.</span><span class="fu">toAsset</span>({<span class="dt">image</span><span class="op">:</span> lcA<span class="op">.</span><span class="fu">neq</span>(lcB)<span class="op">.</span><span class="fu">rename</span>(<span class="st">&#39;change&#39;</span>)<span class="op">.</span><span class="fu">toByte</span>()<span class="op">,</span> <span class="dt">description</span><span class="op">:</span> <span class="st">&#39;Prac05a_change_asset_mytile&#39;</span><span class="op">,</span></span>
+<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a>  <span class="dt">assetId</span><span class="op">:</span> <span class="st">&#39;prac05a_change_mytile&#39;</span><span class="op">,</span> <span class="dt">region</span><span class="op">:</span> AREA<span class="op">,</span> <span class="dt">scale</span><span class="op">:</span> <span class="dv">30</span><span class="op">,</span> <span class="dt">crs</span><span class="op">:</span> <span class="st">&#39;EPSG:3577&#39;</span><span class="op">,</span> <span class="dt">maxPixels</span><span class="op">:</span> <span class="fl">1e10</span>})<span class="op">;</span></span>
+<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a><span class="co">// Known error sources (see the prac page): labels come from another map (WorldCover) or from your own reading of the</span></span>
+<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a><span class="co">// imagery (your polygons), not field data; the model is</span></span>
+<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a><span class="co">// trained in 2021 and assumed to work unchanged in YEAR_A and YEAR_B; each map has its own errors, and they compound.</span></span>
+<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Which transition is largest after persistence? Is it real change or classification error? How would you tell?</span></span>
+<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: If each map is 85 % accurate, roughly how accurate can the change map be? Why do errors compound?</span></span>
+<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a><span class="co">// Q: Why is a cross-tabulation more informative than comparing the class totals in the two years?</span></span>
+<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Train a separate model on YEAR_B (with your own YEAR_B points) and compare the matrices.</span></span>
+<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a><span class="co">// EXT: Area-adjust the tree cover → cropland area itself: stratify by that transition (prac04c works on any 0/1 map asset).</span></span></code></pre></div>
 </details>
 
 <details>

@@ -22,7 +22,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 </style></head><body><nav class="top"><a href="index.html">Home</a><a href="weekly-guide.html">Weekly guide</a><a href="week01.html">Week 1</a><a href="week02.html">Week 2</a><a href="week03.html">Week 3</a><a href="week04.html">Week 4</a><a href="week05.html">Week 5</a><a href="week06.html">Week 6</a><a href="week07.html">Week 7</a><a href="week08.html">Week 8</a><a href="week09.html">Week 9</a><a href="week10.html">Week 10</a><a href="week11.html">Week 11</a><a href="week12.html">Week 12</a><a href="assessments.html">Assessments</a><a href="schedule-2027.html">Schedule</a></nav><nav class="top sub"><span>Reference:</span><a href="prac01-earth-engine-image-processing-fundamentals-and-vegetation-dynamics.html">Prac 01</a><a href="prac02-monitoring-vegetation-condition-trends-and-seasonality.html">Prac 02</a><a href="prac03-climate-and-hydrology-drivers-rainfall-anomalies-drought-indices-lst-and-et.html">Prac 03</a><a href="prac04-land-cover-mapping-and-landscape-metrics.html">Prac 04</a><a href="prac05-change-detection-bi-temporal-transitions-landtrendr-and-ccdc.html">Prac 05</a><a href="prac06-monitoring-land-clearing.html">Prac 06</a><a href="prac07-fire-regime-burn-severity-frequency-and-seasonality.html">Prac 07</a><a href="prac08-radar-and-lidar-floods-canopy-structure-and-sensor-fusion.html">Prac 08</a><a href="prac09-species-distribution-modelling-gouldian-finch.html">Prac 09</a><a href="pracE1-crocodile-biomass-modelling-with-sar-floodplain-inundation.html">Extension E1</a><a href="pracE2-urban-sprawl-detection-with-sentinel-1.html">Extension E2</a><a href="pracE3-geospatial-foundation-models-validating-alphaearth.html">Extension E3</a><a href="article-review-notes.html">Article review notes</a><a href="reading-list.html">Reading</a><a href="datasets-and-troubleshooting.html">Datasets</a></nav>
 <div class="wrap">
 <h1 id="prac-06-monitoring-land-clearing">Prac 06: Monitoring land clearing</h1>
-<p><strong>When:</strong> <a href="week07.html">Week 7</a> lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac06_land_clearing.js"><code>prac06_land_clearing.js</code></a> · <strong>ULOs:</strong> 1, 2</p>
+<p><strong>When:</strong> <a href="week07.html">Week 7</a> lab (Wed 8 Sep; Parts A, B and C on the teaching example, then Part D for your tile; Part D step 2, the area-adjusted clearing, if clearing is your AT4 option) · <strong>Script:</strong> <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/scripts/prac06_land_clearing.js"><code>prac06_land_clearing.js</code></a> · <strong>ULOs:</strong> 1, 2</p>
 <p><strong>Also available in:</strong> Python <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/python/prac06_land_clearing.py"><code>prac06_land_clearing.py</code></a> · R <a href="https://github.com/padiketeku/EnvMonMod/blob/main/2027/alternatives/r/prac06_land_clearing.R"><code>prac06_land_clearing.R</code></a> · QGIS <a href="qgis.html">recipe</a>. The Code Editor remains the main environment.</p>
 <p><strong>Purpose.</strong> Map historic and recent land clearing in the Daly River catchment with Hansen GFC and annual Sentinel-2 detection with persistence rules, produce clearing patches for compliance checks, and test both methods against a known, permitted clearing.</p>
 <blockquote>
@@ -94,6 +94,13 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <td>Saura (2002)</td>
 </tr>
 <tr class="odd">
+<td>Area of clearing (Part D step 2)</td>
+<td>Stratified random sample of cleared and not-cleared land (<code>prac04c</code>), labelled from Sentinel-2 before and after; area-weighted estimators with 95 % confidence intervals</td>
+<td>Rule-based clearing maps miss some clearing and include some fire scars; a sample estimates the real cleared area and its uncertainty</td>
+<td>The Sentinel-2 pixel count only</td>
+<td>Olofsson et al. (2014)</td>
+</tr>
+<tr class="even">
 <td>Reporting</td>
 <td>Patch polygons with area and year; area per patch-size class</td>
 <td>Evidence that can be checked against approvals and the 20 ha cut-off used in compliance studies</td>
@@ -160,6 +167,10 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <ul>
 <li>Check: <code>A: Hansen loss total (ha) in the years summarised</code> and <code>B: Sentinel-2 clearing total (ha), all detected years</code> are both smaller than <code>Study area (ha)</code>.</li>
 </ul></li>
+<li><strong>Area-adjusted clearing</strong> (required if clearing is part 2 of your AT4 oral; otherwise optional; about 40 minutes). The Sentinel-2 total is a pixel count from fixed rules. Run the task <code>Prac06_patches_asset_mytile</code> (the asset <code>Prac06_clearing_patches_mytile</code>), then use <code>prac04c</code> exactly as in Prac 04, Activity 4.3 steps 1–5, with <code>MAP_SOURCE = 'clearing'</code> and this asset in <code>MAP_ASSET</code>. The sample has 25 points in the cleared patches and 50 elsewhere in your tile; the cleared class is below the 50–100 points that Olofsson et al. (2014) recommend for a rare class such as clearing, so say so when you report it (see the sample-size note in Prac 04, Activity 4.3). For each point decide whether woody vegetation inside the square was cleared during your clearing period, by comparing <code>Ref: Sentinel-2 Jun–Sep &lt;year before&gt;</code> with <code>Ref: Sentinel-2 Jun–Sep &lt;year after&gt;</code>. A fire scar that has re-grown, or land that was already cleared before the period, is <code>Not cleared</code>. Record <code>5: Cleared area (ha): mapped …; estimated … ± …</code> and the user's and producer's accuracy of <code>Cleared</code>.
+<ul>
+<li>Check: the mapped cleared area is close to <code>B: Sentinel-2 clearing total (ha), all detected years</code> (the patches are the same pixels, drawn as polygons).</li>
+</ul></li>
 </ol>
 <blockquote>
 <p><strong>Reading link (notes 2.4, Thomas et al. 2024).</strong> The persistence rule (<code>PERSIST</code>, NDVI still below 0.35 the next year) is how you separate permanent clearing from fire scars, the limitation flagged in the notes. Thomas et al. assessed only clearing larger than 20 ha: step 4 of Part B prints how much of your tile's clearing is in patches of 1–20 ha that such a study would miss. Your exported patches (step 6) are the kind of evidence that can be compared with permits and threatened species habitat.</p>
@@ -197,16 +208,17 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
 <li>Compare Hansen and Sentinel-2 results for the same years (your clearing period). Where do they disagree, and why (resolution, definitions, thresholds)?</li>
 <li>What replaced the woodland in the three largest patches (cropping, pasture, mining, infrastructure)?</li>
 <li>(Part C) How much of the permit PLC21/02 area does each method find, and in which years? Give two reasons why neither finds all of it.</li>
+<li>(Part D step 2, if you did it) Is the estimated cleared area larger or smaller than the Sentinel-2 total, and what does the error matrix say about missed clearing and fire scars?</li>
 </ol>
 <p><strong>Extension (ENV506)</strong></p>
 <ol type="1">
 <li>Calibrate <code>NDVI_DROP</code> and <code>BSI_RISE</code> with 30 cleared and 30 uncleared points you digitise yourself, choosing the values that maximise F1.</li>
-<li>Estimate area-adjusted clearing with a stratified random sample (Olofsson et al., 2014).</li>
+<li>In Part D step 2, most of the uncertainty usually comes from clearing missed in the large not-cleared stratum. Add a third stratum (a 100 m buffer around your patches) by editing <code>prac04c</code>, and compare the confidence interval of the estimated cleared area with the two-stratum design.</li>
 <li>Design a monthly near-real-time clearing alert for an NT regulator. Specify the latency, MMU and acceptable false-alarm rate, and justify each against the legal and compliance context.</li>
 </ol>
 <h2 id="4-link-to-summative-assessment">4. Link to summative assessment</h2>
 <ul>
-<li><strong>AT4 (oral), part 2 — clearing (or fire, Prac 07):</strong> the clearing in your tile over your clearing period (Part D, <code>USE_MY_TILE = true</code>: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).</li>
+<li><strong>AT4 (oral), part 2 — clearing (or fire, Prac 07):</strong> the clearing in your tile over your clearing period (Part D, <code>USE_MY_TILE = true</code>: Hansen and Sentinel-2 totals, patch sizes and what replaced the woodland, and the area-adjusted cleared area with its 95 % confidence interval from Part D step 2), and clearing as a driver of change. For regrowth over the same years, use the LandTrendr regrowth table from Prac 05 (Activity 5.2 step 4, run for your tile in step 7, which uses your clearing period as its change period).</li>
 <li><strong>AT2 and AT3:</strong> Prac 06 is not part of the group topics; the group project uses Pracs 02–05.</li>
 </ul>
 <h2 id="5-reading">5. Reading</h2>
