@@ -52,8 +52,11 @@ def condition(col, date, inverse=False):
     return ee.Image(idx).multiply(100)
 
 T = ee.Date("2019-10-01")
-vci = condition(ndvi, T).rename("VCI").clip(NT)
-tci = condition(lst, T, inverse=True).rename("TCI").clip(NT)
+# Mask to the NT instead of clip(): the MOD13A3 image keeps MODIS's global sinusoidal footprint, and clip()
+# then fails with "Unable to transform edge ... from SR-ORG:6974".
+NT_MASK = ee.Image.constant(1).clip(NT).mask()
+vci = condition(ndvi, T).rename("VCI").updateMask(NT_MASK)
+tci = condition(lst, T, inverse=True).rename("TCI").updateMask(NT_MASK)
 vhi = vci.multiply(0.5).add(tci.multiply(0.5)).rename("VHI")
 drought_km2 = ee.Image.pixelArea().divide(1e6).updateMask(vhi.lt(40)).reduceRegion(
     ee.Reducer.sum(), NT.geometry(), 1000, maxPixels=1e11).getInfo()

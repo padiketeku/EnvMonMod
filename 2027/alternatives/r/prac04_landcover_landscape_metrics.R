@@ -17,8 +17,11 @@ bands <- X$bandNames()
 
 wc <- ee$ImageCollection("ESA/WorldCover/v200")$first()$clip(aoi)
 labels <- wc$remap(c(10L, 20L, 30L, 40L, 50L, 60L, 80L, 90L, 95L), c(0L, 1L, 1L, 2L, 3L, 4L, 5L, 1L, 6L))$rename("class")   # integers (L), as in the Python version: R numbers are otherwise sent as floats
-samples <- X$addBands(labels)$stratifiedSample(numPoints = 300L, classBand = "class", region = aoi, scale = 10,
-                                                seed = 42L, geometries = TRUE, tileScale = 4L)$randomColumn("r", 7L)
+# Two steps (quicker): choose the points from the one-band label map, then read the predictors at those points.
+pts <- labels$stratifiedSample(numPoints = 300L, classBand = "class", region = aoi, scale = 10,
+                               seed = 42L, geometries = TRUE, tileScale = 4L)
+samples <- X$sampleRegions(collection = pts, properties = list("class"), scale = 10, geometries = TRUE,
+                           tileScale = 4L)$randomColumn("r", 7L)
 train <- samples$filter(ee$Filter$lt("r", 0.7)); test <- samples$filter(ee$Filter$gte("r", 0.7))
 
 rf   <- ee$Classifier$smileRandomForest(numberOfTrees = 200L, seed = 1L)$train(train, "class", bands)

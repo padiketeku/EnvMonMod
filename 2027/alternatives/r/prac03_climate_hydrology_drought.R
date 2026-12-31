@@ -41,8 +41,11 @@ condition <- function(col, date, inverse = FALSE) {
   idx$multiply(100)
 }
 T0 <- ee$Date("2019-10-01")
-vci <- condition(ndvi, T0)$rename("VCI")$clip(NT)
-tci <- condition(lst, T0, TRUE)$rename("TCI")$clip(NT)
+# Mask to the NT instead of clip(): the MOD13A3 image keeps MODIS's global sinusoidal footprint, and clip()
+# then fails with "Unable to transform edge ... from SR-ORG:6974".
+NT_MASK <- ee$Image$constant(1)$clip(NT)$mask()
+vci <- condition(ndvi, T0)$rename("VCI")$updateMask(NT_MASK)
+tci <- condition(lst, T0, TRUE)$rename("TCI")$updateMask(NT_MASK)
 vhi <- vci$multiply(0.5)$add(tci$multiply(0.5))$rename("VHI")
 print(ee$Image$pixelArea()$divide(1e6)$updateMask(vhi$lt(40))$
         reduceRegion(ee$Reducer$sum(), NT$geometry(), 1000, maxPixels = 1e11)$getInfo())
