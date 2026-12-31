@@ -107,7 +107,7 @@ The 7 classes (the same in Prac 04a, Prac 04b's own-map option and Prac 05a):
    **Check:** each matrix is 7 × 7 (rows and columns 0–6), and the cells of the RF matrix add up to the testing count from step 2.
 4. Open the chart **Random Forest variable importance** in the Console and record the five most important predictors. Note whether any wet-season (`_wet`) band is among them.
 5. In the Map's Layers list, compare `Reference: WorldCover (remapped)` with `Random Forest` and `SVM` (the legend shows class number and name). Use `S2 dry season 2021` or the Satellite basemap to judge which map looks right where they disagree.
-6. Read the table **Mapped area by class (ha), RF** and the line `Total mapped area (ha), RF`, and record them.
+6. Read the table **Mapped area by class (ha), RF** and the line `Total mapped area (ha), RF`, and record them. On your tile the areas are counted at 10 m; the teaching example is counted at 30 m to stay within the Console's time limit, so its areas are close but not exact.
    **Check:** `Total mapped area (ha), RF` is close to `Study area (ha)`; it is smaller where a predictor has no data (for example where no clear Sentinel-2 image was available), because those pixels are not classified.
 7. Optional: in the **Tasks** tab start `Prac04a_RF_landcover_2021_example` (GeoTIFF to the GEE_NT folder in Google Drive).
 
@@ -176,10 +176,13 @@ The accuracy in Activity 4.1 is measured on held-out WorldCover points or your o
 **Key code** (excerpts copied from [`prac04a_landcover_classification.js`](../scripts/prac04a_landcover_classification.js); run the full script for the complete workflow):
 
 ```javascript
-var wcSamples = predictors.addBands(labels).stratifiedSample({
+var wcPoints = labels.stratifiedSample({
   numPoints: 300, classBand: 'class', region: AREA, scale: 10, seed: 42, geometries: true,
   tileScale: 4
-}).randomColumn('rand', 7);   // adds a uniform random number 0–1 to each point (seed 7), used for the 70/30 split
+});
+var wcSamples = predictors.sampleRegions({collection: wcPoints, properties: ['class'], scale: 10,
+  geometries: true, tileScale: 4})
+  .randomColumn('rand', 7);   // adds a uniform random number 0–1 to each point (seed 7), used for the 70/30 split
 ```
 
 ```javascript
@@ -240,7 +243,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac04a_landcover_classification.js</strong> (343 lines)</summary>
+<summary><strong>prac04a_landcover_classification.js</strong> (351 lines)</summary>
 
 ```javascript
 /**** Prac 04a — Land cover classification: Random Forest and SVM (Darwin–Litchfield, NT, or your Daly tile)
@@ -404,10 +407,16 @@ var palette = ['#006400', '#ffbb22', '#f096ff', '#fa0000', '#b4b4b4', '#0064c8',
 // Stratified sampling takes up to 300 points PER class, so rare classes (built-up, mangrove) are not swamped by trees.
 // A class that does not occur in the study area simply gets no points.
 // scale 10 = Sentinel-2 pixel size; seed makes the sample repeatable; tileScale 4 splits the work to avoid memory errors.
-var wcSamples = predictors.addBands(labels).stratifiedSample({
+// Two steps keep this quick (and stop the classified map timing out): (1) choose the points from the one-band
+// label map, which is cheap; (2) read the 26 predictor values only at those points. Points where a predictor is
+// masked (e.g. no clear image) are dropped by sampleRegions, so a class can end up with slightly fewer than 300.
+var wcPoints = labels.stratifiedSample({
   numPoints: 300, classBand: 'class', region: AREA, scale: 10, seed: 42, geometries: true,
   tileScale: 4
-}).randomColumn('rand', 7);   // adds a uniform random number 0–1 to each point (seed 7), used for the 70/30 split
+});
+var wcSamples = predictors.sampleRegions({collection: wcPoints, properties: ['class'], scale: 10,
+  geometries: true, tileScale: 4})
+  .randomColumn('rand', 7);   // adds a uniform random number 0–1 to each point (seed 7), used for the 70/30 split
 
 // ---------- 2b Alternative: your own digitised polygons (USE_MY_POLYGONS = true) ----------
 // Better practice: label polygons yourself from imagery or field visits. Draw them with the Map's geometry tools
@@ -466,13 +475,11 @@ var rf = ee.Classifier.smileRandomForest({numberOfTrees: 200, seed: 1})   // 200
   .train({features: train, classProperty: 'class', inputProperties: bands});
 
 // SVM is sensitive to scale: standardise predictors to z-scores (value − mean) / SD.
-// (In this code the means and SDs are computed over the whole study area at 100 m, not from the training points.)
 // Standardising puts every band on the same footing (z-score), so elevation in metres does not outweigh reflectance.
-// 100 m is coarse but quick
-var meanDict = predictors.reduceRegion({reducer: ee.Reducer.mean(), geometry: AREA, scale: 100, maxPixels: 1e10});
-var sdDict = predictors.reduceRegion({reducer: ee.Reducer.stdDev(), geometry: AREA, scale: 100, maxPixels: 1e10});
-var means = ee.Image.constant(bands.map(function(b) { return meanDict.get(b); })).rename(bands);   // dictionary → constant image
-var sds = ee.Image.constant(bands.map(function(b) { return sdDict.get(b); })).rename(bands);
+// The means and SDs come from the TRAINING points (standard practice: the test points play no part), which is also
+// quick; computing them over the whole study area made the SVM map time out.
+var means = ee.Image.constant(bands.map(function(b) { return train.aggregate_mean(b); })).rename(bands);
+var sds = ee.Image.constant(bands.map(function(b) { return train.aggregate_total_sd(b); })).rename(bands);
 var predictorsZ = predictors.subtract(means).divide(sds);   // z = (value − mean) / SD for every band
 // Re-sample the standardised image at the same points, keeping each point's class and its 'rand' value,
 // so the SVM uses the same 70/30 split as RF.
@@ -540,9 +547,13 @@ Map.add(legend);
 
 // Mapped area per class (ha)
 // pixelArea() gives m² per pixel; ÷ 1e4 = hectares. The grouped reducer sums band 0 (area) for each value of band 1 (class).
+// Your tile is counted at 10 m (the map's pixel size). The teaching example (~50 million 10 m pixels) is too large to
+// classify within the Console's time limit, so it is counted at 30 m: the areas are close, not exact. For exact
+// 10 m areas of a large area, export the map (section 6) and count its pixels.
+var AREA_SCALE = USE_MY_TILE ? 10 : 30;   // metres
 var areaByClass = ee.Image.pixelArea().divide(1e4).addBands(classRF).reduceRegion({
   reducer: ee.Reducer.sum().group({groupField: 1, groupName: 'class'}),
-  geometry: AREA, scale: 10, maxPixels: 1e11, tileScale: 4});   // maxPixels raised: the example holds ~50 million 10 m pixels
+  geometry: AREA, scale: AREA_SCALE, maxPixels: 1e11, tileScale: 4});
 // Turn the list of {class, sum} groups into a table with class names.
 var areaTable = ee.FeatureCollection(ee.List(areaByClass.get('groups')).map(function(d) {
   d = ee.Dictionary(d);
@@ -550,7 +561,7 @@ var areaTable = ee.FeatureCollection(ee.List(areaByClass.get('groups')).map(func
   return ee.Feature(null, {'class': c, class_name: ee.List(classNames).get(c), area_ha: ee.Number(d.get('sum')).round()});
 }));
 print(ui.Chart.feature.byFeature(areaTable, 'class_name', ['area_ha']).setChartType('Table')
-  .setOptions({title: 'Mapped area by class (ha), RF'}));
+  .setOptions({title: 'Mapped area by class (ha), RF, counted at ' + AREA_SCALE + ' m'}));
 // Self-check: this total should be close to 'Study area (ha)' printed in section 1; it is smaller where a
 // predictor has no data (e.g. no clear Sentinel-2 image), because those pixels are not classified.
 print('Total mapped area (ha), RF', areaTable.aggregate_sum('area_ha'));
