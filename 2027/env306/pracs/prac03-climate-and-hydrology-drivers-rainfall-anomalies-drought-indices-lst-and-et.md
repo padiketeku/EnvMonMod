@@ -361,7 +361,7 @@ Export.image.toDrive({image: anomMm.addBands(pctNormal).addBands(zScore).addBand
 </details>
 
 <details>
-<summary><strong>prac03b_drought_indices.js</strong> (227 lines)</summary>
+<summary><strong>prac03b_drought_indices.js</strong> (230 lines)</summary>
 
 ```javascript
 /**** Prac 03b — Drought indices: VCI, TCI, VHI, SPI-type index and PDSI (Northern Territory)
@@ -505,8 +505,11 @@ function condition(col, band, date, inverse) {
   var idx = inverse ? mx.subtract(cur).divide(mx.subtract(mn)) : cur.subtract(mn).divide(mx.subtract(mn));
   return idx.multiply(100).rename(band);   // 0–100 scale
 }
-var vci = condition(ndvi, 'VCI', TARGET, false).clip(AREA);   // Vegetation Condition Index (greenness)
-var tci = condition(lst, 'TCI', TARGET, true).clip(AREA);     // Temperature Condition Index (heat)
+// Limit the maps to AREA with a mask, not clip(): the MOD13A3 image keeps MODIS's global sinusoidal footprint, and
+// clip() then fails with "Unable to transform edge ... from SR-ORG:6974". Masking gives the same map without that step.
+var AREA_MASK = ee.Image.constant(1).clip(AREA).mask();   // 1 inside AREA, masked outside
+var vci = condition(ndvi, 'VCI', TARGET, false).updateMask(AREA_MASK);   // Vegetation Condition Index (greenness)
+var tci = condition(lst, 'TCI', TARGET, true).updateMask(AREA_MASK);     // Temperature Condition Index (heat)
 // Vegetation Health Index: equal-weight average of VCI and TCI
 // Caveat: TCI assumes a hotter surface means water stress. That holds when water limits growth (the NT dry season,
 // the arid south); in the wet season energy limits growth more, so read TCI and VHI with caution (Karnieli et al. 2010).
