@@ -26,8 +26,8 @@ Extension E1–E3 scripts or the ENV506 challenge code. After running `build_lev
 
 1. In the Code Editor, **Scripts → NEW → Repository**: create `ENV306_2027` and `ENV506_2027` (they appear as
    `users/<your-username>/ENV306_2027` and `users/<your-username>/ENV506_2027`).
-2. In `ENV306_2027`, create one script per file in `2027/env306/scripts/` (21 files) with the file's name without `.js`,
-   and paste the file in. Do the same in `ENV506_2027` from `2027/env506/scripts/` (24 files). The script names must match
+2. In `ENV306_2027`, create one script per file in `2027/env306/scripts/` (22 files) with the file's name without `.js`,
+   and paste the file in. Do the same in `ENV506_2027` from `2027/env506/scripts/` (25 files). The script names must match
    the file names, because the prac pages refer to them by name.
 3. Share each repository (the repository's gear icon → **Share**): reader access for the students of that unit only (their
    Google accounts or a Google group per unit).

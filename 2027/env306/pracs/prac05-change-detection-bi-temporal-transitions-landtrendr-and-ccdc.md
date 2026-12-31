@@ -5,7 +5,7 @@
 
 **When:** [Week 6](../weeks/week06.md) lab (Wed 1 Sep; transition matrix, Activity 5.1, for group topic C and AT4) and [Week 7](../weeks/week07.md) lab (Wed 8 Sep; LandTrendr and CCDC, Activity 5.2) · **Scripts:** [`prac05a_transition_matrix.js`](../scripts/prac05a_transition_matrix.js), [`prac05b_landtrendr_ccdc.js`](../scripts/prac05b_landtrendr_ccdc.js) · **ULOs (ENV306):** 1, 2, 3
 
-**Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix (`prac05a`) is Code Editor only.
+**Also available in:** Python and R versions of LandTrendr in [`prac02_05_trends_seasonality_change.py`](../../alternatives/python/prac02_05_trends_seasonality_change.py) and [`prac02_05_trends_seasonality_change.R`](../../alternatives/r/prac02_05_trends_seasonality_change.R); QGIS [recipe](../alternatives/qgis/README.md). The transition matrix (`prac05a`) and the area-adjusted change (`prac04c`, step 8) are Code Editor only.
 
 **Purpose.** Detect change between two dates in your own tile (your transition matrix), then over decades with LandTrendr and CCDC.
 
@@ -44,6 +44,7 @@ Every key step in this prac uses a method chosen for a reason. The table gives t
 |---|---|---|---|---|
 | From–to change | Post-classification comparison and a transition matrix | Says which class became which, not just that something changed | Image differencing of one index | Singh (1989); Pontius et al. (2004) |
 | One model for both years | Random Forest trained on 2021 and applied to YEAR_A and YEAR_B | Same class definitions in both years; errors still compound, so report them | A separate model per year | Olofsson et al. (2014) |
+| Area of change (5.1 step 8) | Stratified random sample of the change map (`prac04c`), labelled from the Landsat composites; area-weighted estimators with 95 % confidence intervals | Change maps over-state change where either year is misclassified; a sample estimates the real change area and its uncertainty | Mapped (pixel-count) change only | Olofsson et al. (2014) |
 | Two-date change | dNBR (NBR before − after) | Simple, widely used measure of vegetation loss | dNDVI | Key & Benson (2006) |
 | Disturbance and regrowth history | LandTrendr temporal segmentation of annual NBR | Fits straight-line segments, so each drop (disturbance) and rise (recovery) gets a year, size and duration | CCDC; BFAST | Kennedy et al. (2010, 2018); White et al. (2017) |
 | Breaks in all observations | CCDC (harmonic models with breaks) | Uses every clear image, so it can date change within a year | LandTrendr (annual only) | Zhu & Woodcock (2014); Arévalo et al. (2020) |
@@ -78,13 +79,16 @@ Either choice is acceptable. Say which one you used (in AT2 and AT3 if your grou
 6. In the Layers list turn on `Land cover <YEAR_A>` and `Land cover <YEAR_B>` (your years; colours as in the legend), `Tree cover → Cropland` (red) and `Any change` (yellow). Use `Composite <YEAR_A>` and `Composite <YEAR_B>` (true colour) to judge whether a mapped change is real. Note in your results log where the largest changes are.
 7. In the **Tasks** tab run `Prac05a_transition_matrix_<YEAR_A>_<YEAR_B>`. The CSV goes to the GEE_NT folder of your Google Drive. Keep it, and the Console table from step 4, with your results log.
    **Check:** the CSV has the columns `from_class`, `to_Tree_cover`, `to_Shrub_grass`, `to_Cropland`, `to_Built_up`, `to_Bare`, `to_Water`, `to_Mangrove`, `row_total`, and 8 rows (7 classes and `Column total`).
+8. **Area-adjusted change** (required if your group topic is C; otherwise optional; about 40 minutes, after class, before the AT2 presentations). The `Any change` area in your matrix is a pixel count, and change maps over-state change wherever either year is misclassified (see "Compounding errors" below). In the **Tasks** tab also run `Prac05a_change_asset_mytile` (the asset `prac05a_change_mytile`: 1 = any change, 0 = no change). Then use `prac04c` exactly as in Prac 04, Activity 4.3 steps 1–5, with `MAP_SOURCE = 'change'` and this asset in `MAP_ASSET`. The sample has 25 points in the changed class and 50 in the unchanged class; the changed class is below the 50–100 points that Olofsson et al. (2014) recommend for a rare class such as change, so say so when you report it (see the sample-size note in Prac 04, Activity 4.3). For each point decide whether the land cover inside the square changed between `YEAR_A` and `YEAR_B`, by comparing `Ref: Landsat May–Oct <YEAR_A>` with `Ref: Landsat May–Oct <YEAR_B>` (the basemap shows only one recent date). Record `5: Change area (ha): mapped …; estimated … ± …` and the user's and producer's accuracy of the `Change` class.
+   **Check:** the mapped change area equals `Gross change (% of classified area)` × `Classified area, both years (ha)` ÷ 100, to within about 1 % (the asset is resampled to the Australian Albers grid).
+   - A few changed points in the large unchanged class can double the estimated change and widen its confidence interval: that is the omission error a pixel count cannot show. Landsat at 30 m also makes small changes hard to see, so say how confident you were.
 
 **Known error sources in your matrix** (use them when you interpret it):
 
 - **Labels from another map, or from your own reading of the imagery.** With WorldCover (default) the training labels are another map, not field data, so the hold-out accuracy measures agreement with WorldCover, not true accuracy. With your own polygons the accuracy measures agreement with your own labels; pixels inside one polygon are very similar, so even with the split by polygon the accuracy is usually optimistic.
 - **Label date.** The labels describe 2021, so the Random Forest is trained on the 2021 composite and then applied unchanged to YEAR_A and YEAR_B. This assumes each class looks the same in every year; rainfall, fire, green-up and the sensor mix (Landsat 9 data begin in late 2021, so earlier composites are Landsat 8 only) can break that assumption. The hold-out accuracy is for 2021 only.
 - **Mixed pixels.** A 30 m Landsat pixel can contain several 10 m WorldCover classes. Keeping only points in single-class 3 × 3 windows reduces this label error but does not remove it, and it leaves out the mixed edges where much real change happens. Your own polygons have the same problem at their edges.
-- **Compounding errors.** Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated.
+- **Compounding errors.** Each map has its own errors; a pixel is correct in both years only if both maps are right there (about p² for accuracy p), so apparent change is often inflated. Step 8 measures how much, for your own map.
 
 **Activity 5.2 – Multi-temporal change (`prac05b`, Week 7 lab).**
 
@@ -133,14 +137,14 @@ Write your answers, and every number you report, in your results log. These ques
 **Core**
 
 1. Give two reasons a bi-temporal comparison can show "change" where none occurred.
-2. If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix?
+2. If each date's classification is 85 % accurate, roughly how reliable is a "from–to" change pixel? What does this mean for your matrix? If you did Activity 5.1 step 8, compare the estimated change area with the mapped change area.
 3. Why is NBR inverted for LandTrendr? How do the spike filter and dry-season window reduce false fire "disturbances"?
 4. Do LandTrendr and CCDC agree on when clearing happened? Why might they differ?
 5. In your regrowth table (Activity 5.2 step 4), which rises are likely to be woody regrowth and which are fire scars fading or a wet year? What evidence would separate them?
 
 ## 4. Link to summative assessment
 
-- **AT2 and AT3, topic C (land cover change and regrowth):** your transition matrix (Activity 5.1) and LandTrendr or CCDC disturbance and regrowth (Activity 5.2); the transition matrix against LandTrendr or CCDC, or LandTrendr against CCDC, is the comparison for AT3.
+- **AT2 and AT3, topic C (land cover change and regrowth):** your transition matrix (Activity 5.1), with the area-adjusted change area and its 95 % confidence interval (Activity 5.1 step 8), and LandTrendr or CCDC disturbance and regrowth (Activity 5.2); the transition matrix against LandTrendr or CCDC, or LandTrendr against CCDC, is the comparison for AT3.
 - **AT4 (oral), part 1 — land cover and change:** how your tile changed between your two years (Activity 5.1), with the disturbance and regrowth history (Activity 5.2) where it helps; if your group topic was C, show how you improved this work with your AT2/AT3 feedback.
 
 ## 5. Reading
@@ -163,7 +167,7 @@ Write your answers, and every number you report, in your results log. These ques
 Each script is copied here from [`scripts/`](../scripts) so this page has everything in one place. The `.js` file is the master copy: if the two ever differ, use the file. Click a heading to open the script, then use the copy button and paste it into a new script in the Code Editor.
 
 <details>
-<summary><strong>prac05a_transition_matrix.js</strong> (298 lines)</summary>
+<summary><strong>prac05a_transition_matrix.js</strong> (302 lines)</summary>
 
 ```javascript
 /**** Prac 05a — Bi-temporal change: post-classification comparison and YOUR transition matrix (topic C and AT4)
@@ -196,7 +200,7 @@ Each script is copied here from [`scripts/`](../scripts) so this page has everyt
  *
  * WHAT YOU WILL SEE:
  *   Map layers: composites for 2021, YEAR_A and YEAR_B; land cover for YEAR_A and YEAR_B; Tree cover → Cropland (red);
- *   any change (yellow); your tile outline; a legend.
+ *   any change (yellow); your tile outline; a legend. Tasks: the matrix (CSV) and the change map (asset, for prac04c).
  *   Console: your tile and years; tile area; training points per class; hold-out error matrix, overall accuracy and
  *   kappa; producer's and user's accuracy; the transition matrix (ha) as a table; classified area; persistence and
  *   gross change (% of classified area).
@@ -457,6 +461,10 @@ Map.add(legend);
 // Go to the Tasks tab and click Run. Keep this CSV (and the printed Console table) with your results log.
 Export.table.toDrive({collection: matrix, description: 'Prac05a_transition_matrix_' + YEAR_A + '_' + YEAR_B, folder: 'GEE_NT',
   selectors: ['from_class'].concat(COLS).concat(['row_total'])});
+// The change map (1 = any change, 0 = no change) as an Earth Engine asset, for the area-adjusted accuracy of your
+// change map in prac04c (MAP_SOURCE = 'change', Prac 05 Activity 5.1 step 8). 30 m, Australian Albers.
+Export.image.toAsset({image: lcA.neq(lcB).rename('change').toByte(), description: 'Prac05a_change_asset_mytile',
+  assetId: 'prac05a_change_mytile', region: AREA, scale: 30, crs: 'EPSG:3577', maxPixels: 1e10});
 
 // Known error sources (see the prac page): labels come from another map (WorldCover) or from your own reading of the
 // imagery (your polygons), not field data; the model is

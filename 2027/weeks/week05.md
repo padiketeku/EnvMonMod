@@ -2,11 +2,12 @@
 
 # Week 5 · Wednesday 18 August 2027: Land cover and landscape pattern
 
-**Theme.** You classify land cover, test its accuracy, and turn the map into landscape metrics: group topic B for AT2 and AT3, and the land cover part of your AT4 oral. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).
+**Theme.** You classify land cover, test its accuracy (and, after class, estimate its area-adjusted accuracy and class areas), and turn the map into landscape metrics: group topic B for AT2 and AT3, and the land cover part of your AT4 oral. Next week Prac 05a uses the same 7 classes. By default it trains on WorldCover points, as in Activity 4.1; if you prefer, it can train on your own polygons from this week (Activity 4.1 step 12).
 
 **This week you will:**
 
 - Classify land cover with Random Forest and SVM, and assess accuracy with an error matrix (ULO 2, 3).
+- Estimate area-adjusted accuracy and class areas, with 95 % confidence intervals, from a stratified random sample of your map (ULO 1, 2).
 - Calculate landscape metrics and explain how grain and metric choice change the result (ULO 1, 2).
 
 **Before class:**
@@ -31,10 +32,11 @@
 - [ ] At least 30 of your own training polygons drawn in `prac04a` for your tile (Activity 4.1 step 9); keep your saved script for AT4.
 - [ ] Your RF class areas compared with your Week 2 tile profile (Activity 4.1 step 8), and your tile description updated if needed.
 - [ ] Optional (only if you want your Prac 05a matrix trained on your own polygons): `prac04_my_polygons` exported (Activity 4.1 step 12), its Table ID pasted into `prac05a`, and the script shown running to a tutor **before the Week 6 lab**. Otherwise Prac 05a uses WorldCover points and needs no asset.
-- [ ] Random Forest map of your tile with error matrix, producer's and user's accuracy and area per class (AT4).
+- [ ] Random Forest map of your tile with error matrix, producer's and user's accuracy and mapped area per class (the area-adjusted values come from Activity 4.3).
 - [ ] Random Forest compared with SVM for your tile.
 - [ ] Landscape metrics for your tile for 2017 and 2024.
 - [ ] Group joined and topic chosen (AT2 and AT3).
+- [ ] During the break, before the Week 6 lab (about 1 hour): area-adjusted accuracy and class areas of your Random Forest map with `prac04c` (Activity 4.3): sample exported, every point labelled, results recorded (topic B; AT4 part 1).
 
 **Get ready for next week:**
 

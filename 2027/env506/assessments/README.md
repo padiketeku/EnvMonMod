@@ -17,7 +17,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | ----------------- | ---------------------- | -------- | -------- | ---------- | ------------ |
 | **AT1** Vegetation condition of your study tile (report, individual) | Your tile, its NDVI time series and its vegetation trend (Pracs 01–02) | 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027, 11:59 pm (Week 3) |
 | **AT2** Vegetation and land cover in the Daly: group presentation (2–3 students, PowerPoint) | Your group's topic (seasonality and drought, land cover pattern, or land cover change), each member's results for their own tile, and a joint management message (Pracs 02–05) | 20 % | 2, 4, 5 | 15 min per group | Presented to the class on Wed 15 Sep (Week 8), 9:00 am – 1:00 pm; slides submitted by Fri 17 Sep 2027, 11:59 pm |
-| **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 5 | 1500 words (± 10 %) | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
+| **AT3** Vegetation and land cover in your tile: individual report (Word document) | Your own-tile results for your group's topic, with a comparison of two methods (Pracs 02–05) | 20 % | 2, 3, 4, 5 | 1500 words (± 10 %) | Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides |
 | **AT4** Your tile and the unit: individual oral examination | A presentation of your tile's land cover and change, clearing or fire, drivers, one option your tile permits (radar, lidar, surface water, mangroves or habitat suitability) and a recommendation, then questions (Pracs 03–09) | 50 % | 1, 2, 3, 5 | 15 min | Your booked slot: Wed 13 Oct (Week 12) or Wed 20 Oct 2027 (Week 13), 9:00 am – 1:30 pm |
 
 **Unit learning outcomes (ENV506).** By the end of the unit you will be able to:
@@ -33,7 +33,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | 1 Concepts: scale, uncertainty, spatiotemporal dynamics | ✓ |  |  | ✓ |
 | 2 Detect, quantify and attribute change with multi-source data |  | ✓ | ✓ | ✓ |
 | 3 Evaluate modelling techniques |  |  | ✓ | ✓ |
-| 4 Teamwork and professional judgement |  | ✓ |  |  |
+| 4 Teamwork and professional judgement |  | ✓ | ✓ |  |
 | 5 Communication: maps, visualisations, reports | ✓ | ✓ | ✓ | ✓ |
 
 **Grade bands** (every task and every criterion): HD 85–100 %, D 75–84 %, C 65–74 %, P 50–64 %, F below 50 %. A task's mark is the weighted sum of its criterion marks.
@@ -46,7 +46,7 @@ The unit has **four assessment tasks (AT1–AT4)**, all on **your own study tile
 | 3 | Fri 6 Aug | **AT1 due** (11:59 pm) |
 | 5 | Wed 18 Aug | Groups for AT2 and AT3 formed in the lab; each group chooses its topic |
 | 5 | Fri 20 Aug | AT1 feedback returned; groups and the AT2 running order posted in Learnline |
-| — | 23–27 Aug | Semester break (no class) |
+| — | 23–27 Aug | Semester break (no class). Before the Week 6 lab: area-adjusted accuracy of your land cover map (Prac 04 Activity 4.3; used in topic B and AT4 part 1) |
 | 8 | Wed 15 Sep | **AT2** group presentations, all groups, to the class (9:00 am – 1:00 pm) |
 | 8 | Fri 17 Sep | **AT2 slides and AT3 report due** (11:59 pm) |
 | 10 | Wed 29 Sep | Guest lecture (9:00 am) |
@@ -136,8 +136,8 @@ AT2 and AT3 are **one project in two formats**: your group presents it (AT2, Pow
 | Topic | What each member measures in their own tile | Pracs | Two methods to compare (for AT3) |
 | --- | --- | --- | --- |
 | A Seasonality and drought | The seasonal cycle (amplitude and peak timing, Landsat 2014–2024), and how far your focus year departed from normal: rainfall anomaly, drought indices month by month, heat and water use | 02 (Activity 2.2), 03 | VCI (greenness only) vs VHI (greenness and temperature) as the drought indicator for your focus year |
-| B Land cover and landscape pattern | A land cover map with its accuracy, and landscape metrics | 04 | Random Forest vs SVM |
-| C Land cover change and regrowth | Change between your two years, and disturbance and regrowth over decades | 05 | The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC) |
+| B Land cover and landscape pattern | A land cover map with its area-adjusted accuracy and class areas (Prac 04 Activity 4.3), and landscape metrics | 04 | Random Forest vs SVM (compare their hold-out accuracy and their maps; the area-adjusted accuracy and areas are for your Random Forest map) |
+| C Land cover change and regrowth | Change between your two years (with the area-adjusted change area, Prac 05 Activity 5.1 step 8), and disturbance and regrowth over decades | 05 (step 8 uses the Prac 04c script) | The transition matrix vs LandTrendr or CCDC (or LandTrendr vs CCDC) |
 
 Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an AT2 or AT3 result. All groups present in the Week 8 class, after every prac the topics use has been taught.
 
@@ -150,7 +150,7 @@ Topic A does not reuse AT1: your AT1 trend map (Prac 02, Activity 2.1) is not an
 **Format:**
 
 1. **Introduction (about 1 minute):** the topic, why it matters in the Daly, the group's tiles on one map, and who did what.
-2. **Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):** your own tile, with your maps, numbers and their uncertainty. Each member presents their own part.
+2. **Each member's results (about 2 minutes each in a group of 3, about 3 minutes each in a group of 2):** your own tile, with your maps, numbers and their uncertainty (topics B and C: the area-adjusted estimates with their 95 % confidence intervals). Each member presents their own part.
 3. **Comparison and management message (about 2 minutes):** how the tiles differ and why; one clear message for land managers, and how far it can be relied on.
 4. **Questions (5 minutes):** the examiner asks each member at least one question on their own results, and a second question that asks them to evaluate critically a method choice or an alternative explanation (for example, how another method, threshold or dataset would change the group's message); other students may ask a question if time allows. Questions from students are not marked.
 
@@ -166,9 +166,9 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Correct results for every tile, with uncertainty; the differences between tiles are explained with evidence |
-| D | Correct results; a sound comparison with evidence |
-| C | Mostly correct results; the tiles are compared, but descriptively |
+| HD | Correct results for every tile, with uncertainty (topics B and C: area-adjusted areas and accuracies with 95 % confidence intervals and the sample size); the differences between tiles are explained with evidence |
+| D | Correct results, with area-adjusted estimates where the topic requires them; a sound comparison with evidence |
+| C | Mostly correct results, or mapped (pixel-count) areas only where area-adjusted estimates are required; the tiles are compared, but descriptively |
 | P | Results incomplete or with errors; a limited comparison |
 | F | Results missing or incorrect; no comparison |
 
@@ -214,7 +214,7 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 
 ## 5. AT3 — Vegetation and land cover in your tile (individual report, 20 %)
 
-**ULOs 2, 3, 5 · Individual · 1500 words (± 10 %, 1350–1650) · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline**
+**ULOs 2, 3, 4, 5 · Individual · 1500 words (± 10 %, 1350–1650) · Word document · Due Fri 17 Sep 2027, 11:59 pm (Week 8), the same day as the AT2 slides · Submit in Learnline**
 
 **What it is.** A short scientific report on your own part of the group project: your group's topic in your tile, with a comparison of two methods. It is your own work, even though the topic is shared with your group.
 
@@ -225,7 +225,7 @@ Keep to 10 minutes: the examiner stops the presentation at 10 minutes so every g
 | Title | Your student ID, tile ID and group topic | — |
 | 1 Introduction | Why the topic matters in the Daly; your tile | 200 |
 | 2 Data and methods | The data and methods you used, each justified with a reference, and the two methods you compare (see the topic table) | 350 |
-| 3 Results | Your maps, numbers and their uncertainty for your tile; the results of the two methods side by side | 450 |
+| 3 Results | Your maps, numbers and their uncertainty for your tile (for topics B and C, the area-adjusted estimates with their 95 % confidence intervals and the number of sample points); the results of the two methods side by side | 450 |
 | 4 Discussion | Which method works better for your tile, and why; how your tile compares with your group's tiles; limitations | 500 |
 | References | At least 10 articles from Q1 journals published in 2017 or later, with DOIs (older methods papers, datasets and reports may be cited as well, but do not count towards the 10) | — |
 | Appendix (not counted) | Links to your scripts; GenAI declaration | — |
@@ -248,19 +248,19 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | Correct, complete results for your tile, with accuracy or uncertainty for each; clear figures and tables |
-| D | Correct and complete; uncertainty reported for most results |
-| C | Mostly correct; uncertainty partly reported |
+| HD | Correct, complete results for your tile, with accuracy or uncertainty for each (topics B and C: area-adjusted areas and accuracies with 95 % confidence intervals, the sample size, and what that sample size means for the estimates); clear figures and tables |
+| D | Correct and complete; uncertainty reported for most results, including area-adjusted estimates where the topic requires them |
+| C | Mostly correct; uncertainty partly reported, or mapped (pixel-count) areas only where area-adjusted estimates are required |
 | P | Incomplete or with errors |
 | F | Missing, incorrect, or not for your tile |
 
-**C3 Comparison of methods and discussion (25 %, ULO 3)**
+**C3 Comparison of methods and discussion (25 %, ULOs 3, 4)**
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; comparison with the group's tiles and limitations are specific |
-| D | A sound comparison and a justified choice; limitations discussed |
-| C | A comparison mainly of numbers; limited justification |
+| HD | The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; your tile is compared with your group's tiles using the group's shared results, and the limitations are specific |
+| D | A sound comparison and a justified choice; your tile is placed among the group's results; limitations discussed |
+| C | A comparison mainly of numbers; limited justification; little use of the group's results |
 | P | A weak comparison; choice asserted |
 | F | No comparison |
 
@@ -284,8 +284,8 @@ Figures, tables, captions, references and the appendix do not count towards the 
 
 **What to present** (up to 8 slides, all for your own tile):
 
-1. **Land cover and change:** your land cover map with its accuracy, and how your tile changed (Pracs 04–05). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
-2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
+1. **Land cover and change:** your land cover map with its area-adjusted accuracy and class areas (Prac 04 Activity 4.3), and how your tile changed (Pracs 04–05; with the area-adjusted change area from Prac 05 Activity 5.1 step 8 if your group topic was C, and optionally otherwise). If your group topic was B (land cover) or C (change), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
+2. **Clearing or fire:** the clearing in your tile over your clearing period (Prac 06, with the area-adjusted cleared area from Part D step 2 and any regrowth from the Prac 05 LandTrendr table for the same period), or the fire regime over your fire window (Prac 07).
 3. **Drivers:** how far the change is linked to climate (your focus-year rainfall anomaly and at least one drought index, Prac 03) and to clearing or fire. If your group topic was A (seasonality and drought), show how you improved that work with your AT2 and AT3 feedback; otherwise this part is new work.
 4. **The option your tile permits:** tiles differ (most are savanna woodland, some have floodplain, a few reach the coast), so present **one** of these options, the one your tile supports. Run the tile check first (Prac 08, Activity 8.5 step 1) and say why the option suits your tile and what it adds to your optical results.
    - (a) **Radar:** Sentinel-1 wet-season open-water inundation (a minimum estimate: flooded vegetation is missed), with statistics in linear units (Prac 08, Activity 8.1 step 8). Needs water seen on at least 100 ha, or wetland, in the tile check.
@@ -309,9 +309,9 @@ You may also use any optional extension (E1–E3) as extra evidence; it is not r
 
 | Grade | Descriptor |
 | ------ | -------------------------------------------------- |
-| HD | All five parts correct and complete for your tile; accuracy and uncertainty reported; the part 4 option justified for your tile and used well |
-| D | All five parts correct; uncertainty reported for most results |
-| C | Most parts complete; uncertainty partly reported |
+| HD | All five parts correct and complete for your tile; accuracy and uncertainty reported, including area-adjusted areas and accuracies with 95 % confidence intervals for your land cover map, for your clearing if clearing is your part 2, and for your change map if your group topic was C; the part 4 option justified for your tile and used well |
+| D | All five parts correct; uncertainty reported for most results, including the area-adjusted estimates for your land cover map |
+| C | Most parts complete; uncertainty partly reported, or mapped (pixel-count) areas only where area-adjusted estimates are required |
 | P | Several parts incomplete or with errors |
 | F | Results missing, wrong or not for your tile |
 

@@ -18,7 +18,7 @@ ENV306_EDITS = [
     # ---------------------------------------------------------------- title and overview
     ('# ENV506 Summative assessment 2027', '# ENV306 Summative assessment 2027'),
     ('| 10 % | 1, 5 | 1000 words (± 10 %) | Fri 6 Aug 2027', '| 10 % | 1, 5 | 700 words (± 10 %) | Fri 6 Aug 2027'),
-    ('| 20 % | 2, 3, 5 | 1500 words (± 10 %) |', '| 20 % | 2, 3, 5 | 1000 words (± 10 %) |'),
+    ('| 20 % | 2, 3, 4, 5 | 1500 words (± 10 %) |', '| 20 % | 2, 3, 4, 5 | 1000 words (± 10 %) |'),
     ('**Unit learning outcomes (ENV506).** By the end of the unit you will be able to:\n\n'
      '1. Critically evaluate concepts in environmental change, geospatial data, and Earth observation, including scale, uncertainty, and spatiotemporal dynamics.\n'
      '2. Analyse and interpret complex, multi-source geospatial datasets to detect, quantify, and attribute environmental change across spatial and temporal scales.\n'
@@ -52,13 +52,15 @@ ENV306_EDITS = [
     ('Staff form groups of 2–3 ENV506 students (mostly groups of three)', 'Staff form groups of 2–3 ENV306 students (mostly groups of three)'),
     ('| HD | A practical, specific message that follows from the results and states its confidence and limits; shows sound professional judgement |',
      '| HD | A practical, specific message that follows from the results and states its confidence and limits |'),
-    ('**ULOs 2, 3, 5 · Individual · 1500 words (± 10 %, 1350–1650) ·', '**ULOs 2, 3, 5 · Individual · 1000 words (± 10 %, 900–1100) ·'),
+    ('**ULOs 2, 3, 4, 5 · Individual · 1500 words (± 10 %, 1350–1650) ·', '**ULOs 2, 3, 4, 5 · Individual · 1000 words (± 10 %, 900–1100) ·'),
     ('| 1 Introduction | Why the topic matters in the Daly; your tile | 200 |', '| 1 Introduction | Why the topic matters in the Daly; your tile | 150 |'),
     ('the two methods you compare (see the topic table) | 350 |', 'the two methods you compare (see the topic table) | 250 |'),
     ('the results of the two methods side by side | 450 |', 'the results of the two methods side by side | 300 |'),
     ('how your tile compares with your group\'s tiles; limitations | 500 |', 'how your tile compares with your group\'s tiles; limitations | 300 |'),
-    ('| HD | The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; comparison with the group\'s tiles and limitations are specific |',
-     '| HD | The two methods are compared with evidence from your tile and the literature; the choice is justified; comparison with the group\'s tiles and limitations are specific |'),
+    ('| HD | The two methods are compared critically with evidence from your tile and the literature; the choice is well justified; your tile is compared with your group\'s tiles using the group\'s shared results, and the limitations are specific |',
+     '| HD | The two methods are compared with evidence from your tile and the literature; the choice is justified; your tile is compared with your group\'s tiles using the group\'s shared results, and the limitations are specific |'),
+    # ENV306 ULO 4 is collaboration with peers; the management message is communication to non-specialists (ULO 5)
+    ('**G2 Management message (20 %, ULO 4) — shared**', '**G2 Management message (20 %, ULO 5) — shared**'),
     # ---------------------------------------------------------------- AT4
     ('\nYou may also use any optional extension (E1–E3) as extra evidence; it is not required and earns no extra marks on its own.\n', ''),
     ('| HD | Drivers weighed against alternative explanations; scale and uncertainty critically evaluated; links to the literature |',

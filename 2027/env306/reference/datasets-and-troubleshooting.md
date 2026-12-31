@@ -39,6 +39,8 @@
 | Shapefile upload fails or only one river appears | Earth Engine takes one shapefile per upload | Unzip on your computer; upload each shapefile separately with its `.shp`, `.shx`, `.dbf`, `.prj` (and `.cpg`) files |
 | CSV upload gives points in the wrong place or none | Coordinate columns not recognised | In the upload's **Advanced options**, set the X column to the longitude column and the Y column to the latitude column |
 | Script runs but shows nothing new (Prac 08 lidar script `prac08b`, Prac 09) | Later sections are switched off by a mute marker, a line holding only `/*` | Delete the next `/*` marker line (one at a time, from the top; never the final `/* */` line), then Run. The prac page lists what each marker switches on |
+| `prac04c`: `MY_REF_LABELS has … labels but the sample has … points` | Labels pasted from another sample, or the sample was exported again | Use the labels made for the sample in `SAMPLE_ASSET`; if you re-exported the sample, label the new one |
+| `prac04c`: the labelling panel does not appear | `SAMPLE_ASSET` is empty, or its task has not finished | Run the `Prac04c_sample_…_mytile` task, wait until it is blue, paste the asset ID into `SAMPLE_ASSET` and Run |
 | Export task fails or runs for hours | Large area or fine scale | Use your tile, a coarser `scale`, or export to an asset first and load it |
 
 ## Earth Engine compute quota (free projects)
